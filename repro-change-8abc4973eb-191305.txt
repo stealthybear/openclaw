@@ -1,0 +1,25 @@
+== control: mcp.servers.demo disabled, tools.deny=["nodes"]
+config: tools.deny=["nodes"] mcp.servers.demo.enabled=false agy=1.5.29
+healthy after 24s (unit ocfix-gw-agymcp-fix)
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: <b>Working</b>
+📖 <b>Read</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+sendMessage: File contents of <code>/tmp/agymcp-control-191138.txt</code>:
+<code>CTRL-191138-OK</code>
+
+<code>demo__echo_marker</code> is <b>not</b> listed in the available OpenClaw tools.
+RESULT: PASS - control: disabled demo server stayed absent while OpenClaw read returned CTRL-191138-OK

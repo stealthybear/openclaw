@@ -1,0 +1,22 @@
+== repro: mcp.servers.demo enabled, tools.deny=["nodes"] (contained Antigravity turn)
+config: tools.deny=["nodes"] mcp.servers.demo.enabled=true agy=1.5.29
+healthy after 30s (unit ocfix-gw-agymcp-base)
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+sendMessage: UNAVAILABLE
+RESULT: FAIL - Antigravity could not call configured mcp.servers.demo tool demo__echo_marker
