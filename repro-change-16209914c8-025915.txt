@@ -1,0 +1,5 @@
+REPRO_PARITY: scoped_containers=1 scoped_browsers=1 unscoped_containers=512 unscoped_browsers=128 malformed_safe=true
+REPRO_PARSES: container=2/513 browser=2/129 total=4/642
+REPRO_TIMING: wallMs=865.4 wallUsPerCycle=1730.8 medianMs=1.577 p95Ms=2.509 p99Ms=3.239 processCpuMs=1703.8 processCpuUsPerCycle=3407.7 mainThreadCpuUsPerCycle=792.8 gcTotalMs=3.70 peakRssMiB=1117.2 peakHeapMiB=87.4
+REPRO_ALLOC: mainThreadBytesPerCycle=167690 totalSampledBytes=33537992
+RESULT: PASS - SQL filtered workspaceDir (4/642 JSON.parse calls; processCpu=3407.7us/cycle, median=1.577ms)

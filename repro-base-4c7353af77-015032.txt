@@ -1,0 +1,5 @@
+REPRO_PARITY: scoped_containers=1 scoped_browsers=1 unscoped_containers=512 unscoped_browsers=128 malformed_safe=true
+REPRO_PARSES: container=513/513 browser=129/129 total=642/642
+REPRO_TIMING: wallMs=1378.9 wallUsPerCycle=2757.8 medianMs=2.617 p95Ms=3.955 p99Ms=4.804 processCpuMs=2326.5 processCpuUsPerCycle=4653.0 mainThreadCpuUsPerCycle=880.2 gcTotalMs=4.31 peakRssMiB=1098.7 peakHeapMiB=85.3
+REPRO_ALLOC: mainThreadBytesPerCycle=166520 totalSampledBytes=33304016
+RESULT: FAIL - JS parsed 642/642 rows instead of <=4 (processCpu=4653.0us/cycle, median=2.617ms)
