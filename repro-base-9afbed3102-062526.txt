@@ -1,0 +1,55 @@
+healthy after 14s (unit ocfix-gw-b-e584ed-advisor-fork-transcr)
+web pages ready after another 9s
+control-advisor-no-write(agent:main:adv-2deb974c): seed settled
+control-advisor-no-write(agent:main:adv-2deb974c): advisor_ok=True
+control-side-no-write(agent:main:side-c80e8e0d): seed settled
+control-side-no-write(agent:main:side-c80e8e0d): answered=True, expected=True: SIDE_ANSWER_OK
+control-embedded-side-no-write(agent:main:side-f8d30de7): seed settled
+control-embedded-side-no-write(agent:main:side-f8d30de7): answered=True, expected=True: SIDE_ANSWER_OK
+control-embedded-side-no-write(agent:main:side-f8d30de7): the model server got the question 1x (embedded runtime)
+case1-advisor+label-patch(agent:main:adv-5622cde4): seed settled
+case1-advisor+label-patch(agent:main:adv-5622cde4): advisor_ok=False
+case2-side+append(agent:main:side-ddcb9a86): seed settled
+case2-side+append(agent:main:side-ddcb9a86): fork held, writing at 12:24:52 UTC
+case2-side+append(agent:main:side-ddcb9a86): write done at 12:24:56 UTC
+case2-side+append(agent:main:side-ddcb9a86): answered=False, expected=True: Side chat could not answer right now.
+case3-embedded-side+append(agent:main:side-4cd134db): seed settled
+case3-embedded-side+append(agent:main:side-4cd134db): fork held, writing at 12:25:03 UTC
+case3-embedded-side+append(agent:main:side-4cd134db): write done at 12:25:06 UTC
+case3-embedded-side+append(agent:main:side-4cd134db): answered=True, expected=True: SIDE_ANSWER_OK
+case3-embedded-side+append(agent:main:side-4cd134db): the model server got the question 1x (embedded runtime)
+case4-side+reset(agent:main:side-a9cdc35e): seed settled
+case4-side+reset(agent:main:side-a9cdc35e): fork held, writing at 12:25:12 UTC
+case4-side+reset(agent:main:side-a9cdc35e): write done at 12:25:14 UTC
+case4-side+reset(agent:main:side-a9cdc35e): answered=False, expected=False: The selected session changed before Side chat could answer.
+case5-embedded-side+reset(agent:main:side-3313acd2): seed settled
+case5-embedded-side+reset(agent:main:side-3313acd2): fork held, writing at 12:25:21 UTC
+case5-embedded-side+reset(agent:main:side-3313acd2): write done at 12:25:23 UTC
+case5-embedded-side+reset(agent:main:side-3313acd2): answered=False, expected=False: The selected session changed before Side chat could answer.
+=== HIDDEN ERRORS (raw file log, message only) ===
+agent:main:side-ddcb9a86: This agent run is no longer active. Start a new turn to retry.
+=== RELEVANT LOGS ===
+[file] 12:23:51 INFO startup trace: plugins.gateway-load.plugin.repro-slow-fork-hook configValidationMs=0.3 artifactPreparationMs=0.9 loadMs=423.4 modulePreparationMs=419.7 loadFailedCount=0.0 registerMs=4.7 loadAndRegisterMs=428.5 register
+[file] 12:23:52 WARN [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-slow-fork-hook'. Adding it to plugins.allow lets it load, but does not make it trusted. If it's an official plu
+[file] 12:23:52 INFO http server listening (19 plugins: acpx, advisor, anthropic, browser, canvas, codex, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, memory-core, ollama, openai, repro-slow-fork
+[file] 12:24:09 WARN repro-slow-fork-hook is loaded from plugins.load.paths and was not updated.
+[file] 12:24:13 INFO repro-slow-fork-hook: holding session_fork for agent:main:adv-2deb974c
+[file] 12:24:16 INFO repro-slow-fork-hook: releasing session_fork for agent:main:adv-2deb974c
+[file] 12:24:17 INFO advisor: review usage for session agent:main:adv-2deb974c: input=10 cacheRead=unknown cacheWrite=unknown output=2
+[file] 12:24:17 INFO advisor: no correction for session agent:main:adv-2deb974c
+[file] 12:24:23 INFO repro-slow-fork-hook: holding session_fork for agent:main:side-c80e8e0d
+[file] 12:24:26 INFO repro-slow-fork-hook: releasing session_fork for agent:main:side-c80e8e0d
+[file] 12:24:33 INFO repro-slow-fork-hook: holding session_fork for agent:main:side-f8d30de7
+[file] 12:24:36 INFO repro-slow-fork-hook: releasing session_fork for agent:main:side-f8d30de7
+[file] 12:24:42 INFO repro-slow-fork-hook: holding session_fork for agent:main:adv-5622cde4
+[file] 12:24:45 INFO repro-slow-fork-hook: releasing session_fork for agent:main:adv-5622cde4
+[file] 12:24:45 WARN advisor: review failed for session agent:main:adv-5622cde4: fork_failed
+[file] 12:24:51 INFO repro-slow-fork-hook: holding session_fork for agent:main:side-ddcb9a86
+[file] 12:24:54 INFO repro-slow-fork-hook: releasing session_fork for agent:main:side-ddcb9a86
+[file] 12:25:02 INFO repro-slow-fork-hook: holding session_fork for agent:main:side-4cd134db
+[file] 12:25:05 INFO repro-slow-fork-hook: releasing session_fork for agent:main:side-4cd134db
+[file] 12:25:11 INFO repro-slow-fork-hook: holding session_fork for agent:main:side-a9cdc35e
+[file] 12:25:14 INFO repro-slow-fork-hook: releasing session_fork for agent:main:side-a9cdc35e
+[file] 12:25:21 INFO repro-slow-fork-hook: holding session_fork for agent:main:side-3313acd2
+RESULT: FAIL - case1-advisor+label-patch: advisor_ok=False; case2-side+append: answered=False
+ocfix: repro.sh exited non-zero (rc=1)
