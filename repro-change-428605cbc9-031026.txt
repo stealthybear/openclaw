@@ -1,0 +1,31 @@
+model stub for 'prbn-fix': port 18908, log /home/openclaw/projects/openclaw-fixes/.cache/stubs/prbn-fix-model-stubbusy.jsonl, unit ocfix-stub-prbn-fix-model-stubbusy
+model stub for 'prbn-fix': port 18921, log /home/openclaw/projects/openclaw-fixes/.cache/stubs/prbn-fix-model-stubmain.jsonl, unit ocfix-stub-prbn-fix-model-stubmain
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+== starting host gateway prbn-fix (port 19895) without OPENCLAW_NO_AUTO_UPDATE
+== 0. start busy turn so campaign stays waiting-for-idle
+busy exec started
+== enable update.channel=beta + auto.enabled=true to trigger normal beta campaign
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+campaign state=waiting-for-idle
+== 1. embedded turn (active)
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+embedded-active: hint=yes (expected yes)
+== 2. CLI turn (active)
+cli-active: hint=yes (expected yes)
+== 3. embedded node host (active)
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+embedded-node: hint=no (expected no)
+== 4. embedded sandbox host (active)
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+embedded-sandbox: hint=no (expected no)
+== 5. embedded under Hold
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+embedded-hold: hint=no (expected no)
+== 6. embedded after campaign cleared
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+openclaw: SECURITY WARNING: Node.js 26.15.0 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+embedded-ended: hint=no (expected no)
+RESULT: PASS - all 6 live Gateway cases matched
