@@ -1,0 +1,28 @@
+Real Discord, OpenClaw 2026.12.17 (cf4129f)
+A accepted and being answered, B queued, C accepted and waiting: True
+openclaw plugins disable repro-cmd: exit 0, Discord restarted: True
+A  its answer was being written at the restart      answers in Discord: 0
+B  not accepted yet at the restart                  answers in Discord: 1
+C  accepted, waiting for its turn at the restart    answers in Discord: 0
+Now with a live preview on the screen, while the model keeps writing:
+D  Discord switched off in the config    preview is gone; model wrote 0 more; answers in Discord: 0
+E  account stopped (channels.stop)       preview is gone; model wrote 0 more; answers in Discord: 0
+F  Discord restarted by a plugin change  preview is gone; model wrote 0 more; answers in Discord: 0
+Now a follow-up waiting behind a running answer while a plugin change restarts Discord:
+G  running at the restart                             answers in Discord: 0
+H  waiting (accepted before the restart: no), not judged  answers in Discord: 0
+model calls cut off: A, D, E, F, G
+-- Discord thread 1 as posted
+   07:28:05  person  MESSAGE_A
+   07:28:08  person  MESSAGE_B
+   07:28:16  bot     ANSWER_B
+   07:30:39  person  MESSAGE_G
+   07:30:41  person  /followup MESSAGE_H
+   07:30:42  bot     Your message is queued for a new turn after the current turn finishes. ... It hasn’t changed the work already in progress.
+-- Discord thread 2 as posted
+   07:28:08  person  MESSAGE_C
+   07:29:06  person  MESSAGE_D in pieces
+-- Discord thread 3 as posted
+   07:29:43  person  MESSAGE_E in pieces
+   07:30:10  person  MESSAGE_F in pieces
+RESULT: FAIL - accepted messages lost their answer in a restart: A, C, F, G

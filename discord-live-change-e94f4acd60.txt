@@ -1,0 +1,34 @@
+Real Discord, OpenClaw 2026.12.17 (e94f4ac)
+A accepted and being answered, B queued, C accepted and waiting: True
+openclaw plugins disable repro-cmd: exit 0, Discord restarted: True
+A  its answer was being written at the restart      answers in Discord: 1
+B  not accepted yet at the restart                  answers in Discord: 1
+C  accepted, waiting for its turn at the restart    answers in Discord: 1
+Now with a live preview on the screen, while the model keeps writing:
+D  Discord switched off in the config    preview shows 16 pieces, 8 s later 16; model wrote 23 more; answers in Discord: 0
+E  account stopped (channels.stop)       preview shows 14 pieces, 8 s later 35; model wrote 21 more; answers in Discord: 1
+F  Discord restarted by a plugin change  preview shows 19 pieces, 8 s later 40; model wrote 23 more; answers in Discord: 1
+Now a follow-up waiting behind a running answer while a plugin change restarts Discord:
+G  running at the restart                             answers in Discord: 1
+H  waiting (accepted before the restart: no), not judged  answers in Discord: 0
+model calls cut off: none
+-- Discord thread 1 as posted
+   07:22:36  person  MESSAGE_A
+   07:22:39  person  MESSAGE_B
+   07:22:49  bot     ANSWER_A
+   07:22:50  bot     ANSWER_B
+   07:24:32  person  MESSAGE_G
+   07:24:33  person  /followup MESSAGE_H
+   07:24:35  bot     Your message is queued for a new turn after the current turn finishes. ... It hasn’t changed the work already in progress.
+   07:24:43  bot     ANSWER_G
+-- Discord thread 2 as posted
+   07:22:40  person  MESSAGE_C
+   07:22:51  bot     ANSWER_C
+   07:22:57  person  MESSAGE_D in pieces
+   07:22:59  bot     Part 1 for MESSAGE_D. ... Part 16 for MESSAGE_D.  (last edit 07:23:05)
+-- Discord thread 3 as posted
+   07:23:32  person  MESSAGE_E in pieces
+   07:23:49  bot     Part 1 for MESSAGE_E. ... ANSWER_E
+   07:24:03  person  MESSAGE_F in pieces
+   07:24:23  bot     Part 1 for MESSAGE_F. ... ANSWER_F
+RESULT: PASS - every accepted message got one answer

@@ -1,0 +1,95 @@
+healthy after 10s (unit ocfix-gw-b-7bcd23-discord-adopted-turn)
+X: Discord's connection stays open while the answer is being written
+X: the Gateway first waited for the running answer (command stopped after 60 s)
+R  harmless restart
+   seconds are counted from the moment Discord's connection closed
+     -5.5s  create: preview, up to part 2
+     -4.3s  edit: preview, up to part 5
+     -3.1s  edit: preview, up to part 8
+     -1.8s  edit: preview, up to part 10
+     -0.4s  edit: preview, up to part 13
+     +0.0s  connection closed
+     +0.2s  connection open again
+     +0.8s  edit: preview, up to part 17
+     +2.0s  edit: preview, up to part 20
+     +3.2s  edit: preview, up to part 23
+     +4.4s  edit: preview, up to part 26
+     +5.6s  edit: preview, up to part 29
+     +6.8s  edit: preview, up to part 32
+     +6.9s  model call finished
+     +7.2s  create: the finished answer
+     +7.2s  delete: the preview
+   => after the close: model went on for 17 more steps; previews created 0, edited 6; finished answers in the channel at the end: 1
+      while disconnected: typing indicator sent 0x, reactions changed 0x
+S  channels.stop for the account
+   seconds are counted from the moment Discord's connection closed
+     -2.6s  create: preview, up to part 2
+     -1.4s  edit: preview, up to part 5
+     -0.2s  edit: preview, up to part 8
+     +0.0s  connection closed
+     +1.0s  edit: preview, up to part 11
+     +2.2s  edit: preview, up to part 14
+     +3.4s  edit: preview, up to part 17
+     +4.6s  edit: preview, up to part 20
+     +5.8s  edit: preview, up to part 23
+     +6.2s  model call finished
+     +6.4s  create: the finished answer
+     +6.4s  delete: the preview
+    +11.6s  connection open again
+   => after the close: model went on for 16 more steps; previews created 0, edited 5; finished answers in the channel at the end: 1
+      while disconnected: typing indicator sent 1x, reactions changed 0x
+X  account switched off in the config
+   seconds are counted from the moment Discord's connection closed
+    -88.1s  create: preview, up to part 2
+    -86.9s  edit: preview, up to part 5
+    -85.7s  edit: preview, up to part 8
+    -84.5s  edit: preview, up to part 11
+    -83.3s  edit: preview, up to part 14
+    -82.1s  edit: preview, up to part 17
+    -80.9s  edit: preview, up to part 20
+    -79.7s  edit: preview, up to part 23
+    -78.5s  edit: preview, up to part 26
+    -77.3s  edit: preview, up to part 29
+    -76.1s  edit: preview, up to part 32
+    -74.9s  edit: preview, up to part 35
+    -73.7s  edit: preview, up to part 38
+    -72.5s  edit: preview, up to part 41
+    -71.3s  edit: preview, up to part 44
+    -70.1s  edit: preview, up to part 47
+    -68.9s  edit: preview, up to part 50
+    -67.7s  edit: preview, up to part 53
+    -66.5s  edit: preview, up to part 56
+    -65.2s  edit: preview, up to part 59
+    -64.0s  edit: preview, up to part 62
+    -62.8s  edit: preview, up to part 65
+    -61.6s  edit: preview, up to part 68
+    -60.4s  edit: preview, up to part 71
+    -59.2s  edit: preview, up to part 74
+    -58.0s  edit: preview, up to part 77
+    -56.8s  edit: preview, up to part 80
+    -55.6s  edit: preview, up to part 83
+    -54.4s  edit: preview, up to part 86
+     -0.4s  model call finished
+     -0.2s  create: preview, up to part 88
+     -0.2s  create: preview, up to part 171
+     -0.2s  create: the finished answer
+     -0.2s  delete: the preview
+     +0.0s  connection closed
+     +7.0s  connection open again
+   => after the close: model went on for 0 more steps; previews created 0, edited 0; finished answers in the channel at the end: 1
+      while disconnected: typing indicator sent 0x, reactions changed 0x
+Y  Discord switched off in the config
+   seconds are counted from the moment Discord's connection closed
+     -6.0s  create: preview, up to part 2
+     -4.8s  edit: preview, up to part 5
+     -3.6s  edit: preview, up to part 8
+     -2.4s  edit: preview, up to part 11
+     -1.1s  edit: preview, up to part 13
+     +0.0s  connection closed
+     +0.1s  edit: preview, up to part 15
+     +6.6s  model call finished
+    +14.9s  connection open again
+   => after the close: model went on for 16 more steps; previews created 0, edited 1; finished answers in the channel at the end: 0
+      while disconnected: typing indicator sent 1x, reactions changed 4x
+note: the accepted turn went on after a deliberate stop, live preview included: S, Y
+RESULT: PASS - the harmless restart kept the answer

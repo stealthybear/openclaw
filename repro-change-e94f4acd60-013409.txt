@@ -1,0 +1,10 @@
+healthy after 10s (unit ocfix-gw-b-7bcd23-discord-adopted-turn)
+before the restart: A accepted, answer being written | B not accepted | C accepted, waiting for the run slot
+openclaw plugins disable repro-cmd: rc=0, Discord connected again: yes
+A  accepted, answer being written at the restart      answers in Discord: 1
+B  not accepted yet at the restart                    answers in Discord: 1
+C  accepted, waiting for the run slot at the restart  answers in Discord: 1
+D  answer being written, Discord switched off         answers in Discord: 0 (reached the model: 1, config rc=0)
+model calls cut off: none
+gateway log, "source authorization is no longer current": 0
+RESULT: PASS - every accepted message was answered across the restart, the queued one was answered once
