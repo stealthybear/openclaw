@@ -1,0 +1,223 @@
+docker stub for 'spct-fix': port 18912, log /home/openclaw/.openclaw/workspace/.openclaw/tmp/tmp.KiGfUKF2JQ/docker-rm_failure.jsonl, unit ocfix-stub-spct-fix-docker
+=== PHASE: rm_failure ===
+healthy after 12s (unit ocfix-gw-spct-fix)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18908 at 22:21:17
+tg_elapsed_s=8
+--- tg-stub sendMessage (rm_failure) ---
+{"t": 1797481285.263, "method": "sendMessage", "params": {"chat_id": "1001", "text": "Sandbox setup timed out while checking the container mounts. Try again. If it happens again, ask an operator to check the container engine.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-spct-rm_failure-2317682)
+rpc_elapsed_s=7
+Sandbox container mount inspection timed out. | Aborted | Sandbox openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150 creation and cleanup both failed. | Failed to remove partially created sandbox openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150: Error response from daemon: stub container remove unavailable | sandbox_provisioning
+{
+  "ok": false,
+  "runId": "fb21f792-3253-446f-903f-169571772520",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Sandbox container mount inspection timed out. | Aborted | Sandbox openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150 creation and cleanup both failed. | Failed to remove partially created sandbox openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150: Error response from daemon: stub container remove unavailable | sandbox_provisioning"
+  }
+}
+== immediate retry RPC on same session (agent:main:repro-spct-rm_failure-2317682)
+retry_rpc_elapsed_s=1
+Sandbox openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150 setup did not complete. Inspect the retained container and preserve needed data before explicitly recreating it. | sandbox_provisioning
+{
+  "ok": false,
+  "runId": "d89a09ec-a1c8-409a-a47b-b6f3b57a70d1",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Sandbox openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150 setup did not complete. Inspect the retained container and preserve needed data before explicitly recreating it. | sandbox_provisioning"
+  }
+}
+--- docker-stub requests (rm_failure) ---
+{"t": 1797481279.589, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481279.589, "method": "GET", "path": "/containers/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481279.63, "method": "GET", "path": "/images/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481279.671, "method": "GET", "path": "/networks/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00", "status": 404}
+{"t": 1797481279.712, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00", "status": 404}
+{"t": 1797481279.753, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481279.795, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481279.893, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481279.894, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481279.894, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481279.954, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481279.955, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/start", "status": 204}
+{"t": 1797481279.974, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481279.974, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/json", "status": 200}
+{"t": 1797481280.031, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481280.032, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/json", "status": 200}
+{"t": 1797481285.035, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481285.036, "method": "DELETE", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001", "status": 500}
+{"t": 1797481287.974, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481287.974, "method": "GET", "path": "/containers/openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150/json", "status": 404}
+{"t": 1797481288.015, "method": "GET", "path": "/images/openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150/json", "status": 404}
+{"t": 1797481288.056, "method": "GET", "path": "/networks/openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150", "status": 404}
+{"t": 1797481288.073, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/exec", "status": 201, "note": "delay 8.0s"}
+{"t": 1797481288.097, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150", "status": 404}
+{"t": 1797481288.138, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481288.18, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150/json", "status": 404}
+{"t": 1797481288.238, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481288.239, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481288.239, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481288.297, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481288.297, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/start", "status": 204}
+{"t": 1797481288.313, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481288.314, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/json", "status": 200}
+{"t": 1797481288.371, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481288.371, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/json", "status": 200}
+{"t": 1797481293.374, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481293.374, "method": "DELETE", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002", "status": 500}
+{"t": 1797481294.539, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481294.54, "method": "GET", "path": "/containers/openclaw-sbx-workspace-abc76ed14b4a6beef8cf664a32479150/json", "status": 200}
+PHASE rm_failure: PASS - mount-timeout chat copy preserved through AggregateError on rm -f HTTP 500 and same-session retry refused retained container
+docker stub for 'spct-fix': port 18912, log /home/openclaw/.openclaw/workspace/.openclaw/tmp/tmp.KiGfUKF2JQ/docker-rm_timeout.jsonl, unit ocfix-stub-spct-fix-docker
+=== PHASE: rm_timeout ===
+healthy after 12s (unit ocfix-gw-spct-fix)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18908 at 22:21:51
+tg_elapsed_s=38
+--- tg-stub sendMessage (rm_timeout) ---
+{"t": 1797481349.244, "method": "sendMessage", "params": {"chat_id": "1001", "text": "Sandbox setup timed out while checking the container mounts. Try again. If it happens again, ask an operator to check the container engine.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-spct-rm_timeout-2317682)
+rpc_elapsed_s=37
+Sandbox container mount inspection timed out. | Aborted | Cleanup of partially created sandbox openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a is still running after 30s and will continue in the background. | sandbox_provisioning
+{
+  "ok": false,
+  "runId": "d2aa1f00-0ada-4f38-ae04-08f2a3bb14c2",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Sandbox container mount inspection timed out. | Aborted | Cleanup of partially created sandbox openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a is still running after 30s and will continue in the background. | sandbox_provisioning"
+  }
+}
+== immediate retry RPC on same session (agent:main:repro-spct-rm_timeout-2317682)
+retry_rpc_elapsed_s=51
+Sandbox container mount inspection timed out. | Aborted | Cleanup of partially created sandbox openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a is still running after 30s and will continue in the background. | sandbox_provisioning
+{
+  "ok": false,
+  "runId": "7deac695-0f5d-4783-b7fa-8045162a3c18",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Sandbox container mount inspection timed out. | Aborted | Cleanup of partially created sandbox openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a is still running after 30s and will continue in the background. | sandbox_provisioning"
+  }
+}
+--- docker-stub requests (rm_timeout) ---
+{"t": 1797481313.627, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481313.628, "method": "GET", "path": "/containers/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481313.668, "method": "GET", "path": "/images/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481313.709, "method": "GET", "path": "/networks/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00", "status": 404}
+{"t": 1797481313.75, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00", "status": 404}
+{"t": 1797481313.791, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481313.833, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481313.927, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481313.928, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481313.928, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481313.988, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481313.988, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/start", "status": 204}
+{"t": 1797481314.006, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481314.007, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/json", "status": 200}
+{"t": 1797481314.064, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481314.064, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/json", "status": 200}
+{"t": 1797481319.068, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481322.106, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/exec", "status": 201, "note": "delay 8.0s"}
+{"t": 1797481352.095, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481352.095, "method": "GET", "path": "/containers/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a/json", "status": 404}
+{"t": 1797481352.136, "method": "GET", "path": "/images/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a/json", "status": 404}
+{"t": 1797481352.177, "method": "GET", "path": "/networks/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a", "status": 404}
+{"t": 1797481352.218, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a", "status": 404}
+{"t": 1797481352.26, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481352.302, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a/json", "status": 404}
+{"t": 1797481352.364, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481352.365, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481352.365, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481352.423, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481352.423, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/start", "status": 204}
+{"t": 1797481352.444, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481352.444, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/json", "status": 200}
+{"t": 1797481352.516, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481352.516, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/json", "status": 200}
+{"t": 1797481357.515, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481360.559, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/exec", "status": 201, "note": "delay 8.0s"}
+{"t": 1797481364.068, "method": "DELETE", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001", "status": 204, "note": "delay 45.0s"}
+{"t": 1797481402.516, "method": "DELETE", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002", "status": 204, "note": "delay 45.0s"}
+{"t": 1797481402.571, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481402.571, "method": "GET", "path": "/containers/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a/json", "status": 404}
+{"t": 1797481402.612, "method": "GET", "path": "/images/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a/json", "status": 404}
+{"t": 1797481402.653, "method": "GET", "path": "/networks/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a", "status": 404}
+{"t": 1797481402.694, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a", "status": 404}
+{"t": 1797481402.736, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481402.777, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-e796b133604303204ae9e3f23984b90a/json", "status": 404}
+{"t": 1797481402.841, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481402.842, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481402.842, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481402.903, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481402.903, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000003/start", "status": 204}
+{"t": 1797481402.923, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481402.923, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000003/json", "status": 200}
+{"t": 1797481402.984, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481402.985, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000003/json", "status": 200}
+{"t": 1797481407.986, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481411.026, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000003/exec", "status": 201, "note": "delay 8.0s"}
+PHASE rm_timeout: PASS - caller wait bounded (tg_exec=35.3s, rpc=37s < 43s), background rm -f completed (DELETE 204), and immediate retry allocated fresh container strictly after removal
+docker stub for 'spct-fix': port 18912, log /home/openclaw/.openclaw/workspace/.openclaw/tmp/tmp.KiGfUKF2JQ/docker-control.jsonl, unit ocfix-stub-spct-fix-docker
+=== PHASE: control ===
+healthy after 12s (unit ocfix-gw-spct-fix)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18908 at 22:24:15
+tg_elapsed_s=33
+--- tg-stub sendMessage (control) ---
+{"t": 1797481488.081, "method": "sendMessage", "params": {"chat_id": "1001", "text": "\u26a0\ufe0f OpenClaw couldn't finish this request. Check the conversation before trying again. For details, open Settings \u2192 Logs in the OpenClaw app or run <code>openclaw logs --follow</code>.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-spct-control-2317682)
+rpc_elapsed_s=32
+Error response from daemon: stub container exec unavailable | 1 | Cleanup of partially created sandbox openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116 is still running after 30s and will continue in the background. | sandbox_provisioning | 1
+{
+  "ok": false,
+  "runId": "dbd2c8a4-1798-44f8-b6b8-afa6161d24c4",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Error response from daemon: stub container exec unavailable | 1 | Cleanup of partially created sandbox openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116 is still running after 30s and will continue in the background. | sandbox_provisioning | 1"
+  }
+}
+--- docker-stub requests (control) ---
+{"t": 1797481457.343, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481457.344, "method": "GET", "path": "/containers/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481457.384, "method": "GET", "path": "/images/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481457.426, "method": "GET", "path": "/networks/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00", "status": 404}
+{"t": 1797481457.468, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00", "status": 404}
+{"t": 1797481457.509, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481457.552, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-f7bcfb72c52191a1eaa85f1eb405be00/json", "status": 404}
+{"t": 1797481457.648, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481457.648, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481457.649, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481457.708, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481457.709, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/start", "status": 204}
+{"t": 1797481457.729, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481457.729, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/json", "status": 200}
+{"t": 1797481457.786, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481457.786, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/json", "status": 200}
+{"t": 1797481457.828, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001/exec", "status": 500}
+{"t": 1797481457.887, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481490.664, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481490.665, "method": "GET", "path": "/containers/openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116/json", "status": 404}
+{"t": 1797481490.705, "method": "GET", "path": "/images/openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116/json", "status": 404}
+{"t": 1797481490.746, "method": "GET", "path": "/networks/openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116", "status": 404}
+{"t": 1797481490.787, "method": "GET", "path": "/volumes/openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116", "status": 404}
+{"t": 1797481490.828, "method": "GET", "path": "/info", "status": 200}
+{"t": 1797481490.87, "method": "GET", "path": "/plugins/openclaw-sbx-workspace-fa3c3432841cf600955a4ef71e882116/json", "status": 404}
+{"t": 1797481490.93, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481490.93, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481490.931, "method": "POST", "path": "/containers/create", "status": 201}
+{"t": 1797481490.989, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481490.989, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/start", "status": 204}
+{"t": 1797481491.006, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481491.006, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/json", "status": 200}
+{"t": 1797481491.064, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481491.064, "method": "GET", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/json", "status": 200}
+{"t": 1797481491.106, "method": "POST", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000002/exec", "status": 500}
+{"t": 1797481491.16, "method": "HEAD", "path": "/_ping", "status": 200}
+{"t": 1797481502.887, "method": "DELETE", "path": "/containers/0000000000000000000000000000000000000000000000000000000000000001", "status": 204, "note": "delay 45.0s"}
+PHASE control: PASS - HTTP 500 exec + stalled rm bounded (tg_exec=30.4s, rpc=32s) without timeout misclassification
+RESULT: PASS - partial cleanup wait bounded with background removal hold, mount-timeout chat copy preserved through AggregateError on rm timeout/failure, and HTTP 500 control preserved
