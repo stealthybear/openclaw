@@ -1,0 +1,16 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+CHECK_CLI_STATUS=0
+CHECK_CLI_STDOUT=ENTRY old ["update","status"]
+CHECK_GW_FWD_OK=true WIN_BIND_OK=true REASON=matched
+CHECK_GW_FWD_STDOUT=WIN_BIND_OK cmd
+GATEWAY_STARTED new
+TRIAL_COMMITTED new "committed"
+CHECK_GW_RB_OK=true REASON=matched
+CHECK_GW_RB_STDOUT=GATEWAY_STARTED old
+CHECK_GW_RB_STDERR=openclaw: new build refused the configuration (exit 78); attempt 1, last startup phase: unknown (PID 10352, 21 ms, exit 78); switched back to releases/old/openclaw
+CHECK_CTRL_STATUS=0 STDOUT=CTRL_OK
+CHECK_LEGACY_STATUS=0 STDOUT=ENTRY old ["update","status"]
+CHECK_RG_DIRECT_BLOCKED=true READLINK_REALPATH_OK=true
+RESULT: PASS - resident + legacy launchers, trial activation, console binding, rollback, plain-dir control, and readlink slot resolution all succeeded under Windows 11 RedirectionGuard
