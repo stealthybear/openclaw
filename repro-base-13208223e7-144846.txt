@@ -1,0 +1,21 @@
+healthy after 11s (unit ocfix-gw-steerorder-base)
+this chat: agent:main:steer-order-a261b0db
+  2.1s saved ['START-MARK'] live []
+  4.2s saved ['START-MARK', 'NOTE-ONE'] live []
+ 16.4s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO'] live []
+ 17.4s message sent
+ 19.5s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 37.9s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE'] live []
+ 54.5s saved ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE'] live []  <- written before the message, shown below it: NOTE-ONE, NOTE-TWO
+after the turn, with Claude's log: ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE']
+Claude's log moved away
+page 1 from the newest: ['NOTE-THREE', 'ALL-DONE']
+page 2 from the newest: []
+page 3 from the newest: ['NOTE-ONE', 'NOTE-TWO']
+page 4 from the newest: ['START-MARK', 'STEER-MARK']
+page 5 from the newest: []
+one large page: ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE']
+after the turn: ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE']
+while the turn ran (not judged): written before the message, shown below it: NOTE-ONE, NOTE-TWO
+RESULT: FAIL - after the turn, written before the message, shown below it: NOTE-ONE, NOTE-TWO
+ocfix: repro.sh exited non-zero (rc=1)

@@ -1,0 +1,12 @@
+healthy after 16s (unit ocfix-gw-steerorder-base)
+  2.5s saved ['START-MARK'] live []
+  4.9s saved ['START-MARK', 'NOTE-ONE'] live []
+ 16.2s saved ['START-MARK', 'NOTE-ONE'] live ['NOTE-TWO']
+ 17.6s message sent
+ 19.9s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 37.7s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE'] live []
+ 53.3s saved ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE'] live []  <- written before the message, shown below it: NOTE-ONE, NOTE-TWO
+after the turn: ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE']
+while the turn ran (not judged): written before the message, shown below it: NOTE-ONE, NOTE-TWO
+RESULT: FAIL - after the turn, written before the message, shown below it: NOTE-ONE, NOTE-TWO
+ocfix: repro.sh exited non-zero (rc=1)

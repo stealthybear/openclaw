@@ -1,0 +1,20 @@
+healthy after 11s (unit ocfix-gw-steerorder-fix)
+this chat: agent:main:steer-order-c3b5fe6d
+  2.3s saved ['START-MARK'] live []
+  4.4s saved ['START-MARK', 'NOTE-ONE'] live []
+ 17.7s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO'] live []
+ 18.9s message sent
+ 21.2s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 37.3s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live ['NOTE-THREE']
+ 39.9s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE'] live []
+ 54.7s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE'] live []
+after the turn, with Claude's log: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+Claude's log moved away
+page 1 from the newest: ['NOTE-THREE', 'ALL-DONE']
+page 2 from the newest: ['STEER-MARK']
+page 3 from the newest: ['NOTE-ONE', 'NOTE-TWO']
+page 4 from the newest: ['START-MARK']
+page 5 from the newest: []
+one large page: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+after the turn: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+RESULT: PASS - after the turn, earlier replies are above the message, nothing shown twice
