@@ -1,0 +1,10 @@
+healthy after 10s (unit ocfix-gw-b-b872c9-yield-sibling-author)
+-- 1) Control: standalone delayed message(final:false) without sessions_yield
+-- 2) Trigger: sessions_spawn, then batch sessions_yield + delayed sibling message(final:false)
+Telegram sendMessage texts: ['CONTROL-PROGRESS', 'CONTROL-DONE', 'PROGRESS-BEFORE-YIELD', 'AFTER-YIELD-DONE']
+Batch emitted: True
+Control OK: True
+Batch progress delivered: True
+Batch final delivered: True
+Batch sibling tool_result: (False, '{"ok":true,"messageId":"194283553","chatId":"1001","receipt":{},"sourceReplyRoute":"current-source"}')
+RESULT: PASS - batched sibling message(final:false) after sessions_yield delivered PROGRESS-BEFORE-YIELD

@@ -1,0 +1,10 @@
+healthy after 45s (unit ocfix-gw-r-b872c9-yield-sibling-author)
+-- 1) Control: standalone delayed message(final:false) without sessions_yield
+-- 2) Trigger: sessions_spawn, then batch sessions_yield + delayed sibling message(final:false)
+Telegram sendMessage texts: ['CONTROL-PROGRESS', 'CONTROL-DONE', 'AFTER-YIELD-DONE']
+Batch emitted: True
+Control OK: True
+Batch progress delivered: False
+Batch final delivered: True
+Batch sibling tool_result: (True, '{"status":"failed","code":"internal_error","failurePhase":"bridge","bridgeDispatchStarted":true,"output":[],"error":"Error: This agent run is no longer active. Start a new turn to retry.\\n    at openclaw-code-mode:user.js:1:59"}')
+RESULT: FAIL - batch_emitted=True ctrl_ok=True batch_progress=False batch_final=True batch_msg_result=(True, '{"status":"failed","code":"internal_error","failurePhase":"bridge","bridgeDispatchStarted":true,"output":[],"error":"Error: This agent run is no longer active. Start a new turn to retry.\\n    at openclaw-code-mode:user.js:1:59"}')
