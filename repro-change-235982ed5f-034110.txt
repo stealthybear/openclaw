@@ -1,0 +1,50 @@
+== Environment ==
+gateway=agy-reuse-fix2 node=v26.15.0 agy=1.5.29
+openclaw=OpenClaw 2026.12.10 (235982e)
+stateDir=/home/openclaw/.openclaw-ocfix-agy-reuse-fix2
+healthy after 27s (unit ocfix-gw-agy-reuse-fix2)
+gw_pid_before=2862200
+acpx_config_before=2c5d49295a398fc5 {"config": {"nativeAgents": {"antigravity": true}, "openClawToolsMcpBridge": true, "permissionMode": "approve-all", "probeAgent": "antigravity"}, "enabled": true}
+== Turn 1 (establish session on primary registration) ==
+after 10s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: REUSE-T1-OK
+session_after_t1={"file": "agent%3Amain%3Aharness%3Aacp-antigravity%3A0d39124c-8bc4-4f18-bded-5abbeceefbc9.json", "acp_session_id": "baee8c7e-87f7-4173-bca6-4343b2dd04a0", "last_request_id": "78a465fc-fcd2-40c4-b53c-fead1d508261:acp:63347c09-acca-4090-b4db-eb37e6f7c460", "pid": 2871702, "closed": false}
+== Turn 2 (active real ACP turn + in-process plugin reload via plugins.entries.diffs.enabled) ==
+triggered in-process plugin reload (toggled plugins.entries.diffs.enabled=true; acpx config + stateDir unchanged)
+after 10s:
+sendChatAction: 
+sendMessage: Reliable software handles unexpected failures gracefully without losing user data. REUSE-T2-OK
+gw_pid_after_reload=2862200
+acpx_config_after=2c5d49295a398fc5 {"config": {"nativeAgents": {"antigravity": true}, "openClawToolsMcpBridge": true, "permissionMode": "approve-all", "probeAgent": "antigravity"}, "enabled": true}
+session_after_t2={"file": "agent%3Amain%3Aharness%3Aacp-antigravity%3A0d39124c-8bc4-4f18-bded-5abbeceefbc9.json", "acp_session_id": "baee8c7e-87f7-4173-bca6-4343b2dd04a0", "last_request_id": "aa22d623-5ff7-47d3-9409-d1332af63bf1:acp:1d7d295c-571d-4520-9521-d5c7725ff7ca", "pid": 2871702, "closed": false}
+== Turn 3 (post-reload turn via secondary unstarted acpx registration -> service.getRuntime()) ==
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendMessage: REUSE-T3-OK
+session_after_t3={"file": "agent%3Amain%3Aharness%3Aacp-antigravity%3A0d39124c-8bc4-4f18-bded-5abbeceefbc9.json", "acp_session_id": "baee8c7e-87f7-4173-bca6-4343b2dd04a0", "last_request_id": "44e7557f-f7ed-43ca-8d73-4de86165f348:acp:b64ae37b-c575-42b9-8302-f2c2af750db4", "pid": 2871702, "closed": false}
+before_restart_counts: lazy=1 registered=1 plugin_reload_applied=1
+== Waiting 20s to verify idle state & child-process cleanup ==
+orphans_after_idle=none
+session_after_idle={"file": "agent%3Amain%3Aharness%3Aacp-antigravity%3A0d39124c-8bc4-4f18-bded-5abbeceefbc9.json", "acp_session_id": "baee8c7e-87f7-4173-bca6-4343b2dd04a0", "last_request_id": "44e7557f-f7ed-43ca-8d73-4de86165f348:acp:b64ae37b-c575-42b9-8302-f2c2af750db4", "pid": 2871702, "closed": false}
+== Stop/restart recovery ==
+healthy after 29s (unit ocfix-gw-agy-reuse-fix2)
+orphans_after_restart=none
+== Turn 4 (resume after gateway stop/restart) ==
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: REUSE-T4-OK
+session_after_t4={"file": "agent%3Amain%3Aharness%3Aacp-antigravity%3A0d39124c-8bc4-4f18-bded-5abbeceefbc9.json", "acp_session_id": "baee8c7e-87f7-4173-bca6-4343b2dd04a0", "last_request_id": "585e29ff-389a-4f26-b540-d30a37459d51:acp:b33d2b34-2cbb-4c8e-9ad5-ddd36deb862d", "pid": 2877105, "closed": false}
+== Gateway plugin-reload & runtime ownership log lines (redacted, this run) ==
+2026-12-12T03:37:37.525-06:00	embedded acpx runtime backend registered lazily
+2026-12-12T03:37:44.414-06:00	embedded acpx runtime backend registered (cwd: <STATE_DIR>/workspace)
+2026-12-12T03:39:12.753-06:00	Plugin replacement applied: diffs
+2026-12-12T03:39:13.205-06:00	config hot reload applied (plugins.entries.diffs.enabled)
+2026-12-12T03:40:32.673-06:00	embedded acpx runtime backend registered lazily
+2026-12-12T03:40:37.128-06:00	embedded acpx runtime backend registered (cwd: <STATE_DIR>/workspace)
+RESULT: PASS - in-process plugin reload applied (same PID=2862200, acpx config/stateDir unchanged), secondary registration reused primary facade (registered=1, same acp_session_id=baee8c7e-87f7-4173-bca6-4343b2dd04a0), latest state preserved (44e7557f-f7ed-43ca-8d73-4de86165f348:acp:b64ae37b-c575-42b9-8302-f2c2af750db4), 0 orphans, restart recovery succeeded
