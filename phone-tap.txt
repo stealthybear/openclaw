@@ -1,0 +1,67 @@
+Android app in an emulator, with a Gateway from the npm package 2027.1.1-beta.1 (not patched).
+
+00. App built from c8b59d63ec: two questions in one message with the same title, "Which environment?" (Staging / Skip) and
+"Which environment?" (Production / Skip), asked live by real Codex as in B
+shown as:                        "1. Which environment?" and "2. Which environment?"
+Skip (first), Production tapped: "> 1. Which environment?\n\nSkip\n\n> 2. Which environment?\n\nProduction"
+text typed up to 19,996 characters, second Skip tapped, doesn't fit: draft and reply mark unchanged;
+                                 message "This answer doesn’t fit. Shorten your message and tap it again."
+sent, Codex in the same run:     "The tests are done. Your answer: 1. Which environment? Skip | 2. Which environment? Production"
+buttons after:                   none
+
+0. App built from 342dbe4078, which still showed the send-failure notice for a tap that doesn't fit: two questions in one message whose 3,100-character titles differ only in the middle
+("[...] Deploy to staging? [...]" and "[...] Deploy to production? [...]", each Yes / No), asked live by real Codex as in B
+staging Yes, production No tapped: "> [...] Deploy to staging? [...]\n\nYes\n\n> [...] Deploy to production? [...]\n\nNo"
+11,000 characters typed into it: 17,264 characters (the app sends at most 20,000)
+staging No tapped, doesn't fit:  draft and reply mark unchanged; notice "Could not queue message for later delivery. 17264/20000"
+sent, Codex in the same run:     "The tests are done. Your answer: Deploy to staging? Yes | Deploy to production? No"
+buttons after:                   none
+
+A. App built from be5c84433d, which also quotes whole titles: two questions in one message that share their first 516 characters
+("[...] Deploy to staging?" and "[...] Deploy to production?", each Yes / No), asked live by real Codex as in B
+production tapped first:  "> [...] Deploy to production?\n\nNo\n\n> [...] Deploy to staging?\n\nYes"
+staging tapped first:     "> [...] Deploy to staging?\n\nYes\n\n> [...] Deploy to production?\n\nNo"
+sent, Codex in the same run: "The tests are done. Your answer: Deploy to staging? Yes | Deploy to production? No"
+buttons after:            none
+
+B. App built from 2501136a36. Since then only the label of a question over 512 characters changed, and a tap that doesn't fit is refused. Real Codex 0.180.0 runs on that Gateway with tools.experimental_request_user_input enabled.
+Its model is scripted (a local Responses endpoint): it calls request_user_input_async, then runs "sleep 20" up to six times,
+and reports at the end or as soon as an answer arrives.
+
+1. A question arrives live and is answered while Codex works
+sent from the phone:     "Run the tests, then deploy."
+question arrives:        Staging on, Production on; Codex is running "sleep 20", no report yet
+Staging tapped, edited:  "> Where should I deploy?\n\nStaging but wait for the tests"
+sent:                    reply ID = the question's message, between two of Codex's commands
+Codex, same run:         "The tests are done. Your answer: Staging but wait for the tests"
+buttons after:           none
+
+2. What is in the message box already stays (second question, Codex working)
+empty box:               Staging on, Production on
+/new typed:              Staging off, Production off; after tapping Staging the box still holds "/new"
+/new deleted:            Staging on, Production on
+Select text > Quote on the same question, "Why not both?" typed:
+                         Staging off, Production off; after tapping Staging the quote and the text are unchanged
+sent:                    "> **main:**\n> Where should I deploy?\n>\n> - Staging\n> - Production\n\nWhy not both?", no reply ID
+buttons after:           Staging on, Production on (a quoted passage is not a reply by ID)
+
+3. The same chat in the web app
+first question:          "Staging but wait for the tests - Answer sent"
+second question:         still open, can be answered
+
+C. App built from fa56789ca1. Since then, besides that label, only the rule for switching buttons off changed, and the app
+no longer stores the choices in its offline copy (it stores what main stores).
+The questions were asked by Codex with a real model on a separate Gateway and added to the emulator's chat afterwards;
+a scripted model gave the later replies and kept each run open for 45 seconds.
+
+4. A choice that looks like a command (question added by script: "Which command should I document?" /stop, /new)
+/stop tapped and sent while the agent works: arrived as "> Which command should I document?\n\n/stop"; the agent finished its work
+control, /stop typed alone while the agent works: the run shows "Interrupted"
+
+5. Two questions
+a draft answers the first: buttons of the second are off; after sending, they are on again
+
+6. Queued and discarded
+Staging tapped, connection lost, Send: "Queued", buttons gone
+Discard: buttons back, also after reconnecting
+Staging tapped and sent again: arrived once, buttons gone
