@@ -1,0 +1,5 @@
+== build under test: /home/openclaw/.cache/openclaw-fixes/pkgs/prepare-ahead/e82e508f56/openclaw-2026.12.12.tgz (2fb7115e03f1f7f7)
+   busy: bench rc=0
+   agent busy the whole time; announced, prepared after 18845 ms while the campaign was waiting-for-idle
+   update forced 900 s after the announcement; served=2026.12.15-beta.1 tarball-downloads=1 installed-on-apply=False downtime=16396ms
+RESULT: PASS

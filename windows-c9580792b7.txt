@@ -1,0 +1,15 @@
+Windows 11, real npm install, Gateway as a per-user login item, updating to the published 2026.12.15-beta.1.
+Every run: auto-update on, campaign in its countdown, then Hold, 20 s idle, then `openclaw update` timed.
+
+run       build                 announced->prepared   update total   pack    install   Gateway unavailable   result
+without   main b7d571e55a6      -                     65.8 s         4.1 s   36.7 s    12.1 s                served 2026.12.15-beta.1
+with 1    head c9580792b7b      43.8 s                25.0 s         -       -         12.0 s                served 2026.12.15-beta.1
+with 2    head c9580792b7b      49.8 s                25.2 s         -       -         11.8 s                served 2026.12.15-beta.1
+
+In both "with" runs the served folder is the prepared one (same NTFS file id), published under a new release id.
+The 36.7 s install includes a download over a connection that was losing packets that day, so the difference is not a speed claim.
+
+An earlier run of this change (e3562f01f47, 11:59-12:09) prepared nothing within 10 minutes, so no update was timed.
+Its Gateway log was not kept and the cause is not proven. Right after it the PC could not resolve registry.npmjs.org.
+
+Link check (the real publishStaging on NTFS junctions inside the release; a Git release and a prepared one): PASS.

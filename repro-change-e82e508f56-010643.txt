@@ -1,0 +1,6 @@
+== build under test: /home/openclaw/.cache/openclaw-fixes/pkgs/prepare-ahead/e82e508f56/openclaw-2026.12.12.tgz (2fb7115e03f1f7f7)
+   hit: bench rc=0
+   miss: bench rc=0
+   hit: ok=True prepared=prepared after=17175ms served=2026.12.99 installed-on-apply=False 
+   miss: ok=True prepared=None after=Nonems served=2026.12.99 installed-on-apply=True 
+RESULT: PASS - the announced release was prepared and applied without another install; with auto-update off the update installs as before

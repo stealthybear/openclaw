@@ -1,0 +1,6 @@
+== build under test: /home/openclaw/.cache/openclaw-fixes/pkgs/prepare-ahead/e82e508f56/openclaw-2026.12.12.tgz (2fb7115e03f1f7f7)
+   killed: bench rc=0
+   countdown: bench rc=0
+   countdown: PASS served=2026.12.15-beta.1 tarball-downloads=1 prepared-after-update-started=49.8s installed-on-apply=False downtime=15182ms killed=None releases=['.leases', '.trial', 'ad4f62fe-358c-4984-99af-c6a65a85c29b'] 
+   killed: PASS served=2026.12.15-beta.1 tarball-downloads=2 prepared-after-update-started=Nones installed-on-apply=True downtime=15430ms killed={'atMs': 1797405939613, 'processes': 1} releases=['.leases', '.trial', 'e88d2127-9db5-4607-b950-a1b299ad55ed'] 
+RESULT: PASS

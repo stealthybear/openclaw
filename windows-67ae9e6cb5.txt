@@ -1,0 +1,9 @@
+Windows 11, real npm install, Gateway as a per-user login item, updating to the published 2026.12.15-beta.1.
+Every run: auto-update on, campaign in its countdown, then Hold, 20 s idle, then `openclaw update` timed.
+
+run       build                 announced->prepared   update total   pack    install   Gateway unavailable   result
+with 1    head 67ae9e6cb52      43.2 s                24.3 s         -       -         11.9 s                served 2026.12.15-beta.1, prepared release reused
+with 2    head 67ae9e6cb52      43.2 s                24.3 s         -       -         11.9 s                served 2026.12.15-beta.1, prepared release reused
+
+0 of 2 runs failed; the Gateway answered /readyz with 200 after each update; links resolved.
+Only the runs with the change were repeated on this commit. The run without it is in windows-c9580792b7.txt.
