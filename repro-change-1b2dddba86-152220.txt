@@ -1,0 +1,139 @@
+Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+=== PHASE: timeout (tcp://127.0.0.1:44973) ===
+healthy after 12s (unit ocfix-gw-smit-fix)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18906 at 15:21:09
+--- tg-stub sendMessage (timeout) ---
+{"t": 1797456077.539, "method": "sendMessage", "params": {"chat_id": "1001", "text": "Sandbox setup timed out while checking the container mounts. Try again. If it happens again, ask an operator to check the container engine.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-smit-timeout-179307)
+{
+  "ok": false,
+  "runId": "95c192e7-a803-4e5b-9efa-df1c360e7d29",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Sandbox container mount inspection timed out. | Aborted | sandbox_provisioning"
+  }
+}
+Sandbox container mount inspection timed out. | Aborted | sandbox_provisioning
+--- fake-docker requests (timeout) ---
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "GET /v1.47/containers/openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c/json HTTP/1.1" 404 -
+[fake-docker timeout] "GET /v1.47/images/openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c/json HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c HTTP/1.1" 201 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/start HTTP/1.1" 204 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] stalling inspect GET /containers/0000000000000000000000000000000000000000000000000000000000000001/json (8.0s)
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001?force=1 HTTP/1.1" 204 -
+[fake-docker timeout] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/json HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "GET /v1.47/containers/openclaw-sbx-workspace-9eae0263c98f026d3987ac99a9025f9b/json HTTP/1.1" 404 -
+[fake-docker timeout] "GET /v1.47/images/openclaw-sbx-workspace-9eae0263c98f026d3987ac99a9025f9b/json HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-9eae0263c98f026d3987ac99a9025f9b HTTP/1.1" 201 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/start HTTP/1.1" 204 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] stalling inspect GET /containers/0000000000000000000000000000000000000000000000000000000000000002/json (8.0s)
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002?force=1 HTTP/1.1" 204 -
+PHASE timeout: PASS - 5s metadata inspect deadline classified in Telegram chat and RPC
+=== PHASE: exec_timeout (tcp://127.0.0.1:33795) ===
+healthy after 9s (unit ocfix-gw-smit-fix)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18906 at 15:21:40
+--- tg-stub sendMessage (exec_timeout) ---
+{"t": 1797456108.632, "method": "sendMessage", "params": {"chat_id": "1001", "text": "Sandbox setup timed out while checking the container mounts. Try again. If it happens again, ask an operator to check the container engine.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-smit-exec_timeout-179307)
+{
+  "ok": false,
+  "runId": "78554b7b-68ca-450a-9463-ec5412a833ca",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Sandbox container mount inspection timed out. | Aborted | sandbox_provisioning"
+  }
+}
+Sandbox container mount inspection timed out. | Aborted | sandbox_provisioning
+--- fake-docker requests (exec_timeout) ---
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "GET /v1.47/containers/openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c/json HTTP/1.1" 404 -
+[fake-docker exec_timeout] "GET /v1.47/images/openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c/json HTTP/1.1" 200 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c HTTP/1.1" 201 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/start HTTP/1.1" 204 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/json HTTP/1.1" 200 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/json HTTP/1.1" 200 -
+[fake-docker exec_timeout] stalling exec POST /containers/0000000000000000000000000000000000000000000000000000000000000001/exec (8.0s)
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001?force=1 HTTP/1.1" 204 -
+[fake-docker exec_timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/exec HTTP/1.1" 201 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "GET /v1.47/containers/openclaw-sbx-workspace-00fdbdf0aa22b39b1372a9dc42dd4b12/json HTTP/1.1" 404 -
+[fake-docker exec_timeout] "GET /v1.47/images/openclaw-sbx-workspace-00fdbdf0aa22b39b1372a9dc42dd4b12/json HTTP/1.1" 200 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-00fdbdf0aa22b39b1372a9dc42dd4b12 HTTP/1.1" 201 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/start HTTP/1.1" 204 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/json HTTP/1.1" 200 -
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/json HTTP/1.1" 200 -
+[fake-docker exec_timeout] stalling exec POST /containers/0000000000000000000000000000000000000000000000000000000000000002/exec (8.0s)
+[fake-docker exec_timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker exec_timeout] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002?force=1 HTTP/1.1" 204 -
+PHASE exec_timeout: PASS - 5s mountinfo exec deadline classified in Telegram chat and RPC
+=== PHASE: control (tcp://127.0.0.1:40801) ===
+healthy after 9s (unit ocfix-gw-smit-fix)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18906 at 15:22:13
+--- tg-stub sendMessage (control) ---
+{"t": 1797456136.395, "method": "sendMessage", "params": {"chat_id": "1001", "text": "\u26a0\ufe0f OpenClaw couldn't finish this request. Check the conversation before trying again. For details, open Settings \u2192 Logs in the OpenClaw app or run <code>openclaw logs --follow</code>.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-smit-control-179307)
+{
+  "ok": false,
+  "runId": "4e35c0b9-cddd-4741-8a4d-68210bfe23e2",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Error response from daemon: stub container engine unavailable | sandbox_provisioning | 1"
+  }
+}
+Error response from daemon: stub container engine unavailable | sandbox_provisioning | 1
+--- fake-docker requests (control) ---
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "GET /v1.47/containers/openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c/json HTTP/1.1" 404 -
+[fake-docker control] "GET /v1.47/images/openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c/json HTTP/1.1" 200 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-27c1904152198636cf3790aaa739430c HTTP/1.1" 201 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/start HTTP/1.1" 204 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/json HTTP/1.1" 500 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001?force=1 HTTP/1.1" 204 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "GET /v1.47/containers/openclaw-sbx-workspace-1c0f3b3c0d78d229cac604e20737a1db/json HTTP/1.1" 404 -
+[fake-docker control] "GET /v1.47/images/openclaw-sbx-workspace-1c0f3b3c0d78d229cac604e20737a1db/json HTTP/1.1" 200 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-1c0f3b3c0d78d229cac604e20737a1db HTTP/1.1" 201 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/start HTTP/1.1" 204 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/json HTTP/1.1" 500 -
+[fake-docker control] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker control] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002?force=1 HTTP/1.1" 204 -
+PHASE control: PASS - HTTP 500 daemon error preserved in RPC without timeout misclassification
+RESULT: PASS - 5s metadata inspect and mountinfo exec deadlines classified in Telegram and RPC, and HTTP 500 control preserved in RPC

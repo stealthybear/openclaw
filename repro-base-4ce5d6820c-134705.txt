@@ -1,0 +1,45 @@
+Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+== fake Docker daemon (timeout) on tcp://127.0.0.1:46587
+healthy after 10s (unit ocfix-gw-smit-base)
+== sending Telegram DM via tg-stub
+sent to tg-stub :18908 at 13:46:48
+--- tg-stub sendMessage ---
+{"t": 1797450416.55, "method": "sendMessage", "params": {"chat_id": "1001", "text": "\u26a0\ufe0f OpenClaw couldn't finish this request. Check the conversation before trying again. For details, open Settings \u2192 Logs in the OpenClaw app or run <code>openclaw logs --follow</code>.", "parse_mode": "HTML"}}
+== direct agent RPC (agent:main:repro-smit-timeout-3993068)
+{
+  "ok": false,
+  "runId": "828fa1aa-95fb-4f0c-b0d4-e121aa548528",
+  "origin": "gateway",
+  "error": {
+    "type": "cli_error",
+    "message": "Aborted | sandbox_provisioning"
+  }
+}
+Aborted | sandbox_provisioning
+--- fake-docker requests ---
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "GET /v1.47/containers/openclaw-sbx-workspace-82a07feab5cb675b94897d6a4fb9d6c0/json HTTP/1.1" 404 -
+[fake-docker timeout] "GET /v1.47/images/openclaw-sbx-workspace-82a07feab5cb675b94897d6a4fb9d6c0/json HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-82a07feab5cb675b94897d6a4fb9d6c0 HTTP/1.1" 201 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/start HTTP/1.1" 204 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] stalling inspect GET /containers/0000000000000000000000000000000000000000000000000000000000000001/json (8.0s)
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001?force=1 HTTP/1.1" 204 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "GET /v1.47/containers/openclaw-sbx-workspace-5556e285dbc69a29bec2d9724267f750/json HTTP/1.1" 404 -
+[fake-docker timeout] "GET /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000001/json HTTP/1.1" 200 -
+[fake-docker timeout] "GET /v1.47/images/openclaw-sbx-workspace-5556e285dbc69a29bec2d9724267f750/json HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/create?name=openclaw-sbx-workspace-5556e285dbc69a29bec2d9724267f750 HTTP/1.1" 201 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "POST /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002/start HTTP/1.1" 204 -
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] stalling inspect GET /containers/0000000000000000000000000000000000000000000000000000000000000002/json (8.0s)
+[fake-docker timeout] "HEAD /_ping HTTP/1.1" 200 -
+[fake-docker timeout] "DELETE /v1.47/containers/0000000000000000000000000000000000000000000000000000000000000002?force=1 HTTP/1.1" 204 -
+RESULT: FAIL - unclassified timeout (rpc=False, chat=False, cleaned=True)
