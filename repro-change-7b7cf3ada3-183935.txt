@@ -1,0 +1,12 @@
+healthy after 21s (unit ocfix-gw-b-9763b0-workboard-compact-ac)
+== b-9763b0-workboard-compact-ac: card 93786366-dfc5-4615-925b-294618cbb970, notes 2000 chars, 30 comments of 700 chars
+tool                         result_chars  details
+workboard_comment                     222  card,commentId
+workboard_heartbeat                   291  card
+workboard_release                     171  card
+workboard_claim (control)           29570  token+metadata.claim
+workboard_proof (control)           29880  proofId
+workboard_complete (control)        30411  full card, 32 comments, proof
+workboard_move (control)            29290  full card, 31 comments
+workboard_read (control)            36527  full card, 31 comments
+RESULT: PASS - comment/heartbeat/release answer compact receipts; claim, proof, complete, move and read unchanged
