@@ -1,0 +1,86 @@
+Before = main at a32c3b1a10. After = this pull request at ef8a458f29. Ids and paths are replaced.
+
+=== Real Discord test server proof (base a32c3b1a10) ===
+17:23:24 chat  > /acp spawn fake --thread auto
+17:23:27 agent START
+17:23:29 chat  < 🤖 fake
+17:23:29 chat  < ✅ Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Created thread <id> and bound it to agent:main:acp:<id>.
+17:23:33 restarts_before=0
+17:23:33 chat  > SLOW reload-survival-check
+17:23:34 running: openclaw plugins reload repro-other (mid-turn)
+17:23:34 agent PROMPT 'SLOW reload-survival-check'
+17:23:37 reload_rc=0
+17:23:37 agent CANCELLED
+17:23:42 after_unrelated: restarts=1 (delta=1), got_reply=False, cancelled=1
+17:23:42 control: disabling repro-cmd
+17:23:45 control_rc=0
+17:23:45 after_control: restarts=2 (delta=1)
+RESULT: FAIL {'thread bound': True, 'turn started': True, 'reload_ok': True, 'zero_unrelated_restarts': False, 'active_turn_replied': False, 'control_restarted': True}
+
+-- matching Discord gateway journal lines (capped to 25) --
+  2026-12-25T17:23:01.523-06:00 [gateway] startup trace: plugins.gateway-load.plugin.repro-cmd configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=288.0 modulePreparationMs=268.3 loadFailedCount=0.0 registerMs=1.4 load
+  2026-12-25T17:23:01.525-06:00 [gateway] startup trace: plugins.gateway-load.plugin.repro-other configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=290.1 modulePreparationMs=275.7 loadFailedCount=0.0 registerMs=0.5 lo
+  2026-12-25T17:23:15.229-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-cmd'. Adding it to plugins.allow lets it load, but does not make it trus
+  2026-12-25T17:23:15.230-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T17:23:15.245-06:00 [gateway] http server listening (22 plugins: acpx, anthropic, browser, canvas, codex, cua-computer, deep-research, device-pair, discord, file-transfer, geolocation, github, google, linux-nod
+  repro-cmd is loaded from plugins.load.paths and was not updated.
+  repro-other is loaded from plugins.load.paths and was not updated.
+  2026-12-25T17:23:37.287-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-cmd'. Adding it to plugins.allow lets it load, but does not make it trus
+  2026-12-25T17:23:37.287-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T17:23:37.406-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-cmd'. Adding it to plugins.allow lets it load, but does not make it trus
+  2026-12-25T17:23:37.406-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T17:23:37.433-06:00 [discord] [default] starting account (reason: plugin-reload)
+  2026-12-25T17:23:37.436-06:00 [gateway] Plugin replacement applied: repro-other
+  2026-12-25T17:23:44.686-06:00 [gateway] config.patch write actor=cli device=unknown-device ip=unknown-ip conn=<id> changedPaths=plugins.entries.repro-cmd.enabled,plugins.entries.repro-cmd.config restartReason=config.patc
+  2026-12-25T17:23:44.916-06:00 [reload] config change detected; evaluating reload (plugins.entries.repro-cmd.enabled)
+  2026-12-25T17:23:45.051-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T17:23:45.064-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T17:23:45.084-06:00 [discord] [default] starting account (reason: plugin-reload)
+  2026-12-25T17:23:45.101-06:00 [gateway] Plugin replacement applied: repro-cmd
+  2026-12-25T17:23:45.217-06:00 [reload] config hot reload applied (plugins.entries.repro-cmd.enabled)
+
+SUMMARY: FAIL - unrelated plugin reload restarted Discord (restarts=1, got_reply=False, cancelled=1, control_restarts=1)
+
+=== Real Discord test server proof (fix ef8a458f29) ===
+
+== what happened (local time)
+20:13:27 chat  > /acp spawn fake --thread auto
+20:13:30 agent START
+20:13:32 chat  < 🤖 fake
+20:13:32 chat  < ✅ Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Created thread <id> and bound it to agent:main:acp:<id>.
+20:13:35 restarts_before=0
+20:13:36 chat  > SLOW reload-survival-check
+20:13:37 running: openclaw plugins reload repro-other (mid-turn)
+20:13:37 agent PROMPT 'SLOW reload-survival-check'
+20:13:40 reload_rc=0
+20:13:52 agent SLOW-DONE
+20:13:58 chat  < harness reply: 26 chars
+20:13:58 chat  < ⚙️ Session ids resolved. acpx session id: <id> acpx record id: agent:main:acp:<id>
+20:13:58 after_unrelated: restarts=0 (delta=0), got_reply=True, cancelled=0
+20:13:58 control: disabling repro-cmd
+20:14:02 control_rc=0
+20:14:02 after_control: restarts=1 (delta=1)
+RESULT: PASS {'thread bound': True, 'turn started': True, 'reload_ok': True, 'zero_unrelated_restarts': True, 'active_turn_replied': True, 'control_restarted': True}
+
+-- matching Discord gateway journal lines (capped to 25) --
+  2026-12-25T20:12:57.989-06:00 [gateway] startup trace: plugins.gateway-load.plugin.repro-cmd configValidationMs=0.1 artifactPreparationMs=0.2 loadMs=328.2 modulePreparationMs=297.0 loadFailedCount=0.0 registerMs=2.8 load
+  2026-12-25T20:12:57.993-06:00 [gateway] startup trace: plugins.gateway-load.plugin.repro-other configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=334.0 modulePreparationMs=310.3 loadFailedCount=0.0 registerMs=0.8 lo
+  2026-12-25T20:13:14.296-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-cmd'. Adding it to plugins.allow lets it load, but does not make it trus
+  2026-12-25T20:13:14.296-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T20:13:14.319-06:00 [gateway] http server listening (22 plugins: acpx, anthropic, browser, canvas, codex, cua-computer, deep-research, device-pair, discord, file-transfer, geolocation, github, google, linux-nod
+  repro-cmd is loaded from plugins.load.paths and was not updated.
+  repro-other is loaded from plugins.load.paths and was not updated.
+  2026-12-25T20:13:40.117-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-cmd'. Adding it to plugins.allow lets it load, but does not make it trus
+  2026-12-25T20:13:40.118-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T20:13:40.216-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-cmd'. Adding it to plugins.allow lets it load, but does not make it trus
+  2026-12-25T20:13:40.216-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T20:13:40.251-06:00 [gateway] Plugin replacement applied: repro-other
+  2026-12-25T20:14:00.783-06:00 [gateway] config.patch write actor=cli device=unknown-device ip=unknown-ip conn=<id> changedPaths=plugins.entries.repro-cmd.enabled,plugins.entries.repro-cmd.config restartReason=config.patc
+  2026-12-25T20:14:01.077-06:00 [reload] config change detected; evaluating reload (plugins.entries.repro-cmd.enabled)
+  2026-12-25T20:14:01.479-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T20:14:01.504-06:00 [gateway] [plugins] OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect repro-other'. Adding it to plugins.allow lets it load, but does not make it tr
+  2026-12-25T20:14:01.538-06:00 [discord] [default] starting account (reason: plugin-reload)
+  2026-12-25T20:14:01.594-06:00 [gateway] Plugin replacement applied: repro-cmd
+  2026-12-25T20:14:01.768-06:00 [reload] config hot reload applied (plugins.entries.repro-cmd.enabled)
+
+SUMMARY: PASS - unrelated reload kept Discord live mid-turn (restarts=0, cancelled=0, active turn replied in real Discord thread), and control command removal restarted Discord (restarts=1)

@@ -1,0 +1,95 @@
+Before = main at a32c3b1a10. After = this pull request at ef8a458f29. Ids and paths are replaced.
+
+=== Real Telegram Test Server proof (base a32c3b1a10) ===
+gatewayActions: 0
+/reproping sends seen in events.ndjson: 4
+REPRO_PONG replies seen in events.ndjson: 4
+  reply: (None, <message-id>, 'REPRO_PONG:pre')
+  reply: (None, <message-id>, 'REPRO_PONG:pre')
+  reply: (None, <message-id>, 'REPRO_PONG:post')
+  reply: (None, <message-id>, 'REPRO_PONG:post')
+
+-- step.txt --
+== 23:13:25Z STEP: reload unrelated plugin (repro-other)
+plugin_reload_starts_before=0
+$ openclaw plugins reload repro-other
+repro-other: Selected entry: <path> Rebuild compiled output after source edits.
+Reloaded plugin "repro-other" (generation 3).
+reload_rc=0
+plugin_reload_starts_after_unrelated=1
+unrelated_restarts=1
+== 23:14:23Z STEP: control disable command plugin (repro-cmd)
+plugin_reload_starts_before_control=1
+$ openclaw config set plugins.entries.repro-cmd.enabled false
+Updated plugins.entries.repro-cmd.enabled. Change will apply without restarting the gateway.
+control_rc=0
+plugin_reload_starts_after_control=2
+control_restarts=1
+
+-- matching gateway.log lines (capped to 30) --
+  [gateway] startup trace: plugins.gateway-load.plugin.repro-cmd configValidationMs=0.1 artifactPreparationMs=0.5 loadMs=307.8 modulePreparationMs=302.0 loadFailedCount=0.0 registerMs=4.1 load
+  [gateway] startup trace: plugins.gateway-load.plugin.repro-other configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=313.4 modulePreparationMs=301.3 loadFailedCount=0.0 registerMs=0.5 lo
+  [gateway] http server listening (6 plugins: anthropic, memory-core, repro-cmd, repro-other, skill-workshop, telegram; 4.0s)
+  [channels/telegram] [default] starting provider (@<bot-username>)
+  [gateway/update-run] repro-cmd is loaded from plugins.load.paths and was not updated.\nrepro-other is loaded from plugins.load.paths and was not updated.
+  [gateway] {"subsystem":"gateway"}
+  [channels/telegram] [default] starting account (reason: plugin-reload)
+  [gateway] Plugin replacement applied: repro-other
+  [channels/telegram] [default] starting provider (@<bot-username>)
+  repro-other: Selected entry: <path> Rebuild compiled output after source edits.
+  Reloaded plugin "repro-other" (generation 3).
+  [gateway] config.patch write actor=cli device=<id> ip=unknown-ip conn=<id> changedPaths=plugins.en
+  [gateway/reload] config change detected; evaluating reload (plugins.entries.repro-cmd.enabled)
+  [channels/telegram] [default] starting account (reason: plugin-reload)
+  [gateway] Plugin replacement applied: repro-cmd
+  [channels/telegram] [default] starting provider (@<bot-username>)
+  [gateway/reload] config hot reload applied (plugins.entries.repro-cmd.enabled)
+  Updated plugins.entries.repro-cmd.enabled. Change will apply without restarting the gateway.
+
+RESULT: FAIL - unrelated plugin reload restarted Telegram (1 plugin-reload start(s)); control_restarts=1, pongs=2
+
+=== Real Telegram Test Server proof (fix ef8a458f29) ===
+gatewayActions: 0
+/reproping sends seen in events.ndjson: 4
+REPRO_PONG replies seen in events.ndjson: 4
+  reply: (None, <message-id>, 'REPRO_PONG:pre')
+  reply: (None, <message-id>, 'REPRO_PONG:pre')
+  reply: (None, <message-id>, 'REPRO_PONG:post')
+  reply: (None, <message-id>, 'REPRO_PONG:post')
+
+-- step.txt --
+== 02:07:47Z STEP: reload unrelated plugin (repro-other)
+plugin_reload_starts_before=0
+$ openclaw plugins reload repro-other
+repro-other: Selected entry: <path> Rebuild compiled output after source edits.
+Reloaded plugin "repro-other" (generation 3).
+reload_rc=0
+plugin_reload_starts_after_unrelated=0
+unrelated_restarts=0
+== 02:08:45Z STEP: control disable command plugin (repro-cmd)
+plugin_reload_starts_before_control=0
+$ openclaw config set plugins.entries.repro-cmd.enabled false
+Updated plugins.entries.repro-cmd.enabled. Change will apply without restarting the gateway.
+control_rc=0
+plugin_reload_starts_after_control=1
+control_restarts=1
+
+-- matching gateway.log lines (capped to 30) --
+  {"0":"{\"subsystem\":\"gateway\"}","1":"startup trace: plugins.gateway-load.plugin.repro-cmd configValidationMs=0.1 artifactPreparationMs=0.5 loadMs=274.2 modulePreparationMs=269.8 loadFailedCount=0.0 registerMs=3.1 load
+  {"0":"{\"subsystem\":\"gateway\"}","1":"startup trace: plugins.gateway-load.plugin.repro-other configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=278.2 modulePreparationMs=268.8 loadFailedCount=0.0 registerMs=0.4 lo
+  {"0":"{\"subsystem\":\"gateway\"}","1":"http server listening (6 plugins: anthropic, memory-core, repro-cmd, repro-other, skill-workshop, telegram; 3.5s)"
+  {"0":"{\"subsystem\":\"channels/telegram\"}","1":"[default] starting provider (@<bot-username>)"
+  {"0":"{\"subsystem\":\"gateway/update-run\"}","1":"repro-cmd is loaded from plugins.load.paths and was not updated.\nrepro-other is loaded from plugins.load.paths and was not updated."
+  {"0":"{\"subsystem\":\"gateway\"}","1":{"instances":[{"instanceId":"<id>","pluginId":"repro-other","generation":2,"acceptingCalls":false,"replacementPending":true,"disposing":false,"refere
+  {"0":"{\"subsystem\":\"gateway\"}","1":"Plugin replacement applied: repro-other"
+  {"0":"repro-other: Selected entry: <path> Rebuild compiled output after source edits."
+  {"0":"Reloaded plugin \"repro-other\" (generation 3)."
+  {"0":"{\"subsystem\":\"gateway\"}","1":"config.patch write actor=cli device=<id> ip=unknown-ip conn=<id> changedPaths=plugins.en
+  {"0":"{\"subsystem\":\"gateway/reload\"}","1":"config change detected; evaluating reload (plugins.entries.repro-cmd.enabled)"
+  {"0":"{\"subsystem\":\"channels/telegram\"}","1":"[default] starting account (reason: plugin-reload)"
+  {"0":"{\"subsystem\":\"gateway\"}","1":"Plugin replacement applied: repro-cmd"
+  {"0":"{\"subsystem\":\"gateway/reload\"}","1":"config hot reload applied (plugins.entries.repro-cmd.enabled)"
+  {"0":"{\"subsystem\":\"channels/telegram\"}","1":"[default] starting provider (@<bot-username>)"
+  {"0":"Updated plugins.entries.repro-cmd.enabled. Change will apply without restarting the gateway."
+
+RESULT: PASS - unrelated reload kept Telegram running (restarts=0), /reproping answered REPRO_PONG before & after (2 replies), and control command removal restarted Telegram (restarts=1)
