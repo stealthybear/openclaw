@@ -1,0 +1,56 @@
+Config warnings: /home/openclaw/.openclaw-ocfix-spwt-bidle/openclaw.json: Config unavailable; using environment and default agent directory settings. (Invalid config at /home/openclaw/.openclaw-ocfix-spwt-bidle/openclaw.json:\n- agents.defaults: Unrecognized key: "heartbeat")
+Doctor: archive preparation
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: database preflight
+Doctor: schema admission
+--
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+--
+Doctor: heartbeat retirement
+Config warnings: plugins.entries.codex: Plugin "codex" settings cannot be checked until its data/settings upgrade finishes. Your existing settings have been kept. Run "openclaw update status" for repair details.
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+--
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Shell completion
+Doctor: Gateway health
+Doctor: Memory search
+Doctor: Gateway daemon
+Doctor: Write config
+Doctor: Final config validation
+--
+│  Migrated ~/.openclaw-ocfix-spwt-bidle/workspace/HEARTBEAT.md into cron  │
+│  scratch for Proactive check (main).                                     │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+== spwt-bidle, idle, topic 32801, registered project website
+{"name": "Proactive check (main)", "schedule": {"kind": "every", "everyMs": 1200000, "anchorMs": 192704}, "sessionTarget": "session:agent:main:main", "idleOnly": true}
+-- owner: OWNER1
+-- owner: OWNER2
+-- idle for 70 minutes; the check runs every 20
+-- owner: OWNER3
+
+turn                   system    tools     project list in  cache read cache write  changed since the previous request
+message OWNER1         0f1f06ee  673c8996  system prompt           865       30287  
+message OWNER2         0f1f06ee  673c8996  system prompt         31151        1561  
+?                      0e8a0f9f  673c8996  -                       865       34166  Session project
+?                      0e8a0f9f  673c8996  -                     35030        2419  
+?                      0e8a0f9f  673c8996  -                     37448        2419  
+message OWNER3         0f1f06ee  673c8996  system prompt           865       40661  Session project
+
+RESULT: FAIL - 2 system prompt(s) over 6 requests; owner always given the project list: True; timed checks seen: 3

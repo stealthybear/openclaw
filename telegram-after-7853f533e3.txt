@@ -1,0 +1,13 @@
+Real Telegram Test Server, one direct-chat topic with the bot, Claude Code with claude-haiku-5-5
+OpenClaw build 7853f533e3; the owner has the agent schedule an automation into this chat (JOB1), then writes again (AFTER1).
+
+turn                 system    project list  cache read cache write
+message OWNER1       62d9be1e  yes                  865       13967
+message OWNER2       62d9be1e  yes                14832        1530
+message SET1         62d9be1e  yes                16362        1568
+message SET1         62d9be1e  yes                17930        8408
+message SET1         62d9be1e  yes                26338         706
+message SET1         62d9be1e  yes                27044         525
+message SET1         62d9be1e  yes                27569        1033
+automation JOB1      62d9be1e  yes                28602        2350
+message AFTER1       62d9be1e  yes                30952        1473

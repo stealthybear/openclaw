@@ -1,0 +1,53 @@
+Config warnings: /home/openclaw/.openclaw-ocfix-spwt-f5/openclaw.json: Config unavailable; using environment and default agent directory settings. (Invalid config at /home/openclaw/.openclaw-ocfix-spwt-f5/openclaw.json:\n- agents.defaults: Unrecognized key: "heartbeat")
+Doctor: archive preparation
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: database preflight
+Doctor: schema admission
+--
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+--
+Doctor: heartbeat retirement
+Config warnings: plugins.entries.codex: Plugin "codex" settings cannot be checked until its data/settings upgrade finishes. Your existing settings have been kept. Run "openclaw update status" for repair details.
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+--
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Shell completion
+Doctor: Gateway health
+Doctor: Memory search
+Doctor: Gateway daemon
+Doctor: Write config
+Doctor: Final config validation
+--
+│  Migrated ~/.openclaw-ocfix-spwt-f5/workspace/HEARTBEAT.md into cron  │
+│  scratch for Proactive check (main).                                  │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+│
+== spwt-f5, check, topic 40709, registered project website
+{"name": "Proactive check (main)", "schedule": {"kind": "every", "everyMs": 120000, "anchorMs": 42982}, "sessionTarget": "session:agent:main:main", "idleOnly": true}
+-- owner: OWNER1
+-- owner: OWNER2
+-- owner: OWNER3
+
+turn                   system    tools     project list in  cache read cache write  changed since the previous request
+message OWNER1         ab4e7048  673c8996  system prompt           865       30255  
+message OWNER2         ab4e7048  673c8996  system prompt         31119        1561  
+?                      ab4e7048  673c8996  system prompt         32679        2420  
+message OWNER3         ab4e7048  673c8996  system prompt         35098        1561  
+
+RESULT: PASS - 1 system prompt(s) over 4 requests; owner always given the project list: True; timed checks seen: 1
