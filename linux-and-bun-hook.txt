@@ -1,0 +1,29 @@
+Linux 7.0.0-56-generic, Node v26.15.1
+ok   own saved result: auto_approve
+ok   own saved result, forward slashes: auto_approve
+ok   own saved result, turn without tools: deny
+ok   own saved result of an earlier turn: deny
+ok   another chat's result: deny
+ok   junction to another chat's step: deny
+ok   chat folder that is a junction to another chat: deny
+ok   hard link to another chat's result: deny
+ok   path with ..: deny
+ok   alternate data stream: deny
+ok   \\?\ prefix: deny
+ok   no path: deny
+RESULT: PASS
+
+Linux 7.0.0-56-generic, Bun 1.5.0
+ok   own saved result: auto_approve
+ok   own saved result, forward slashes: auto_approve
+ok   own saved result, turn without tools: deny
+ok   own saved result of an earlier turn: deny
+ok   another chat's result: deny
+ok   junction to another chat's step: deny
+ok   chat folder that is a junction to another chat: deny
+ok   hard link to another chat's result: deny
+ok   path with ..: deny
+ok   alternate data stream: deny
+ok   \\?\ prefix: deny
+ok   no path: deny
+RESULT: PASS
