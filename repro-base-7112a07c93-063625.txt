@@ -1,0 +1,50 @@
+healthy after 9s (unit ocfix-gw-b-d8b685-server-wait)
+-- a server the user keeps, beside a build the agent waits for (#221989)
+   ok   control: waiting while the build runs: want True, got True
+   ok   control: listed as working (activeOnly) while the build runs: want True, got True
+         web app, build-running: {"sidebar": ["Waiting for a background command"], "chat": "Waiting for a background command"}  /home/openclaw/projects/openclaw-fixes/.cache/pr/server-wait/media/ui-d8b685/build-running.png
+   ok   control: web app shows the wait in the sidebar and the chat: want 2, got 2
+   ok   control: the server is still running: want 1, got 1
+   BAD  waiting after the final reply, only the server left: want False, got True
+   BAD  still listed as working (activeOnly), only the server left: want False, got True
+         web app, only-server-left: {"sidebar": ["Waiting for a background command"], "chat": "Waiting for a background command"}  /home/openclaw/projects/openclaw-fixes/.cache/pr/server-wait/media/ui-d8b685/only-server-left.png
+   BAD  web app still shows a wait: want 0, got 2
+   ok   control: session_status counts the running server: want True, got True
+   BAD  session_status tells the agent it still waits: want False, got True
+-- the same with a server that has a time limit
+   ok   control: the server is still running: want 1, got 1
+   BAD  waiting after the final reply, only a server with a time limit left: want False, got True
+-- a server the agent paused for on its own, then an unrelated question
+   ok   control: waiting while the chat is paused for the server: want True, got True
+   ok   control: session_status from another chat counts the server (look 1): want True, got True
+   ok   control: session_status from another chat reports that wait: want True, got True
+   ok   control: that server is still running: want 1, got 1
+   BAD  waiting after a normal answer, only the server left: want False, got True
+   ok   control: session_status from another chat counts the server (look 2): want True, got True
+   BAD  session_status from another chat still reports a wait: want False, got True
+   ok   control: the server's exit still continues the chat: want The dev server stopped., got The dev server stopped.
+-- an unrelated question during the wait
+   ok   control: still waiting after the aside: want (1, True), got (1, True)
+-- a build started as a background service, with nothing else running
+   ok   control: waiting while the service runs alone: want True, got True
+   ok   control: CASE-ASIDE no longer waiting at the end: want False, got False
+   ok   control: CASE-ASIDE last message: want It is 48 KB., got It is 48 KB.
+   ok   control: CASE-SERVICE no longer waiting at the end: want False, got False
+   ok   control: CASE-SERVICE last message: want It is 48 KB., got It is 48 KB.
+-- a scheduled run that waits in place for its only command, started as a service with a time limit
+         sessions.describe, job row, the scheduler waits: {"status": "running", "hasActiveRun": true, "backgroundProcessCount": null, "waitingForBackgroundProcess": null, "yieldWaitReasons": null, "endedAt": null}
+         sessions.describe, exact run, the scheduler waits: {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"], "endedAt": null}
+   ok   control: the scheduled run's command is running: want 1, got 1
+   ok   control: the scheduled run waits for its command: want (True, ['background-command']), got (True, ['background-command'])
+         sessions.describe, exact run, the command ended and the same run works again: {"status": "running", "hasActiveRun": true, "backgroundProcessCount": null, "waitingForBackgroundProcess": null, "yieldWaitReasons": null, "endedAt": null}
+   ok   control: the scheduled run works again and no longer waits: want (True, False), got (True, False)
+   ok   control: the scheduled run finished: want 4, got 4
+-- the server case in a chat with an active goal
+   ok   control: the goal waits while the build runs: want waiting, got waiting
+         after the final reply: goalRunState waiting, goal active, {'active': False, 'commands': 1, 'waiting': True}, step 6
+   BAD  the goal says it still waits, only the server left: want False, got True
+-- what the agent is told when a command moves to the background
+         Its exit wakes this conversation with the result, silent success included. If only waiting remains, call sessions_yield with a short acknowledgment now; do not poll it or start another command for the same result.
+   ok   control: told to yield when only waiting remains: want True, got True
+   24 of 32 checks ok
+RESULT: FAIL - waiting after the final reply, only the server left; still listed as working (activeOnly), only the server left; web app still shows a wait; session_status tells the agent it still waits; waiting after the final reply, only a server with a time limit left; waiting after a normal answer, only the server left; session_status from another chat still reports a wait; the goal says it still waits, only the server left
