@@ -1,0 +1,54 @@
+== installing sibling plugin openclaw-acpx-2026.12.14.tgz
+== installing sibling plugin openclaw-codex-2026.12.14.tgz
+== installing sibling plugin openclaw-copilot-2026.12.14.tgz
+model stub for 'cop-fix': port 18923, log /home/openclaw/projects/openclaw-fixes/.cache/stubs/cop-fix-model-stubbusy.jsonl, unit ocfix-stub-cop-fix-model-stubbusy
+== binaries: acpx=~/.openclaw-ocfix-cop-fix/extensions/acpx/node_modules/.bin/acpx (0.26.0) | agy=~/.local/bin/agy (1.6.1)
+== starting host gateway cop-fix (port 19944) with real agy on PATH (no fake agy)
+== 0. start busy turn so campaign stays waiting-for-idle
+busy exec started
+== enable update.channel=beta + auto.enabled=true to trigger normal beta campaign
+campaign state=waiting-for-idle
+== 1. Active unheld campaign: Codex, real contained Antigravity ACPX, real Copilot
+codex-active: hint=yes (expected yes)
+EXCERPT_BEGIN
+ping-codex
+
+OpenClaw runtime context:
+A Gateway update restart is pending. For this turn only: for unattended non-PTY `gateway_exec` work over 2 minutes that needs no input and may keep running if this request is stopped, use `background: true` with `timeoutSeconds` so it survives the restart.
+End OpenClaw runtime context.
+EXCERPT_END
+  [real-acpx] session=agent%3Aagycontained%3Aharness%3Aacp-antigravity%3Ac68763c3-36f4-4ea1-9d3e-444a2331d7fb%3Acontained.json cmd=~/.local/bin/agy acp --gemini-dir ~/.openclaw-ocfix-cop-fix/acpx/agy-contained/gemini --include-default-customizations=false reply='OK'
+acpx-active: hint=yes (expected yes)
+EXCERPT_BEGIN
+Reply with OK.
+
+OpenClaw runtime context:
+A Gateway update restart is pending. For this turn only: for unattended non-PTY `exec` work over 2 minutes that needs no input and may keep running if this request is stopped, use `background: true` with `timeoutSeconds` so it survives the restart.
+End OpenClaw runtime context.
+EXCERPT_END
+copilot-active: hint=yes (expected yes)
+EXCERPT_BEGIN
+Reply with OK.
+
+OpenClaw runtime context:
+A Gateway update restart is pending. For this turn only: for unattended non-PTY `exec` work over 2 minutes that needs no input and may keep running if this request is stopped, use `background: true` with `timeoutSeconds` so it survives the restart.
+End OpenClaw runtime context.
+EXCERPT_END
+== 2. Negative controls: node / sandbox / no-exec / unrestricted
+codex-node: hint=no (expected no)
+codex-sandbox: hint=no (expected no)
+  [real-acpx] session=agent%3Aagynoexec%3Aharness%3Aacp-antigravity%3Afee1d3d6-8bde-455e-8110-37e0f52704b6%3Acontained.json cmd=~/.local/bin/agy acp --gemini-dir ~/.openclaw-ocfix-cop-fix/acpx/agy-contained/gemini --include-default-customizations=false reply='OK'
+acpx-noexec: hint=no (expected no)
+  [real-acpx] session=agent%3Aagyunrestricted%3Aharness%3Aacp-antigravity%3A4885479d-3d47-4b5f-86d7-3b5b121f2ceb.json cmd=~/.local/bin/agy acp reply='OK'
+acpx-unrestricted: hint=no (expected no)
+copilot-sandbox: hint=no (expected no)
+== 3. Negative controls: under update.hold (same input for real contained agy + copilot)
+codex-hold: hint=no (expected no)
+  [real-acpx] session=agent%3Aagycontained%3Aharness%3Aacp-antigravity%3A8c0c1bb1-de74-497c-818a-66e141ec1d8d%3Acontained.json cmd=~/.local/bin/agy acp --gemini-dir ~/.openclaw-ocfix-cop-fix/acpx/agy-contained/gemini --include-default-customizations=false reply='OK'
+acpx-hold: hint=no (expected no)
+copilot-hold: hint=no (expected no)
+== 4. Negative controls: after campaign cleared
+codex-ended: hint=no (expected no)
+  [real-acpx] session=agent%3Aagycontained%3Aharness%3Aacp-antigravity%3Ac8e6920c-ffa3-40d7-97f6-f39a887c187d%3Acontained.json cmd=~/.local/bin/agy acp --gemini-dir ~/.openclaw-ocfix-cop-fix/acpx/agy-contained/gemini --include-default-customizations=false reply='OK'
+acpx-ended: hint=no (expected no)
+RESULT: PASS - all live Gateway harness cases matched (Codex, real contained Antigravity ACPX, real Copilot=1)

@@ -1,0 +1,21 @@
+model stub for 'cop-fix': port 18923, log /home/openclaw/projects/openclaw-fixes/.cache/stubs/cop-fix-model-stubbusy.jsonl, unit ocfix-stub-cop-fix-model-stubbusy
+== starting host gateway cop-fix (port 19944) without OPENCLAW_NO_AUTO_UPDATE
+== 0. start busy turn so campaign stays waiting-for-idle
+busy exec started
+== enable update.channel=beta + auto.enabled=true to trigger normal beta campaign
+campaign state=waiting-for-idle
+== 1. Active unheld campaign: Codex, contained Antigravity ACPX, Copilot
+codex-active: hint=no (expected yes)
+EXCERPT_BEGIN
+ping-codex
+EXCERPT_END
+acpx-active: hint=no (expected yes)
+EXCERPT_BEGIN
+ping-acpx
+EXCERPT_END
+copilot-active: hint=no (expected yes)
+EXCERPT_BEGIN
+Reply with OK.
+EXCERPT_END
+RESULT: FAIL - one or more active harness turns missed the pending-update hint
+ocfix: repro.sh exited non-zero (rc=1)
