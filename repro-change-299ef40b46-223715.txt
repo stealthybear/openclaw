@@ -1,0 +1,24 @@
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 ~/.cache/openclaw-fixes/pkgs/claude-cli-finalize-hook/299ef40b46/openclaw-2026.12.10.tgz), session agent:main:finalize-223701, prompt LOOP
+status: ok
+LOOP
+-- second message
+status: ok
+LOOP
+-- finalize-probe calls
+{"at":"2026-12-15T04:37:04.006Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:08.092Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-223701","stopHookActive":false,"draft":"LOOP"}
+{"at":"2026-12-15T04:37:08.093Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:08.679Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-223701","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T04:37:08.679Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:09.277Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-223701","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T04:37:09.277Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:10.365Z","hook":"agent_end","sessionKey":"agent:main:finalize-223701"}
+{"at":"2026-12-15T04:37:13.327Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:13.982Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-223701","stopHookActive":false,"draft":"LOOP"}
+{"at":"2026-12-15T04:37:13.982Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:14.560Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-223701","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T04:37:14.560Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:15.130Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-223701","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T04:37:15.130Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T04:37:15.707Z","hook":"agent_end","sessionKey":"agent:main:finalize-223701"}
+RESULT: PASS - cap: finalize drafts ['LOOP', 'LOOP', 'LOOP', 'LOOP', 'LOOP', 'LOOP'] (want 3 per message), finals 'LOOP' / 'LOOP'

@@ -1,0 +1,7 @@
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 ~/.cache/openclaw-fixes/pkgs/claude-cli-finalize-hook/cc384c3589/openclaw-2026.12.10.tgz), session agent:main:finalize-195141, prompt OK
+status: ok
+OK
+-- finalize-probe calls
+{"at":"2026-12-15T01:51:45.237Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-195141","stopHookActive":false,"draft":"OK"}
+{"at":"2026-12-15T01:51:45.283Z","hook":"agent_end","sessionKey":"agent:main:finalize-195141"}
+RESULT: PASS - control: finalize drafts ['OK'], final 'OK'

@@ -1,0 +1,6 @@
+== ccf-base (ccf-base running 2026.12.12-beta.3 port 19891 2026.12.12-beta.3), session agent:main:finalize-174556, prompt FIRST
+status: ok
+FIRST
+-- finalize-probe calls
+{"at":"2026-12-14T23:46:04.365Z","hook":"agent_end","sessionKey":"agent:main:finalize-174556"}
+RESULT: FAIL - finalize drafts [], final 'FIRST' (before_agent_finalize never ran)

@@ -1,0 +1,10 @@
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 pkgs/claude-cli-finalize-hook/a789a73fea/openclaw-2026.12.10.tgz), session agent:main:finalize-232613, prompt FIRST
+status: ok
+SECOND
+-- finalize-probe calls
+{"at":"2026-12-15T05:26:17.466Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T05:26:22.139Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-232613","stopHookActive":false,"draft":"FIRST"}
+{"at":"2026-12-15T05:26:22.140Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T05:26:23.164Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-232613","stopHookActive":true,"draft":"SECOND"}
+{"at":"2026-12-15T05:26:23.231Z","hook":"agent_end","sessionKey":"agent:main:finalize-232613"}
+RESULT: PASS - finalize drafts ['FIRST', 'SECOND'], final 'SECOND'

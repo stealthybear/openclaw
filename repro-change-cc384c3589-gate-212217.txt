@@ -1,0 +1,36 @@
+#### mode blank
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 ~/.cache/openclaw-fixes/pkgs/claude-cli-finalize-hook/cc384c3589/openclaw-2026.12.10.tgz), session agent:main:finalize-212217, prompt BLANK
+status: ok
+BLANK
+-- finalize-probe calls
+{"at":"2026-12-15T03:22:19.504Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T03:22:25.077Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-212217","stopHookActive":false,"draft":"BLANK"}
+{"at":"2026-12-15T03:22:25.077Z","hook":"before_model_request","runtime":"cli","kind":"blank"}
+{"at":"2026-12-15T03:22:25.117Z","hook":"agent_end","sessionKey":"agent:main:finalize-212217"}
+-- gateway log
+2026-12-14T21:22:25.078-06:00 [agents/cli-runner] before_model_request blocked or emptied a before_agent_finalize revision
+RESULT: PASS - blank: finalize drafts ['BLANK'], gate saw ['blank'], final 'BLANK', warning logged
+#### mode reject
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 ~/.cache/openclaw-fixes/pkgs/claude-cli-finalize-hook/cc384c3589/openclaw-2026.12.10.tgz), session agent:main:finalize-212225, prompt REJECT
+status: ok
+REJECT
+-- finalize-probe calls
+{"at":"2026-12-15T03:22:27.243Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T03:22:28.426Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-212225","stopHookActive":false,"draft":"REJECT"}
+{"at":"2026-12-15T03:22:28.426Z","hook":"before_model_request","runtime":"cli","kind":"reject"}
+{"at":"2026-12-15T03:22:28.457Z","hook":"agent_end","sessionKey":"agent:main:finalize-212225"}
+-- gateway log
+2026-12-14T21:22:25.078-06:00 [agents/cli-runner] before_model_request blocked or emptied a before_agent_finalize revision
+2026-12-14T21:22:28.428-06:00 [agents/cli-runner] before_model_request blocked or emptied a before_agent_finalize revision
+RESULT: PASS - reject: finalize drafts ['REJECT'], gate saw ['reject'], final 'REJECT', warning logged
+#### mode first
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 ~/.cache/openclaw-fixes/pkgs/claude-cli-finalize-hook/cc384c3589/openclaw-2026.12.10.tgz), session agent:main:finalize-212229, prompt FIRST
+status: ok
+SECOND
+-- finalize-probe calls
+{"at":"2026-12-15T03:22:30.559Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T03:22:31.898Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-212229","stopHookActive":false,"draft":"FIRST"}
+{"at":"2026-12-15T03:22:31.899Z","hook":"before_model_request","runtime":"cli"}
+{"at":"2026-12-15T03:22:32.823Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:finalize-212229","stopHookActive":true,"draft":"SECOND"}
+{"at":"2026-12-15T03:22:32.851Z","hook":"agent_end","sessionKey":"agent:main:finalize-212229"}
+RESULT: PASS - finalize drafts ['FIRST', 'SECOND'], final 'SECOND'

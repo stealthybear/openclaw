@@ -1,0 +1,15 @@
+== ccf-fix (ccf-fix running 2026.12.10 port 19891 pkgs/claude-cli-finalize-hook/a789a73fea/openclaw-2026.12.10.tgz), session agent:main:restart-232650
+status: ok
+LOOP
+-- finalize-probe calls
+{"at":"2026-12-15T05:26:59.903Z","hook":"before_tool_call","tool":"agent","sessionKey":"agent:main:restart-232650"}
+{"at":"2026-12-15T05:27:00.480Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:restart-232650","stopHookActive":false,"draft":"LOOP"}
+{"at":"2026-12-15T05:27:00.632Z","hook":"before_tool_call","tool":"tool_search","sessionKey":"agent:main:restart-232650"}
+{"at":"2026-12-15T05:27:01.484Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:restart-232650","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T05:27:02.053Z","hook":"before_tool_call","tool":"exec","sessionKey":"agent:main:restart-232650"}
+{"at":"2026-12-15T05:27:02.060Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:restart-232650","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T05:27:33.858Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:restart-232650","stopHookActive":false,"draft":"LOOP"}
+{"at":"2026-12-15T05:27:34.413Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:restart-232650","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T05:27:34.999Z","hook":"before_agent_finalize","provider":"claude-cli","sessionKey":"agent:main:restart-232650","stopHookActive":true,"draft":"LOOP"}
+{"at":"2026-12-15T05:27:35.721Z","hook":"agent_end","sessionKey":"agent:main:restart-232650"}
+RESULT: PASS - restart: drafts ['LOOP', 'LOOP', 'LOOP', 'LOOP', 'LOOP', 'LOOP'], gap before 4th 32s, agent_end 1
