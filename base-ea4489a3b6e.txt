@@ -1,0 +1,17 @@
+main ea4489a3b6e, Claude Code chat
+first_open     1 reads,    77.0 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,  245.8 KB new, 0 by number
+first_open_b   1 reads,    28.5 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,   84.6 KB new, 0 by number
+reopen         1 reads,    77.0 KB on the line; rows unpacked:   245.8 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 0 by number
+short_first    3 reads,    51.2 KB on the line; rows unpacked:   132.9 KB repeated,    2.8 KB in two answers at once,    4.0 KB new, 0 by number
+short_next     3 reads,    53.2 KB on the line; rows unpacked:   141.3 KB repeated,    3.2 KB in two answers at once,    4.4 KB new, 0 by number
+tools         13 reads,   480.8 KB on the line; rows unpacked:   884.9 KB repeated,  223.7 KB in two answers at once,   56.3 KB new, 0 by number
+RESULT: FAIL - 1405 KB of messages the phone already had when it asked were sent again
+--- ordinary chat
+first_open     1 reads,    19.5 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,   59.9 KB new, 0 by number
+other_chat     1 reads,    77.0 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,  245.8 KB new, 0 by number
+reopen         1 reads,    19.5 KB on the line; rows unpacked:    59.9 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 0 by number
+new_messages  20 reads,    39.1 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,   14.9 KB new, 0 by number
+other_again    1 reads,    77.0 KB on the line; rows unpacked:   245.8 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 0 by number
+reopen_again   1 reads,    22.9 KB on the line; rows unpacked:    74.8 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 0 by number
+reconnect      1 reads,    22.9 KB on the line; rows unpacked:    74.8 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 0 by number
+RESULT: FAIL - 455 KB of messages the phone already had when it asked were sent again

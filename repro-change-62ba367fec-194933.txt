@@ -1,0 +1,16 @@
+first_open     1 reads,    78.4 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,  245.8 KB new, 0 by number
+first_open_b   1 reads,    29.2 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,   84.6 KB new, 0 by number
+reopen         1 reads,     3.5 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 122 by number
+short_first    3 reads,     9.9 KB on the line; rows unpacked:     0.0 KB repeated,    3.3 KB in two answers at once,    4.4 KB new, 66 by number
+short_next     3 reads,    10.0 KB on the line; rows unpacked:     0.0 KB repeated,    3.3 KB in two answers at once,    4.4 KB new, 72 by number
+tools         14 reads,   176.1 KB on the line; rows unpacked:     2.8 KB repeated,  168.8 KB in two answers at once,   56.9 KB new, 424 by number
+RESULT: PASS - 3 KB of messages the phone already had when it asked were sent again
+--- ordinary chat
+first_open     1 reads,    20.0 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,   59.9 KB new, 0 by number
+other_chat     1 reads,    78.4 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,  245.8 KB new, 0 by number
+reopen         1 reads,     2.1 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 40 by number
+new_messages  20 reads,    41.6 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,   14.9 KB new, 0 by number
+other_again    1 reads,     3.5 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 122 by number
+reopen_again   1 reads,     2.2 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 50 by number
+reconnect      1 reads,     2.2 KB on the line; rows unpacked:     0.0 KB repeated,    0.0 KB in two answers at once,    0.0 KB new, 50 by number
+RESULT: PASS - 0 KB of messages the phone already had when it asked were sent again
