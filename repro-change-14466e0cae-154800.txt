@@ -1,0 +1,10 @@
+Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+== pr207736-fix (2026.12.10), tools.toolSearch=true, 1 round(s)
+session  first tool call                              1st ok   bare err  calls   prompt  tooling   bare hint before exact-name
+0a3b0cd2 ToolSearch select:mcp__openclaw__exec        yes      0             2    23065     2256      0 yes
+b2daa9ef ToolSearch select:mcp__openclaw__exec        yes      0             2    23065     2256      0 yes
+a379bbf7 ToolSearch select:mcp__openclaw__ls          yes      0             2    23065     2256      0 yes
+ebdacd2c ToolSearch select:mcp__openclaw__exec        yes      0             2    23065     2256      0 yes
+8af18a57 ToolSearch select:mcp__openclaw__read        yes      0             2    23065     2256      0 yes
+8d8a2ac9 ToolSearch select:mcp__openclaw__read        yes      0             2    23065     2256      0 yes
+RESULT: PASS sessions=6 first_call_bare_or_failed=0 sessions_with_bare_errors=0 hint_before_exact=True (prompt, tooling, bare lines)=[(23065, 2256, 0)]
