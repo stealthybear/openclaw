@@ -1,0 +1,65 @@
+OpenClaw 2026.12.12, packed from commit 28351616c9
+
+== Gateway start after the update, app layout; link before: runtime/old/lib/node_modules/openclaw
+healthy after 16s (unit ocfix-gw-plfix)
+  Gateway: node runtime/new/lib/node_modules/openclaw/openclaw.mjs --profile test gateway run --port 
+  +0s peer-git loaded, link runtime/new/lib/node_modules/openclaw
+  watched 150 s; last: peer-git loaded, link runtime/new/lib/node_modules/openclaw; background plugin update process seen: yes
+  ok: app, first answer = loaded
+  ok: app, at the end = loaded
+
+== Gateway start after the update, service layout; link before: runtime/old/lib/node_modules/openclaw
+healthy after 15s (unit ocfix-gw-plfix)
+  Gateway: node git-install/openclaw/openclaw.mjs --profile test gateway run --port 19891 
+  +0s peer-git loaded, link git-install/openclaw
+  watched 150 s; last: peer-git loaded, link git-install/openclaw; background plugin update process seen: no
+  ok: service, first answer = loaded
+  ok: service, at the end = loaded
+
+== doctor --fix from the app's new copy leaves links to old copies alone (the older service may still need them)
+  doctor exit 0
+  ok: link after doctor, plugin installed by the old app copy = runtime/old/lib/node_modules/openclaw
+  doctor exit 0
+  ok: link after doctor, set by hand to the old service copy = git-install/releases/old/openclaw
+
+== the updated service starts, then git-install/openclaw is removed and the app runs the Gateway itself
+healthy after 17s (unit ocfix-gw-plfix)
+  Gateway: node git-install/openclaw/openclaw.mjs --profile test gateway run --port 19891 
+  ok: service, first answer = loaded
+  ok: its link = git-install/openclaw
+healthy after 14s (unit ocfix-gw-plfix)
+  Gateway: node runtime/new/lib/node_modules/openclaw/openclaw.mjs --profile test gateway run --port 
+  link runtime/new/lib/node_modules/openclaw
+  ok: git-install/openclaw removed, first answer = loaded
+
+== the same with the older layout's path, git-install/lib/node_modules/openclaw; link before: runtime/old/lib/node_modules/openclaw
+healthy after 15s (unit ocfix-gw-plfix)
+  Gateway: node git-install/lib/node_modules/openclaw/openclaw.mjs --profile test gateway run --port 
+  ok: older-layout service, first answer = loaded
+  ok: its link = git-install/lib/node_modules/openclaw
+healthy after 14s (unit ocfix-gw-plfix)
+  Gateway: node runtime/new/lib/node_modules/openclaw/openclaw.mjs --profile test gateway run --port 
+  link runtime/new/lib/node_modules/openclaw
+  ok: older path removed, first answer = loaded
+
+== control: the user's own checkout at git-install/openclaw, linked by hand, Gateway run by the app
+healthy after 12s (unit ocfix-gw-plfix)
+  Gateway: node runtime/new/lib/node_modules/openclaw/openclaw.mjs --profile test gateway run --port 
+  ok: link to that checkout after a Gateway start = git-install/openclaw
+
+== control: link to a folder of the user's own; links before doctor --fix:
+    @openclaw/codex -> runtime/new/lib/node_modules/openclaw
+    peer-arch -> runtime/new/lib/node_modules/openclaw
+    peer-git -> home/my-openclaw
+    peer-npm -> runtime/new/lib/node_modules/openclaw
+  links after:
+    @openclaw/codex -> runtime/new/lib/node_modules/openclaw
+    peer-arch -> runtime/new/lib/node_modules/openclaw
+    peer-git -> home/my-openclaw
+    peer-npm -> runtime/new/lib/node_modules/openclaw
+  ok: user's own folder after doctor = home/my-openclaw
+healthy after 16s (unit ocfix-gw-plfix)
+  Gateway: node git-install/openclaw/openclaw.mjs --profile test gateway run --port 19891 
+  ok: user's own folder after a Gateway start = home/my-openclaw
+
+RESULT: PASS - the Git plugin loads at the first start in both layouts and after the service's path (current or older layout) is removed; doctor leaves old-copy links alone; a user's own folder or checkout is left alone
