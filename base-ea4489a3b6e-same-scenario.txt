@@ -1,0 +1,3 @@
+new connections after 54.3 s, 54.3 s
+answer still running for 7.5 s after the connection died
+RESULT: FAIL - the chat was back 54.7 s after the connection died

@@ -1,0 +1,12 @@
+bad mobile line (about 1.5 Mbit/s, changing delay), Android emulator
+main ea4489a3b6e:
+  new connections after 36.0 s, 36.0 s
+  answer still running for 7.3 s after the connection died
+  the chat was back 38.2 s after the connection died
+fix 7a2df44104f:
+  new connections after 2.5 s, 5.0 s
+  answer still running for 7.2 s after the connection died
+  the chat was back 7.2 s after the connection died
+connection died while the app was in the background: seconds from opening the app to the finished answer
+  main ea4489a3b6e: 18.4 s
+  fix 7a2df44104f: 6.2 s

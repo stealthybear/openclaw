@@ -1,0 +1,7 @@
+run-7a2df44104f-e3b0c4-203108
+  setup             {'bytes': 196063}
+  short_first       {'bytes': 152231, 'cpu_ms': 1390, 'frames_drawn': 79, 'janky_pct': 41.8, 'frame_p95': 32, 'last_lag_ms': 129, 'first_ms': 2931, 'first_lag_ms': 81, 'echo_ms': 48, 'to_model_ms': 2547}
+  drop_told         {'bytes': 309832, 'cpu_ms': 3310, 'frames_drawn': 243, 'janky_pct': 30.5, 'frame_p95': 30, 'last_lag_ms': 73, 'first_ms': 814, 'first_lag_ms': 81, 'echo_ms': 46, 'to_model_ms': 432}
+new connections after 2.1 s, 3.7 s
+answer still running for 7.3 s after the connection died
+RESULT: PASS - the chat was back 4.4 s after the connection died

@@ -1,0 +1,9 @@
+recorded answer of an Antigravity chat (ACP), Android emulator, package of main as Gateway
+main ea4489a3b6e:
+  new connections after 58.6 s, 58.6 s
+  answer still running for 4.6 s after the connection died
+  the chat was back 59.1 s after the connection died
+fix 7a2df44104f:
+  new connections after 2.1 s, 3.6 s
+  answer still running for 4.4 s after the connection died
+  the chat was back 4.4 s after the connection died

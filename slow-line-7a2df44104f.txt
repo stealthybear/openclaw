@@ -1,0 +1,6 @@
+connection 158: used from 0.1 to 34.2 s after the tap, 618 KB down
+connection 161: opened to compare 9.2 s after the tap, answered
+connection 799: opened to compare 11.2 s after the tap, answered
+connection 1055: opened to compare 28.1 s after the tap, answered
+answer ended 7.5 s after the tap; 3 connections opened to compare
+RESULT: PASS - the slow connection was kept
