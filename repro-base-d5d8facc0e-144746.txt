@@ -1,0 +1,35 @@
+web pages ready after another 21s
+healthy after 7s (unit ocfix-gw-b-4383e0-waiting-mark)
+gateway  Nightly build        {"hasActiveRun": false, "status": null, "yieldWaitReasons": ["background-command"], "unread": true, "hasActiveSubagentRun": null}
+gateway  Deploy the docs      {"hasActiveRun": false, "status": null, "yieldWaitReasons": ["background-command"], "unread": true, "hasActiveSubagentRun": null}
+gateway  Publish the app      {"hasActiveRun": false, "status": null, "yieldWaitReasons": ["background-command"], "unread": true, "hasActiveSubagentRun": null}
+gateway  Deploy the docs      {"hasActiveRun": false, "status": null, "yieldWaitReasons": ["background-command"], "unread": false, "hasActiveSubagentRun": null}
+gateway  Check the links      {"hasActiveRun": false, "status": null, "yieldWaitReasons": ["children"], "unread": true, "hasActiveSubagentRun": true}
+gateway  Check the spelling   {"hasActiveRun": false, "status": null, "yieldWaitReasons": ["children"], "unread": true, "hasActiveSubagentRun": true}
+-- Check the links is the open chat; its 1 helper is running
+row      Check the links      {"mark": "Waiting for subagents", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Check the links      {"mark": "Waiting for subagents", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+gateway  Fix the login page   {"hasActiveRun": true, "status": "running", "yieldWaitReasons": null, "unread": true, "hasActiveSubagentRun": null}
+gateway  Write release notes  {"hasActiveRun": true, "status": "queued", "yieldWaitReasons": null, "unread": true, "hasActiveSubagentRun": null}
+row      Plan the week        {"mark": null, "color": null, "moves": false, "pair": null, "unreadDot": false}
+rail     Plan the week        {"mark": null, "color": null, "moves": false, "pair": null, "unreadDot": false}
+row      Nightly build        {"mark": "Waiting for a background command", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Nightly build        {"mark": "Waiting for a background command", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+row      Deploy the docs      {"mark": "Waiting for a background command", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Deploy the docs      {"mark": "Waiting for a background command", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+row      Publish the app      {"mark": "Waiting for a background command", "color": null, "moves": false, "pair": {"moves": true, "dashed": false, "around": 6}, "unreadDot": false}
+rail     Publish the app      {"mark": "Waiting for a background command", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+row      Check the links      {"mark": "Waiting for subagents", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Check the links      {"mark": "Waiting for subagents", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+row      Check the spelling   {"mark": "Waiting for subagents", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Check the spelling   {"mark": "Waiting for subagents", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+row      Fix the login page   {"mark": "Active run", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Fix the login page   {"mark": "Active run", "color": "accent", "moves": true, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+row      Write release notes  {"mark": "Queued", "color": "muted", "moves": false, "pair": null, "unreadDot": false, "dashes": 1, "inked": 45}
+rail     Write release notes  {"mark": "Queued", "color": "muted", "moves": false, "pair": null, "unreadDot": false, "dashes": 1, "inked": 44}
+wrong: Nightly build/row: {'mark': 'Waiting for a background command', 'color': 'accent', 'moves': True, 'dashes': 1, 'unreadDot': False} instead of {'mark': 'Waiting for a background command', 'color': 'muted', 'moves': False, 'dashes': 8, 'unreadDot': False}
+wrong: Deploy the docs/row: {'mark': 'Waiting for a background command', 'color': 'accent', 'moves': True, 'dashes': 1, 'unreadDot': False} instead of {'mark': 'Waiting for a background command', 'color': 'muted', 'moves': False, 'dashes': 8, 'unreadDot': False}
+wrong: Nightly build/rail: {'mark': 'Waiting for a background command', 'color': 'accent', 'moves': True, 'dashes': 1, 'unreadDot': False} instead of {'mark': 'Waiting for a background command', 'color': 'muted', 'moves': False, 'dashes': 8, 'unreadDot': False}
+wrong: Deploy the docs/rail: {'mark': 'Waiting for a background command', 'color': 'accent', 'moves': True, 'dashes': 1, 'unreadDot': False} instead of {'mark': 'Waiting for a background command', 'color': 'muted', 'moves': False, 'dashes': 8, 'unreadDot': False}
+wrong: Publish the app/row: outline around two avatars {'moves': True, 'dashed': False, 'around': 6} instead of one still dashed line
+RESULT: FAIL - Nightly build/row: {'mark': 'Waiting for a background command', 'color': 'accent', 'moves': True, 'dashes': 1, 'unreadDot': False} instead of {'mark': 'Waiting for a background command', 'color': 'muted', 'moves': False, 'dashes': 8, 'unreadDot': False}
