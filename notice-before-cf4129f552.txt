@@ -1,0 +1,13 @@
+Limit: 354993 seconds (four days) from a model API stand-in. OpenClaw 2026.12.17 (cf4129f)
+
+== Telegram: first without a public address, then with one
+person  Good morning! What is on my list today?
+bot     The model provider is rate limiting Limited until 8:45 PM UTC. Send /model to choose another model, or set up a fallback model in Settings → Models → More settings → Fallback model.
+person  And tomorrow?
+bot     The model provider is rate limiting Limited until 8:46 PM UTC. Send /model to choose another model, or set up a fallback model.
+        link opens: https://openclaw.example.com/settings/model-providers#agents.defaults.model.fallbacks
+
+== Mattermost server (REST API), with a public address
+sent Dec 23, 18:01 UTC
+alice    Good morning! What is on my list today?
+clawbot  The model provider is rate limiting Limited until 8:38 PM UTC. Send /model to choose another model, or set up a fallback model: https://openclaw.example.com/settings/model-providers#agents.defaults.model.fallbacks.

@@ -1,0 +1,6 @@
+Telegram Test Server, OpenClaw 2026.12.17 (cf4129f)
+person  Good morning! What is on my list today?
+bot     ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+person  And tomorrow?
+bot     ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+asked: Antigravity 2x, fallback model 0x

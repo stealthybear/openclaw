@@ -1,0 +1,34 @@
+healthy after 10s (unit ocfix-gw-b-66af9b-agy-quota)
+healthy after 10s (unit ocfix-gw-b-66af9b-agy-quota)
+Fallback model configured
+1 normal answer                    Antigravity asked 1 time(s), fallback model 0, first text after 5s
+    person reads: AGY_OK
+2 answer that quotes the warning   Antigravity asked 1 time(s), fallback model 0, first text after 2s
+    person reads: The app shows: / ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h. / It resets on its own.
+3 quota spent                      Antigravity asked 1 time(s), fallback model 0, first text after 2s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+    warning in the saved conversation: assistant, assistant
+4 quota spent after a follow-up    Antigravity asked 1 time(s), fallback model 0, first text after 2s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+5 spent after a permission request Antigravity asked 1 time(s), fallback model 0, first text after 2s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+6 spent after an unreported tool   Antigravity asked 1 time(s), fallback model 0, first text after 6s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+    OpenClaw tool the agent ran: memory_search
+sent
+sent
+9 spent after a reported tool      Antigravity asked 1 time(s), fallback model 0, first text after 1s
+    person reads: <b>Working</b> / 🧩 <b>Execute</b> · ls -la <i>running</i>
+    person reads: <b>Working</b> / 🧩 <b>Execute</b> · ls -la
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+    tool call reported by the agent: 1
+10 opens with the warning, then a tool Antigravity asked 1 time(s), fallback model 0, first text after 2s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s. / I'll check the reset window first.
+    person reads: <b>Working</b> / 🧩 <b>Execute</b> · ls -la <i>running</i>
+    person reads: CHECKED_OK
+No fallback model
+7 quota spent                      Antigravity asked 1 time(s), fallback model 0, first text after 4s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.
+8 the same with an Error ID line   Antigravity asked 1 time(s), fallback model 0, first text after 2s
+    person reads: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s. / Error ID: ab12-3456
+RESULT: FAIL - not as it should be in turn(s): 3 7

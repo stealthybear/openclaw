@@ -1,0 +1,7 @@
+Telegram Test Server, OpenClaw 2026.12.17 (10327bb)
+person  Good morning! What is on my list today?
+bot     ↪️ Model Fallback: stubapi/m1 (selected acp-antigravity/stub-model; Google Antigravity: ⚠ Individual quota reached. Please upgrade your subscriptio…)
+bot     Answer from the fallback model.
+person  And tomorrow?
+bot     The model provider is rate limiting the selected model until Dec 27, 8:57 PM UTC. Send /model to choose another model.
+asked: Antigravity 2x, fallback model 1x
