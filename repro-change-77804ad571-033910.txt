@@ -1,0 +1,20 @@
+opencode: version 1.19.6
+opencode: First question: 21595 chars, carries ['You are a personal assistant running inside OpenClaw.', '## Execution Bias', '## OpenClaw Skills', 'harbor-report', '## Session routing', '## Memory Recall', '## Memory files', 'MEDIA:<path>', 'House rule:']
+opencode: Second question: 2473 chars, carries none of the rules, skills or files
+opencode: answers: ['ok', 'ok']
+opencode: question: catalog-only tool: listed directly: no | dispatch rule in the first message: True | result: TOOL 🦞 OpenClaw 2026.12.23 (77804ad) Current time: Thursday, December 31st, 2026 - 3:38 AM (America/Chicago) Reference UTC: 2026-12-31 09:38 UTC ⏱️ Upti
+opencode: question: picture delivered: True | {"role": "assistant", "provider": "acp-opencode", "model": "stub/word", "api": "openai-responses", "content": [{"type": "text", "text": "Here is the picture."}, {"type": "image", "artifactId": "artifact_managed_image_2f3c45a5-7716-4ae5-98c3-33f17c0f7159", "url": "/api/chat/media/outgoing/agent%3Amain%3Aoc-1798709903/2f3c45a5-7716-4ae5-98c3-33f17c0f7159/full", "openUrl": "/api/chat/media/outgoing/agent%3Amain%3Aoc-1798709903/2f3c45a5-7716-4ae5-98c3-33f17c0f7159/full", "alt": "harbor.png", "mimeType": "image/png", "width": 1, "height": 1, "sizeBytes": 70}], "stopReason": "stop", "timestamp": 1798709943039, "usage": {"input": 10, "output": 2, "totalTokens": 12, "cacheRead": 0, "cacheWrite": 0, 
+opencode: PASS - rules, skills and files once, in the first message
+main: system prompt 13285 chars, sha ce3494cafdac, missing: nothing; unchanged on turn 2: True
+main: messages received [1208, 914] chars, rules or skills repeated in them: no
+main: tokens per model call (input/cached) 16800/0 2684/14448 2476/15085
+main: answered with the skill's code: True
+restricted: system prompt 11943 chars, sha e9605d8bb1c6, missing: nothing; unchanged on turn 2: True
+restricted: messages received [1310, 1016] chars, rules or skills repeated in them: no
+restricted: tokens per model call (input/cached) 15987/0 3046/13609 2502/14608
+restricted: answered with the skill's code: True
+byname: system prompt 7279 chars, sha 76ab249210d9, missing: nothing; unchanged on turn 2: True
+byname: messages received [4682, 4388] chars, rules or skills repeated in them: no
+byname: tokens per model call (input/cached) 14968/0 2856/12913 2256/13872 2590/13872 2733/14961
+byname: answered with the skill's code: True
+RESULT: PASS - all three Antigravity chats got the skills list once and used the skill; OpenCode got rules, skills and files once, called a catalog-only tool and delivered a file

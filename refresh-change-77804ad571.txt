@@ -1,0 +1,9 @@
+build 77804ad571
+        "text": "ready",
+binding before: Native binding initial.
+refresh: Native binding initial. Refresh op-1 is queued for the next turn.
+first answer after refresh uses the skill: yes
+binding after: Native binding 72877318-16b2-4687-86a9-d563fd8b9dd3. Refresh op-1 committed.
+session 910683d8: skills list in system prompt 1x, in messages [0]
+session 77997706: skills list in system prompt 1x, in messages [0]
+RESULT: PASS

@@ -1,0 +1,13 @@
+opencode: First question: 5864 chars, carries ['House rule:']
+opencode: Second question: 2473 chars, carries none of the rules, skills or files
+opencode: answers: ['ok', 'ok']
+opencode: FAIL
+main: system prompt 1278 chars, sha 1373b98dea41, missing: ['## OpenClaw Skills', 'harbor-report']; unchanged on turn 2: True
+main: messages received [947, 653] chars, rules or skills repeated in them: no
+main: tokens per model call (input/cached) 13444/0 3799/11153 2707/13718 2244/16423 6545/18665 2902/23163
+main: answered with the skill's code: False
+restricted: system prompt 1278 chars, sha 1373b98dea41, missing: ['## OpenClaw Skills', 'harbor-report']; unchanged on turn 2: True
+restricted: messages received [1049, 755] chars, rules or skills repeated in them: no
+restricted: tokens per model call (input/cached) 12662/0 3092/10345 2561/12393
+restricted: answered with the skill's code: False
+RESULT: FAIL - main (missing ## OpenClaw Skills, harbor-report; skill not used) | restricted (missing ## OpenClaw Skills, harbor-report; skill not used) | opencode (rules, skills or files not once in the first message)
