@@ -1,0 +1,105 @@
+Real Slack workspace, Socket Mode, one channel, every case in its own new thread.
+Gateway, Slack plugin and ACP plugin packed from this branch; acpx 0.26.0; a stdio ACP agent that logs every prompt.
+A second Slack app types the messages. Ids are replaced by <id>; times are local.
+"chat  >" is sent to Slack, "chat  <" is the bot's reply as read back from Slack, "agent" is the agent's own log,
+"slack turn ..." lines are log points set with Node's inspector in the unmodified Slack plugin, at the add and the
+delete in registerSlackSessionRun. The count is the number of turns Slack lists as running.
+A waiting /compact is listed twice: once on arrival, once when core tells Slack it is waiting. "chat  <" times are when
+the replies were read back.
+
+##### 1a1fd232b7: /compact while the agent is busy
+== what happened (local time)
+21:39:32 chat  > @bot /acp spawn fake --bind here
+21:39:33 slack turn listed as running (1 now)
+21:39:36 agent START
+21:39:37 slack turn released (0 still running)
+21:39:37 slack turn listed as running (1 now)
+21:39:37 slack turn released (0 still running)
+21:39:37 chat  < :white_check_mark: Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Bound this thread to agent:main:acp:<id>.
+21:39:37 ----- /compact sent while the agent is busy
+21:39:37 chat  > @bot SLOW job
+21:39:38 slack turn listed as running (1 now)
+21:39:38 slack session status set to processing: ok=true
+21:39:38 agent PROMPT '<@<id>> (OpenClaw Test Bot) SLOW job'
+21:39:42 chat  > @bot /compact keep the API notes
+21:39:42 slack turn listed as running (2 now)
+21:39:42 slack turn listed as running (3 now)
+21:39:53 agent SLOW-DONE
+21:39:55 slack turn released (2 still running)
+21:39:55 slack session status set to active: ok=true
+21:39:55 slack session status set to processing: ok=true
+21:39:55 agent PROMPT '/compact keep the API notes'
+21:39:55 agent COMPACT
+21:39:56 slack turn released (1 still running)
+21:39:56 slack turn released (0 still running)
+21:39:56 slack session status set to active: ok=true
+21:40:04 chat  < harness reply: 43 chars
+21:40:04 chat  < :gear: Session ids resolved. acpx session id: <id> acpx record id: agent:main:acp:<id>
+21:40:04 chat  < Compacting completed.
+21:40:04 check turns Slack still lists as running: 0
+RESULT: PASS {'agent busy': True, 'reply shown once': True, 'after the busy turn, once': True, 'Slack released it': True}
+
+##### 1a1fd232b7: the agent has a question open
+== what happened (local time)
+21:40:05 chat  > @bot /acp spawn fake --bind here
+21:40:05 agent START
+21:40:06 chat  < :white_check_mark: Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Bound this thread to agent:main:acp:<id>.
+21:40:09 ----- control: nothing waits
+21:40:09 chat  > @bot please ASK me something
+21:40:10 agent PROMPT '<@<id>> (OpenClaw Test Bot) please ASK me something'
+21:40:10 agent ASKED
+21:40:14 chat  > @bot my answer
+21:40:15 agent ANSWER {"action": "accept", "content": {"answer": "<@<id>> (OpenClaw Test Bot) my answer"}}
+RESULT: PASS {'control: nothing waits: answered': True, 'control: nothing waits: waiting message ran': True}
+== what happened (local time)
+21:40:16 chat  > @bot /acp spawn fake --bind here
+21:40:16 agent START
+21:40:17 chat  < :white_check_mark: Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Bound this thread to agent:main:acp:<id>.
+21:40:20 ----- /compact sent after the question
+21:40:20 chat  > @bot please ASK me something
+21:40:21 agent PROMPT '<@<id>> (OpenClaw Test Bot) please ASK me something'
+21:40:21 agent ASKED
+21:40:24 chat  > @bot /compact keep the API notes
+21:40:28 chat  > @bot my answer
+21:40:29 agent ANSWER {"action": "accept", "content": {"answer": "<@<id>> (OpenClaw Test Bot) my answer"}}
+21:40:30 agent PROMPT '/compact keep the API notes'
+21:40:30 agent COMPACT
+RESULT: PASS {'/compact sent after the question: answered': True, '/compact sent after the question: waiting message ran': True}
+== what happened (local time)
+21:40:31 chat  > @bot /acp spawn fake --bind here
+21:40:32 chat  < :white_check_mark: Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Bound this thread to agent:main:acp:<id>.
+21:40:32 agent START
+21:40:35 ----- /compact sent before the question
+21:40:35 chat  > @bot please ASK me something LATE
+21:40:36 agent PROMPT '<@<id>> (OpenClaw Test Bot) please ASK me something LATE'
+21:40:38 chat  > @bot /compact keep the API notes
+21:40:51 agent ASKED
+21:40:56 chat  > @bot my answer
+21:40:56 agent ANSWER {"action": "accept", "content": {"answer": "<@<id>> (OpenClaw Test Bot) my answer"}}
+21:40:58 agent PROMPT '/compact keep the API notes'
+21:40:58 agent COMPACT
+RESULT: PASS {'/compact sent before the question: answered': True, '/compact sent before the question: waiting message ran': True}
+
+##### Before, cce86341a9 (same plugins): the agent has a question open
+== what happened (local time)
+20:11:43 chat  > @bot /acp spawn fake --bind here
+20:11:45 agent START
+20:11:46 chat  < :white_check_mark: Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Bound this thread to agent:main:acp:<id>.
+20:11:49 ----- /compact sent after the question
+20:11:49 chat  > @bot please ASK me something
+20:11:50 agent PROMPT '<@<id>> (OpenClaw Test Bot) please ASK me something'
+20:11:50 agent ASKED
+20:11:53 chat  > @bot /compact keep the API notes
+20:11:57 chat  > @bot my answer
+RESULT: FAIL {'/compact sent after the question: answered': False, '/compact sent after the question: waiting message ran': False}
+== what happened (local time)
+20:16:03 chat  > @bot /acp spawn fake --bind here
+20:16:04 agent START
+20:16:05 chat  < :white_check_mark: Spawned ACP session agent:main:acp:<id> (persistent, backend acpx). Bound this thread to agent:main:acp:<id>.
+20:16:08 ----- /compact sent before the question
+20:16:08 chat  > @bot please ASK me something LATE
+20:16:08 agent PROMPT '<@<id>> (OpenClaw Test Bot) please ASK me something LATE'
+20:16:10 chat  > @bot /compact keep the API notes
+20:16:23 agent ASKED
+20:16:28 chat  > @bot my answer
+RESULT: FAIL {'/compact sent before the question: answered': False, '/compact sent before the question: waiting message ran': False}

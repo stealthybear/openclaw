@@ -1,0 +1,24 @@
+healthy after 43s (unit ocfix-gw-abc-live)
+== claude on gateway abc-live (2026.12.10)
+   > /acp spawn claude --bind here
+   < ✅ Spawned ACP session agent:main:acp:59f63d8e-df32-4836-94a8-6dd466a5c908 (persistent, backend acpx). Bound this conversation to agent:main:acp:59f63d8e-df32-4836-94a8-6dd466a5c908.
+   > Remember this codeword for later: PLUM-535B04. Reply with just OK.
+   < OK
+   < ⚙️ Session ids resolved. acpx session id: 85c45d80-b94b-488d-8ea7-259c45da82e7 acpx record id: agent:main:acp:59f63d8e-df32-4836-94a8-6dd466a5c908
+   > /compact
+   < ⚙️ The agent finished /compact.
+   > What codeword did I give you earlier? Reply with the codeword only.
+   < PLUM-535B04
+   > /acp close
+   < ✅ Closed ACP session agent:main:acp:59f63d8e-df32-4836-94a8-6dd466a5c908. Removed 1 binding.
+== ACP wire (1 agent process(es) this run)
+-- claude-120452-887433.log
+   advertises compact: True
+   prompt sent: 'Remember this codeword for later: PLUM-535B04. Reply with just OK.'
+     agent sent back: '[session_info_update][usage_update]OK[usage_update][usage_update]'
+   prompt sent: '/compact'
+     agent sent back: '[tool_call][usage_update][tool_call_update][tool_call_update][usage_update]'
+   prompt sent: 'What codeword did I give you earlier? Reply with the codeword only.'
+     agent sent back: '[usage_update]PLUM-535B04[usage_update][usage_update][usage_update]'
+== Claude Code's own transcript of this session (compact_boundary = it really compacted)
+   compact_boundary=1 lines=83

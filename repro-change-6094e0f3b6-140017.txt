@@ -1,0 +1,35 @@
+healthy after 14s (unit ocfix-gw-b-b0ee60-acp-bound-compact)
+   > /acp spawn fake --bind here
+   < ✅ Spawned ACP session agent:main:acp:9436d351-fbb9-47cc-b039-3e5f227aeba1 (persistent, backend acpx). Bound this conversation to agent:main:acp:9436d351-fbb9-47cc-b039-3e5f227aeba1.
+   > first message for the agent
+   < harness reply: 27 chars
+   < ⚙️ Session ids resolved. acpx session id: fake-c6e356aa67f5 acpx record id: agent:main:acp:9436d351-fbb9-47cc-b039-3e5f227aeba1
+== gateway restart after a waiting /compact got its turn but before the agent got it: it must still reach the agent, once
+healthy after 13s (unit ocfix-gw-b-b0ee60-acp-bound-compact)
+   agent: 19:55:04 fake PROMPT 'SLOW work'
+   agent: 19:55:19 fake SLOW-DONE
+   agent: plugin HELD '/compact held at the restart'
+   < harness reply: 9 chars
+   after the restart, agent got it: 0
+   > message after the held restart
+   < harness reply: 30 chars
+== gateway crash after a waiting /compact got its turn but before the agent got it: it must still reach the agent, once
+healthy after 10s (unit ocfix-gw-b-b0ee60-acp-bound-compact)
+   agent: 19:57:03 fake PROMPT 'SLOW work'
+   agent: 19:57:18 fake SLOW-DONE
+   agent: plugin HELD '/compact held at the crash'
+   < harness reply: 9 chars
+   after the crash, agent got it: 0
+   > message after the held crash
+   < harness reply: 28 chars
+== /stop at that same point: it must not come back, not after a restart either
+healthy after 11s (unit ocfix-gw-b-b0ee60-acp-bound-compact)
+   > message after the held stop
+   < harness reply: 27 chars
+   agent: 19:58:59 fake PROMPT 'SLOW work'
+   agent: 19:59:14 fake SLOW-DONE
+   agent: plugin HELD '/compact held at the stop'
+   agent: 20:00:11 fake START
+   agent: 20:00:11 fake PROMPT 'message after the held stop'
+   agent got the stopped /compact: 0
+RESULT: FAIL - /compact never reached the bound agent

@@ -1,0 +1,12 @@
+Discord thread bound to the agent, replies message-tool-only, as Discord's API returns it (UTC):
+21:34:09 OpenClaw: ⚙️ fake session active (idle expiry after 24h inactivity). Messages here go directly to this session. cwd: <workspace>
+21:34:21 sender: ordinary message
+21:34:52 sender: /compact keep the API notes
+21:34:55 OpenClaw: Compacting completed.
+21:35:28 OpenClaw (menu pick: /ocfixdemo): harness reply: 10 chars
+Prompts the agent got (its own log, local time):
+15:34:03 fake START
+15:34:23 fake PROMPT '⚙️ Source channel delivery is private by default for this turn. Normal ACP final output will not be automatically posted to the source cha
+15:34:53 fake PROMPT '/compact keep the API notes'
+15:34:53 fake COMPACT
+15:35:28 fake PROMPT '/ocfixdemo'
