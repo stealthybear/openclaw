@@ -1,0 +1,17 @@
+OpenClaw 2026.12.10 (f54895c)
+== bug: anthropic -> anthropic-api (agent:main:repro-bug-210204)
+anthropic/claude-haiku-5-5 reply='16'
+anthropic-api/claude-haiku-5-5 reply='33'
+   anthropic-api turn: 400s=0 session-recovery=0 replayed-thinking-dropped=1
+== bug, fetch transport: anthropic -> anthropic-apix via request.proxy (agent:main:repro-bugx-210204)
+anthropic/claude-haiku-5-5 reply='16'
+anthropic-apix/claude-haiku-5-5 reply='33'
+   anthropic-apix turn: 400s=0 session-recovery=0 replayed-thinking-dropped=1 proxy-CONNECTs=1
+== control: anthropic-api -> anthropic (agent:main:repro-ctl-210204)
+anthropic-api/claude-haiku-5-5 reply='16'
+anthropic/claude-haiku-5-5 reply='33'
+   anthropic turn: 400s=0 session-recovery=0 replayed-thinking-dropped=1
+== control: proxy row proxyapi on 127.0.0.1 (agent:main:repro-proxy-210204)
+proxyapi/claude-haiku-5-5 reply='pong'
+   proxy request: thinking.type=adaptive block_binding=null binding-beta=False
+RESULT: PASS - custom api.anthropic.com rows (SDK and fetch transport): stale thinking dropped by Anthropic, no 400, no session recovery; controls unchanged
