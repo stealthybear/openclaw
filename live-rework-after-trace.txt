@@ -1,0 +1,38 @@
+# #218139 live run on head 6ef4fcdd695 (packed build), test gateway ocfix-proof-218139, real agy, lossless-claw 1.3.0 (summary model: local stub)
+tg stub for 'proof-218139': port 18914, log ~/projects/openclaw-fixes/.cache/stubs/proof-218139-tg.jsonl, unit ocfix-stub-proof-218139-tg
+healthy after 44s (unit ocfix-gw-proof-218139)
+## leg: repro-0136  build: ~/.cache/openclaw-fixes/pkgs/acpx-compact-engine/6ef4fcdd69/openclaw-2026.12.8.tgz
+## context engine slot: lossless-claw
+## 01:37:41 new -> ✅ New session started.
+## 01:38:04 fact -> OK
+## 01:38:47 story1 -> "Thirty-five minutes early," Maris murmured, leaning over the table. She traced the narrow blue ink channel between two jagged clusters of b
+## 01:39:26 story2 -> She climbed the rest of the way onto the bridge wing and stepped into the wheelhouse, where the smell of warm porridge had finally mingled w
+## 01:40:04 story3 -> The tension didn't leave the ship all at once; it bled out slowly in small noises. Miller coiled his wet lead line with trembling fingers. G
+## 01:40:47 story4 -> "We sail at first light," Maris said, already reaching for her damp pea coat off its hook. "Assuming your dockyard fitters don't waste my ch
+## 01:41:06 short-before -> OK
+## 01:41:29 compact -> ⚙️ Compaction sent: Google Antigravity does not confirm compaction; the new size shows after your next message • Context 35k/200k (18%)
+## 01:41:47 recall -> 4719
+## 01:42:05 short-after -> OK
+## lossless-claw summary-model requests during this leg: 0 (cumulative stub log)
+## ACP session record: ~/.openclaw-ocfix-proof-218139/acpx/sessions/agent%3Amain%3Aharness%3Aacp-antigravity%3Ab3e2684e~.json; prompts it holds that are exactly /compact: 1
+
+## gateway file log: context-engine, probe, compaction lines
+2026-12-11T07:37:42.353 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:37:49.545 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=0 window=1048576
+2026-12-11T07:37:51.554 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=13026 window=1048576
+2026-12-11T07:38:05.300 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:38:33.868 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=17185 window=1048576
+2026-12-11T07:38:48.584 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:39:16.108 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=22288 window=1048576
+2026-12-11T07:39:26.918 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:39:53.257 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=26468 window=1048576
+2026-12-11T07:40:05.178 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:40:34.484 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=30243 window=1048576
+2026-12-11T07:40:48.492 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:40:51.723 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=31254 window=1048576
+2026-12-11T07:41:06.582 PROBE218139 compact-sent text="/compact" agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~
+2026-12-11T07:41:18.007 PROBE218139 compact-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=35046
+2026-12-11T07:41:30.172 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:41:33.734 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=20295 window=1048576
+2026-12-11T07:41:48.339 [context-engine] Context engine "lossless-claw" degraded to "legacy" for this logical turn: host "agent-harness:acp-antigravity" is missing bootstrap, assemble-before-prompt, after-turn, maintain, compact, runtime-llm-complete
+2026-12-11T07:41:52.215 PROBE218139 turn-usage agySession=fdc86aed~ chat=agent:main:harness:acp-antigravity:b3e2684e~ used=21304 window=1048576

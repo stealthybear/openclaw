@@ -1,0 +1,5 @@
+## 01:41:29 compact -> ⚙️ Compaction sent: Google Antigravity does not confirm compaction; the new size shows after your next message • Context 35k/200k (18%)
+## 01:41:47 recall -> 4719
+## ACP session record: ~/.openclaw-ocfix-proof-218139/acpx/sessions/agent%3Amain%3Aharness%3Aacp-antigravity%3Ab3e2684e~.json; prompts it holds that are exactly /compact: 1
+agy context: last before /compact=31254 first after=20295 (all after: [20295, 21304])
+RESULT: PASS - /compact reached Antigravity, context 31254 -> 20295, fact kept
