@@ -1,0 +1,31 @@
+claude    1.83s live: 
+claude    6.69s live: ASK
+claude   18.01s live: ASK > before
+claude   21.02s live: ASK > before > ANSWER
+claude   23.02s live: ASK > before > ANSWER > after1
+claude   26.79s reloaded while running: 
+claude   27.15s reloaded while running: ASK > ANSWER
+claude   27.68s reloaded while running: ASK > before > ANSWER > after1
+claude   54.44s reloaded while running: ASK > before > ANSWER > after1 > after2
+claude   57.24s reloaded while running: ASK > ANSWER > after2
+claude   59.40s reloaded while running: ASK > ANSWER > before > after1 > after2
+claude   65.02s reloaded after the end: ASK > ANSWER > before > after1 > after2
+claude   order on its own: right in all 12 changes on screen
+claude   note: order at the end is ASK > ANSWER > before > after1 > after2
+claude   saved answer rows: ['c6ce83f2-5e11-4370-8b84-69a8a7725b9a']
+builtin  -2.13s live: 
+builtin   0.87s live: ASK
+builtin   4.32s live: ASK > before
+builtin   5.04s live: ASK > before > before   <- twice: ['before'] for 0.05s
+builtin   5.09s live: ASK > before
+builtin   9.32s live: ASK > before > ANSWER
+builtin  11.22s live: ASK > before > ANSWER > after1
+builtin  11.92s live: ASK > before > ANSWER > after1 > after1   <- twice: ['after1'] for 0.06s
+builtin  11.98s live: ASK > before > ANSWER > after1
+builtin  13.75s reloaded while running: ASK > before > ANSWER
+builtin  14.20s reloaded while running: ASK > before > ANSWER > after1
+builtin  38.41s reloaded while running: ASK > before > ANSWER > after1 > after2
+builtin  47.39s reloaded after the end: ASK > before > ANSWER > after1 > after2
+builtin  order on its own: right in all 13 changes on screen
+builtin  saved answer rows: ['d66babbb-ee3f-4803-b568-90998dca3d87']
+RESULT: FAIL - builtin, live, twice: ['before']; builtin, live, twice: ['after1']

@@ -1,0 +1,31 @@
+claude   -0.79s live: 
+claude    1.67s live: ASK
+claude   20.48s live: ASK > before
+claude   23.27s live: ASK > before > ANSWER
+claude   24.52s live: ASK > before > after1 > ANSWER   <- wrong side: ['after1'] for 2.42s
+claude   26.94s reloaded while running: ASK > ANSWER
+claude   27.31s reloaded while running: ASK > before > after1 > ANSWER   <- wrong side: ['after1'] for 24.07s
+claude   51.39s reloaded while running: ASK > before > after1 > after2 > ANSWER   <- wrong side: ['after1', 'after2'] for 2.28s
+claude   53.67s reloaded while running: ASK > before > after1 > ANSWER > after2   <- wrong side: ['after1'] for 0.15s
+claude   53.82s reloaded while running: ASK > ANSWER > after2
+claude   54.59s reloaded while running: ASK > ANSWER > before > after1 > after2
+claude   59.72s reloaded after the end: 
+claude   59.85s reloaded after the end: ASK > ANSWER > before > after1 > after2
+claude   note: order at the end is ASK > ANSWER > before > after1 > after2
+claude   saved answer rows: [None]
+builtin  -2.16s live: 
+builtin   0.84s live: ASK
+builtin   2.34s live: ASK > before
+builtin   3.08s live: ASK > before > before   <- twice: ['before'] for 0.07s
+builtin   3.15s live: ASK > before
+builtin   4.90s live: ASK > before > ANSWER
+builtin   5.61s live: ASK > before > after1 > ANSWER   <- wrong side: ['after1'] for 0.68s
+builtin   6.29s live: ASK > before > after1 > ANSWER > after1   <- twice: ['after1'] for 0.06s
+builtin   6.34s live: ASK > before > ANSWER > after1
+builtin   8.31s reloaded while running: ASK > before > ANSWER
+builtin   9.21s reloaded while running: ASK > before > ANSWER > after1
+builtin  32.33s reloaded while running: ASK > before > after2 > ANSWER > after1   <- wrong side: ['after2'] for 1.93s
+builtin  34.26s reloaded while running: ASK > before > ANSWER > after1 > after2
+builtin  40.34s reloaded after the end: ASK > before > ANSWER > after1 > after2
+builtin  saved answer rows: [None]
+RESULT: FAIL - claude, live, wrong side: ['after1']; claude, reloaded while running, wrong side: ['after1']; claude, reloaded while running, wrong side: ['after1', 'after2']; builtin, live, twice: ['before']; builtin, live, wrong side: ['after1']; builtin, live, twice: ['after1']; builtin, reloaded while running, wrong side: ['after2']

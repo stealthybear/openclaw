@@ -1,0 +1,18 @@
+mcp      -1.82s live: 
+mcp       2.34s live: ASK
+mcp       9.84s live: ASK > before
+mcp      10.47s live: ASK > before > before   <- twice: ['before'] for 0.04s
+mcp      10.51s live: ASK > before
+mcp      12.91s live: ASK > before > ANSWER
+mcp      16.55s live: ASK > before > after1 > ANSWER   <- wrong side: ['after1'] for 0.74s
+mcp      17.30s live: ASK > before > after1 > ANSWER > after1   <- twice: ['after1'] for 0.05s
+mcp      17.35s live: ASK > before > ANSWER > after1
+mcp      19.51s reloaded while running: 
+mcp      19.76s reloaded while running: ANSWER > after1
+mcp      19.81s reloaded while running: ASK > before > ANSWER > after1
+mcp      45.00s reloaded while running: ASK > before > after2 > ANSWER > after1   <- wrong side: ['after2'] for 1.98s
+mcp      46.98s reloaded while running: ASK > before > ANSWER > after1 > after2
+mcp      53.86s reloaded after the end: ASK > before > ANSWER > after1 > after2
+mcp      order on its own: wrong in 3 of 15 changes on screen
+mcp      saved answer rows: [None]
+RESULT: FAIL - mcp, live, twice: ['before']; mcp, live, wrong side: ['after1']; mcp, live, twice: ['after1']; mcp, reloaded while running, wrong side: ['after2']

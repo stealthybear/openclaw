@@ -1,0 +1,18 @@
+mcp      -0.24s live: 
+mcp       2.64s live: ASK
+mcp       6.94s live: ASK > before
+mcp       7.73s live: ASK > before > before   <- twice: ['before'] for 0.16s
+mcp       7.89s live: ASK > before
+mcp      14.72s live: ASK > before > ANSWER
+mcp      16.68s live: ASK > before > ANSWER > after1
+mcp      17.48s live: ASK > before > ANSWER > after1 > after1   <- twice: ['after1'] for 0.07s
+mcp      17.56s live: ASK > before > ANSWER > after1
+mcp      19.12s reloaded while running: 
+mcp      19.47s reloaded while running: after1
+mcp      19.60s reloaded while running: ASK > before > ANSWER > after1
+mcp      43.90s reloaded while running: ASK > before > ANSWER > after1 > after2
+mcp      52.52s reloaded after the end: 
+mcp      52.64s reloaded after the end: ASK > before > ANSWER > after1 > after2
+mcp      order on its own: right in all 15 changes on screen
+mcp      saved answer rows: ['7847baef-771f-4ab5-95c8-a03cc4e89d19']
+RESULT: FAIL - mcp, live, twice: ['before']; mcp, live, twice: ['after1']
