@@ -1,0 +1,53 @@
+Real chat page of the built Control UI in headless Chrome 159, reply streamed through a real Gateway from a scripted local model.
+PASS needs every case under 16 ms and at most 1.8 times the 2-space case (fence2), or 5 ms above it if that is more; plus identical final HTML.
+Today's main misses the 16 ms limit even in the 2-space case, so its runs say FAIL with and without the fix; compare the ratios. All runs on a quiet machine, 2026-12-25.
+
+== main at 0dcd283763b, without the fix
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":24.1,"p95":28.2,"max":100.7} frame_ms={"median":27.9,"p95":46.3,"max":103.3}
+REPRO_TRACE fence4 deltas=19 measured=17 prePreserved=true hash=d0a472d897300b48 render_ms={"median":59.4,"p95":77.7,"max":120.8} frame_ms={"median":60.5,"p95":118.3,"max":124.4}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":59.5,"p95":73.6,"max":104.5} frame_ms={"median":65.4,"p95":86,"max":105.4}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":55.6,"p95":63.3,"max":100.1} frame_ms={"median":57.9,"p95":72.5,"max":103.4}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":25.3,"p95":91.3,"max":222.1} frame_ms={"median":29.7,"p95":109.1,"max":229.5}
+REPRO_FINAL_PARITY streamingLen=71846 finalLen=71846 match=true
+RESULT: FAIL - real composer+SSE built-UI render_ms median fence4=59.4 (2.46x) fenceAfterList=59.5 fencedDiff=55.6 listItemDiff=25.3 vs fence2=24.1 (frame_ms fence4=60.5 vs fence2=27.9), prePreserved=true, finalParity=true, assets=/assets/index-Cs0IZ6ai.js
+
+== the same main with the fix (3e89039a7f4)
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":24.7,"p95":38.1,"max":121} frame_ms={"median":32.3,"p95":47.5,"max":133.5}
+REPRO_TRACE fence4 deltas=18 measured=16 prePreserved=true hash=d0a472d897300b48 render_ms={"median":22.1,"p95":34,"max":205.9} frame_ms={"median":31.25,"p95":69.7,"max":211.4}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":24.2,"p95":38.6,"max":128} frame_ms={"median":30.1,"p95":47.7,"max":138.5}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":29.2,"p95":42.8,"max":97.6} frame_ms={"median":34,"p95":45.4,"max":98.4}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":25.1,"p95":91.4,"max":275} frame_ms={"median":28.2,"p95":109.1,"max":285.2}
+REPRO_FINAL_PARITY streamingLen=71846 finalLen=71846 match=true
+RESULT: FAIL - real composer+SSE built-UI render_ms median fence4=22.1 (0.89x) fenceAfterList=24.2 fencedDiff=29.2 listItemDiff=25.1 vs fence2=24.7 (frame_ms fence4=31.25 vs fence2=32.3), prePreserved=true, finalParity=true, assets=/assets/index-Cs0IZ6ai.js
+
+== the same fix on main of 12-17 (75e94984aa3), run 1
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":8.5,"p95":12.8,"max":133.7} frame_ms={"median":17.9,"p95":30.7,"max":137}
+REPRO_TRACE fence4 deltas=19 measured=17 prePreserved=true hash=d0a472d897300b48 render_ms={"median":9.4,"p95":14.9,"max":114.7} frame_ms={"median":18.1,"p95":61.7,"max":130}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":9.2,"p95":14.9,"max":113.3} frame_ms={"median":16.6,"p95":31.1,"max":120.2}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":8.9,"p95":16.2,"max":92.5} frame_ms={"median":16.2,"p95":27.7,"max":96.6}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":10,"p95":72.8,"max":196.9} frame_ms={"median":19.7,"p95":91.6,"max":198.7}
+RESULT: PASS - real composer+SSE built-UI render_ms median fence4=9.4 (1.11x) fenceAfterList=9.2 fencedDiff=8.9 listItemDiff=10 vs fence2=8.5 (frame_ms fence4=18.1 vs fence2=17.9), prePreserved=true, finalParity=true, assets=/assets/index-XNQj6bCN.js,/assets/chat-transcript-runtime-CUavs5iI.js
+
+== today's main with the fix (3e89039a7f4), run 1
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":24.2,"p95":32.1,"max":105.2} frame_ms={"median":31.5,"p95":47.2,"max":107.1}
+REPRO_TRACE fence4 deltas=19 measured=17 prePreserved=true hash=d0a472d897300b48 render_ms={"median":23,"p95":34.8,"max":125.8} frame_ms={"median":32.5,"p95":84.4,"max":140.2}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":22.3,"p95":31.1,"max":116.8} frame_ms={"median":28.3,"p95":50.5,"max":125.1}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":23.3,"p95":30.2,"max":106.5} frame_ms={"median":28,"p95":44.9,"max":112.5}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":24.6,"p95":101.5,"max":219.4} frame_ms={"median":29.3,"p95":122.6,"max":234.7}
+RESULT: FAIL - real composer+SSE built-UI render_ms median fence4=23 (0.95x) fenceAfterList=22.3 fencedDiff=23.3 listItemDiff=24.6 vs fence2=24.2 (frame_ms fence4=32.5 vs fence2=31.5), prePreserved=true, finalParity=true, assets=/assets/index-Cs0IZ6ai.js
+
+== the same fix on main of 12-17 (75e94984aa3), run 2
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":10.2,"p95":16.5,"max":109.5} frame_ms={"median":17.8,"p95":37.3,"max":123.8}
+REPRO_TRACE fence4 deltas=19 measured=17 prePreserved=true hash=d0a472d897300b48 render_ms={"median":9.8,"p95":15.2,"max":149.5} frame_ms={"median":20,"p95":65.9,"max":162}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":9.2,"p95":13.2,"max":117.9} frame_ms={"median":19.6,"p95":30.2,"max":129.3}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":9,"p95":14.3,"max":90.8} frame_ms={"median":18.6,"p95":36.2,"max":95.5}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":10.5,"p95":74.1,"max":206.5} frame_ms={"median":18.3,"p95":92.4,"max":209.6}
+RESULT: PASS - real composer+SSE built-UI render_ms median fence4=9.8 (0.96x) fenceAfterList=9.2 fencedDiff=9 listItemDiff=10.5 vs fence2=10.2 (frame_ms fence4=20 vs fence2=17.8), prePreserved=true, finalParity=true, assets=/assets/index-XNQj6bCN.js,/assets/chat-transcript-runtime-CUavs5iI.js
+
+== today's main with the fix (3e89039a7f4), run 2
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":24,"p95":29.4,"max":103.4} frame_ms={"median":29.6,"p95":47.1,"max":106.9}
+REPRO_TRACE fence4 deltas=19 measured=17 prePreserved=true hash=d0a472d897300b48 render_ms={"median":24.1,"p95":31.2,"max":145.4} frame_ms={"median":27.9,"p95":79.3,"max":156.5}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":22.8,"p95":49.6,"max":146.6} frame_ms={"median":29.1,"p95":60,"max":159.8}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":22.5,"p95":26.7,"max":85.8} frame_ms={"median":29.1,"p95":39.5,"max":93.7}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":24.8,"p95":93.6,"max":232.2} frame_ms={"median":29.5,"p95":112.8,"max":246.6}
+RESULT: FAIL - real composer+SSE built-UI render_ms median fence4=24.1 (1.0x) fenceAfterList=22.8 fencedDiff=22.5 listItemDiff=24.8 vs fence2=24 (frame_ms fence4=27.9 vs fence2=29.6), prePreserved=true, finalParity=true, assets=/assets/index-Cs0IZ6ai.js

@@ -1,0 +1,66 @@
+Control UI streaming measurement
+before = main at 0dcd283763b, after = the same commit plus the fix (3e89039a7f4)
+Real chat page of a built Control UI, reply streamed through a real Gateway from a scripted local model.
+About 36 KB of reply first, then 16 measured updates. 5 runs per version and case, alternating before/after.
+
+== chromium 156.0.8078.159, headless, Linux, 24 CPUs, 1-minute load 3.51 to 7.49
+render ms per update: median of run medians, [each run], p95 over all 80 updates; frame = message arrival to after render
+2-space code block (control)    before  median   18.9 [20.85, 18.9, 18.8, 18.95, 18.85]        p95   40.2 frame median  26.35 p95   51.5
+2-space code block (control)    after   median  19.25 [19.95, 19.25, 19.2, 19.95, 18.7]        p95   38.3 frame median   27.2 p95   48.9
+                                final HTML sha256 631d1a809837aa16 in all 10 runs, streamed = final
+4-space code block              before  median   42.7 [13.95, 42.7, 43.25, 42.75, 40.95]       p95  102.7 frame median  49.85 p95  112.3
+4-space code block              after   median  19.45 [20.15, 19.3, 19.1, 19.45, 19.5]         p95   39.9 frame median   28.4 p95   51.2
+                                final HTML sha256 16a41047e8151881 in all 10 runs, streamed = final
+code block after a list         before  median  42.15 [45.8, 45.45, 40.8, 42.15, 40.65]        p95   93.9 frame median   53.5 p95  103.6
+code block after a list         after   median   19.1 [19, 19.35, 19.1, 19.6, 19.1]            p95   40.2 frame median     28 p95   52.6
+                                final HTML sha256 603ca896e1d4ed2d in all 10 runs, streamed = final
+diff block                      before  median  41.35 [45.95, 14.95, 13.25, 41.35, 44]         p95  101.5 frame median   53.5 p95  112.3
+diff block                      after   median   18.9 [20, 18.9, 18.8, 19.3, 18.45]            p95   41.1 frame median  28.35 p95   52.3
+                                final HTML sha256 7c15387d9d807c14 in all 10 runs, streamed = final
+diff in a list item (control)   before  median   20.2 [21.85, 20.2, 12.95, 19.8, 20.65]        p95   41.5 frame median  29.05 p95   53.1
+diff in a list item (control)   after   median   20.5 [20.55, 20.65, 19.85, 19.85, 20.5]       p95   43.6 frame median  29.45 p95   55.2
+                                final HTML sha256 7bbd355ac0edc1ae in all 10 runs, streamed = final
+
+== firefox 162.0, headless, Linux, 24 CPUs, 1-minute load 3.48 to 5.29
+render ms per update: median of run medians, [each run], p95 over all 80 updates; frame = message arrival to after render
+2-space code block (control)    before  median   15.5 [15.5, 17, 16.5, 15, 15]                 p95     29 frame median     24 p95     41
+2-space code block (control)    after   median     16 [16, 16, 15, 16.5, 20]                   p95     29 frame median     24 p95     40
+                                final HTML sha256 631d1a809837aa16 in all 10 runs, streamed = final
+4-space code block              before  median   34.5 [35.5, 41.5, 34, 34.5, 33.5]             p95     85 frame median     44 p95     93
+4-space code block              after   median   20.5 [20.5, 26, 20, 22.5, 14.5]               p95     30 frame median     25 p95     43
+                                final HTML sha256 16a41047e8151881 in all 10 runs, streamed = final
+code block after a list         before  median   34.5 [16, 34.5, 45, 35, 34]                   p95     89 frame median     48 p95    104
+code block after a list         after   median   16.5 [16, 17.5, 16.5, 14.5, 17]               p95     29 frame median   25.5 p95     41
+                                final HTML sha256 603ca896e1d4ed2d in all 10 runs, streamed = final
+diff block                      before  median   36.5 [36.5, 35.5, 38, 36, 38]                 p95     83 frame median   47.5 p95     95
+diff block                      after   median     15 [17, 15, 14, 14, 18]                     p95     31 frame median     24 p95     42
+                                final HTML sha256 7c15387d9d807c14 in all 10 runs, streamed = final
+diff in a list item (control)   before  median   16.5 [15.5, 16.5, 18, 16, 17]                 p95     30 frame median     25 p95     43
+diff in a list item (control)   after   median   15.5 [24.5, 18, 14.5, 14.5, 15.5]             p95     30 frame median   24.5 p95     43
+                                final HTML sha256 7bbd355ac0edc1ae in all 10 runs, streamed = final
+
+== Elements the sanitizer visited over the 16 updates, 4 separate counting passes
+(varies in the list control on both versions; timing runs carry no counters)
+chromium  2-space code block (control)     before [7690, 1504, 1504, 1504] after [7690, 1504, 1504, 1504]
+chromium  4-space code block               before [47542, 47542, 47542, 47542] after [1504, 1504, 1504, 1504]
+chromium  code block after a list          before [47620, 47620, 47620, 47620] after [1510, 1510, 7705, 1510]
+chromium  diff block                       before [47499, 47499, 47499, 47499] after [1509, 1509, 1509, 1509]
+chromium  diff in a list item (control)    before [1510, 1510, 1510, 1510] after [1510, 1510, 1510, 1510]
+firefox   2-space code block (control)     before [1504, 1504, 1504, 1504] after [1504, 1504, 1504, 1504]
+firefox   4-space code block               before [36065, 47542, 47542, 47542] after [1504, 1504, 1504, 1504]
+firefox   code block after a list          before [47620, 47620, 47620, 47620] after [1510, 1510, 1510, 1510]
+firefox   diff block                       before [47499, 47499, 47499, 47499] after [1509, 1509, 1509, 1509]
+firefox   diff in a list item (control)    before [1510, 1510, 1510, 12959] after [12959, 1510, 1510, 7226]
+
+== Updates that add a new paragraph (every second update; the others take about 5 ms on both versions)
+median render ms, and how many of 40 took over 50 ms
+chromium  2-space code block (control)     before  35.9 ms,  0/40 over 50    after  35.6 ms,  0/40 over 50
+chromium  4-space code block               before  84.8 ms, 39/40 over 50    after  35.6 ms,  0/40 over 50
+chromium  code block after a list          before  86.2 ms, 40/40 over 50    after  35.7 ms,  0/40 over 50
+chromium  diff block                       before  88.3 ms, 38/40 over 50    after  35.6 ms,  0/40 over 50
+chromium  diff in a list item (control)    before  37.3 ms,  0/40 over 50    after  37.9 ms,  0/40 over 50
+firefox   2-space code block (control)     before  26.5 ms,  0/40 over 50    after  27.0 ms,  0/40 over 50
+firefox   4-space code block               before  72.0 ms, 40/40 over 50    after  26.0 ms,  0/40 over 50
+firefox   code block after a list          before  73.0 ms, 39/40 over 50    after  26.0 ms,  0/40 over 50
+firefox   diff block                       before  73.5 ms, 40/40 over 50    after  27.5 ms,  0/40 over 50
+firefox   diff in a list item (control)    before  28.0 ms,  0/40 over 50    after  26.0 ms,  0/40 over 50

@@ -1,0 +1,17 @@
+port 19892 is in use now; moved to 19889
+healthy after 9s (unit ocfix-gw-b-239a74-markdown-cache-4spac)
+ocfix: container cap 26g, 16/24 CPUs; host available 34854 MB, load 5.75 6.02 8.34, io-stall 0.09%, containers running 0
+$ node scripts/ui.js build
+Control UI build: reused content cache; refreshed release identity
+verified 603 finalized Control UI sidecars
+ocfix: exit 0
+stopped
+healthy after 8s (unit ocfix-gw-b-239a74-markdown-cache-4spac)
+REPRO_ASSETS /assets/index-Cs0IZ6ai.js
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":24.7,"p95":38.1,"max":121} frame_ms={"median":32.3,"p95":47.5,"max":133.5}
+REPRO_TRACE fence4 deltas=18 measured=16 prePreserved=true hash=d0a472d897300b48 render_ms={"median":22.1,"p95":34,"max":205.9} frame_ms={"median":31.25,"p95":69.7,"max":211.4}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":24.2,"p95":38.6,"max":128} frame_ms={"median":30.1,"p95":47.7,"max":138.5}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":29.2,"p95":42.8,"max":97.6} frame_ms={"median":34,"p95":45.4,"max":98.4}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":25.1,"p95":91.4,"max":275} frame_ms={"median":28.2,"p95":109.1,"max":285.2}
+REPRO_FINAL_PARITY streamingLen=71846 finalLen=71846 match=true
+RESULT: FAIL - real composer+SSE built-UI render_ms median fence4=22.1 (0.89x) fenceAfterList=24.2 fencedDiff=29.2 listItemDiff=25.1 vs fence2=24.7 (frame_ms fence4=31.25 vs fence2=32.3), prePreserved=true, finalParity=true, assets=/assets/index-Cs0IZ6ai.js
