@@ -1,0 +1,10 @@
+scenario         reads  line KB  repeated KB  unchanged  refused
+first_open           1      0.2          0.0          1        0
+first_open_b         1      0.2          0.0          1        0
+reopen               1      0.2          0.0          1        0
+short_first          2      0.4          0.0          2        0
+short_next           2      0.4          0.0          2        0
+tools                3      0.5          0.0          3        0
+drop                 2      0.4          0.0          2        0
+whole run           15     14.1          0.0         13        0
+RESULT: PASS - 15 reads, 1 reconnects, no command list was sent twice

@@ -1,0 +1,10 @@
+scenario         reads  line KB  repeated KB  unchanged  refused
+first_open           1      6.3         27.2          0        0
+first_open_b         1      6.3         27.2          0        0
+reopen               1      6.3         27.2          0        0
+short_first          2     12.6         54.5          0        0
+short_next           2     12.6         54.5          0        0
+tools                2     12.6         54.5          0        0
+drop                 2     12.6         54.5          0        0
+whole run           14     88.1        326.8          0        0
+RESULT: FAIL - 327 KB of commands the phone already had were sent again
