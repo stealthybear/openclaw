@@ -1,0 +1,12 @@
+iPhone simulator app at 3904d6e1b3b, paired with a real Gateway served under /openclaw and holding 2,001 sessions
+RESULT live rc=0
+HASHLIVE first-message title: false
+HASHLIVE link opened, toast: none
+HASHLIVE mid-message: compare [Old budget plan](/openclaw/chat?session=agent:main:dashboard:2eb0eebc-777a-48ff-86cd-ee1ce688b311) again and tell me why
+HASHLIVE picked offline: Release checklist, yesterday -> Offline [Release checklist](/openclaw/chat?session=agent:main:dashboard:573d637c-36c8-4b47-bb67-c75e2f5f502f) 
+HASHLIVE picked: See [Old budget plan](/openclaw/chat?session=agent:main:dashboard:2eb0eebc-777a-48ff-86cd-ee1ce688b311) 
+HASHLIVE recent: ["Release checklist, yesterday", "Piano practice 1999, yesterday", "Podcast ideas 1998, yesterday", "Tax papers 1997, yesterday", "Bike repair 1996, yesterday"]
+HASHLIVE rows inside multi-backtick code: 0
+Test Case '-[OpenClawUITests.OpenClawSnapshotUITests testHashLive]' passed (128.763 seconds).
+RESULT textbox rc=0
+RESULT people rc=0
