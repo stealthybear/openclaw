@@ -1,0 +1,6 @@
+healthy after 10s (unit ocfix-gw-steerorder-fix)
+  2.5s saved ['START-MARK'] live ['NOTE-ONE']
+  3.8s message sent
+ 10.6s saved ['START-MARK', 'NOTE-ONE', 'STEER-MARK', 'ALL-DONE'] live []
+after the turn: ['START-MARK', 'NOTE-ONE', 'STEER-MARK', 'ALL-DONE']
+RESULT: PASS - after the turn, earlier replies are above the message, nothing shown twice

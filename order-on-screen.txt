@@ -1,0 +1,182 @@
+Order of the marked lines on screen, seconds since the page opened. Real Claude Code unless noted.
+START = first message, STEER = message sent while Claude worked, note1/note2 = written before STEER, note3/final = after.
+Left out of a long answer: lines the page had scrolled out of its rendered part. change = 8034d5692b, main = 13208223e7 or 2f6f766707.
+
+# 1. Control UI
+
+## between notes, main (13208223e7)
+   0.8s  START
+   4.4s  note1 > START > note1
+  18.0s  note2 > START > note1 > note2
+  20.1s  -- sent the steer
+  20.6s  START > note1 > note2 > STEER
+  21.7s  note3 > START > note1 > note2 > STEER > note3
+  34.6s  START > note1 > note2 > STEER > note3
+  34.7s  START > note1 > note2 > STEER > note3 > final
+  34.8s  final > START > STEER > final
+  34.9s  START > STEER > final
+  35.0s  START > STEER > note1 > note2 > note3 > final
+reload  START > STEER > note1 > note2 > note3 > final
+
+## between notes, change
+   0.4s
+   0.6s  START
+   3.7s  note1 > START > note1
+  17.4s  note2 > START > note1 > note2
+  19.5s  -- sent the steer
+  20.0s  START > note1 > note2 > STEER
+  20.8s  note3 > START > note1 > note2 > STEER > note3
+  34.0s  START > note1 > note2 > STEER > note3
+  34.2s  START > note1 > note2 > STEER > note3 > final
+  34.8s  final > START > STEER > final
+  34.9s  START > STEER > final
+  35.1s  START > note1 > note2 > STEER > note3 > final
+reload  START > note1 > note2 > STEER > note3 > final
+
+## into a long answer, change
+   0.1s  START
+  15.5s  note1 > START > note1
+  17.7s  -- sent the steer
+  18.2s  note1 > STEER
+  18.9s  note1 > note2 > STEER
+  19.0s  note1 > note2
+  29.8s  note1 > note2 > note3
+  30.6s  note3 > note1 > note2 > STEER > note3 > final
+  30.8s  note1 > note2 > STEER > note3 > final
+reload  note1 > note2 > STEER > note3 > final
+
+## page opened again mid-turn, main (13208223e7)
+   0.0s  note1 > START > note1
+  12.9s  note2 > START > note1 > note2
+  15.0s  -- sent the steer
+  15.5s  note2 > START > note1 > note2 > STEER
+  16.3s  START > note1 > note2 > STEER
+  16.4s  START > note1 > note2 > STEER > note3
+  16.5s  -- reopened mid-turn
+  29.2s  START > note1 > note2 > STEER > note3 > final
+  29.5s  final > START > note1 > note2 > STEER > note3 > final
+  29.6s  START > note1 > note2 > STEER > note3 > final
+  29.7s  START > STEER > note1 > note2 > note3 > final
+reload  START > STEER > note1 > note2 > note3 > final
+
+## page opened again mid-turn, change
+   0.0s  note1 > START > note1
+  12.6s  note2 > START > note1 > note2
+  14.8s  -- sent the steer
+  15.3s  note2 > START > note1 > note2 > STEER
+  16.4s  note3 > START > note1 > note2 > STEER > note3
+  16.5s  -- reopened mid-turn
+  20.7s  START > note1 > note2 > STEER > note3
+  29.4s  START > note1 > note2 > STEER > note3 > final
+  30.2s  final > START > note1 > note2 > STEER > note3 > final
+  30.4s  START > note1 > note2 > STEER > note3 > final
+reload  START > note1 > note2 > STEER > note3 > final
+
+## a command starts between sending and reading, main (2f6f766707)
+   0.0s  START
+   3.4s  note1 > START > note1
+   5.5s  -- sent the steer
+   5.9s  START > note1 > STEER
+   7.7s  note1 > STEER
+  25.0s  note1 > STEER > final
+  25.4s  final > STEER > final
+  25.5s  START > STEER > final
+  25.6s  note1 > final
+reload  note1 > final
+
+## a command starts between sending and reading, change
+   0.0s  START
+  11.1s  note1 > START > note1
+  13.3s  -- sent the steer
+  13.8s  note1 > STEER
+  29.4s  note1 > STEER > final
+  29.9s  START > STEER > final
+  30.1s  START > note1 > STEER > final
+  30.2s  note1 > STEER > final
+reload  note1 > STEER > final
+
+## no second message, change
+   0.0s  START
+   0.4s  note1 > START > note1
+  13.9s  note2 > START > note1 > note2
+  34.9s  note3 > START > note1 > note2 > note3
+  47.9s  final > START > note1 > note2 > note3 > final
+  48.1s  START > final
+  48.3s  START > note1 > note2 > note3 > final
+reload  START > note1 > note2 > note3 > final
+
+## Stop pressed before Claude writes again, main (2f6f766707)
+   0.8s  START
+   5.3s  note1 > START > note1
+  18.3s  note2 > START > note1 > note2
+  20.4s  -- sent the steer
+  20.8s  START > note1 > note2 > STEER
+  55.4s  -- pressed Stop
+  55.6s  START > STEER > note1 > note2
+  56.5s  START > note1 > note2 > STEER > note1 > note2
+reload  START > note1 > note2 > STEER > note1 > note2
+
+## Stop pressed before Claude writes again, change
+   0.0s  note1 > START > note1
+  13.1s  note2 > START > note1 > note2
+  15.3s  -- sent the steer
+  15.8s  START > note1 > note2 > STEER
+  50.4s  -- pressed Stop
+  50.6s  START > STEER > note1 > note2
+  51.5s  START > note1 > note2 > STEER > note1 > note2
+reload  START > note1 > note2 > STEER > note1 > note2
+
+## /verbose on, change
+   0.0s  note1 > START > note1
+  13.1s  note2 > START > note1 > note2
+  15.2s  -- sent the steer
+  15.8s  note2 > START > note1 > note2 > STEER
+  16.9s  note3 > START > note1 > note2 > STEER > note3
+  30.1s  final > START > note1 > note2 > STEER > note3 > final
+  30.2s  START > note1 > note2 > STEER > note3 > final
+reload  START > note1 > note2 > STEER > note3 > final
+
+# 2. openclaw tui, change
+
+## between notes
+   0.0s
+   8.2s  START
+  24.2s  START > note1
+  38.0s  START > note1 > note2
+  41.0s  -- sent the steer
+  41.3s  START > note1 > note2 > STEER
+  42.8s  START > note1 > note2 > note3 > STEER
+  56.1s  START > note1 > note2 > note3 > final > STEER
+  56.7s  START > STEER
+  57.0s  START > final > STEER
+  58.7s  START > note1 > note2 > STEER > note3 > final
+local output (/help): wiped
+RESULT: PASS - end order START > note1 > note2 > STEER > note3 > final
+
+## into a long answer
+   0.0s
+   8.2s  START
+  15.1s  START > note1
+  18.1s  -- sent the steer
+  18.3s  START > note1 > STEER
+  22.2s  START > note1 > note2 > STEER
+  22.9s  START > note1 > note2 > note3 > STEER
+  25.1s  START > note3 > final > STEER
+  26.2s  START > note1 > note2 > STEER > note3 > final
+local output (/help): wiped
+RESULT: PASS - end order START > note1 > note2 > STEER > note3 > final
+
+# 3. Android app in an emulator, scripted Claude: text on screen after the turn, bottom to top
+
+## before (main, 13208223e7)
+'All done: tests pass and the changelog is up to date.'
+'Worked for 45s'
+'Also check the changelog'
+'Check the config and run the tests'
+
+## after (change, 8034d5692b)
+'All done: tests pass and the changelog is up to date.'
+'Worked for 49s'
+'Also check the changelog'
+'Worked for 1m 21s'
+'Check the config and run the tests'
