@@ -1,0 +1,85 @@
+build under test: ec1754557f326a8c84a1e2049a3c55363744e6a5 (tree HEAD ec1754557f326a8c84a1e2049a3c55363744e6a5)
+
+== declared
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 54 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.12"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    exit=0 npm install
+  ok declared: updated, npm view x0
+
+== no-field
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 65 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.12"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (full document) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm view openclaw@2026.12.12 engines
+    exit=0 npm view openclaw@2026.12.12 engines
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    exit=0 npm install
+  ok no-field: updated, npm view x1
+
+== view-503
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 1 after 39 s, status=failed phase=finished reason=target-metadata-unavailable target={"kind": "package", "version": "2026.12.12"}
+  message: [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (full document) -> 503
+    GET /openclaw (full document) -> 503
+  npm commands:
+    start npm view openclaw@2026.12.12 engines
+  BAD view-503: refused (target-metadata-unavailable), npm view x1, live installation unchanged
+
+== view-slow
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 1 after 41 s, status=failed phase=finished reason=target-metadata-unavailable target={"kind": "package", "version": "2026.12.12"}
+  message: [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (full document) -> 200, 3650000 of 4819317 gzipped bytes sent in 29 s, then the client left
+  npm commands:
+    start npm view openclaw@2026.12.12 engines
+  BAD view-slow: refused (target-metadata-unavailable), npm view x1, live installation unchanged
+
+== node999
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 1 after 14 s, status=failed phase=finished reason=node-engine-mismatch target={"kind": "package", "version": "2026.12.12"}
+  message: The new release requires Node >=999; the service uses v26.13.1. Upgrade the service's Node and retry.
+  steps: requested=completed, staging=failed, prepare:pack=completed, outcome=failed
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (full document) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm view openclaw@2026.12.12 engines
+    exit=0 npm view openclaw@2026.12.12 engines
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+  live installation after: checkout HEAD ec1754557f326a8c84a1e2049a3c55363744e6a5, launcher marker none
+    build 51626e438d226d00
+    config 5311cd720310640d
+    releases: none, launcher: none
+  ok node999: refused (node-engine-mismatch), npm view x1, live installation unchanged
+
+RESULT: FAIL - view-503: refused (target-metadata-unavailable), npm view x1, live installation unchanged;view-slow: refused (target-metadata-unavailable), npm view x1, live installation unchanged

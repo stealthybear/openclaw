@@ -1,0 +1,54 @@
+
+== ext-gateway
+== gateway-update-repro: pel-ext-gateway
+build under test: 2026.12.12 commit=ec1754557f326a8c84a1e2049a3c55363744e6a5 sha256=3e93fcf16bd66ee1
+release offered:  2026.12.13 commit=f65328a5e05e71771f6d3c3917e899f6eda09f51 sha256=481ac1f3ac7ee226
+gateway before: active=active/running pid=1375323 /readyz=200 version=2026.12.12 maintIdleMs=4059
+gateway proc env: npm_config_registry=http://127.0.0.1:20897/ NODE_OPTIONS=set
+$ openclaw update --channel extended-stable --yes
+cli exit=1 after 35.1s
+cli output (last 20 non-empty lines):
+  | Update run: 55b9b2b2-dba6-457b-b4f5-d59d810db5e4
+  | staging: staging
+  | finished: staging
+  | ⚠️ OpenClaw couldn't finish updating.
+  | Update failed while preparing the update (target-metadata-unavailable). Failing check update (update-failed) Failed step: staging.
+  | Next: Could not read the target's Node requirements.
+update_runs record:
+  run_id=55b9b2b2-dba6-457b-b4f5-d59d810db5e4 trigger=api status=failed phase=finished reason=target-metadata-unavailable downtime_ms=null
+  before={"version":"2026.12.12"} target={"kind":"package","version":"2026.12.13"} after={}
+  steps: requested=completed(237ms), notice:ack=skipped(?), staging=failed(30049ms)
+trial: phase=none version=none outcome=none buildId=none
+gateway after: active=active/running pid=1375323 (pidChanged=false) /readyz=200
+update status after: currentVersion=unknown channel=stable installKind=package
+readyz probe: total=73 outages=0 probeDowntimeMs=0 duringPrepare=0/0 (200 OK)
+gateway journal highlights (18 matching lines):
+  | 2026-12-16T01:11:16.481-06:00 [ws] client connected conn=4446c33d-62e6-4157-9014-9f90515433b9 client=gateway-client name=gateway:update.run mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:16.808-06:00 [gateway] update.run 55b9b2b2-dba6-457b-b4f5-d59d810db5e4 actor=gateway-client device=unknown-device ip=unknown-ip conn=4446c33d-62e6-4157-9014-9f90515433b9
+  | 2026-12-16T01:11:16.856-06:00 [ws] client connected conn=bef584a9-1b1a-4577-8dee-8dbf27d45c19 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:19.142-06:00 [ws] client connected conn=0b317603-9cd3-422c-b73d-43ab98ce4a1d client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:21.272-06:00 [ws] client connected conn=8d24ef10-b598-488c-a5e7-4cd4bacc82d0 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:23.405-06:00 [ws] client connected conn=81090ed6-a253-4058-87d1-5450bf7d7f1c client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:25.541-06:00 [ws] client connected conn=5b2b7643-b7e5-48c6-9ce9-279c2f4e1980 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:27.677-06:00 [ws] client connected conn=cb25d40a-dc88-4a01-be33-ba8eba28e83f client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:29.809-06:00 [ws] client connected conn=f2769a26-d8c8-4a81-a027-24cb9a6cafcf client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:31.950-06:00 [ws] client connected conn=e317aa52-fab1-4e1d-8b17-6bc699ce6e9f client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:34.090-06:00 [ws] client connected conn=0de19af3-f95e-4da3-bed4-e7089b8fe429 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:36.231-06:00 [ws] client connected conn=f6f46855-dedb-4b3c-b120-f02f3084d9df client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:38.373-06:00 [ws] client connected conn=85b90d9e-5bfc-46f8-b57f-fd563fd43604 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:40.512-06:00 [ws] client connected conn=c52a7adb-0ca4-4a69-a8a5-a7a67e23be02 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:42.663-06:00 [ws] client connected conn=caea069c-4a14-4321-8271-e100903b9c6b client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:44.794-06:00 [ws] client connected conn=68b4ac1e-1d8b-4528-9988-14c4fa9c9dfa client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:46.939-06:00 [ws] client connected conn=b74a61f3-03bc-4cfe-9b5d-950d6a63adee client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:11:52.352-06:00 [ws] client connected conn=37932a9f-3ca2-427b-b4a1-2d0986bf4485 client=cli name=cli mode=cli role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+npm commands traced:
+  start npm view openclaw@2026.12.13 engines
+registry openclaw requests:
+  GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  GET /openclaw (full document) -> 503
+  GET /openclaw (full document) -> 503
+  GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+VERDICT: FAIL - trigger=api, status=failed, reason=target-metadata-unavailable, npm pack x0, npm install x0, npm view x1, prepare /readyz 0/0, pid 1375323->1375323, served=2026.12.12 | errors: cli exit 1; update_runs status=failed reason=target-metadata-unavailable; trial not committed (undefined/undefined); trial version undefined != 2026.12.13; Gateway PID did not change (1375323); /readyz during prepare 0/0; npm view ran 1x; registry log contains a full-document request
+
+RESULT: FAIL - ext-gateway: gateway-started update failed (rc=1)

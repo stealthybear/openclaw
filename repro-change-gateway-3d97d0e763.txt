@@ -1,0 +1,67 @@
+
+== ext-gateway
+== gateway-update-repro: pel-ext-gateway
+build under test: 2026.12.12 commit=3d97d0e763637bd2dd3d0e378fb542dd6e7727a9 sha256=36b2185bf53edb28
+release offered:  2026.12.13 commit=f65328a5e05e71771f6d3c3917e899f6eda09f51 sha256=481ac1f3ac7ee226
+gateway before: active=active/running pid=1391496 /readyz=200 version=2026.12.12 maintIdleMs=4062
+gateway proc env: npm_config_registry=http://127.0.0.1:20897/ NODE_OPTIONS=set
+$ openclaw update --channel extended-stable --yes
+cli exit=0 after 42.2s
+cli output (last 20 non-empty lines):
+  | Update run: a8d000db-4d34-41c9-aa42-6bd6ce59ef89
+  | staging: prepare:pack
+  | staging: prepare:install
+  | validating: validating
+  | validating: candidate-release-check
+  | restarting: waiting-for-active-work
+  | finished: waiting-for-active-work
+  | ✅ OpenClaw updated to 2026.12.13.
+  | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+update_runs record:
+  run_id=a8d000db-4d34-41c9-aa42-6bd6ce59ef89 trigger=api status=succeeded phase=finished reason=null downtime_ms=15062
+  before={"version":"2026.12.12"} target={"kind":"package","version":"2026.12.13"} after={"version":"2026.12.13","buildId":"2026.12.12-f65328a5e05e-2026-12-15T20-26-52.840Z"}
+  steps: requested=completed(224ms), notice:ack=skipped(?), staging=completed(15905ms), prepare:pack=completed(5137ms), prepare:install=completed(10702ms), validating=completed(3889ms), candidate-release-check=completed(1665ms), service-definition=completed(?), activating=completed(15ms), restarting=completed(15062ms), waiting-for-active-work=completed(2004ms)
+trial: phase=committed version=2026.12.13 outcome=succeeded buildId=2026.12.12-f65328a5e05e-2026-12-15T20-26-52.840Z
+gateway after: active=active/running pid=1396859 (pidChanged=true) /readyz=200
+update status after: currentVersion=2026.12.13 channel=extended-stable installKind=package
+readyz probe: total=86 outages=1 probeDowntimeMs=15512 duringPrepare=32/32 (200 OK)
+gateway journal highlights (29 matching lines):
+  | 2026-12-16T01:13:47.168-06:00 [ws] client connected conn=6f6dfd81-d952-40f3-9292-e087db606f2a client=gateway-client name=gateway:update.run mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:13:47.498-06:00 [gateway] update.run a8d000db-4d34-41c9-aa42-6bd6ce59ef89 actor=gateway-client device=unknown-device ip=unknown-ip conn=6f6dfd81-d952-40f3-9292-e087db606f2a
+  | 2026-12-16T01:13:47.546-06:00 [ws] client connected conn=8a45ccec-7e38-4719-b8ad-981b66b2a725 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:13:49.821-06:00 [ws] client connected conn=130bb71a-3d0c-4bb9-88a5-7ea4c7ea14d1 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:13:51.957-06:00 [ws] client connected conn=b3f13fc4-652f-466e-8e2c-df1ae12a2d43 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:13:54.093-06:00 [ws] client connected conn=a881c238-53ab-4b1a-8b77-7e9e7628f49f client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:13:56.232-06:00 [ws] client connected conn=f90521c1-c547-4e9d-95e1-040b4d964e09 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:13:58.381-06:00 [ws] client connected conn=6753e867-c9a9-4460-810b-598a75bbc112 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:14:00.522-06:00 [ws] client connected conn=f12836d4-fbcd-4e71-a499-3178e2840a9c client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:14:02.670-06:00 [ws] client connected conn=a7f5a617-c552-4e62-9ae8-52e0f31270fa client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:14:04.834-06:00 [ws] client connected conn=4c676f1b-c319-4819-86c7-069829458a0d client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:14:06.967-06:00 [ws] client connected conn=f310e75a-fcdb-446c-ad4b-49d5f1faf6a3 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:14:09.115-06:00 [ws] client connected conn=97ba5abc-5872-4aa7-bad7-dcf680760b46 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:14:09.481-06:00 [admission] closed: restart-signal fence
+  | 2026-12-16T01:14:09.482-06:00 [admission] reopened: restart-signal fence
+  | 2026-12-16T01:14:09.483-06:00 [admission] closed: restart-signal fence
+  | 2026-12-16T01:14:09.487-06:00 [admission] closed: restart (SIGUSR2: update.run)
+  | 2026-12-16T01:14:09.488-06:00 [gateway] received SIGUSR2; restarting; blockers=[]
+  | 2026-12-16T01:14:09.513-06:00 [restart-resume] shutdown restart resume: []
+  | 2026-12-16T01:14:10.338-06:00 [gateway] restart mode: full process restart (supervisor restart)
+  | openclaw-gateway-<profile>.service: Scheduled restart job, restart counter is at 1.
+  | [gateway] startup phase: cli.bootstrap.admission.database-readiness 50.5ms total=2963.4ms start=2912.9ms agentCount=1 schemaProcessCount=0 schemaInspectionCount=0 schemaSnapshotCount=0 stateIntegrityCheckCount=0 stateIntegrityMs=0 stateSealCount=1 statePreflig
+  | 2026-12-16T01:14:20.978-06:00 [gateway] startup phase: state.schema-preflight starting total=5309.7ms
+  | 2026-12-16T01:14:20.983-06:00 [gateway] startup phase: state.schema-preflight 5.1ms total=5314.8ms rssMb=590.8 heapUsedMb=215.1 workers=7 workerHeapSamples=6/7 workerHeapMb=146.0 workerHeapSource=cached
+  | 2026-12-16T01:14:23.377-06:00 [ws] client connected conn=d7168fba-24e8-4e26-9c23-3898f773c0eb client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+npm commands traced:
+  start npm pack openclaw@2026.12.13
+  exit=0 npm pack openclaw@2026.12.13
+  start npm install
+  exit=0 npm install
+registry openclaw requests:
+  GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  GET openclaw-2026.12.13.tgz -> 200
+VERDICT: PASS - trigger=api, status=succeeded, reason=none, npm pack x1, npm install x1, npm view x0, prepare /readyz 32/32, pid 1391496->1396859, served=2026.12.13
+
+RESULT: PASS - ext-gateway: gateway-started update succeeded and restarted to target with no full-document request

@@ -1,0 +1,28 @@
+=== SECOND UPDATE IN LANE update-restart-auth (commit 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9) ===
+Same run as lanes-3d97d0e763-231259.txt, phase recovery-update-restart: this commit's build updates itself
+to a test release made from the same build (target given as a local file, so no registry lookup), then restarts.
+Fields selected from the lane's recovery-update.json:
+
+trigger = cli
+phase = finished
+status = succeeded
+reason = None
+before.version = 2026.12.12
+before.sha = 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9
+after.version = 2026.12.13-first-hop.0
+step requested = completed
+step staging = completed
+step prepare:pack = completed
+step prepare:install = completed
+step validating = completed
+step candidate-release-check = completed
+step activating = completed
+step notice:activating = skipped (no delivery target)
+step restarting = completed
+verification.booted = True
+verification.runningVersion = 2026.12.13-first-hop.0
+verification.runningBuildId = 2026.12.12-3d97d0e76363-2026-12-16T05-16-23.320Z
+verification.serviceRunning = True
+verification.versionMatch = True
+verification.coreReady = True
+downtimeMs = 43515

@@ -1,0 +1,88 @@
+=== OPENCLAW DOCKER E2E RECEIPT (commit 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9) ===
+Lanes: update-restart-auth (node scripts/test-docker-all.mjs --lanes=..., CI's lane catalog)
+Public npm dist-tags at run time: { "extended-stable": "2026.11.33", "latest": "2026.12.12", "beta": "2026.12.15-beta.2" }
+Runner: throwaway KVM guest, Linux Docker (29.1.3, v26.15.0, Ubuntu 26.04.1 LTS), fresh clone of the commit, no credentials
+
+=== update-restart-auth: PASS in 1523 s ===
+Upgrade: published baseline openclaw@latest = 2026.12.12 -> this commit's tarball (2026.12.12) via updater, restart auto-auth: update success, lane passed, 108 phases
+--- last 80 log lines ---
+        "size": 15322,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/node_modules/ws/wrapper.mjs",
+        "size": 554,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/package.json",
+        "size": 4325,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/README.md",
+        "size": 44212,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/WAProto/fix-imports.js",
+        "size": 3722,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/WAProto/GenerateStatics.sh",
+        "size": 302,
+        "mode": 493
+      },
+      {
+        "path": "node_modules/baileys/WAProto/index.d.ts",
+        "size": 789477,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/WAProto/index.js",
+        "size": 4435208,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/baileys/WAProto/WAProto.proto",
+        "size": 175386,
+        "mode": 420
+      },
+      {
+        "path": "openclaw.plugin.json",
+        "size": 25719,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 2869,
+        "mode": 420
+      },
+      {
+        "path": "skills/wacli/SKILL.md",
+        "size": 3004,
+        "mode": 420
+      }
+    ],
+    "entryCount": 1794,
+    "bundled": [
+      "baileys"
+    ]
+  }
+]
+==> Phase passed: prepare-prepublish-plugin-registry 26s
+==> shared bare Docker E2E image once: openclaw-docker-e2e-bare:local
+$ bash scripts/e2e/build-image.sh
+Building Docker image: openclaw-docker-e2e-bare:local
+Docker build docker-e2e-build still running (30s elapsed, 34514 log bytes captured)...
+==> Phase passed: build:shared bare Docker E2E image once: openclaw-docker-e2e-bare:local 31s
+==> [update-restart-auth] start
+==> [update-restart-auth] pass 814s
+==> Phase passed: main-lane-pool 814s
+==> Docker lane timings: /home/runner/src/.artifacts/docker-tests/lane-timings.json
+==> Provider-sensitive Docker tail lanes: none
+==> Cleanup smoke after parallel lanes: skipped for selected/release lanes
+==> Docker lane timings: /home/runner/src/.artifacts/docker-tests/lane-timings.json
+==> Docker run summary: /home/runner/src/.artifacts/docker-tests/20261216T051619Z/summary.json
+==> Docker lane execution passed; finalizing run summary

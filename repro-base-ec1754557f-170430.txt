@@ -1,0 +1,55 @@
+build under test: ec1754557f326a8c84a1e2049a3c55363744e6a5 (tree HEAD ec1754557f326a8c84a1e2049a3c55363744e6a5)
+
+== ext-declared
+installed from npm archive 3e93fcf16bd66ee1: OpenClaw 2026.12.12 (ec17545)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 0 after 72 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.13"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (full document) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET openclaw-2026.12.13.tgz -> 200
+  npm commands:
+    start npm view openclaw@2026.12.13 engines
+    exit=0 npm view openclaw@2026.12.13 engines
+    start npm pack openclaw@2026.12.13
+    exit=0 npm pack openclaw@2026.12.13
+    start npm install
+    exit=0 npm install
+  ok ext-declared: updated, npm view x1
+
+== ext-503
+installed from npm archive 3e93fcf16bd66ee1: OpenClaw 2026.12.12 (ec17545)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 1 after 40 s, status=failed phase=finished reason=target-metadata-unavailable target={"kind": "package", "version": "2026.12.13"}
+  message: Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+           [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (full document) -> 503
+    GET /openclaw (full document) -> 503
+  npm commands:
+    start npm view openclaw@2026.12.13 engines
+  BAD ext-503: refused (target-metadata-unavailable), npm view x1, live installation unchanged
+
+== ext-slow
+installed from npm archive 3e93fcf16bd66ee1: OpenClaw 2026.12.12 (ec17545)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 1 after 38 s, status=failed phase=finished reason=target-metadata-unavailable target={"kind": "package", "version": "2026.12.13"}
+  message: Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+           [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (full document) -> 200, 3625000 of 4843088 gzipped bytes sent in 29 s, then the client left
+  npm commands:
+    start npm view openclaw@2026.12.13 engines
+  BAD ext-slow: refused (target-metadata-unavailable), npm view x1, live installation unchanged
+
+RESULT: FAIL - ext-503: refused (target-metadata-unavailable), npm view x1, live installation unchanged;ext-slow: refused (target-metadata-unavailable), npm view x1, live installation unchanged

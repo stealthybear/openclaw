@@ -1,0 +1,215 @@
+build under test: 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9 (tree HEAD 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9)
+
+== declared
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 25 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.12"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    exit=0 npm install
+  ok declared: update prepared, npm view x0, npm pack x1
+
+== no-field
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 26 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.12"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    exit=0 npm install
+  ok no-field: update prepared, npm view x0, npm pack x1
+
+== view-503
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 25 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.12"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    exit=0 npm install
+  ok view-503: update prepared, npm view x0, npm pack x1
+
+== view-slow
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 27 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.12"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    exit=0 npm install
+  ok view-slow: update prepared, npm view x0, npm pack x1
+
+== node999
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 1 after 14 s, status=failed phase=finished reason=node-engine-mismatch target={"kind": "package", "version": "2026.12.12"}
+  message: The new version could not be built. The current version is still running.
+  steps: requested=completed, staging=failed, prepare:pack=completed, outcome=failed
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.12.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+  live installation after: checkout HEAD 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9, launcher marker none
+    build ee61051358d253c5
+    config 92592b26fabe201a
+    releases: none, launcher: none
+  ok node999: refused (node-engine-mismatch), npm view x0, npm pack x1, live installation unchanged
+  the same without --json, last lines as a person sees them:
+    exit 1
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | Update run: 8ba50f2c-5eb5-4dc6-8caf-7a5eb91d2d57
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | ⚠️ OpenClaw couldn't finish updating.
+    | Update failed while preparing the update (node-engine-mismatch). Failing check update (update-failed) The new release requires Node >=999; the service uses v26.13.1. Upgrade the service's Node and retry. Failed step: outcome.
+    | Next: The new version could not be built. The current version is still running.
+
+== bun-503
+installed with Bun 1.4.5 from package archive 36b2185bf53edb28: OpenClaw 2026.12.12 (3d97d0e)
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 0 after 93 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.13"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET /openclaw (short install form) -> 200, engines missing
+    GET openclaw-2026.12.13.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.13
+    exit=0 npm pack openclaw@2026.12.13
+  ok bun-503: update prepared, npm view x0, npm pack x1
+
+== ext-declared
+installed from npm archive 36b2185bf53edb28: OpenClaw 2026.12.12 (3d97d0e)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 0 after 25 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.13"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET openclaw-2026.12.13.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.13
+    exit=0 npm pack openclaw@2026.12.13
+    start npm install
+    exit=0 npm install
+  ok ext-declared: update prepared, npm view x0, npm pack x1
+
+== ext-503
+installed from npm archive 36b2185bf53edb28: OpenClaw 2026.12.12 (3d97d0e)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 0 after 33 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.13"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET openclaw-2026.12.13.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.13
+    exit=0 npm pack openclaw@2026.12.13
+    start npm install
+    exit=0 npm install
+  ok ext-503: update prepared, npm view x0, npm pack x1
+
+== ext-slow
+installed from npm archive 36b2185bf53edb28: OpenClaw 2026.12.12 (3d97d0e)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 0 after 30 s, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.13"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (short install form) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET openclaw-2026.12.13.tgz -> 200
+  npm commands:
+    start npm pack openclaw@2026.12.13
+    exit=0 npm pack openclaw@2026.12.13
+    start npm install
+    exit=0 npm install
+  ok ext-slow: update prepared, npm view x0, npm pack x1
+
+== ext-node999
+installed from npm archive 36b2185bf53edb28: OpenClaw 2026.12.12 (3d97d0e)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 1 after 6 s, status=failed phase=finished reason=node-engine-mismatch target={"kind": "package", "version": "2026.12.13"}
+  message: The new release requires Node >=999; the service uses v26.13.1. Upgrade the service's Node and retry.
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=999"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=999"
+  npm commands:
+  live installation after: checkout HEAD 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9, launcher marker none
+    build ee61051358d253c5
+    installed copy fea147a0bd10cf94, 44476 files
+    config 92592b26fabe201a
+    releases: none, launcher: none
+  ok ext-node999: refused (node-engine-mismatch), npm view x0, npm pack x0, live installation unchanged
+  the same without --json, last lines as a person sees them:
+    exit 1
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+    | Update run: 5b1dc12f-2b2f-4290-bc21-de2d143e939d
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | ⚠️ OpenClaw couldn't finish updating.
+    | Update failed while preparing the update (node-engine-mismatch). Failing check update (update-failed) Failed step: staging.
+    | Next: The new release requires Node >=999; the service uses v26.13.1. Upgrade the service's Node and retry.
+
+== node-gone
+installed from npm archive 36b2185bf53edb28: OpenClaw 2026.12.12 (3d97d0e)
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 1 after 6 s, status=failed phase=finished reason=node-engine-mismatch target={"kind": "package", "version": "2026.12.13"}
+  message: Command failed during launch or output capture (ENOENT)
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  npm commands:
+  live installation after: checkout HEAD 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9, launcher marker none
+    build ee61051358d253c5
+    installed copy 66f5fa552bd35483, 44476 files
+    config 92592b26fabe201a
+    releases: none, launcher: none
+  ok node-gone: refused (node-engine-mismatch), npm view x0, npm pack x0, live installation unchanged
+  the same without --json, last lines as a person sees them:
+    exit 1
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | Update run: 18678b5f-0408-4341-bd33-34a2f2af4cdf
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | ⚠️ OpenClaw couldn't finish updating.
+    | Update failed while preparing the update (node-engine-mismatch). Failing check update (update-failed) Failed step: staging.
+    | Next: Command failed during launch or output capture (ENOENT)
+
+RESULT: PASS - declared: update prepared, npm view x0, npm pack x1;no-field: update prepared, npm view x0, npm pack x1;view-503: update prepared, npm view x0, npm pack x1;view-slow: update prepared, npm view x0, npm pack x1;node999: refused (node-engine-mismatch), npm view x0, npm pack x1, live installation unchanged;bun-503: update prepared, npm view x0, npm pack x1;ext-declared: update prepared, npm view x0, npm pack x1;ext-503: update prepared, npm view x0, npm pack x1;ext-slow: update prepared, npm view x0, npm pack x1;ext-node999: refused (node-engine-mismatch), npm view x0, npm pack x0, live installation unchanged;node-gone: refused (node-engine-mismatch), npm view x0, npm pack x0, live installation unchanged

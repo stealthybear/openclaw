@@ -1,0 +1,29 @@
+# The installed package under test is the packed UNFIXED base ec1754557f. The 'build under test' line below is only the checkout that supplies the container.
+build under test: 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9 (tree HEAD 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9)
+
+== node-gone
+installed from npm archive 3e93fcf16bd66ee1: OpenClaw 2026.12.12 (ec17545)
+$ openclaw update --channel stable --yes --no-restart --json
+  exit 1 after 7 s, status=failed phase=finished reason=prefix-not-writable target={"kind": "package", "version": "2026.12.13"}
+  message: Command failed during launch or output capture (ENOENT)
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/latest (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+  npm commands:
+  live installation after: checkout HEAD 3d97d0e763637bd2dd3d0e378fb542dd6e7727a9, launcher marker none
+    build eb0054c5af8b1e8c
+    installed copy a6dcaa10cd0843e9, 44416 files
+    config 92592b26fabe201a
+    releases: none, launcher: none
+  BAD node-gone: refused (prefix-not-writable), npm view x0, npm pack x0, live installation unchanged
+  the same without --json, last lines as a person sees them:
+    exit 1
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | Update run: 0ef23f0e-4154-4bf1-b955-428ecb359c08
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | ⚠️ OpenClaw couldn't finish updating.
+    | Update failed while preparing the update (prefix-not-writable). Failing check update (update-failed) Failed step: staging.
+    | Next: Command failed during launch or output capture (ENOENT)
+
+RESULT: FAIL - node-gone: refused (prefix-not-writable), npm view x0, npm pack x0, live installation unchanged

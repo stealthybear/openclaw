@@ -1,0 +1,48 @@
+# The installed package under test is the packed UNFIXED base ec1754557f. The 'build under test' line below is only the checkout that supplies the container.
+build under test: 372e204cb4f41fade52924e6d5814b0cb991d24d (tree HEAD 372e204cb4f41fade52924e6d5814b0cb991d24d)
+
+== ext-503
+installed from npm archive 3e93fcf16bd66ee1: OpenClaw 2026.12.12 (ec17545)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 1 after 40 s, status=failed phase=finished reason=target-metadata-unavailable target={"kind": "package", "version": "2026.12.13"}
+  message: Could not read the target's Node requirements.
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=24.16.0 <25 || >=26.1.0"
+    GET /openclaw (full document) -> 503
+    GET /openclaw (full document) -> 503
+  npm commands:
+    start npm view openclaw@2026.12.13 engines
+  BAD ext-503: refused (target-metadata-unavailable), npm view x1, live installation unchanged
+
+== ext-node999
+installed from npm archive 3e93fcf16bd66ee1: OpenClaw 2026.12.12 (ec17545)
+$ openclaw update --channel extended-stable --yes --no-restart --json
+  exit 1 after 8 s, status=failed phase=finished reason=node-engine-mismatch target={"kind": "package", "version": "2026.12.13"}
+  message: The new release requires Node >=999; the service uses v26.13.1. Upgrade the service's Node and retry.
+  steps: requested=completed, staging=failed
+  registry, openclaw requests:
+    GET /openclaw/extended-stable (OpenClaw's own version lookup) -> 200, engines ">=999"
+    GET /openclaw/2026.12.13 (OpenClaw's own version lookup) -> 200, engines ">=999"
+    GET /openclaw (full document) -> 200, engines ">=999"
+  npm commands:
+    start npm view openclaw@2026.12.13 engines
+    exit=0 npm view openclaw@2026.12.13 engines
+  live installation after: checkout HEAD 372e204cb4f41fade52924e6d5814b0cb991d24d, launcher marker none
+    build 3064f3f8f0fca933
+    npm-installed copy 5557027bf9656fac, 44416 files
+    config 5bd682c91a55ca83
+    releases: none, launcher: none
+  ok ext-node999: refused (node-engine-mismatch), npm view x1, live installation unchanged
+  the same without --json, last lines as a person sees them:
+    exit 1
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | Config warnings: plugins.entries.codex: plugin not installed: codex — install the official external plugin with: openclaw plugins install npm:@openclaw/codex
+    | Update run: 56f74e80-9815-45c5-badb-8d73ae40276b
+    | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <profile>/repro-input/state/tmp/openclaw-1000
+    | ⚠️ OpenClaw couldn't finish updating.
+    | Update failed while preparing the update (node-engine-mismatch). Failing check update (update-failed) Failed step: staging.
+    | Next: The new release requires Node >=999; the service uses v26.13.1. Upgrade the service's Node and retry.
+
+RESULT: FAIL - ext-503: refused (target-metadata-unavailable), npm view x1, live installation unchanged
