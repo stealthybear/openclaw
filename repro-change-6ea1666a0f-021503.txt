@@ -1,0 +1,221 @@
+build under test: 6ea1666a0f/openclaw-2026.12.12.tgz
+fence ok (host ports closed), registry reachable
+v26.15.0
+systemd 259 (259.9-0ubuntu0.1)
+
+== 08:03:55 [plain] npm install -g, openclaw gateway install
+added 337 packages in 30s
+
+== 08:04:30 [plain] start
+OK   version the Gateway serves: 2026.12.12
+
+== 08:04:45 [plain] openclaw update to 2026.12.91
+OK   update exit: 0
+     status=succeeded reason=null
+     service-definition completed: Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway-plain.service.reconcile-40726dcf-7dac-4435-b67a-61ba9c8b0e0f.bak, ~/.config/systemd/user/openclaw-gateway-plain.service.reconcile-40726dcf-7dac-4435-b67a-61ba9c8b0e0f.receipt.bak
+OK   version the Gateway serves: 2026.12.91
+
+== 08:05:37 [edited] npm install -g, openclaw gateway install
+added 337 packages in 28s
+
+== 08:06:10 [edited] the unit as edited by hand
+[Unit]
+Description=My own gateway
+After=network-online.target
+Wants=network-online.target
+StartLimitBurst=10
+StartLimitIntervalSec=300
+
+[Service]
+# my own settings
+Type=exec
+EnvironmentFile=~/edited.env
+IOAccounting=yes
+RestartStpes=5
+Environment=SPLIT_ONE=1 \
+# why the second one
+SPLIT_TWO=2
+ExecStart=/usr/local/bin/node --max-old-space-size=3967 ~/prefix-edited/lib/node_modules/openclaw/dist/index.js gateway --port 19510 --raw-stream-path %t/%n\x2ejsonl
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=330
+TimeoutStartSec=30
+SuccessExitStatus=0 143
+OOMPolicy=continue
+KillMode=mixed
+Delegate=yes
+DelegateSubgroup=gateway
+Environment=HOME=~
+Environment=OPENCLAW_STATE_DIR=~/.openclaw-edited
+Environment=PATH=/opt/my-tools/bin:/usr/local/bin:~/prefix-edited/bin:/usr/bin:/bin:~/.local/bin:~/.npm-global/bin:~/bin:~/.nix-profile/bin:~/.local/share/pnpm/bin:~/.local/share/pnpm
+Environment=NODE_OPTIONS=
+Environment=OPENCLAW_PROFILE=edited
+Environment=OPENCLAW_GATEWAY_PORT=19510
+Environment=OPENCLAW_SYSTEMD_UNIT=openclaw-gateway-edited.service
+Environment="OPENCLAW_WINDOWS_TASK_NAME=OpenClaw Gateway (edited)"
+Environment=OPENCLAW_WINDOWS_TASK_HIDDEN_LAUNCHER=1
+Environment=OPENCLAW_SERVICE_MARKER=openclaw
+Environment=OPENCLAW_SERVICE_KIND=gateway
+Environment=MALLOC_ARENA_MAX=2
+
+[Install]
+WantedBy=default.target
+
+== 08:06:11 [edited] start
+OK   version the Gateway serves: 2026.12.12
+OK   unit file: same
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/prefix-edited/lib/node_modules/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:06:38 [edited] openclaw update to 2026.12.90
+OK   update exit: 1
+     status=failed reason=new build failed to start; attempt 1, last startup phase: unknown (PID 4546, 113 ms, exit 1); attempt 2, last startup phase: unknown (PID 4553, 103 ms, exit 1); v2026.12.12 is still running
+     service-definition completed: Gateway service Unit.Description: The installer would replace custom service metadata. Custom systemd Service.Type; not changed. Custom systemd Service.EnvironmentFile; not changed. Custom systemd Service.IOAccounting; not changed. Systemd Service.RestartStpes contains an unrecognized setting. Only ExecStart changes in this edited service definition; every other setting stays.
+Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway-edited.service.reconcile-95a6bf65-b1a4-43ac-82ed-da231168ccad.bak, ~/.config/systemd/user/openclaw-gateway-edited.service.reconcile-95a6bf65-b1a4-43ac-82ed-da231168ccad.receipt.bak
+     restarting failed: 
+     activated-gateway-startup failed: 
+OK   version the Gateway serves: 2026.12.12
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:08:20 [edited] openclaw update to 2026.12.91
+OK   update exit: 0
+     status=succeeded reason=null
+OK   version the Gateway serves: 2026.12.91
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:09:16 [edited] openclaw update to 2026.12.92
+OK   update exit: 1
+     status=failed reason=new build failed to start; attempt 1, last startup phase: unknown (PID 5989, 75 ms, exit 1); attempt 2, last startup phase: unknown (PID 5996, 71 ms, exit 1); v2026.12.91 is still running
+     restarting failed: 
+     activated-gateway-startup failed: 
+OK   version the Gateway serves: 2026.12.91
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:10:19 [edited] systemctl --user restart
+OK   version the Gateway serves: 2026.12.91
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:10:40 [crlf] npm install -g, openclaw gateway install
+added 337 packages in 30s
+
+== 08:11:14 [crlf] the unit as edited by hand
+[Unit]
+Description=My own gateway
+After=network-online.target
+Wants=network-online.target
+StartLimitBurst=10
+StartLimitIntervalSec=300
+
+[Service]
+# my own settings
+Type=exec
+EnvironmentFile=~/crlf.env
+IOAccounting=yes
+RestartStpes=5
+Environment=SPLIT_ONE=1 \
+# why the second one
+SPLIT_TWO=2
+ExecStart=
+ExecStart=/usr/local/bin/node --max-old-space-size=3967 ~/prefix-crlf/lib/node_modules/openclaw/dist/index.js gateway --port 19520 --raw-stream-path %t/%n\x2ejsonl
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=330
+TimeoutStartSec=30
+SuccessExitStatus=0 143
+OOMPolicy=continue
+KillMode=mixed
+Delegate=yes
+DelegateSubgroup=gateway
+Environment=HOME=~
+Environment=OPENCLAW_STATE_DIR=~/.openclaw-crlf
+Environment=PATH=/opt/my-tools/bin:/usr/local/bin:~/prefix-crlf/bin:/usr/bin:/bin:~/.local/bin:~/.npm-global/bin:~/bin:~/.nix-profile/bin:~/.local/share/pnpm/bin:~/.local/share/pnpm
+Environment=NODE_OPTIONS=
+Environment=OPENCLAW_PROFILE=crlf
+Environment=OPENCLAW_GATEWAY_PORT=19520
+Environment=OPENCLAW_SYSTEMD_UNIT=openclaw-gateway-crlf.service
+Environment="OPENCLAW_WINDOWS_TASK_NAME=OpenClaw Gateway (crlf)"
+Environment=OPENCLAW_WINDOWS_TASK_HIDDEN_LAUNCHER=1
+Environment=OPENCLAW_SERVICE_MARKER=openclaw
+Environment=OPENCLAW_SERVICE_KIND=gateway
+Environment=MALLOC_ARENA_MAX=2
+
+[Install]
+WantedBy=default.target
+
+== 08:11:15 [crlf] start
+OK   version the Gateway serves: 2026.12.12
+OK   unit file: same
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/prefix-crlf/lib/node_modules/openclaw/dist/index.js gateway --port 19520 --raw-stream-path /run/user/1000/openclaw-gateway-crlf.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:11:31 [crlf] openclaw update to 2026.12.91
+OK   update exit: 0
+     status=succeeded reason=null
+     service-definition completed: Gateway service Unit.Description: The installer would replace custom service metadata. Custom systemd Service.Type; not changed. Custom systemd Service.EnvironmentFile; not changed. Custom systemd Service.IOAccounting; not changed. Systemd Service.RestartStpes contains an unrecognized setting. Only ExecStart changes in this edited service definition; every other setting stays.
+Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway-crlf.service.reconcile-243209af-7997-42d7-84f3-5e893f467e63.bak, ~/.config/systemd/user/openclaw-gateway-crlf.service.reconcile-243209af-7997-42d7-84f3-5e893f467e63.receipt.bak
+OK   version the Gateway serves: 2026.12.91
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-crlf/git-install/openclaw/dist/index.js gateway --port 19520 --raw-stream-path /run/user/1000/openclaw-gateway-crlf.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:12:48 [edited] after a reboot (uptime 12 s)
+OK   version the Gateway serves: 2026.12.91
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:13:07 [edited] npm i -g 2026.12.93 over the old package, then restart
+changed 350 packages in 37s
+OK   version the Gateway serves: 2026.12.91
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:13:59 [edited] openclaw update to 2026.12.94
+OK   update exit: 0
+     status=succeeded reason=null
+OK   version the Gateway serves: 2026.12.94
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+== 08:14:47 [edited] npm uninstall -g openclaw, then restart
+removed 496 packages in 1s
+OK   version the Gateway serves: 2026.12.94
+OK   unit file: only-the-entry-in-ExecStart-changed
+OK   systemd: Description=My own gateway IOAccounting=yes Type=exec 
+OK   environment of the running Gateway: 3
+     command: /usr/local/bin/node --max-old-space-size=3967 ~/.openclaw-edited/git-install/openclaw/dist/index.js gateway --port 19510 --raw-stream-path /run/user/1000/openclaw-gateway-edited.service.jsonl 
+OK   %t, %n and the escape read by systemd: 1
+
+RESULT: PASS - the hand-edited service updates, keeps every edit and survives rollback, reboot and npm changes (63 checks)
