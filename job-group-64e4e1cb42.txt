@@ -1,0 +1,16 @@
+OpenClaw source build at commit 64e4e1cb4226a75936d344313800ebe5d12deceb
+One owner, one Gateway, Telegram connected (stubbed API), scripted model, real Control UI page; the task is three 10-second commands.
+
+
+-- a scheduled job that posts its result to a Telegram group hands a web chat a 30 s task and waits (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown once sent: yes
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 10.5s: task, after its tool call; owner's message in context: no
+   DM model call + 20.8s: task, after its tool call; owner's message in context: no
+   DM model call + 31.1s: task, after its tool call; owner's message in context: no
+   DM model call + 31.9s: separate turn for the owner; owner's message in context: yes
+   Telegram reply + 32.0s: 
+   joined the running task: False; own turn: 1; Telegram replies: 1; sender got the result: True
+   posts of the result in the Telegram group: 1; one contains the answer to the person's message: False
+RESULT: PASS - the message waited for its own turn; the group got only the job's result
