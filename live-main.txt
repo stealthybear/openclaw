@@ -1,0 +1,172 @@
+##### main c787903999
+=== CASE: Telegram, the job reports to the writer's chat, nothing new ===
+   job delivery: {"mode": "announce", "channel": "telegram", "to": "1001"}
+-- the scheduled job runs in the conversation
+-- the job has recorded no_change and runs a 14 s command; the person writes
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call +  2.9 s: the job; a person's message in it: yes
+   model call + 15.9 s: the job; a person's message in it: yes
+   the job's record: error / no_change; error: Error: No answer was returned. Ask again if you still need one.
+   joined the job: True; own turns: 0
+   Telegram chats received: {'1001': ['failure note', 'failure note']}; expected: {'1001': ['answer']}
+   the conversation in web chat shows: {'failure note': 1}
+RESULT: FAIL - see the lines above
+=== CASE: the same, with news ===
+   job delivery: {"mode": "announce", "channel": "telegram", "to": "1001"}
+-- the scheduled job runs in the conversation
+-- the job has recorded progress and runs a 14 s command; the person writes
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call +  3.1 s: the job; a person's message in it: yes
+   model call + 15.8 s: the job; a person's message in it: yes
+   the job's record: ok / progress
+   joined the job: True; own turns: 0
+   Telegram chats received: {'1001': ['answer']}; expected: {'1001': ['answer']}
+   the conversation in web chat shows: {'answer': 1}
+RESULT: PASS - joined the job, one answer
+=== CASE: Telegram, the job reports to another chat, nothing new ===
+   job delivery: {"mode": "announce", "channel": "telegram", "to": "1002"}
+-- the scheduled job runs in the conversation
+-- the job has recorded no_change and runs a 14 s command; the person writes
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call +  3.1 s: the job; a person's message in it: yes
+   model call + 15.8 s: the job; a person's message in it: yes
+   the job's record: error / no_change; error: Error: No answer was returned. Ask again if you still need one.
+   joined the job: True; own turns: 0
+   Telegram chats received: {'1002': ['failure note', 'failure note']}; expected: {'1001': ['answer']}
+   the conversation in web chat shows: {'failure note': 1}
+RESULT: FAIL - see the lines above
+=== CASE: the same, with news ===
+   job delivery: {"mode": "announce", "channel": "telegram", "to": "1002"}
+-- the scheduled job runs in the conversation
+-- the job has recorded progress and runs a 14 s command; the person writes
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call +  3.2 s: the job; a person's message in it: yes
+   model call + 15.8 s: the job; a person's message in it: yes
+   the job's record: ok / progress
+   joined the job: True; own turns: 0
+   Telegram chats received: {'1002': ['answer']}; expected: {'1002': ['job report'], '1001': ['answer']}
+   the conversation in web chat shows: {'answer': 1}
+RESULT: FAIL - see the lines above
+=== CASE: web chat, the job reports there ===
+   job delivery: {"mode": "announce", "channel": "last"}
+-- the scheduled job runs in the conversation
+-- the job has recorded no_change and runs a 14 s command; the person writes
+   page: "Waiting for automation to finish" shown for 11 s
+   page: the answer appears 12 s after sending
+   page: answers on screen: 1
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call + 14.4 s: the job; a person's message in it: no
+   model call + 15.0 s: the person's own turn; a person's message in it: yes
+   model call + 15.0 s: the person's own turn; a person's message in it: yes
+   the job's record: ok / no_change
+   joined the job: False; own turns: 2
+   Telegram chats received: nothing; expected: nothing
+   the conversation in web chat shows: {'answer': 1}
+RESULT: PASS - waited, then answered in its own turn; the job's chat got only the job's report
+=== CASE: web chat, the job reports to Telegram ===
+   job delivery: {"mode": "announce", "channel": "telegram", "to": "1001"}
+-- the scheduled job runs in the conversation
+-- the job has recorded no_change and runs a 14 s command; the person writes
+   page: "Waiting for automation to finish" shown for 11 s
+   page: the answer appears 12 s after sending
+   page: answers on screen: 1
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call + 14.4 s: the job; a person's message in it: no
+   model call + 15.0 s: the person's own turn; a person's message in it: yes
+   model call + 15.1 s: the person's own turn; a person's message in it: yes
+   the job's record: ok / no_change
+   joined the job: False; own turns: 2
+   Telegram chats received: nothing; expected: nothing
+   the conversation in web chat shows: {'answer': 1}
+RESULT: PASS - waited, then answered in its own turn; the job's chat got only the job's report
+=== CASE: nobody writes ===
+   job delivery: {"mode": "announce", "channel": "last"}
+-- the scheduled job runs in the conversation
+   page: answers on screen: 0
+   model call +  0.0 s: the job; a person's message in it: no
+   model call +  0.1 s: the job; a person's message in it: no
+   model call + 14.4 s: the job; a person's message in it: no
+   the job's record: ok / no_change
+   joined the job: False; own turns: 0
+   Telegram chats received: nothing; expected: nothing
+   the conversation in web chat shows: nothing
+RESULT: PASS - quiet
+=== CASE: Telegram, the job reports to another topic of the same chat ===
+  topic 10 (job destination) received: ['ANSWER-rev1-topic-4072166']
+  topic 20 (user writer) received: []
+RESULT: FAIL
+=== CASE: the job reports to a webhook ===
+  Telegram 1001 received: ['ANSWER-rev1-webhook-4073773']
+  Webhook receiver captured 1 POST(s):
+    {"method": "POST", "path": "/hook", "headers": {"host": "127.0.0.1:44895", "connection": "keep-alive", "Content-Type": "application/json", "accept": "*/*", "accept-language": "*", "sec-fetch-mode": "cors", "user-agent": "undici", "accept-encoding": "gzip, deflate", "content-length": "1492"}, "body": "{\"jobId\":\"b3f6f776-428b-40a8-870c-a55825dce8bc\",\"action\":\"finished\",\"job\":{\"id\":\"b3f6
+RESULT: PASS - webhook received job result only; Telegram 1001 received human answer only
+=== CASE: web chat, two waiting messages keep their order ===
+  assistant reply indices: FIRST=1, SECOND=2
+RESULT: PASS - waiting FIRST ran strictly before fallback explicit steer SECOND
+=== CASE: the joined job ends without an answer ===
+  the job's record: error no_change No answer was returned. Ask again if you still need one.
+  saved in the run history: {"status": "error", "completionStatus": "failed", "deliveryStatus": "delivered", "error": "No answer was returned. Ask again if you still need one.", "deliveryError": null, "diagnostics": {"summary": "No answer was returned. Ask again if you still need one.", "entries": [{"ts": 1798835166640, "source": "agent-run", "severity": "error", "message": "No answer was returned. Ask again if you still need one."}]}, "summary": "No answer was returned. Ask again if you still need one."}
+  joined the quiet job: True
+  Telegram 1001 received: ['✅ New session started.', 'No answer was returned. Ask again if you still need one.', 'Automation "noreply rev1-noreply-4077365" failed\nOpenClaw didn’t get a reply from this run.\nCheck automation history for details.\nThis run sent a message to Telegram.\nThis run may have made changes, so it was not retried. Check what changed. Run it again only if needed.\nRun started: 2027-01-01 14:25 CST']
+RESULT: FAIL
+=== CASE: the same, and the job asked to check again in 5 minutes ===
+  the job's record: error no_change No answer was returned. Ask again if you still need one.
+  saved in the run history: {"status": "error", "completionStatus": "failed", "deliveryStatus": "delivered", "error": "No answer was returned. Ask again if you still need one.", "deliveryError": null, "diagnostics": {"summary": "No answer was returned. Ask again if you still need one.", "entries": [{"ts": 1798835241497, "source": "agent-run", "severity": "error", "message": "No answer was returned. Ask again if you still need one."}]}, "summary": "No answer was returned. Ask again if you still need one."}
+  joined the quiet job: True
+  Telegram 1001 received: ['✅ New session started.', 'No answer was returned. Ask again if you still need one.', 'Automation "noreply rev1-noreply-4079183" failed\nOpenClaw didn’t get a reply from this run.\nCheck automation history for details.\nThis run sent a message to Telegram.\nThis run may have made changes, so it was not retried. Check what changed. Run it again only if needed.\nRun started: 2027-01-01 14:27 CST']
+  the job asked to run again in 5 minutes; no next run planned
+RESULT: FAIL
+=== CASE: Telegram, the job reports to the topic the person writes in, nothing new ===
+   joined the job: True; the job's record: error / no_change
+   the chat sent: ['failure note (topic 20)', 'failure note (topic 20)']
+RESULT: FAIL
+=== CASE: two bots in one conversation, the person writes to the bot the job does not use ===
+   joined the job: True; the job's record: ok / progress
+   bot 1 sent: ['answer']
+   bot 2 sent: nothing
+RESULT: FAIL
+=== CASE: the job sends its report with the message tool, then the person writes ===
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+RESULT: FAIL
+=== CASE: the person writes, then the job sends its report with the message tool ===
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+RESULT: FAIL
+=== CASE: the job reports to the chat and also posts to a webhook ===
+   joined the job: True; the job's record: ok / progress
+   the chat sent: ['answer']
+   the webhook got: [{'status': 'ok', 'summary': 'NEWS', 'result': {'outcome': 'progress', 'summary': 'NEWS'}}]
+RESULT: FAIL
+RESULT: FAIL - 11 of 17 cases
+=== CASE: rejected ===
+   joined the job: True; the job's record: error / no_change
+   the chat sent: ['failure note', 'failure note']
+   Telegram refused 0 send(s); run completion: failed; delivery: delivered; error on the record: None; next check: none planned
+RESULT: FAIL
+=== CASE: lost ===
+   joined the job: True; the job's record: error / no_change
+   the chat sent: ['failure note', 'failure note']
+   the connection dropped on 0 send(s); run completion: failed; delivery: delivered; error on the record: None; next check: none planned
+RESULT: FAIL
+=== CASE: late ===
+   joined the job: True; the job's record: error / no_change
+   the chat sent: ['failure note', 'failure note']
+   run completion: failed; delivery: delivered; error on the record: None
+RESULT: FAIL
+=== CASE: final ===
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['answer']
+RESULT: PASS
+=== CASE: reported ===
+healthy after 10s (unit ocfix-gw-rep-main)
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 0 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: FAIL

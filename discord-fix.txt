@@ -1,0 +1,17 @@
+Real Discord server, commit caffb47040. main's rule for server channels: a message joins a turn only if the same person started it. Writer: a second bot, listed as an owner.
+same: job delivery as stored: {"mode": "announce", "to": "channel:<id>", "channel": "discord", "accountId": "default"}
+same: the message joined the job: False; the job's record: ok / no_change / completion succeeded / delivery not-delivered
+   the person's chat received ['ANSWER']
+   why it waited: ['independent-request']
+thread: job delivery as stored: {"mode": "announce", "to": "channel:<id>", "channel": "discord", "accountId": "default", "threadId": "<id>"}
+thread: the message joined the job: False; the job's record: ok / no_change / completion succeeded / delivery not-delivered
+   the person's chat received ['ANSWER']
+   why it waited: ['independent-request']
+other: job delivery as stored: {"mode": "announce", "channel": "discord", "accountId": "default", "to": "channel:<id>"}
+other: the message joined the job: False; the job's record: ok / no_change / completion succeeded / delivery not-delivered
+   the person's chat received ['ANSWER']; the job's own report thread received []
+   why it waited: ['independent-request']
+command: job delivery as stored: {"mode": "announce", "channel": "discord", "accountId": "default", "to": "channel:<id>"}
+command: the message joined the job: False; the job's record: ok / no_change / completion succeeded / delivery not-delivered
+   the person's chat received ['ANSWER']
+   why it waited: ['independent-request']

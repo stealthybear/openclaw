@@ -1,0 +1,8 @@
+Real Slack, a thread in a channel, commit be5a22dc32
+room: job delivery as stored: {"mode": "announce", "to": "<id>", "channel": "slack", "accountId": "default", "threadId": "<id>"}
+   written by the job's own requester in that channel thread: True
+   joined the job: True; the job's record: ok / no_change / completion succeeded
+   the channel thread received ['ANSWER']; the channel outside the thread received []
+   why it waited: it did not
+   resolved job address: {"ok": true, "channel": "slack", "to": "channel:<id>", "accountId": "default", "threadId": "<id>", "source": "explicit"}
+RESULT: PASS

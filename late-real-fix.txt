@@ -1,0 +1,19 @@
+##### automation-join-same-chat e029b92b7f, the Gateway process paused while a recurring job came due
+=== pause 20 s (control)
+healthy after 11s (unit ocfix-gw-late-real)
+   Gateway process paused 18:05:00 UTC; the job is due 18:05:58 UTC
+   Gateway process resumed 18:05:20 UTC
+   the same Gateway process throughout: yes
+   the job started 0 min late; its record: ok, delivery delivered, completion succeeded
+   error on the record: None
+   the person's message joined the job: True; the chat got: ['ANSWER']
+RESULT: PASS
+=== pause 3 h 10 min
+healthy after 10s (unit ocfix-gw-late-real)
+   Gateway process paused 18:07:46 UTC; the job is due 18:08:45 UTC
+   Gateway process resumed 21:17:46 UTC
+   the same Gateway process throughout: yes
+   the job started 189 min late; its record: ok, delivery not-delivered, completion failed
+   error on the record: skipping stale delivery scheduled at 2027-01-01T18:08:45.659Z, started 189m late, current age 189m
+   the person's message joined the job: False; the chat got: ['ANSWER']
+RESULT: PASS

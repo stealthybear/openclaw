@@ -1,0 +1,8 @@
+Real Slack, a thread in a channel, commit c787903999
+room: job delivery as stored: {"mode": "announce", "to": "<id>", "channel": "slack", "accountId": "default", "threadId": "<id>"}
+   written by the job's own requester in that channel thread: True
+   joined the job: True; the job's record: error / no_change / completion failed
+   the channel thread received ['other: No answer was returned. Ask again if you still need one.', 'other: Automation "room-1328213" failed\nOpenClaw didn’t get a reply from this run.\nChec']; the channel outside the thread received []
+   why it waited: it did not
+   resolved job address: {"ok": true, "channel": "slack", "to": "channel:<id>", "accountId": "default", "threadId": "<id>", "source": "explicit"}
+RESULT: FAIL

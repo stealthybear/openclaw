@@ -1,0 +1,12 @@
+main c787903999, real Telegram (Test Server), 2027-01-01. Topic 1: where the person writes. Topic 2: another topic of the same chat.
+      9.4 s  topic 1  person: 'hello'
+     15.0 s  topic 1  bot: 'READY'
+     75.2 s  topic 1  person: 'PERSON-SAME: did anything change?'
+     77.2 s  topic 1  bot: 'No answer was returned. Ask again if you still need one.'
+     78.0 s  topic 1  bot: 'Automation "job-SAME" failed\nOpenClaw didn’t get a reply from this run.\nCheck automation h'
+    195.3 s  topic 1  person: 'PERSON-OTHER: did anything change?'
+    197.2 s  topic 2  bot: 'ANSWER-OTHER'
+   SAME job record:  {"status": "error", "completionStatus": "failed", "deliveryStatus": "delivered", "result": {"outcome": "no_change"}, "deliveryError": null}
+   OTHER job record: {"status": "ok", "completionStatus": "succeeded", "deliveryStatus": "delivered", "result": null, "deliveryError": null}
+RESULT same topic: FAIL
+RESULT other topic: FAIL

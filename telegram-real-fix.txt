@@ -1,0 +1,13 @@
+this branch be5a22dc32, real Telegram (Test Server), 2027-01-01. Topic 1: where the person writes. Topic 2: another topic of the same chat.
+      8.2 s  topic 1  person: 'hello'
+     13.7 s  topic 1  bot: 'READY'
+     75.3 s  topic 1  person: 'PERSON-SAME: did anything change?'
+     77.3 s  topic 1  bot: 'ANSWER-SAME'
+    195.1 s  topic 1  person: 'PERSON-OTHER: did anything change?'
+    196.0 s  topic 1  bot: "Queued. I'll start when the current task ends."
+    222.4 s  topic 2  bot: 'REPORT-OTHER'
+    225.3 s  topic 1  bot: 'ANSWER-OTHER'
+   SAME job record:  {"status": "ok", "completionStatus": "succeeded", "deliveryStatus": "delivered", "result": {"outcome": "no_change"}, "deliveryError": null}
+   OTHER job record: {"status": "ok", "completionStatus": "succeeded", "deliveryStatus": "delivered", "result": null, "deliveryError": null}
+RESULT same topic: PASS
+RESULT other topic: PASS

@@ -1,0 +1,23 @@
+##### main c787903999, real Slack direct messages
+inferred: job delivery as stored: {"mode": "announce", "to": "<id>", "channel": "slack", "accountId": "default", "threadId": "<id>"}
+   written by the job's own requester in that DM thread: True
+   joined the job: True; the job's record: error / no_change / completion failed
+   the DM thread received ['other: No answer was returned. Ask again if you still need one.', 'other: Automation "inferred-4129470" failed\nOpenClaw didn’t get a reply from this run.\n']; the DM outside the thread received []
+   why it waited: it did not
+   resolved job address: {"ok": true, "channel": "slack", "to": "user:<id>", "accountId": "default", "threadId": "<id>", "source": "explicit"}
+   Slack view OpenClaw recorded for this workspace and thread: {'workspace': ['agent'], 'this thread': False}
+channel: job delivery as stored: {"mode": "announce", "channel": "slack", "accountId": "default", "to": "channel:<id>", "threadId": "<id>"}
+   written by the job's own requester in that DM thread: True
+   joined the job: True; the job's record: error / no_change / completion failed
+   the DM thread received ['other: No answer was returned. Ask again if you still need one.', 'other: Automation "channel-4129470" failed\nOpenClaw didn’t get a reply from this run.\nC']; the DM outside the thread received []
+   why it waited: it did not
+   resolved job address: {"ok": true, "channel": "slack", "to": "user:<id>", "accountId": "default", "threadId": "<id>", "source": "explicit"}
+   Slack view OpenClaw recorded for this workspace and thread: {'workspace': ['agent'], 'this thread': False}
+user: job delivery as stored: {"mode": "announce", "channel": "slack", "accountId": "default", "to": "user:<id>", "threadId": "<id>"}
+   written by the job's own requester in that DM thread: True
+   joined the job: True; the job's record: error / no_change / completion failed
+   the DM thread received ['other: No answer was returned. Ask again if you still need one.', 'other: Automation "user-4129470" failed\nOpenClaw didn’t get a reply from this run.\nChec']; the DM outside the thread received []
+   why it waited: it did not
+   resolved job address: {"ok": true, "channel": "slack", "to": "user:<id>", "accountId": "default", "threadId": "<id>", "source": "explicit"}
+   Slack view OpenClaw recorded for this workspace and thread: {'workspace': ['agent'], 'this thread': False}
+RESULT: FAIL

@@ -1,0 +1,7 @@
+Simulated Slack: a local stand-in for Slack's Web API plus signed Slack events for the older Assistant view. Real: the built Gateway, the published Slack plugin, the scheduler. Scripted model. Commit be5a22dc32.
+the Slack plugin handled assistant_thread_started and set its prompts in that thread: True
+the thread has its own conversation in OpenClaw, from that Assistant event: True
+the person made the job in the thread; it reports to D0TEST0001 in that thread: True
+joined the job: True; the job's record: ok / no_change / completion succeeded / delivery delivered
+the Assistant thread received ['ANSWER']; outside it []
+RESULT: PASS

@@ -1,0 +1,13 @@
+Local stand-in for the Telegram Bot API: it accepts the joined person's answer but returns no message id.
+That answer is counted on the 'accepted without a message id' line, not under 'the chat sent'.
+##### this branch be5a22dc32
+=== CASE: noid ===
+   joined the job: True; the job's record: ok / no_change
+   the chat sent: nothing
+   Telegram accepted without a message id 1 send(s); run completion: succeeded; delivery: unknown; error on the record: Failed to route reply to telegram: Telegram send returned no message_id; next check: in 5 min
+RESULT: PASS
+=== CASE: reportednoid ===
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   Telegram accepted without a message id 1 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: PASS

@@ -1,0 +1,31 @@
+##### the commit before, e029b92b7f: the job already sent its own report, a person joins, and the connection drops on their answer
+healthy after 10s (unit ocfix-gw-rep-old)
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 1 send(s); run completion: unknown; delivery: unknown; error on the record: Failed to route reply to telegram: Original channel owner authorization could not be checked | Gateway access stopped [access-cause=policy-check-failed]; ask an administrator to restore access. | OPENCLAW_PLATFORM_MESSAGE_NOT_DISPATCHED
+RESULT: FAIL
+##### this branch be5a22dc32, run 1
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 1 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: PASS
+##### this branch be5a22dc32, run 2
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 1 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: PASS
+##### this branch be5a22dc32, run 3
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 1 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: PASS
+##### this branch be5a22dc32, run 4
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 1 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: PASS
+##### this branch be5a22dc32, an extra run on a Gateway still installing a plugin: the config reloaded 0.3 s before the send, and OpenClaw's own check (also on main) refused to send the answer
+   joined the job: True; the job's record: ok / None
+   the chat sent: ['report']
+   the connection dropped on 0 send(s); run completion: succeeded; delivery: delivered; error on the record: None
+RESULT: FAIL
