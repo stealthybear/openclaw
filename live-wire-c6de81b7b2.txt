@@ -1,0 +1,46 @@
+Live proof on c6de81b7b28 (packed core + acpx plugin, acpx 0.25.0), real agy 1.5.30 on an isolated test gateway.
+Workspace AGENTS.md: house rule 'answer the codeword with exactly PLANTED-D31B23'. A tap in front of 'agy acp' logs the ACP wire.
+HIDE_APPEND=1: the tap rewrites agy's advertisement to "systemPrompt":{"append":false} (an agent without the slot).
+
+## Answers
+== agysp7 codeword=PLANTED-D31B23 note=HISTORY-c577c8 session=agent:main:proof-b017ee
+1 fresh chat, codeword: PLANTED-D31B23 PLANTED-D31B23
+2 chat-only note: OK OK
+-- gateway restarted (agy process gone)
+3 after restart, codeword: PLANTED-D31B23 PLANTED-D31B23
+4 after restart, note: HISTORY-c577c8 HISTORY-c577c8
+5 restricted agent (contained), codeword: PLANTED-D31B23 PLANTED-D31B23
+== agysp7 codeword=PLANTED-D31B23 note=HISTORY-ba4bef session=agent:main:tap-737e75
+1 fresh chat, codeword: PLANTED-D31B23 PLANTED-D31B23
+2 chat-only note: OK OK
+-- gateway restarted (agy process gone)
+3 after restart, codeword: PLANTED-D31B23 PLANTED-D31B23
+4 after restart, note: HISTORY-ba4bef HISTORY-ba4bef
+== fallback on agysp7 session=agent:main:fallback-d412b6: answer: PLANTED-D31B23 PLANTED-D31B23
+
+## Wire (per agy process; 'append' = _meta.antigravity.systemPrompt.append)
+-- agy-062926-3418363: agy acp HIDE_APPEND=0
+   session/new: no antigravity append (none)
+-- agy-062929-3418651: agy acp HIDE_APPEND=0
+   session/new: append 297 chars, codeword yes, chat note no, files []
+-- agy-062931-3418826: agy acp HIDE_APPEND=0
+   session/resume: append 297 chars, codeword yes, chat note no, files []
+   session/prompt #1: 3721 chars, codeword no, chat note no, workspace files no
+-- agy-062941-3419200: agy acp HIDE_APPEND=0
+   session/resume: append 297 chars, codeword yes, chat note no, files []
+   session/prompt #1: 417 chars, codeword no, chat note yes, workspace files no
+-- agy-063010-3420950: agy acp HIDE_APPEND=0
+   session/new: no antigravity append (none)
+-- agy-063013-3421279: agy acp HIDE_APPEND=0
+   session/resume: append 297 chars, codeword yes, chat note no, files []
+   session/prompt #1: 428 chars, codeword no, chat note no, workspace files no
+-- agy-063029-3421534: agy acp HIDE_APPEND=0
+   session/resume: append 297 chars, codeword yes, chat note no, files []
+   session/prompt #1: 425 chars, codeword no, chat note no, workspace files no
+-- agy-063102-3422976: agy acp HIDE_APPEND=1
+   session/new: no antigravity append (none)
+-- agy-063105-3423207: agy acp HIDE_APPEND=1
+   session/new: no antigravity append (generic _meta.systemPrompt only)
+-- agy-063107-3423341: agy acp HIDE_APPEND=1
+   session/resume: no antigravity append (generic _meta.systemPrompt only)
+   session/prompt #1: 3897 chars, codeword YES, chat note no, workspace files YES

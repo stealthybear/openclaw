@@ -1,0 +1,30 @@
+# acpx recreates an established Antigravity chat's session after config changes, head 9ea88903a7f (packed core + acpx plugin, acpx 0.25.0, real agy, isolated Gateway). Script: live/run-recreate.sh
+# 2: the agent's workspace moved to a copy whose AGENTS.md plants a new codeword (changed cwd). 3: the antigravity command points at a second path to the same wire-tap shim (changed agent command).
+# 'AGENTS.md text' detects the House rule sentence in a prompt; codewords inside prompts are the earlier answers replayed as chat history.
+== agysp10, session agent:main:recreate-a6f248; workspace codeword PLANTED-D31B23, moved workspace codeword PLANTED-D11C1A, chat note HISTORY-d6a484
+1. fresh chat (12:47:40): PLANTED-D31B23 PLANTED-D31B23
+2. workspace moved (12:48:25): PLANTED-D11C1A PLANTED-D11C1A
+3. agent command changed (12:49:04): PLANTED-D11C1A HISTORY-d6a484 PLANTED-D11C1A HISTORY-d6a484
+-- wire after the start (agy processes launched since; names are start times):
+-- agy-124741-635523
+   session/new: append 0 chars, carries none of the markers
+-- agy-124743-635879
+   session/new: append 298 chars, carries ['PLANTED-D31B23', 'PLANTED-D31B23']
+-- agy-124745-636217
+   session/resume: append 298 chars, carries ['PLANTED-D31B23', 'PLANTED-D31B23']
+   session/prompt: 3771 bytes, AGENTS.md text no, carries ['HISTORY-d6a484'], images 0
+-- agy-124825-638124
+   session/new: append 0 chars, carries none of the markers
+-- agy-124830-638809
+   session/new: append 304 chars, carries ['PLANTED-D11C1A']
+-- agy-124831-638958
+   session/resume: append 304 chars, carries ['PLANTED-D11C1A']
+   session/prompt: 3959 bytes, AGENTS.md text no, carries ['PLANTED-D31B23', 'PLANTED-D31B23', 'HISTORY-d6a484'], images 0
+-- agy-124905-640430
+   session/new: append 0 chars, carries none of the markers
+-- agy-124907-640858
+   session/new: append 304 chars, carries ['PLANTED-D11C1A']
+-- agy-124909-640990
+   session/resume: append 304 chars, carries ['PLANTED-D11C1A']
+   session/prompt: 4113 bytes, AGENTS.md text no, carries ['PLANTED-D31B23', 'PLANTED-D31B23', 'PLANTED-D11C1A', 'HISTORY-d6a484'], images 0
+# Processes with a 0-char append open a session but send no prompt. Each turn's session/new then session/resume pair is acpx reattaching OpenClaw's tools.

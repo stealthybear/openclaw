@@ -1,0 +1,17 @@
+# Stale handle before the first send, head 9ea88903a7f (packed core + acpx plugin, acpx 0.25.0, real agy, isolated Gateway)
+# A test-only plugin's before_prompt_build hook rewrote the new chat's acpx session record to another backend session id once,
+# so the send failed with ACPX_STALE_HANDLE and the harness retry re-prepared the session. Script: live/run-stale-handle.sh
+== stale handle before the first send on agysp10, session agent:main:staleinj-27f097
+turn result: {"status":"ok","text":"PLANTED-D31B23 PLANTED-D31B23"}
+plugin log: 2026-12-14T18:45:09.778Z record y%3A0d75f128-fa8f-4fa9-9a61-68ab64893928.json acp_session_id 53e6a115… -> 00000000… (last_request_id unset)
+-- wire after the start (agy processes launched since):
+-- agy-124505-628592
+   session/new: append 0 chars, carries none of the markers
+-- agy-124508-628860
+   session/new: append 298 chars, carries ['PLANTED-D31B23', 'codeword']
+-- agy-124509-629016
+   session/resume: append 298 chars, carries ['PLANTED-D31B23', 'codeword']
+   error reply: Failed to read session 00000000-0000-4000-8000-01a275df7a12; retry, or load it with session/load
+   session/new: append 298 chars, carries ['PLANTED-D31B23', 'codeword']
+   session/prompt: 3725 bytes, AGENTS.md text no, carries ['codeword'], images 0
+# Processes with a 0-char append open a session but send no prompt (they also appear when a turn is stopped before any session: stop-bootstrap output).

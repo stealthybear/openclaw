@@ -1,0 +1,31 @@
+Stop a fresh Antigravity turn while a slow agent:bootstrap hook runs (real agy, packed Gateway)
+A test hook (live/run-stop-bootstrap.sh) sleeps 20 s in agent:bootstrap; the stack shows it runs inside
+the harness's newSessionOptions, called by acpx while creating the session. The turn is stopped with
+chat.abort while the hook sleeps; the wire tap then lists every agy process started since.
+The first agy process in each run is OpenClaw's model-catalog lookup (session/new, no rules, no prompt).
+
+== Before (c6de81b7b28, no check after the hook): after the stop, a new agy session still got the rules
+✓ Enabled hook: slow-bootstrap
+== stop during bootstrap on agysp7, session agent:main:stopboot-edc500
+2026-12-14T14:10:56.366Z hook start at triggerInternalHook (internal-hooks-EkkgvF7P.mjs:3:1539) < at resolveBootstrapFiles (bootstrap-files-CKrpRkAu.mjs:5:6322) < at async resolveBootstrapFilesForRun (bootstrap-files-CKrpRkAu.mjs:5:3518) < at async resolveBootstrapContextForRun (bootstrap-files-CKrpRkAu.mjs:5:7449) < at async newSessionOptions (harness-attempt-EOka8qNN.mjs:591:59) < at async AcpxRuntime$1.ensureSessionUnlocked (service-BSLMcCOK.mjs:2180:49) < at async .../node_modules/acpx/dist/.setup/service-BSLMcCOK.mjs:2114:21 < at async AcpxRuntime$1.runInGeneration (service-BSLMcCOK.mjs:1891:11) < at async Object.task (service-BSLMcCOK.mjs:1421:20)
+abort: {  "ok": true,  "aborted": true,  "runIds": [    "b04df512-315f-4f9e-9cdc-07a562c9d238"  ]}
+turn result: {"status":"timeout","stopReason":null,"text":""}
+hook log: 2026-12-14T14:11:16.367Z hook end
+-- wire after the start (agy processes launched since):
+-- agy-081054-3871831
+   session/new: append 0 chars, carries none of the markers
+-- agy-081116-3872753
+   session/new: append 297 chars, carries ['PLANTED-D31B23', 'codeword']
+-- acpx session records mentioning the session: 0, with a system prompt: 0
+
+== After (018f56559f0, assertActive after the hook): no session with rules, no prompt
+✓ Enabled hook: slow-bootstrap
+== stop during bootstrap on agysp8, session agent:main:stopboot-ad80ce
+2026-12-14T14:13:19.625Z hook start at triggerInternalHook (internal-hooks-EkkgvF7P.mjs:3:1539) < at resolveBootstrapFiles (bootstrap-files-CKrpRkAu.mjs:5:6322) < at async resolveBootstrapFilesForRun (bootstrap-files-CKrpRkAu.mjs:5:3518) < at async resolveBootstrapContextForRun (bootstrap-files-CKrpRkAu.mjs:5:7449) < at async newSessionOptions (harness-attempt-sLgmZunF.mjs:591:30) < at async AcpxRuntime$1.ensureSessionUnlocked (service-BSLMcCOK.mjs:2180:49) < at async .../node_modules/acpx/dist/.setup/service-BSLMcCOK.mjs:2114:21 < at async AcpxRuntime$1.runInGeneration (service-BSLMcCOK.mjs:1891:11) < at async Object.task (service-BSLMcCOK.mjs:1421:20)
+abort: {  "ok": true,  "aborted": true,  "runIds": [    "44ac0d25-c62f-4202-bf26-21cafd584ce8"  ]}
+turn result: {"status":"timeout","stopReason":null,"text":""}
+hook log: 2026-12-14T14:13:39.625Z hook end
+-- wire after the start (agy processes launched since):
+-- agy-081317-3875388
+   session/new: append 0 chars, carries none of the markers
+-- acpx session records mentioning the session: 0, with a system prompt: 0

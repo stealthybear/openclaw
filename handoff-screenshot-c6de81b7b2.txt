@@ -1,0 +1,36 @@
+Handoff route (model fallback mid-turn) with stored rules: saved screenshot vs. rules room
+Package: c6de81b7b28 (handoff code unchanged in later commits). Gateway agysp7, real agy behind a wire tap.
+Setup: main model is a local stub; turn 1 sends a 64x64 PNG ("screenshot for later"); in turn 2 the stub
+calls the read tool on screenshot.png, then answers 500, so OpenClaw falls back to Antigravity and hands
+it the chat so far in a new agy session (handoff route). Antigravity window 4,500 tokens;
+compaction.maxActiveTranscriptBytes set so the host history seed is on. Only AGENTS.md size differs.
+
+== Control: AGENTS.md 119 chars (rules fit; screenshot fits beside them)
+== handoff on agysp7, session agent:main:handoff-7ef02d; window 4500 tokens; AGENTS.md 119 chars
+turn 1 (stub, screenshot attached): pong pong
+turn 2 (stub reads screenshot.png, then fails; fallback to agy): PLANTED-D31B23 PLANTED-D31B23
+-- agy-074759-3788519
+   session/new: append 0 chars, carries none of the markers
+-- agy-074801-3789018
+   session/new: append 297 chars, carries ['PLANTED-D31B23']
+-- agy-074803-3789517
+   session/resume: append 297 chars, carries ['PLANTED-D31B23']
+   session/prompt: 4223 bytes, AGENTS.md text no, carries ['screenshot for later', 'USE-TOOL'], images 1; bound (window 4500 - rules ~75 tokens) x 4 = 17700 bytes: within
+
+== Padded: AGENTS.md 6,971 chars (~1,788 tokens of stored rules)
+== handoff on agysp7, session agent:main:handoff-2cbfed; window 4500 tokens; AGENTS.md 6971 chars
+turn 1 (stub, screenshot attached): pong pong
+turn 2 (stub reads screenshot.png, then fails; fallback to agy): PLANTED-D31B23 PLANTED-D31B23
+-- agy-075056-3808549
+   session/new: append 0 chars, carries none of the markers
+-- agy-075058-3808737
+   session/new: append 7150 chars, carries ['PLANTED-D31B23']
+-- agy-075100-3808853
+   session/resume: append 7150 chars, carries ['PLANTED-D31B23']
+   session/prompt: 4285 bytes, AGENTS.md text no, carries ['screenshot for later', 'USE-TOOL'], images 0; attachment-omitted notice; bound (window 4500 - rules ~1788 tokens) x 4 = 10848 bytes: within
+
+Reading: with short rules agy's first prompt carries turn 1 and its screenshot (images 1). With long rules
+the same chat drops the screenshot and says so ("[Earlier attachment contents omitted to fit the model
+context]"), keeps turn 1's text, and stays within (window - rules) x 4 bytes. The rules go once via
+session/new and session/resume (append), never into the prompt text. Both runs answered the codeword
+from AGENTS.md (PLANTED-D31B23).

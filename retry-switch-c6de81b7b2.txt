@@ -1,0 +1,41 @@
+Antigravity first-turn edge cases on c6de81b7b28 (packed core + acpx plugin, acpx 0.25.0, real agy 1.5.30,
+isolated gateway agysp7). AGENTS.md plants the codeword PLANTED-D31B23. Wire lines come from a tap in front of agy
+(script: live/run-retry-replay.sh; summary: live/wire-turns.py). Bytes are the size of the prompt text sent to agy.
+A session/new with no append is OpenClaw's model catalog (harness-catalog.ts, a one-shot "catalog" session), not a chat.
+
+A. Retried first turn: the first prompt of a new chat never reaches agy (the tap drops it after session/new,
+   so the turn times out), then AGENTS.md is edited and the user asks again.
+== A retry on agysp7, session agent:main:retry-0e8d42
+A1 first prompt dropped: 
+-- AGENTS.md edited: codeword now EDITED-AFTER-FAIL
+A2 asked again: EDITED-AFTER-FAIL EDITED-AFTER-FAIL
+-- agy-064436-3477537
+   session/new: append 0 chars, carries none of the markers
+-- agy-064439-3477872
+   session/new: append 297 chars, carries ['PLANTED-D31B23']
+-- agy-064441-3478085
+   session/resume: append 297 chars, carries ['PLANTED-D31B23']
+   session/prompt: 3721 bytes, AGENTS.md text no, carries none of the markers
+-- agy-064940-3491897
+   session/resume: append 297 chars, carries ['PLANTED-D31B23']
+   session/prompt: 428 bytes, AGENTS.md text no, carries none of the markers
+   Result: the retry resumed the session that already held the rules (old codeword in session/resume), and its
+   prompt carried no AGENTS.md text, so the rules were not sent twice. agy answered the edited codeword because it
+   opened AGENTS.md in the workspace with its own file tool (one "File AGENTS.md" tool call in the wire);
+   OpenClaw did not send the edit.
+
+B. Model switch: 3 long turns (~5 KB each) on a stub model, then the same chat switches to Antigravity with a
+   4,500-token window (the gateway minimum is 4,000) and a ~7,000-char AGENTS.md.
+== B switch on agysp7, session agent:main:switch-efd26e, stub port 24432
+-- window 4500 tokens; AGENTS.md now 6971 chars
+B1 stub turn: Noted. Noted.
+B2 stub turn: Noted. Noted.
+B3 stub turn: Noted. Noted.
+B4 switched to Antigravity: PLANTED-D31B23 PLANTED-D31B23
+-- agy-065552-3528478
+   session/new: append 7150 chars, carries ['PLANTED-D31B23']
+-- agy-065553-3528664
+   session/resume: append 7150 chars, carries ['PLANTED-D31B23']
+   session/prompt: 10846 bytes, AGENTS.md text no, carries ['HIST-3-efd26e']; bound (window 4500 - rules ~1788 tokens) x 4 = 10848 bytes: within
+   Result: the rules went into session/new once, the first prompt stayed within the window minus the stored
+   rules, kept the newest turn (HIST-3) and dropped the older ones, and the codeword was answered.
