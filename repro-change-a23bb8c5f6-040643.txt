@@ -1,0 +1,25 @@
+== Environment ==
+gateway=agy-replay-fix node=v26.15.0 agy=1.5.29
+openclaw=OpenClaw 2026.12.10 (a23bb8c)
+acpx_source=local-worktree(a23bb8c5f6c)
+healthy after 31s (unit ocfix-gw-agy-replay-fix)
+== Turn 1 (establish session) ==
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: BOUND-T1-OK
+== Stopping gateway & injecting ~456 KB of missed transcript turns into openclaw-agent.sqlite ==
+stopped
+injected 7 missed entries (456843 bytes) into session 9dc33700-cf2d-4222-aaa9-db1e6e871071 after seq=17
+== Starting gateway to trigger missed-turn ACP replay ==
+healthy after 30s (unit ocfix-gw-agy-replay-fix)
+== Turn 2 (must recall SECRET-RECALL-42 from bounded replay AND receive Current turn intact) ==
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: SECRET-RECALL-42 BOUND-T2-OK
+RESULT: PASS - Turn 2 recalled SECRET-RECALL-42 and replied BOUND-T2-OK despite ~456 KB missed transcript (toolResult/thinking stripped and replay bounded under 56 KB total prompt)
