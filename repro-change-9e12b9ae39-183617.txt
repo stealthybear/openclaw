@@ -1,0 +1,6 @@
+CASE leftover-child-exit7: PASS settle_latency=0.096s (limit=0.55s) wake_latency=1.689s
+CASE leftover-child-exit0: PASS settle_latency=-0.095s (limit=0.55s) wake_latency=1.443s
+CASE sub-250ms: PASS settle_latency=0.208s (limit=0.55s) wake_latency=1.967s
+CASE readopted-after-restart: PASS settle_latency=0.286s (limit=0.55s) wake_latency=3.482s
+CASE no-extra-reads: PASS settle_latency=0.052s (limit=0.55s) wake_latency=1.676s alive_dbus_reads=0
+RESULT: PASS - all durable background exit cases settled in <= 0.55s with no extra alive reads on real systemd
