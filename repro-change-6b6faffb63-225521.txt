@@ -1,0 +1,9 @@
+== restricted: tools.deny ["nodes"] (expect contained Antigravity session)
+config: tools.deny=["nodes"] agy=1.5.29
+healthy after 27s (unit ocfix-gw-agydp-fix)
+after 20s:
+sendChatAction: 
+sendMessage: MARKER-225351-OK
+newest contained transcript: /home/openclaw/.openclaw-ocfix-agydp-fix/acpx/agy-contained/gemini/antigravity-cli/brain/137d73cf-2624-4b34-983e-19837f2a609a/.system_generated/logs/transcript.jsonl
+denied_native_calls=0 planner_steps=2 prompt_guidance_matches=0
+RESULT: PASS - contained turn read the marker with 0 denied native tool calls
