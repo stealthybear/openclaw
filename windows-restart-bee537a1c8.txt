@@ -1,0 +1,58 @@
+One background node update on native Windows 11, through restart and reconnect.
+Package: this branch at bee537a1c8e20d71140da7a916cc63a0cd708d0a, packed and installed with npm install -g. Target: npm's beta, 2026.12.15-beta.1.
+A real Gateway and 'openclaw node run' on loopback; the node finds, prepares and starts the update by itself.
+
+== run
+[nhu-rs 15:53:50] os=10.0.26300.0 node=v26.15.0 npm=11.21.3
+[nhu-rs 15:53:50] package sha256=e90f3a704d742f25babdc72d0dafadbdefdfbdc5de3e19ecf6983aa12b25a881
+[nhu-rs 15:55:10] global install of the branch package rc=0
+   0.0 s  platform=win32 node=v26.15.0 installed openclaw=2026.12.12
+   7.1 s  Gateway is up
+  13.8 s  BEFORE  nodeId=aff6ff3fa2ce version=2026.12.12 connected=true connectedAt=2026-12-15T21:55:21.594Z; launcher process 7436
+  66.3 s  node logged: restarting into 2026.12.15-beta.1
+  70.2 s  AFTER   nodeId=aff6ff3fa2ce version=2026.12.15-beta.1 connected=true connectedAt=2026-12-15T21:56:20.307Z; launcher process 7436 still running
+  71.3 s  command after the restart (system.which node): {"bins":{"node":"<home>\\tools\\node\\node.exe"}}
+  71.3 s  node-runtime/current -> 2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7
+  71.3 s  unpacks of openclaw during the update: 1; install scripts run: 3
+  77.7 s  still connected on the new version 5 s later
+  77.7 s  PASS
+  77.8 s  node process 7436 ended code=1 signal=null
+  77.8 s  gateway process 17836 ended code=1 signal=null
+  78.8 s  processes left: 0
+[nhu-rs 15:56:40] done rc=0 leftovers=False
+
+== the node's own log
+[node-host] advertised commands: system.which
+node host gateway connected: ws://127.0.0.1:55289
+node auto-update preparing 2026.12.15-beta.1
+node auto-update restarting into 2026.12.15-beta.1
+[node-host] advertised commands: system.which
+node host gateway connected: ws://127.0.0.1:55289
+openclaw: node auto-update activated 2026.12.15-beta.1
+
+== the Gateway's log: this node's connections
+2026-12-15T15:55:21.594-06:00 [ws] client connected conn=9954920a-50c1-42da-971c-bc89c04299f7 client=node-host name=restart-proof-node mode=node role=node auth=token version=2026.12.12 platform=windows build=legacy remote=127.0.0.1
+2026-12-15T15:56:20.307-06:00 [ws] client connected conn=9db447f8-1ced-41c9-9ef3-cfc0d1bd779a client=node-host name=restart-proof-node mode=node role=node auth=device-token version=2026.12.15-beta.1 platform=windows build=legacy remote=127.0.0.1
+
+== npm during the update (seconds since start; openclaw archives and install scripts only)
+11.07	NPM-START view --global
+11.07	NPM-START view --global
+12.14	NPM-END view --global exit=0
+12.28	NPM-END view --global exit=0
+12.59	NPM-START view
+12.96	NPM-END view exit=0
+13.05	NPM-START pack
+16.67	NPM-END pack exit=0
+18.88	NPM-START --version
+18.93	NPM-END --version exit=0
+18.94	NPM-START install --global=false
+20.61	UNPACK-START FileFetcher openclaw@file:<home>/nhu-rs/w/tmp/openclaw/openclaw-node-update-1a75c8bc-d743-4c1b-a238-dd50f8783011-9b109V/openclaw-2026.12.15-beta.1.tgz
+41.32	UNPACK-END FileFetcher openclaw@file:<home>/nhu-rs/w/tmp/openclaw/openclaw-node-update-1a75c8bc-d743-4c1b-a238-dd50f8783011-9b109V/openclaw-2026.12.15-beta.1.tgz
+54.85	SCRIPT preinstall exit=0
+55.29	SCRIPT postinstall exit=0
+55.30	SCRIPT postinstall exit=0
+55.36	NPM-END install --global=false exit=0
+69.81	NPM-START view --global
+69.81	NPM-START view --global
+70.21	NPM-END view --global exit=0
+70.22	NPM-END view --global exit=0

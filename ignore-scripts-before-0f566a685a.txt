@@ -1,0 +1,19 @@
+build under test:   "commit": "0f566a685ae9b3628515fda48344ee3198071ac9",
+entry point: dist/auto-update-install-CINt0J3m.mjs: prepareNodeRuntimeUpdate()
+
+== automatic update preparation with npm_config_ignore_scripts=true in the node's environment
+  0.21  NPM-START view
+  1.80  NPM-END view exit=0
+  2.16  NPM-START pack
+  7.51  NPM-END pack exit=0
+  7.69  NPM-START config
+  7.80  NPM-END config exit=0
+  11.40  NPM-START install --global=false
+  58.77  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-348659c9-07ea-4981-b9ef-3df21f0315ab-mNT9Xb/openclaw-2026.12.15-beta.1.tgz
+  66.39  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-348659c9-07ea-4981-b9ef-3df21f0315ab-mNT9Xb/openclaw-2026.12.15-beta.1.tgz
+  76.06  SCRIPT preinstall exit=0
+  76.62  SCRIPT postinstall exit=0
+  76.63  SCRIPT postinstall exit=0
+  76.81  NPM-END install --global=false exit=0
+  result {"ok":true,"warnings":[],"tree":"47460 entries, 4884806091b599e6","packageRoot":"<work>/state-ignored/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7/lib/node_modules/openclaw","unpacks":1,"scripts":true,"scriptsStarted":3}
+RESULT: FAIL - npm_config_ignore_scripts=true: NOT respected, 3 install scripts of openclaw ran; npm unpacked the release 1 time(s)

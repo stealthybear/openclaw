@@ -1,0 +1,46 @@
+build under test: 5a1231d14f1a7c6b782ff8a525ca4d0793fe5d58 (tree HEAD 5a1231d14f1a7c6b782ff8a525ca4d0793fe5d58)
+container: node v26.13.1, npm 11.20.0
+entry point: dist/auto-update-install-DBSJWCxN.mjs: prepareNodeRuntimeUpdate()
+
+== automatic update preparation with npm_config_ignore_scripts=true in the node's environment
+  0.21  NPM-START view
+  1.49  NPM-END view exit=0
+  1.79  NPM-START pack
+  6.05  NPM-END pack exit=0
+  6.16  NPM-START config
+  6.24  NPM-END config exit=0
+  6.28  NPM-START --version
+  6.34  NPM-END --version exit=0
+  6.39  NPM-START i -g
+  6.67  UNPACK-START FileFetcher file:/tmp/openclaw/openclaw-node-update-97575407-c8e2-476f-9542-d103e1255b7b-qMKNQw/openclaw-2026.12.15-beta.1.tgz
+  18.73  UNPACK-END FileFetcher file:/tmp/openclaw/openclaw-node-update-97575407-c8e2-476f-9542-d103e1255b7b-qMKNQw/openclaw-2026.12.15-beta.1.tgz
+  20.20  UNPACK-START FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-97575407-c8e2-476f-9542-d103e1255b7b-qMKNQw/openclaw-2026.12.15-beta.1.tgz
+  32.24  UNPACK-END FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-97575407-c8e2-476f-9542-d103e1255b7b-qMKNQw/openclaw-2026.12.15-beta.1.tgz
+  39.83  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-97575407-c8e2-476f-9542-d103e1255b7b-qMKNQw/openclaw-2026.12.15-beta.1.tgz
+  54.21  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-97575407-c8e2-476f-9542-d103e1255b7b-qMKNQw/openclaw-2026.12.15-beta.1.tgz
+  62.83  NPM-END i -g exit=0
+  64.28  OWN-SCRIPT preinstall exit=0 state=private
+  65.16  OWN-SCRIPT postinstall exit=0 state=private
+  result {"ok":true,"warnings":[],"tree":"47460 entries, 166d5738c2120b31","packageRoot":"<work>/state-ignored/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7/lib/node_modules/openclaw","pending":false,"unpacks":3,"scripts":false,"scriptsStarted":0,"own":true}
+npm_config_ignore_scripts=true: npm ran 0 of openclaw's install scripts; OpenClaw then finished them itself, away from the live state; npm unpacked the release 3 time(s)
+
+== automatic update preparation
+  0.19  NPM-START view
+  0.80  NPM-END view exit=0
+  1.05  NPM-START pack
+  4.41  NPM-END pack exit=0
+  4.66  NPM-START --version
+  4.76  NPM-END --version exit=0
+  4.86  NPM-START i -g
+  5.28  UNPACK-START FileFetcher file:/tmp/openclaw/openclaw-node-update-daf74c04-7759-4f01-a95f-7dad6119ab10-w8pzoh/openclaw-2026.12.15-beta.1.tgz
+  15.65  UNPACK-END FileFetcher file:/tmp/openclaw/openclaw-node-update-daf74c04-7759-4f01-a95f-7dad6119ab10-w8pzoh/openclaw-2026.12.15-beta.1.tgz
+  17.59  UNPACK-START FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-daf74c04-7759-4f01-a95f-7dad6119ab10-w8pzoh/openclaw-2026.12.15-beta.1.tgz
+  31.98  UNPACK-END FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-daf74c04-7759-4f01-a95f-7dad6119ab10-w8pzoh/openclaw-2026.12.15-beta.1.tgz
+  37.85  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-daf74c04-7759-4f01-a95f-7dad6119ab10-w8pzoh/openclaw-2026.12.15-beta.1.tgz
+  49.00  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-daf74c04-7759-4f01-a95f-7dad6119ab10-w8pzoh/openclaw-2026.12.15-beta.1.tgz
+  60.86  SCRIPT preinstall exit=0
+  61.51  SCRIPT postinstall exit=0
+  61.52  SCRIPT postinstall exit=0
+  61.60  NPM-END i -g exit=0
+  result {"ok":true,"warnings":[],"tree":"47460 entries, 4884806091b599e6","packageRoot":"<work>/state-normal/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7/lib/node_modules/openclaw","pending":false,"unpacks":3,"scripts":true,"scriptsStarted":3,"own":false}
+RESULT: FAIL - npm_config_ignore_scripts=true respected, openclaw's own scripts finished; npm unpacked the release 3 times; preparation succeeded; install scripts ran; installed 47460 entries, 4884806091b599e6

@@ -1,0 +1,147 @@
+build under test: e8578b30d0e442babc23a692bdd9e80b7444d758 (tree HEAD e8578b30d0e442babc23a692bdd9e80b7444d758)
+
+== openclaw update from an npm install of this build
+installed from openclaw-2026.12.12.tgz, sha256 fe7809305ec86c60: OpenClaw 2026.12.12 (e8578b3)
+$ openclaw update --tag 2026.12.15-beta.1 --yes --no-restart --json
+exit 0; with --no-restart the release waits for the next Gateway start, so start the Gateway once:
+switched after about 2 s: 1
+version afterwards: OpenClaw 2026.12.15-beta.1 (71bdfd1)
+npm commands it started:
+  start npm 
+  exit=0 npm 
+  start npm pack openclaw@2026.12.15-beta.1
+  exit=0 npm pack openclaw@2026.12.15-beta.1
+  start npm install
+  exit=0 npm install
+  start npm prefix
+  exit=0 npm prefix
+  start npm view codex@beta name version dist.integrity dist.shasum openclaw
+  start npm view codex@latest name version dist.integrity dist.shasum openclaw
+  exit=0 npm view codex@beta name version dist.integrity dist.shasum openclaw
+  exit=0 npm view codex@latest name version dist.integrity dist.shasum openclaw
+  start npm view codex@2026.12.15-beta.1 name version dist.integrity dist.shasum openclaw
+  exit=0 npm view codex@2026.12.15-beta.1 name version dist.integrity dist.shasum openclaw
+  start npm config get globalconfig
+  exit=0 npm config get globalconfig
+  start npm config list
+  exit=0 npm config list
+  start npm install
+  exit=0 npm install
+  start npm config get globalconfig
+  exit=0 npm config get globalconfig
+  start npm config list
+  exit=0 npm config list
+  start npm install
+  exit=0 npm install
+  start npm config get globalconfig
+  exit=0 npm config get globalconfig
+  start npm config list
+  exit=0 npm config list
+  start npm install
+  exit=0 npm install
+  start npm prefix
+  exit=0 npm prefix
+archives seen in the staging folder:
+  <work>/pkg-state/git-install/releases/.staging-24cc231d-a200-4650-a95c-682fe971eb06 openclaw-2026.12.15-beta.1.tgz
+result: {"status": "running", "mode": null, "reason": null} before 2026.12.12 after 2026.12.15-beta.1
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+
+== node host update preparation
+container: node v26.13.1, npm 11.20.0
+entry point: dist/auto-update-install-DyQhW86M.mjs: prepareNodeRuntimeUpdate()
+
+== automatic update preparation with npm_config_ignore_scripts=true in the node's environment
+  0.15  NPM-START view
+  1.40  NPM-END view exit=0
+  1.65  NPM-START pack
+  5.81  NPM-END pack exit=0
+  5.93  NPM-START config
+  6.03  NPM-END config exit=0
+  9.04  NPM-START install --global=false
+  34.23  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-1b3a66d8-cb02-49ba-a6dc-616edc373407-zWls1e/openclaw-2026.12.15-beta.1.tgz
+  41.56  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-1b3a66d8-cb02-49ba-a6dc-616edc373407-zWls1e/openclaw-2026.12.15-beta.1.tgz
+  48.62  NPM-END install --global=false exit=0
+  49.85  OWN-SCRIPT preinstall exit=0 state=private
+  50.25  OWN-SCRIPT postinstall exit=0 state=private
+  result {"ok":true,"warnings":[],"tree":"47460 entries, 166d5738c2120b31","packageRoot":"<work>/state-ignored/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7/lib/node_modules/openclaw","pending":false,"unpacks":1,"scripts":false,"scriptsStarted":0,"own":true}
+npm_config_ignore_scripts=true: npm ran 0 of openclaw's install scripts; OpenClaw then finished them itself, away from the live state; npm unpacked the release 1 time(s)
+
+== automatic update preparation
+  0.17  NPM-START view
+  0.75  NPM-END view exit=0
+  0.98  NPM-START pack
+  3.61  NPM-END pack exit=0
+  6.49  NPM-START install --global=false
+  21.86  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-d0d3cb28-7ac8-4d79-8acd-f82cf9013a51-qrYRWb/openclaw-2026.12.15-beta.1.tgz
+  29.22  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-d0d3cb28-7ac8-4d79-8acd-f82cf9013a51-qrYRWb/openclaw-2026.12.15-beta.1.tgz
+  33.97  SCRIPT preinstall exit=0
+  34.41  SCRIPT postinstall exit=0
+  34.42  SCRIPT postinstall exit=0
+  34.58  NPM-END install --global=false exit=0
+  result {"ok":true,"warnings":[],"tree":"47460 entries, 4884806091b599e6","packageRoot":"<work>/state-normal/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7/lib/node_modules/openclaw","pending":false,"unpacks":1,"scripts":true,"scriptsStarted":3,"own":false}
+
+== the same, with npm's project install made to fail
+  0.17  NPM-START view
+  0.76  NPM-END view exit=0
+  0.98  NPM-START pack
+  3.40  NPM-END pack exit=0
+  6.34  NPM-START install --global=false
+  6.34  NPM-END install --global=false exit=1
+  6.45  NPM-START --version
+  6.51  NPM-END --version exit=0
+  6.61  NPM-START i -g
+  6.87  UNPACK-START FileFetcher file:/tmp/openclaw/openclaw-node-update-bd384284-506a-4ea0-8c1e-ca22f98fa66b-l50hOl/openclaw-2026.12.15-beta.1.tgz
+  13.48  UNPACK-END FileFetcher file:/tmp/openclaw/openclaw-node-update-bd384284-506a-4ea0-8c1e-ca22f98fa66b-l50hOl/openclaw-2026.12.15-beta.1.tgz
+  15.00  UNPACK-START FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-bd384284-506a-4ea0-8c1e-ca22f98fa66b-l50hOl/openclaw-2026.12.15-beta.1.tgz
+  25.14  UNPACK-END FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-bd384284-506a-4ea0-8c1e-ca22f98fa66b-l50hOl/openclaw-2026.12.15-beta.1.tgz
+  32.00  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-bd384284-506a-4ea0-8c1e-ca22f98fa66b-l50hOl/openclaw-2026.12.15-beta.1.tgz
+  39.17  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-bd384284-506a-4ea0-8c1e-ca22f98fa66b-l50hOl/openclaw-2026.12.15-beta.1.tgz
+  46.41  SCRIPT preinstall exit=0
+  46.87  SCRIPT postinstall exit=0
+  46.87  SCRIPT postinstall exit=0
+  46.97  NPM-END i -g exit=0
+  result {"ok":true,"warnings":["Fast node update preparation failed; using the global install: simulated refusal\n"],"tree":"47460 entries, 4884806091b599e6","packageRoot":"<work>/state-refused/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7/lib/node_modules/openclaw","pending":false,"unpacks":3,"scripts":true,"scriptsStarted":3,"own":false}
+
+== the same, stopped 1.5 s into npm install
+  0.18  NPM-START view
+  0.77  NPM-END view exit=0
+  0.96  NPM-START pack
+  3.91  NPM-END pack exit=0
+  7.04  NPM-START install --global=false
+  result {"ok":false,"processesAtStop":1,"error":"node host stopping","msAfterAbort":82,"unpacks":0,"scripts":false,"scriptsStarted":0,"own":false,"processesLeft":0,"late":false,"filesLeft":0}
+
+== the same, stopped while openclaw's postinstall script runs
+  0.15  NPM-START view
+  0.66  NPM-END view exit=0
+  0.89  NPM-START pack
+  3.15  NPM-END pack exit=0
+  6.24  NPM-START install --global=false
+  19.00  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-67be266c-764c-4f87-807b-f63dc5fc499e-Tgd6ZR/openclaw-2026.12.15-beta.1.tgz
+  25.41  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-67be266c-764c-4f87-807b-f63dc5fc499e-Tgd6ZR/openclaw-2026.12.15-beta.1.tgz
+  29.97  SCRIPT preinstall exit=0
+  30.04  HELD postinstall pid=493 parent=492
+  result {"ok":false,"processesAtStop":3,"error":"node host stopping","msAfterAbort":1485,"unpacks":1,"scripts":false,"scriptsStarted":1,"own":false,"processesLeft":0,"late":false,"filesLeft":0}
+
+== first folder damaged (dist/entry.js changed), prepared again with npm's project install made to fail
+  0.17  NPM-START view
+  0.77  NPM-END view exit=0
+  5.37  NPM-START pack
+  7.86  NPM-END pack exit=0
+  10.62  NPM-START install --global=false
+  10.62  NPM-END install --global=false exit=1
+  10.73  NPM-START --version
+  10.78  NPM-END --version exit=0
+  10.86  NPM-START i -g
+  11.11  UNPACK-START FileFetcher file:/tmp/openclaw/openclaw-node-update-3a1c0eff-2fed-4f22-a9e1-d8359c247805-Wf1l9J/openclaw-2026.12.15-beta.1.tgz
+  17.29  UNPACK-END FileFetcher file:/tmp/openclaw/openclaw-node-update-3a1c0eff-2fed-4f22-a9e1-d8359c247805-Wf1l9J/openclaw-2026.12.15-beta.1.tgz
+  17.96  UNPACK-START FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-3a1c0eff-2fed-4f22-a9e1-d8359c247805-Wf1l9J/openclaw-2026.12.15-beta.1.tgz
+  23.61  UNPACK-END FileFetcher openclaw@file:../../../../../../../../../../../../tmp/openclaw/openclaw-node-update-3a1c0eff-2fed-4f22-a9e1-d8359c247805-Wf1l9J/openclaw-2026.12.15-beta.1.tgz
+  28.85  UNPACK-START FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-3a1c0eff-2fed-4f22-a9e1-d8359c247805-Wf1l9J/openclaw-2026.12.15-beta.1.tgz
+  34.69  UNPACK-END FileFetcher openclaw@file:/tmp/openclaw/openclaw-node-update-3a1c0eff-2fed-4f22-a9e1-d8359c247805-Wf1l9J/openclaw-2026.12.15-beta.1.tgz
+  39.40  SCRIPT preinstall exit=0
+  39.88  SCRIPT postinstall exit=0
+  39.88  SCRIPT postinstall exit=0
+  39.94  NPM-END i -g exit=0
+  result {"ok":true,"warnings":["Preserved invalid node runtime at <work>/state-normal/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7: Invalid package dist content inventory: content mismatch at dist/postinstall-content-inventory.json: expected packaged file hashes and sizes to match current dist files.","Fast node update preparation failed; using the global install: simulated refusal\n"],"tree":"47460 entries, 4884806091b599e6","packageRoot":"<work>/state-normal/node-runtime/releases/2026.12.15-beta.1-d1af9dae2849ff0573f9f2add19463eb8a034e4c9ae9a8229e491cdf15c42da7-f337526f-a67f-42bc-b1be-f172bebd4036/lib/node_modules/openclaw","pending":false,"unpacks":3,"scripts":true,"scriptsStarted":3,"own":false}
+  damaged folder left as it was: 47460 entries, fc04c83e68bbe757
+RESULT: PASS - npm_config_ignore_scripts=true respected, openclaw's own scripts finished; npm unpacked the release 1 time; preparation succeeded; install scripts ran; installed 47460 entries, 4884806091b599e6; fallback installed the same files and reported why; both stops left no process and no files; damaged folder kept, replacement has the same files, both reasons reported

@@ -1,0 +1,54 @@
+Base 5a1231d14f1, then this change 0f566a685ae, then this change on npm 12.0.1. One run each, all downloads through the same proxy.
+[nhu 12:40:11] node=v26.15.0 npm=11.21.3 priority=Normal
+[nhu 12:41:12] host install rc=0
+[nhu 12:41:15] private npm=12.0.1 proxy=True
+[nhu 12:42:57] base rc=0 RESULT {"arm":"base","seconds":96.6,"ok":true,"warnings":[],"entries":47538,"tree":"907514d29a075b46","unpacks":3}
+  1.23	NPM-START view
+  1.73	NPM-END view exit=0
+  1.81	NPM-START pack
+  3.46	NPM-END pack exit=0
+  3.54	NPM-START --version
+  3.59	NPM-END --version exit=0
+  3.63	NPM-START i -g
+  3.85	UNPACK-START FileFetcher file:<temp>/openclaw/openclaw-node-update-a40e4d58-d21d-4986-b3d7-b66dda3ea669-PM5E52/openclaw-2026.12.15-beta.1.tgz
+  23.86	UNPACK-END FileFetcher file:<temp>/openclaw/openclaw-node-update-a40e4d58-d21d-4986-b3d7-b66dda3ea669-PM5E52/openclaw-2026.12.15-beta.1.tgz
+  25.20	UNPACK-START FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-a40e4d58-d21d-4986-b3d7-b66dda3ea669-PM5E52/openclaw-2026.12.15-beta.1.tgz
+  44.91	UNPACK-END FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-a40e4d58-d21d-4986-b3d7-b66dda3ea669-PM5E52/openclaw-2026.12.15-beta.1.tgz
+  53.59	UNPACK-START FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-a40e4d58-d21d-4986-b3d7-b66dda3ea669-PM5E52/openclaw-2026.12.15-beta.1.tgz
+  74.57	UNPACK-END FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-a40e4d58-d21d-4986-b3d7-b66dda3ea669-PM5E52/openclaw-2026.12.15-beta.1.tgz
+  89.22	SCRIPT preinstall exit=0
+  89.66	SCRIPT postinstall exit=0
+  89.66	SCRIPT postinstall exit=0
+  89.71	NPM-END i -g exit=0
+[nhu 12:44:14] head rc=0 RESULT {"arm":"head","seconds":72,"ok":true,"warnings":[],"entries":47538,"tree":"907514d29a075b46","unpacks":1}
+  1.21	NPM-START view
+  1.71	NPM-END view exit=0
+  1.80	NPM-START pack
+  3.39	NPM-END pack exit=0
+  5.57	NPM-START --version
+  5.61	NPM-END --version exit=0
+  5.65	NPM-START install --global=false
+  29.19	UNPACK-START FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-000c733f-dee8-4ab5-a5fa-1be3d8e9d2e9-X6ljZ7/openclaw-2026.12.15-beta.1.tgz
+  50.32	UNPACK-END FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-000c733f-dee8-4ab5-a5fa-1be3d8e9d2e9-X6ljZ7/openclaw-2026.12.15-beta.1.tgz
+  64.63	SCRIPT preinstall exit=0
+  65.05	SCRIPT postinstall exit=0
+  65.05	SCRIPT postinstall exit=0
+  65.13	NPM-END install --global=false exit=0
+[nhu 12:45:59] npm12 rc=0 RESULT {"arm":"npm12","seconds":100.5,"ok":true,"warnings":["Fast node update preparation failed; using the global install: npm 12.0.1 on Windows silently skips install scripts for local archives. Upgrade npm to 12.1.0 or later and retry."],"entries":47538,"tree":"0249472ae6cec9e1","unpacks":3}
+  0.93	NPM-START view
+  1.48	NPM-END view exit=0
+  1.77	NPM-START pack
+  3.41	NPM-END pack exit=0
+  5.68	NPM-START --version
+  5.73	NPM-END --version exit=0
+  5.76	NPM-START --version
+  5.80	NPM-END --version exit=0
+  5.83	NPM-START i -g
+  6.08	UNPACK-START FileFetcher file:<temp>/openclaw/openclaw-node-update-53c1ae8e-b90c-4e82-aa85-15706fb580ec-PNtfbn/openclaw-2026.12.15-beta.1.tgz
+  26.34	UNPACK-END FileFetcher file:<temp>/openclaw/openclaw-node-update-53c1ae8e-b90c-4e82-aa85-15706fb580ec-PNtfbn/openclaw-2026.12.15-beta.1.tgz
+  27.76	UNPACK-START FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-53c1ae8e-b90c-4e82-aa85-15706fb580ec-PNtfbn/openclaw-2026.12.15-beta.1.tgz
+  47.78	UNPACK-END FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-53c1ae8e-b90c-4e82-aa85-15706fb580ec-PNtfbn/openclaw-2026.12.15-beta.1.tgz
+  57.40	UNPACK-START FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-53c1ae8e-b90c-4e82-aa85-15706fb580ec-PNtfbn/openclaw-2026.12.15-beta.1.tgz
+  78.25	UNPACK-END FileFetcher openclaw@file:<temp>/openclaw/openclaw-node-update-53c1ae8e-b90c-4e82-aa85-15706fb580ec-PNtfbn/openclaw-2026.12.15-beta.1.tgz
+  92.91	NPM-END i -g exit=0
+[nhu 12:46:21] done bad=0 leftovers=False
