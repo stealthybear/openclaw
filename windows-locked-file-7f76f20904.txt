@@ -1,0 +1,48 @@
+WIN_RUNNER_ID=20261215-173251-2761201-13382
+[nnr-lock 17:32:57] os=10.0.26300.0 node=v26.15.0 npm=11.21.3
+[nnr-lock 17:32:57] package sha256=078ebf9d7f09a80e84dc00ed2e61051bfbf86ec7e2b12b3bce7e1afec6a409c9
+[nnr-lock 17:34:18] global install of the branch package rc=0
+build under test: 7f76f20904261f34ce955876edb1dc299d50f720, win32, node v26.15.0
+
+== locked file, cleanup without retries (control)
+$ openclaw update --channel beta --yes --no-restart --json
+  exit 1 after 81 s, status=failed reason=package-install-failed
+    start npm pack openclaw@2026.12.15-beta.1
+    exit=0 npm pack openclaw@2026.12.15-beta.1
+    start npm install
+    lock: holding node_modules\openclaw\node_modules\yaml\package.json
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm error code ECONNRESET"
+    exit=19 npm install
+    cleanup probe: one removal of openclaw\node_modules\yaml\package.json fails with EBUSY
+    cleanup start maxRetries=0
+    cleanup FAILED after 1 ms with EBUSY
+  ok: update failed, npm install x1
+
+== locked file, this change
+$ openclaw update --channel beta --yes --no-restart --json
+  exit 0 after 89 s, status=running reason=none
+    start npm pack openclaw@2026.12.15-beta.1
+    exit=0 npm pack openclaw@2026.12.15-beta.1
+    start npm install
+    lock: holding node_modules\openclaw\node_modules\yaml\package.json
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EBUSY',"
+    stderr "npm warn cleanup       code: 'EPERM',"
+    stderr "npm error code ECONNRESET"
+    exit=19 npm install
+    cleanup probe: one removal of openclaw\node_modules\yaml\package.json fails with EBUSY
+    cleanup start maxRetries=5
+    lock: released
+    cleanup done after 1048 ms, node_modules gone
+    start npm install
+    exit=0 npm install
+  ok: update succeeded, npm install x2
+
+RESULT: PASS
+[nnr-lock 17:37:20] done rc=0 leftovers=False

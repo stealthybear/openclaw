@@ -1,0 +1,64 @@
+== gateway-update-repro: nnr-dep-reset
+build under test: 2026.12.12 commit=ae462205e913d9ae2f11102ee25534d68beaab4e sha256=b28e229b8238ae60
+release offered:  2026.12.13 commit=f65328a5e05e71771f6d3c3917e899f6eda09f51 sha256=481ac1f3ac7ee226
+gateway before: active=active/running pid=1333817 /readyz=200 version=2026.12.12 maintIdleMs=6085
+gateway proc env: npm_config_registry=http://127.0.0.1:20893/ NODE_OPTIONS=set
+$ openclaw update --yes
+cli exit=0 after 65.3s
+cli output (last 20 non-empty lines):
+  | Update run: ab2fe556-0550-4e53-8da9-9ee066381424
+  | requested
+  | staging: prepare:pack
+  | staging: prepare:install
+  | validating: validating
+  | validating: candidate-release-check
+  | restarting: waiting-for-active-work
+  | finished: waiting-for-active-work
+  | ✅ OpenClaw updated to 2026.12.13.
+  | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+update_runs record:
+  run_id=ab2fe556-0550-4e53-8da9-9ee066381424 trigger=api status=succeeded phase=finished reason=null downtime_ms=21180
+  before={"version":"2026.12.12"} target={"kind":"package","version":"2026.12.13"} after={"version":"2026.12.13","buildId":"2026.12.12-f65328a5e05e-2026-12-15T20-26-52.840Z"}
+  steps: requested=completed(254ms), notice:ack=skipped(?), staging=completed(33404ms), prepare:pack=completed(6002ms), prepare:install=completed(26082ms), validating=completed(4921ms), candidate-release-check=completed(1773ms), service-definition=completed(?), activating=completed(40ms), restarting=completed(21180ms), waiting-for-active-work=completed(2008ms)
+trial: phase=committed version=2026.12.13 outcome=succeeded buildId=2026.12.12-f65328a5e05e-2026-12-15T20-26-52.840Z
+gateway after: active=active/running pid=1341161 (pidChanged=true) /readyz=200
+update status after: currentVersion=2026.12.13 channel=stable installKind=package
+readyz probe: total=133 outages=1 probeDowntimeMs=21524 duringPrepare=64/64 (200 OK)
+gateway journal highlights (38 matching lines):
+  | 2026-12-16T01:06:04.461-06:00 [ws] client connected conn=0a5fc1f7-8d2f-4771-b759-c8233d8906d2 client=gateway-client name=gateway:update.run mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:04.781-06:00 [gateway] update.run ab2fe556-0550-4e53-8da9-9ee066381424 actor=gateway-client device=unknown-device ip=unknown-ip conn=0a5fc1f7-8d2f-4771-b759-c8233d8906d2
+  | 2026-12-16T01:06:04.829-06:00 [ws] client connected conn=3bcd59ce-dcb6-446e-92c4-93c620a7ac6b client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:07.135-06:00 [ws] client connected conn=47be2ba1-042d-487a-85f5-c50b527d7460 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:09.314-06:00 [ws] client connected conn=b3c01927-4fdf-4f3f-8f27-7ec63e33f86d client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:11.568-06:00 [ws] client connected conn=9d93906c-2cfb-4e7b-a4e4-fa72782e4ee6 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:13.722-06:00 [ws] client connected conn=d0c66b62-302d-4014-a24e-919a8f89f385 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:15.897-06:00 [ws] client connected conn=8e7440d1-7996-4de3-af12-2d3280840c2b client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:18.064-06:00 [ws] client connected conn=10f4136a-01f3-4a33-bf1c-e7b3b3be48df client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:20.216-06:00 [ws] client connected conn=ca9f2eb3-111d-460e-a779-a5b659109a52 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:22.371-06:00 [ws] client connected conn=a45b7d5b-f84c-4a66-ba50-e37fbb3f0fbc client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:24.536-06:00 [ws] client connected conn=81189cd3-9344-4fe9-8c96-634fb06c2281 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:26.675-06:00 [ws] client connected conn=3fef4dd5-1926-4a43-9440-fc6cd879ee2d client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:28.839-06:00 [ws] client connected conn=f1b9e1f2-45df-4be3-8df8-426b8b513933 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:30.989-06:00 [ws] client connected conn=64b7a414-2402-43ca-b2ae-b24dee5277d8 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:33.133-06:00 [ws] client connected conn=d12dfbdf-7890-48fc-9002-e603563c4aa6 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:35.304-06:00 [ws] client connected conn=0d53337a-d653-4a39-a8ef-35e9411fdd43 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:37.456-06:00 [ws] client connected conn=aabc380e-cfa1-4edd-aece-63ad168cce92 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:39.713-06:00 [ws] client connected conn=ee0da9d7-5023-4ced-a60f-0cadd7693bc5 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:41.869-06:00 [ws] client connected conn=a79bed7e-2b6e-442c-a4cc-7170ebcce716 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:44.055-06:00 [ws] client connected conn=d28b2246-e140-41ba-9046-b5742dcee32f client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.12 platform=linux build=legacy remote=127.0.0.1
+  | 2026-12-16T01:06:45.335-06:00 [admission] closed: restart-signal fence
+  | 2026-12-16T01:06:45.337-06:00 [admission] reopened: restart-signal fence
+  | 2026-12-16T01:06:45.337-06:00 [admission] closed: restart-signal fence
+  | 2026-12-16T01:06:45.347-06:00 [admission] closed: restart (SIGUSR2: update.run)
+npm commands traced:
+  start npm pack openclaw@2026.12.13
+  exit=0 npm pack openclaw@2026.12.13
+  start npm install
+  stderr "npm error code ECONNRESET"
+  exit=152 npm install
+  start npm install
+  exit=0 npm install
+registry stdout:
+  reset halfway through the first download of @anthropic-ai/sdk (1229423 of 2458846 bytes sent)
+registry tarball downloads: openclaw=1, @anthropic-ai/sdk=2, 321 other packages=339
+VERDICT: PASS - trigger=api, status=succeeded, reason=none, npm pack x1, npm install x2, npm view x0, prepare /readyz 64/64, pid 1333817->1341161, served=2026.12.13

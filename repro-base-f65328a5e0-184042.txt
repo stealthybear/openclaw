@@ -1,0 +1,22 @@
+build under test: f65328a5e05e71771f6d3c3917e899f6eda09f51 (tree HEAD f65328a5e05e71771f6d3c3917e899f6eda09f51)
+release offered: openclaw.tgz sha256 8d6c495af912d362, 152616277 bytes
+
+== dep-silent
+$ openclaw update --channel stable --yes --no-restart --json
+  registry: listening
+  registry: stall halfway through the first download of @anthropic-ai/sdk (1229423 of 2458846 bytes sent)
+  registry: line dead
+  registry: line back after 20 s
+  exit 1 after 51 s, status=failed reason=package-install-failed
+  steps: requested=completed, staging=failed, prepare:pack=completed, prepare:install=failed, outcome=failed
+  npm: npm error code ETIMEDOUT | npm error syscall read | npm error errno -110
+  npm commands, in order:
+    start npm pack openclaw@2026.12.12
+    exit=0 npm pack openclaw@2026.12.12
+    start npm install
+    stderr "npm error code ETIMEDOUT"
+    exit=146 npm install
+  downloads: openclaw 1, @anthropic-ai/sdk 1, 321 other packages 339
+  BAD dep-silent: update failed, npm pack x1, npm install x1
+
+RESULT: FAIL - dep-silent: update failed, npm pack x1, npm install x1

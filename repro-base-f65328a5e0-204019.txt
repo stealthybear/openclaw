@@ -1,0 +1,30 @@
+build under test: f65328a5e05e71771f6d3c3917e899f6eda09f51 (tree HEAD f65328a5e05e71771f6d3c3917e899f6eda09f51)
+release offered: openclaw.tgz sha256 8d6c495af912d362, 152616277 bytes
+
+== bun-none
+$ bun openclaw.mjs update --channel stable --yes --no-restart --json
+  exit 0 after 90 s, status=running reason=None
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  downloads: openclaw 1, @anthropic-ai/sdk 1, 330 other packages 343
+  package.json: offered a0ab4b722c7984cc, installed c574fbe81fc10a1d (bun install ran: yes)
+  ok bun-none: update succeeded, openclaw downloaded x1
+
+== bun-reset
+$ bun openclaw.mjs update --channel stable --yes --no-restart --json
+  registry: reset halfway through the first download of openclaw (76308138 of 152616277 bytes sent)
+  exit 1 after 8 s, status=failed reason=package-install-failed
+  steps: requested=completed, staging=failed, prepare:pack=failed, outcome=failed
+  npm: npm error code ECONNRESET | npm error syscall read | npm error errno -104
+  downloads: openclaw 1, @anthropic-ai/sdk 0, 0 other packages 0
+  package.json: offered a0ab4b722c7984cc, installed none
+  BAD bun-reset: update failed, openclaw downloaded x1
+
+== bun-plain
+$ bun openclaw.mjs update --channel stable --yes --no-restart --json
+  exit 0 after 77 s, status=running reason=None
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  downloads: openclaw 1, @anthropic-ai/sdk 1, 330 other packages 343
+  package.json: offered c574fbe81fc10a1d, installed c574fbe81fc10a1d (bun install ran: yes)
+  ok bun-plain: update succeeded, openclaw downloaded x1
+
+RESULT: FAIL - bun-reset: update failed, openclaw downloaded x1

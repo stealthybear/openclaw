@@ -1,0 +1,24 @@
+Bun manifest rewrite in src/update/prepare-package.ts: the code on main (f65328a5e05) against c93704abf13, same input, output compared byte for byte.
+Inputs: the package.json of the published 2026.12.10 and 2026.12.11, the one in the source tree, and copies with nothing to remove or without scripts.
+
+same rewritten 2026.12.10
+same rewritten 2026.12.11
+same rewritten source tree
+same left as published 2026.12.10 without anything to remove
+same rewritten 2026.12.10 without scripts
+same left as published 2026.12.11 without anything to remove
+same rewritten 2026.12.11 without scripts
+same left as published source tree without anything to remove
+same rewritten source tree without scripts
+
+The script:
+// Old (main f65328a5e05) and new Bun manifest rewrite from src/update/prepare-package.ts, on real manifests.
+import fs from "node:fs";
+const NAMES=["prepublish","preprepare","prepare","postprepare"];
+const oldFn=(text)=>{const m=JSON.parse(text);let changed=Object.hasOwn(m,"devDependencies")||Object.hasOwn(m,"workspaces");delete m.devDependencies;delete m.workspaces;for(const n of NAMES){if(m.scripts&&Object.hasOwn(m.scripts,n)){delete m.scripts[n];changed=true;}}return changed?`${JSON.stringify(m,null,2)}\n`:text;};
+const newFn=(text)=>{const m=JSON.parse(text);const published=JSON.stringify(m);delete m.devDependencies;delete m.workspaces;for(const n of NAMES)delete m.scripts?.[n];return JSON.stringify(m)!==published?`${JSON.stringify(m,null,2)}\n`:text;};
+const cases=process.argv.slice(2).map(f=>[f.replace(/^.*\/(pkg-[^/]+|work\/[^/]+)\/.*$/,"$1"),fs.readFileSync(f,"utf8")]);
+const strip=(t,f)=>{const m=JSON.parse(t);f(m);return JSON.stringify(m,null,2)+"\n";};
+for(const [n,t] of [...cases]){cases.push([n+" without anything to remove",strip(t,m=>{delete m.devDependencies;delete m.workspaces;for(const k of NAMES)delete m.scripts?.[k];})],[n+" without scripts",strip(t,m=>{delete m.scripts;})]);}
+let bad=0;for(const [n,t] of cases){const a=oldFn(t),b=newFn(t);if(a!==b)bad++;console.log(a===b?"same":"DIFFERENT",a===t?"left as published":"rewritten",n);}
+process.exit(bad?1:0);
