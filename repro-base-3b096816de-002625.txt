@@ -1,0 +1,4 @@
+plain-1280x800         full: yes  first row at -35 of 689 px  moved: 0 px  frames without the newest text: 0  'earlier' row in view: 0/308 frames  overflow after 0 ms  requests: []  0 KB  layout-shift sum: 0.000
+plain-400x850          full: yes  first row at -61 of 769 px  moved: 0 px  frames without the newest text: 0  'earlier' row in view: 0/318 frames  overflow after 0 ms  requests: []  0 KB  layout-shift sum: 0.000
+tiny-1280x800          full: NO   first row at 24 of 689 px  moved: 0 px  frames without the newest text: 0  'earlier' row in view: 0/320 frames  overflow after None ms  requests: []  0 KB  layout-shift sum: 0.000
+RESULT: PASS - ordinary and short chats open as before

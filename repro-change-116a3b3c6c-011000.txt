@@ -1,0 +1,77 @@
+seeded heavy: 184 history entries, 160 tool results
+seeded giant: 423 history entries, 400 tool results
+seeded plain: 60 history entries, 0 tool results
+seeded tiny: 2 history entries, 0 tool results
+seeded ten: 13 history entries, 10 tool results
+seeded side: 186 history entries, 160 tool results
+heavy-820x1100         clicked step moved: 0 px opening, 0 px closing  free space above it: -24 px, after scrolling down and back up: -636 px
+      275 ms: newest text 109 -> 279, first row 28 -> 72, list 983 -> 983 of 983 -> 983, scrolled 0 -> 0, lines 1 -> 1
+      800 ms: newest text 279 -> 826, first row 28 -> -24, list 983 -> 1079 of 983 -> 983, scrolled 0 -> 96, lines 3 -> 3
+      273 ms: painted shift 0.019: [['chat-virtual-row', 155, 325, 76]]
+      793 ms: painted shift 0.251: [['chat-virtual-row', 102, 745, 98], ['chat-virtual-row', 229, 872, 76], ['chat-virtual-row', 54, 668, 76], ['chat-virtual-row', 201, 843, 29], ['chat-bubble chat-bubble--first', 668, 672, 30]]
+heavy-820x1100         full: yes  first row at -24 of 983 px  moved: 547 px  frames without the newest text: 0  'earlier' row in view: 32/280 frames  overflow after 800 ms  requests: [(16, 'older'), (80, 'older')]  104 KB  layout-shift sum: 0.270
+     3090 ms: newest text 109 -> 279, first row 72 -> 72, list 983 -> 983 of 983 -> 983, scrolled 0 -> 0, lines 1 -> 1
+     6217 ms: newest text 279 -> 826, first row 72 -> -24, list 983 -> 1079 of 983 -> 983, scrolled 0 -> 96, lines 3 -> 9
+     3089 ms: painted shift 0.019: [['chat-virtual-row', 155, 325, 76]]
+     6214 ms: painted shift 0.251: [['chat-virtual-row', 102, 745, 98], ['chat-virtual-row', 229, 872, 76], ['chat-virtual-row', 54, 668, 76], ['chat-virtual-row', 201, 843, 29], ['chat-bubble chat-bubble--first', 668, 672, 30]]
+heavy-820x1100-slow    full: yes  first row at -24 of 983 px  moved: 547 px  frames without the newest text: 0  'earlier' row in view: 365/1027 frames  overflow after 6217 ms  requests: [(16, 'older'), (80, 'older')]  104 KB  layout-shift sum: 0.270
+heavy-1280x800         clicked step moved: 0 px opening, 0 px closing  free space above it: -270 px, after scrolling down and back up: -640 px
+      169 ms: newest text 105 -> 275, first row 68 -> 68, list 689 -> 689 of 689 -> 689, scrolled 0 -> 0, lines 1 -> 1
+      292 ms: newest text 275 -> 580, first row 68 -> -38, list 689 -> 1039 of 689 -> 689, scrolled 0 -> 350, lines 3 -> 3
+      165 ms: painted shift 0.015: [['chat-virtual-row', 141, 311, 76]]
+      289 ms: painted shift 0.249: [['chat-thread-inner', 0, 44, 648], ['chat-bubble chat-bubble--first', 412, 416, 30]]
+      305 ms: painted shift 0.109: [['chat-thread-inner', 44, 44, 648]]
+heavy-1280x800         full: yes  first row at -38 of 689 px  moved: 305 px  frames without the newest text: 0  'earlier' row in view: 12/305 frames  overflow after 292 ms  requests: [(16, 'older'), (80, 'older')]  104 KB  layout-shift sum: 0.373
+     3052 ms: newest text 105 -> 275, first row 68 -> 68, list 689 -> 689 of 689 -> 689, scrolled 0 -> 0, lines 1 -> 1
+     6135 ms: newest text 275 -> 580, first row 68 -> -38, list 689 -> 1039 of 689 -> 689, scrolled 0 -> 350, lines 3 -> 3
+     3051 ms: painted shift 0.015: [['chat-virtual-row', 141, 311, 76]]
+     6134 ms: painted shift 0.249: [['chat-thread-inner', 0, 44, 648], ['chat-bubble chat-bubble--first', 412, 416, 30]]
+     6150 ms: painted shift 0.109: [['chat-thread-inner', 44, 44, 648]]
+heavy-1280x800-slow    full: yes  first row at -38 of 689 px  moved: 305 px  frames without the newest text: 0  'earlier' row in view: 363/1032 frames  overflow after 6135 ms  requests: [(16, 'older'), (80, 'older')]  104 KB  layout-shift sum: 0.373
+heavy-1280x1600        clicked step moved: 0 px opening, 0 px closing  free space above it: -178 px, after scrolling down and back up: 28 px
+      139 ms: newest text 109 -> 279, first row 72 -> 72, list 1489 -> 1489 of 1489 -> 1489, scrolled 0 -> 0, lines 1 -> 1
+      328 ms: newest text 279 -> 922, first row 72 -> 72, list 1489 -> 1489 of 1489 -> 1489, scrolled 0 -> 0, lines 3 -> 3
+      504 ms: newest text 922 -> 1380, first row 72 -> -51, list 1489 -> 1694 of 1489 -> 1489, scrolled 0 -> 205, lines 9 -> 9
+      136 ms: painted shift 0.006: [['chat-virtual-row', 145, 315, 76]]
+      324 ms: painted shift 0.083: [['chat-virtual-row', 188, 831, 98], ['chat-virtual-row', 315, 958, 76], ['chat-virtual-row', 116, 754, 76], ['chat-virtual-row', 287, 929, 29], ['chat-bubble chat-bubble--first', 754, 758, 30]]
+      502 ms: painted shift 0.225: [['chat-thread-inner', 44, 44, 1448], ['chat-virtual-row', 753, 1416, 76], ['chat-virtual-row', 0, 602, 76]]
+      510 ms: painted shift 0.043: [['chat-thread-inner', 44, 44, 1448]]
+heavy-1280x1600        full: yes  first row at -51 of 1489 px  moved: 643 px  frames without the newest text: 0  'earlier' row in view: 19/311 frames  overflow after 504 ms  requests: [(16, 'older'), (80, 'older'), (80, 'older')]  193 KB  layout-shift sum: 0.357
+     3080 ms: newest text 109 -> 279, first row 72 -> 72, list 1489 -> 1489 of 1489 -> 1489, scrolled 0 -> 0, lines 1 -> 1
+     6197 ms: newest text 279 -> 922, first row 72 -> 72, list 1489 -> 1489 of 1489 -> 1489, scrolled 0 -> 0, lines 3 -> 3
+     9334 ms: newest text 922 -> 1380, first row 72 -> -51, list 1489 -> 1694 of 1489 -> 1489, scrolled 0 -> 205, lines 9 -> 9
+     3078 ms: painted shift 0.006: [['chat-virtual-row', 145, 315, 76]]
+     6196 ms: painted shift 0.083: [['chat-virtual-row', 188, 831, 98], ['chat-virtual-row', 315, 958, 76], ['chat-virtual-row', 116, 754, 76], ['chat-virtual-row', 287, 929, 29], ['chat-bubble chat-bubble--first', 754, 758, 30]]
+     9331 ms: painted shift 0.225: [['chat-thread-inner', 44, 44, 1448], ['chat-virtual-row', 753, 1416, 76], ['chat-virtual-row', 0, 602, 76]]
+     9352 ms: painted shift 0.043: [['chat-thread-inner', 44, 44, 1448]]
+heavy-1280x1600-slow   full: yes  first row at -51 of 1489 px  moved: 643 px  frames without the newest text: 0  'earlier' row in view: 546/1026 frames  overflow after 9334 ms  requests: [(16, 'older'), (80, 'older'), (80, 'older')]  193 KB  layout-shift sum: 0.357
+heavy-400x850          clicked step moved: -4 px opening, 4 px closing  free space above it: -296 px, after scrolling down and back up: -667 px
+      161 ms: newest text 103 -> 288, first row 70 -> 70, list 769 -> 769 of 769 -> 769, scrolled 0 -> 0, lines 1 -> 1
+      300 ms: newest text 288 -> 593, first row 70 -> -57, list 769 -> 1160 of 769 -> 769, scrolled 0 -> 391, lines 3 -> 3
+      160 ms: painted shift 0.041: [['chat-virtual-row', 149, 334, 94]]
+      298 ms: painted shift 0.551: [['chat-thread-inner', 0, 54, 680], ['chat-bubble chat-bubble--first', 425, 429, 53]]
+      315 ms: painted shift 0.243: [['chat-thread-inner', 54, 54, 680]]
+heavy-400x850          full: yes  first row at -57 of 769 px  moved: 305 px  frames without the newest text: 0  'earlier' row in view: 13/310 frames  overflow after 300 ms  requests: [(16, 'older'), (80, 'older')]  104 KB  layout-shift sum: 0.835
+     3083 ms: newest text 103 -> 288, first row 70 -> 70, list 769 -> 769 of 769 -> 769, scrolled 0 -> 0, lines 1 -> 1
+     6200 ms: newest text 288 -> 593, first row 70 -> -57, list 769 -> 1160 of 769 -> 769, scrolled 0 -> 391, lines 3 -> 3
+     3082 ms: painted shift 0.041: [['chat-virtual-row', 149, 334, 94]]
+     6198 ms: painted shift 0.551: [['chat-thread-inner', 0, 54, 680], ['chat-bubble chat-bubble--first', 425, 429, 53]]
+     6218 ms: painted shift 0.243: [['chat-thread-inner', 54, 54, 680]]
+heavy-400x850-slow     full: yes  first row at -57 of 769 px  moved: 305 px  frames without the newest text: 0  'earlier' row in view: 369/1032 frames  overflow after 6200 ms  requests: [(16, 'older'), (80, 'older')]  104 KB  layout-shift sum: 0.835
+      352 ms: newest text 687 -> 1380, first row 72 -> -89, list 1489 -> 2162 of 1489 -> 1489, scrolled 0 -> 673, lines 8 -> 8
+      345 ms: painted shift 0.464: [['chat-thread-inner', 44, 44, 1448], ['chat-virtual-row', 54, 1420, 72], ['chat-virtual-row', 0, 809, 98], ['chat-virtual-row', 0, 1150, 98], ['chat-virtual-row', 0, 980, 98]]
+      377 ms: painted shift 0.131: [['chat-thread-inner', 44, 44, 1448]]
+plain-1280x1600        full: yes  first row at -89 of 1489 px  moved: 693 px  frames without the newest text: 0  'earlier' row in view: 5/283 frames  overflow after 352 ms  requests: [(16, 'older')]  17 KB  layout-shift sum: 0.595
+giant-1280x800         clicked step moved: 0 px opening, 0 px closing  free space above it: -6032 px, after scrolling down and back up: 24 px
+giant-1280x800         full: NO   first row at 68 of 689 px  moved: 0 px  frames without the newest text: 0  'earlier' row in view: 290/290 frames  overflow after None ms  requests: [(16, 'older'), (80, 'older'), (80, 'older'), (80, 'older')]  194 KB  layout-shift sum: 0.000
+ten-1280x800           clicked step moved: 0 px opening, 0 px closing  free space above it: 24 px, after scrolling down and back up: 24 px
+      145 ms: newest text 105 -> 159, first row 68 -> 24, list 689 -> 689 of 689 -> 689, scrolled 0 -> 0, lines 1 -> 1
+      142 ms: painted shift 0.004: [['chat-virtual-row', 141, 195, 76]]
+ten-1280x800           full: NO   first row at 24 of 689 px  moved: 54 px  frames without the newest text: 0  'earlier' row in view: 5/312 frames  overflow after None ms  requests: [(16, 'older')]  10 KB  layout-shift sum: 0.004
+ten-400x850            clicked step moved: -4 px opening, 4 px closing  free space above it: 26 px, after scrolling down and back up: 26 px
+      150 ms: newest text 103 -> 153, first row 70 -> 26, list 769 -> 769 of 769 -> 769, scrolled 0 -> 0, lines 1 -> 1
+      147 ms: painted shift 0.008: [['chat-virtual-row', 149, 199, 95]]
+ten-400x850            full: NO   first row at 26 of 769 px  moved: 50 px  frames without the newest text: 0  'earlier' row in view: 7/318 frames  overflow after None ms  requests: [(16, 'older')]  10 KB  layout-shift sum: 0.008
+side-1280x800          full: NO   first row at 80 of 689 px  moved: 0 px  frames without the newest text: 0  'earlier' row in view: 290/290 frames  overflow after None ms  requests: [(16, 'older')]  22 KB  layout-shift sum: 0.000
+side-1280x800-slow     full: NO   first row at 80 of 689 px  moved: 0 px  frames without the newest text: 0  'earlier' row in view: 1033/1033 frames  overflow after None ms  requests: [(16, 'older')]  22 KB  layout-shift sum: 0.000
+RESULT: PASS - every opening filled the screen or stopped at four loads, and clicked steps stayed put
