@@ -1,0 +1,18 @@
+healthy after 16s (unit ocfix-gw-pubpage)
+   0.1 s  page 200    171077 bytes, compression none
+title: pub005225 · OpenClaw | messages shown: 12
+  17.2 s  page 200    171077 bytes, compression none
+  34.8 s  page 200    173140 bytes, compression none
+  52.3 s  page 200    175203 bytes, compression none
+  68.4 s  page 200    177266 bytes, compression none
+  85.4 s  page 304       702 bytes, compression none
+messages shown at the end: 18 | all data: 996535 bytes
+RESULT: FAIL - 5 of 5 full public pages sent without compression
+Accept-Encoding identity: 200 176510 bytes
+Accept-Encoding gzip: 200 176510 bytes
+Accept-Encoding br: 200 176510 bytes
+a chat that is not public: 404 158828 bytes
+older address /share/session?token=(removed), br: 200 174112 bytes, 
+older address, identity: 200 174112 bytes; same text as br: yes
+older address, unchanged check: 304 0 bytes
+ocfix: repro.sh exited non-zero (rc=1)
