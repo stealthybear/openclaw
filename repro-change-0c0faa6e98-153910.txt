@@ -1,0 +1,5 @@
+== control on sh-fix (sh-fix               running  2026.12.10             port 19889  .cache/pkgs/stop-hang-anchor-kill/0c0faa6e98/openclaw-2026.12.10.tgz)
+-- 15:39:03 tool call running; anchor pid 224369: process/supervisor/service-child-group-anchor.js 
+-- gateway main process gone after 3.9 s
+-- left in the unit after the main process: nothing
+RESULT: PASS - control exited cleanly in 3.9 s with no leftovers

@@ -1,0 +1,11 @@
+== stop on sh-fix (sh-fix               running  2026.12.10             port 19889  .cache/pkgs/stop-hang-anchor-kill/0c0faa6e98/openclaw-2026.12.10.tgz)
+-- 15:39:34 tool call running; anchor pid 225950: process/supervisor/service-child-group-anchor.js 
+-- anchor SIGSTOPped
+-- gateway main process gone after 13.2 s
+-- left in the unit after the main process: nothing
+2026-12-13T15:39:44.852-06:00 [shutdown] failed in 10543ms: Claude CLI process cleanup could not be confirmed; retry the message. If it fails again, restart the Gateway. | service child cleanup identi
+2026-12-13T15:39:44.853-06:00 [gateway] shutdown step failed (gateway close): Claude CLI process cleanup could not be confirmed; retry the message. If it fails again, restart the Gateway. | service ch
+2026-12-13T15:39:47.297-06:00 [gateway] shutdown step failed (gateway server close): Gateway shutdown did not complete cleanly: shutdown step failed (gateway close): Claude CLI process cleanup could n
+ocfix-gw-sh-fix.service: Main process exited, code=exited, status=1/FAILURE
+ocfix-gw-sh-fix.service: Failed with result 'exit-code'.
+RESULT: PASS - stop exited cleanly in 13.2 s with no leftovers

@@ -1,0 +1,19 @@
+== systemctl --user restart proof on 0c0faa6e98 (openclaw-2026.12.10.tgz) ==
+-- unit: ocfix-gw-sh-restart.service (MainPID=311786, KillMode=mixed, TimeoutStop=1min 30s)
+-- 16:26:46 active turn running: anchor=312406 (process/supervisor/service-child-group-anchor.js ), cli=312414
+-- 16:26:46 SIGSTOP sent to anchor 312406
+-- systemctl --user restart exited 0 in 11.0 s
+-- post-restart unit state: active (running), old MainPID=311786 (gone) -> new MainPID=312968
+-- old processes: anchor 312406=gone, cli 312414=gone
+-- systemd & gateway journal (outgoing exit + restart):
+Stopping ocfix-gw-sh-restart.service
+2026-12-13T16:26:56.997-06:00 [shutdown] failed in 10547ms: Claude CLI process cleanup could not be confirmed; retry the message. If it fails again, restart the Gateway. | service child cleanup identity lost: anchor did 
+2026-12-13T16:26:56.998-06:00 [gateway] shutdown step failed (gateway close): Claude CLI process cleanup could not be confirmed; retry the message. If it fails again, restart the Gateway. | service child cleanup identity
+2026-12-13T16:26:57.271-06:00 [gateway] shutdown step failed (gateway server close): Gateway shutdown did not complete cleanly: shutdown step failed (gateway close): Claude CLI process cleanup could not be confirmed; ret
+ocfix-gw-sh-restart.service: Main process exited, code=exited, status=1/FAILURE
+ocfix-gw-sh-restart.service: Failed with result 'exit-code'.
+Stopped ocfix-gw-sh-restart.service
+Started ocfix-gw-sh-restart.service
+-- fresh Claude CLI turn on replacement Gateway (MainPID=312968):
+status: ok
+READY
