@@ -1,0 +1,10 @@
+== control: tools.deny [] (unrestricted turn, expect uncontained and native run_command works)
+config: tools.deny=[] consent=["acp-antigravity"] agy launch="default (agy acp)" agy=1.5.29
+healthy after 26s (unit ocfix-gw-agycf)
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: MARKER-015035-OK
+newest acpx session: agent:main:harness:acp-antigravity:10ea36ea-fc0c-4f1c-96ef-3e05cc02924c.json
+RESULT: PASS - control: unrestricted turn uncontained, native run_command read the marker

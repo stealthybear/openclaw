@@ -1,0 +1,6 @@
+isolation: parent contained (tools.deny [nodes]) on fix build 56183e1bdc; does the child get OpenClaw read?
+config: no tools.deny before this run; this run sets tools.deny ["nodes"] so the parent chat is contained; model acp-antigravity/gemini-4-hydrogen, consent ["acp-antigravity"], agy 1.5.29
+healthy after 24s (unit ocfix-gw-agycf)
+after 70s:
+sendMessage: SUBAGENT SAID: SUB-021513-OK
+RESULT: child read marker B

@@ -1,0 +1,25 @@
+config: tools={} model={"primary":"acp-antigravity/gemini-4-hydrogen"} consent=["acp-antigravity"] agy=1.5.29 build=56183e1bdc (openclaw 2026.12.8 packed from that commit)
+healthy after 24s (unit ocfix-gw-agycf)
+== (a) main chat, no tool limits
+after 20s:
+sendMessage: FILE: MAIN-021118-OK
+SESSIONS: 1
+== (b) hidden subagent spawned from that chat
+after 50s:
+sendMessage: SUBAGENT SAID: Encountered error in tool execution: Tool not available: read
+== acpx sessions created this run (newest first)
+  agent:main:harness:acp-antigravity:10ea36ea-fc0c-4f1c-96ef-3e05cc02924c.json
+  agent:main:harness:acp-antigravity:f1a1da84-4183-4605-a617-5c07af6fb2e7:contained.json
+  agent:main:harness:acp-antigravity:10ea36ea-fc0c-4f1c-96ef-3e05cc02924c:contained.json
+== gateway log: containment / tool refusals (last 15 matches)
+RESULT (a): PASS - main chat read marker A and used OpenClaw sessions_list
+RESULT (b): FAIL - subagent did not return marker B
+== subagent's tool calls and results (from its acpx session record f1a1da84...:contained)
+  File ../gemini/antigravity-cli/mcp/openclaw/file_fetch.json -> error=true: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools
+  File ../gemini/antigravity-cli/mcp/openclaw/instructions.md -> error=true: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools
+  MCP Tool file_fetch -> error=true: node required
+  MCP Tool nodes -> error=true: action required
+  Run list_resources -> error=true: tool call denied by pre-tool hook: OpenClaw denies native list_resources in this conversation; use OpenClaw to
+  MCP Tool nodes -> error=false: {"ts":1796976797195,"nodes":[]}
+  MCP Tool read -> error=true: Tool not available: read
+Reading: OpenClaw's own tools now go through (nodes status answered); read/write/exec are not in this subagent's OpenClaw tool list (see subagent-containedparent-* for the isolation).

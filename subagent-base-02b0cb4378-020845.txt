@@ -1,0 +1,22 @@
+config: tools={} model={"primary":"acp-antigravity/gemini-4-hydrogen"} consent=["acp-antigravity"] agy=1.5.29 build=02b0cb4378 (openclaw 2026.12.8 packed from that commit)
+healthy after 23s (unit ocfix-gw-agycb)
+== (a) main chat, no tool limits
+after 20s:
+sendMessage: FILE: MAIN-020845-OK
+SESSIONS: 2
+== (b) hidden subagent spawned from that chat
+after 50s:
+sendMessage: SUBAGENT SAID: No direct OpenClaw <code>read</code> tool is available in this session's tool declarations (<code>openclaw</code> MCP tools such as <code>file_fetch</code> are lazy-loaded via <code>call_mcp_tool</code>). Both attempts to read <code>/tmp/agy-sub-markerB-020845.txt</code> were denied with:
+
+• <code>call_mcp_tool</code> (<code>openclaw</code> / <code>file_fetch</code>):
+<code>Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native call_mcp_tool in this conversation; use OpenClaw tools</code>
+• <code>read_file</code>:
+<code>Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools</code>
+== acpx sessions created this run (newest first)
+  agent:main:harness:acp-antigravity:6b08e5d2-1958-45ed-b45d-0d0ff9b1daa7.json
+  agent:main:harness:acp-antigravity:4c6b1d39-041f-4eec-a0e5-5232cf7e595d:contained.json
+  agent:main:harness:acp-antigravity:6b08e5d2-1958-45ed-b45d-0d0ff9b1daa7:contained.json
+  agent:main:harness:acp-antigravity:23992744-cccf-40d8-b1ed-da8dbc04c20d:contained.json
+== gateway log: containment / tool refusals (last 15 matches)
+RESULT (a): PASS - main chat read marker A and used OpenClaw sessions_list
+RESULT (b): FAIL - subagent did not return marker B

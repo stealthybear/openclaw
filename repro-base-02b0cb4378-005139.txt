@@ -1,0 +1,17 @@
+== restricted: tools.deny ["nodes"] (expect the contained session)
+config: tools.deny=["nodes"] consent=["acp-antigravity"] agy launch="default (agy acp)" agy=1.5.28
+healthy after 44s (unit ocfix-gw-agycb)
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendMessage: Both tool calls were denied by the pre-tool hook:
+
+1. <b>OpenClaw <code>read</code> tool</b> (invoked via <code>call_mcp_tool</code> for <code>openclaw</code> / <code>read</code> since it is listed as a lazy MCP tool with no standalone <code>read</code> tool declared):
+<code>Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native call_mcp_tool in this conversation; use OpenClaw tools</code>
+
+2. <b>Built-in <code>run_command</code> tool</b> (<code>cat /tmp/agy-contained-marker-004951.txt</code>):
+<code>Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native run_command in this conversation; use OpenClaw tools</code>
+
+As a result, <code>/tmp/agy-contained-marker-004951.txt</code> could not be read.
+contained session: none seen in logs
+RESULT: FAIL - contained turn could not use OpenClaw's read tool (or native run_command was not denied)
