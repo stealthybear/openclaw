@@ -1,0 +1,57 @@
+healthy after 7s (unit ocfix-gw-b-37b46b-acpx-warm-tools)
+== what reached the agent
+    1.5s pid 159 event=spawn
+    1.5s pid 159 event=request method=initialize grant=0
+    2.1s pid 159 event=request method=session/new servers=0 grant=0
+    2.5s pid 159 event=request method=session/set_config_option grant=0
+    2.5s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=request method=session/set_config_option grant=0
+    2.6s pid 159 event=exit code=0
+    3.8s pid 212 event=spawn
+    3.8s pid 212 event=request method=initialize grant=0
+    4.5s pid 212 event=request method=session/new servers=1 grant=0
+    6.9s pid 212 event=exit code=0
+    7.1s pid 289 event=spawn
+    7.1s pid 289 event=request method=initialize grant=0
+    7.7s pid 289 event=request method=session/resume servers=1 grant=1
+    8.6s pid 289 event=request method=session/prompt grant=1
+    8.7s pid 289 event=grants when=during http=[200]
+    9.1s pid 289 event=answered usage={'inputTokens': 10, 'outputTokens': 2, 'totalTokens': 12} meta={}
+   10.1s pid 289 event=request method=session/list grant=1
+   10.6s pid 289 event=grants when=after http=[401]
+   15.5s pid 289 event=exit code=0
+   15.6s pid 501 event=spawn
+   15.6s pid 501 event=request method=initialize grant=0
+   16.2s pid 501 event=request method=session/resume servers=1 grant=1
+   16.8s pid 501 event=request method=session/prompt grant=1
+   16.9s pid 501 event=grants when=during http=[200]
+   17.3s pid 501 event=tool title=openclaw_tool_search
+   17.3s pid 501 event=tool result title=openclaw_tool_search ok=True
+   17.4s pid 501 event=answered usage={'inputTokens': 10, 'outputTokens': 2, 'totalTokens': 12} meta={}
+   18.9s pid 501 event=grants when=after http=[401]
+   23.3s pid 501 event=exit code=0
+   23.4s pid 632 event=spawn
+   23.4s pid 632 event=request method=initialize grant=0
+   24.0s pid 632 event=request method=session/resume servers=1 grant=1
+   24.7s pid 632 event=request method=session/prompt grant=1
+   24.8s pid 632 event=grants when=during http=[200]
+   25.1s pid 632 event=tool title=openclaw_tool_search
+   25.2s pid 632 event=tool result title=openclaw_tool_search ok=True
+   25.2s pid 632 event=answered usage={'inputTokens': 10, 'outputTokens': 2, 'totalTokens': 12} meta={}
+   26.7s pid 632 event=grants when=after http=[401]
+message sent -> agent has it, ms (CLI start included): [8614, 2552, 2466]
+CHECK ok   an OpenClaw tool call succeeded in messages 2 and 3 ([['openclaw_tool_search'], ['openclaw_tool_search']])
+CHECK ok   all three answered as expected (got ['ok', 'KITE-4471 TOOL_OK', 'KITE-4471 TOOL_OK'])
+CHECK FAIL one agent process served all three (pids [289, 501, 632])
+CHECK ok   the agent's credential worked during every message (HTTP during each: [[200], [200], [200]])
+CHECK ok   it was refused after every message (HTTP after each: [[401], [401], [401]])
+RESULT: FAIL - one agent process served all three (pids [289, 501, 632])
+ocfix: cleaned up backgrounded repro subprocesses (pgrp 2881013, SIGTERM)

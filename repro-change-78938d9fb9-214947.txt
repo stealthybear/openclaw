@@ -1,0 +1,53 @@
+healthy after 8s (unit ocfix-gw-b-37b46b-acpx-warm-tools)
+== /acp spawn: ✅ Spawned ACP session agent:main:acp:11e06906-a4b4-426a-bed7-0dcc80a705df (persistent, backend acpx). Session is unbound (use /acp spawn ... --bind here to create a session bound to this conversation).
+== what reached the agent
+   -8.7s pid 161 event=spawn
+   -8.7s pid 161 event=request method=initialize grant=0
+   -8.0s pid 161 event=request method=session/new servers=0 grant=0
+   -7.5s pid 161 event=request method=session/set_config_option grant=0
+   -7.5s pid 161 event=request method=session/set_config_option grant=0
+   -7.5s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=request method=session/set_config_option grant=0
+   -7.4s pid 161 event=exit code=0
+   -7.1s pid 212 event=spawn
+   -7.1s pid 212 event=request method=initialize grant=0
+   -6.3s pid 212 event=exit code=0
+   -6.3s pid 240 event=spawn
+   -6.2s pid 240 event=request method=initialize grant=0
+   -5.5s pid 240 event=request method=session/new servers=0 grant=0
+    2.1s pid 240 event=exit code=0
+    2.2s pid 449 event=spawn
+    2.2s pid 449 event=request method=initialize grant=0
+    2.8s pid 449 event=request method=session/resume servers=1 grant=1
+    3.4s pid 449 event=request method=session/prompt grant=1
+    3.5s pid 449 event=grants when=during http=[200]
+    3.9s pid 449 event=answered usage={'inputTokens': 10, 'outputTokens': 2, 'totalTokens': 12} meta={}
+    4.9s pid 449 event=request method=session/list grant=1
+    5.4s pid 449 event=grants when=after http=[401]
+    9.4s pid 449 event=request method=session/prompt grant=1
+    9.5s pid 449 event=grants when=during http=[200]
+    9.5s pid 449 event=tool title=openclaw-tools_tool_search
+    9.5s pid 449 event=tool result title=openclaw-tools_tool_search ok=True
+    9.5s pid 449 event=answered usage={'inputTokens': 10, 'outputTokens': 2, 'totalTokens': 12} meta={}
+   11.0s pid 449 event=grants when=after http=[401]
+   15.4s pid 449 event=request method=session/prompt grant=1
+   15.5s pid 449 event=grants when=during http=[200]
+   15.5s pid 449 event=tool title=openclaw-tools_tool_search
+   15.5s pid 449 event=tool result title=openclaw-tools_tool_search ok=True
+   15.5s pid 449 event=answered usage={'inputTokens': 10, 'outputTokens': 2, 'totalTokens': 12} meta={}
+   17.0s pid 449 event=grants when=after http=[401]
+message sent -> agent has it, ms (CLI start included): [3449, 1035, 1143]
+CHECK ok   an OpenClaw tool call succeeded in messages 2 and 3 ([['openclaw-tools_tool_search'], ['openclaw-tools_tool_search']])
+CHECK ok   all three answered as expected (got ['ok', 'KITE-4471 TOOL_OK', 'KITE-4471 TOOL_OK'])
+CHECK ok   one agent process served all three (pids [449, 449, 449])
+CHECK ok   the agent's credential worked during every message (HTTP during each: [[200], [200], [200]])
+CHECK ok   it was refused after every message (HTTP after each: [[401], [401], [401]])
+RESULT: PASS - one agent process served three messages, and its credential was refused after each
+ocfix: cleaned up backgrounded repro subprocesses (pgrp 2792847, SIGTERM)

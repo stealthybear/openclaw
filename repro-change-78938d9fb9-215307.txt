@@ -1,0 +1,51 @@
+healthy after 8s (unit ocfix-gw-b-37b46b-acpx-warm-tools)
+CHECK ok   stop: the next message is answered with the history ['ok', 'KITE-4471']
+CHECK ok   stop: the stopped message's credential is refused afterwards [401]
+  same process after the stop: True
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54048)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "~/projects/openclaw-fixes/.cache/pr/acpx-warm-tools/word-model.py", line 63, in do_POST
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 598, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 602, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+CHECK ok   crash: the agent really died 
+CHECK ok   crash: a new agent answers with the history ['ok', 'KITE-4471']
+CHECK ok   tools: the next message is answered with the history ['ok', 'KITE-4471']
+CHECK ok   tools: the agent was restarted with the changed tools 
+CHECK ok   tools: that process then stays 
+CHECK ok   model: the next message is answered with the history ['ok', 'KITE-4471']
+CHECK ok   model: the new model answered ['word2']
+  same process after the model change: False
+CHECK ok   two chats: each keeps its own history [['KITE-1111'], ['KITE-2222']]
+CHECK ok   two chats: each has its own process 
+CHECK ok   idle limit: at most 4 idle agents stay 4 agents, 1590 MB resident together: [396, 397, 397, 400]
+CHECK ok   restart: no agent outlives the Gateway 
+CHECK ok   restart: the chat continues with its history ['ok', 'KITE-2222', 'KITE-2222']
+RESULT: PASS - 14 neighbour checks
+ocfix: cleaned up backgrounded repro subprocesses (pgrp 2796346, SIGTERM)

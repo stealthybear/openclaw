@@ -1,0 +1,52 @@
+already running
+== what reached the agent
+    3.0s pid 2834439 event=spawn
+    3.0s pid 2834439 event=request method=initialize grant=0
+    3.2s pid 2834439 event=request method=session/new servers=0 grant=0
+    3.7s pid 2834439 event=request method=session/set_config_option grant=0
+    4.1s pid 2834439 event=exit code=0
+    4.2s pid 2834653 event=spawn
+    4.2s pid 2834653 event=request method=initialize grant=0
+    4.4s pid 2834653 event=request method=session/resume servers=1 grant=1
+    9.5s pid 2834653 event=request method=session/set_config_option grant=1
+    9.6s pid 2834653 event=request method=session/prompt grant=1
+    9.6s pid 2834653 event=grants when=during http=[200]
+   11.1s pid 2834653 event=answered usage={'inputTokens': 14689, 'outputTokens': 133, 'cachedReadTokens': 0, 'cachedWriteTokens': 0, 'thoughtTokens': 131, 'totalTokens': 14822}
+   12.6s pid 2834653 event=grants when=after http=[401]
+   17.7s pid 2834653 event=exit code=0
+   17.9s pid 2838250 event=spawn
+   17.9s pid 2838250 event=request method=initialize grant=0
+   18.1s pid 2838250 event=request method=session/resume servers=1 grant=1
+   18.8s pid 2838250 event=request method=session/set_config_option grant=1
+   18.8s pid 2838250 event=request method=session/prompt grant=1
+   18.9s pid 2838250 event=grants when=during http=[200]
+   21.7s pid 2838250 event=tool title=File ../../.gemini/antigravity-cli/mcp/openclaw/instructions.md
+   21.7s pid 2838250 event=tool title=File ../../.gemini/antigravity-cli/mcp/openclaw/tool_search.json
+   21.7s pid 2838250 event=tool title=File ../../.gemini/antigravity-cli/mcp/openclaw/dispatch_action.json
+   21.7s pid 2838250 event=tool result title=File ../../.gemini/antigravity-cli/mcp/openclaw/tool_search.json ok=True
+   21.7s pid 2838250 event=tool result title=File ../../.gemini/antigravity-cli/mcp/openclaw/instructions.md ok=True
+   21.7s pid 2838250 event=tool result title=File ../../.gemini/antigravity-cli/mcp/openclaw/dispatch_action.json ok=True
+   24.0s pid 2838250 event=tool title=MCP Tool tool_search
+   24.0s pid 2838250 event=tool result title=MCP Tool tool_search ok=True
+   29.3s pid 2838250 event=tool title=MCP Tool dispatch_action
+   29.6s pid 2838250 event=tool result title=MCP Tool dispatch_action ok=True
+   31.0s pid 2838250 event=answered usage={'inputTokens': 10389, 'outputTokens': 893, 'cachedReadTokens': 60442, 'cachedWriteTokens': 0, 'thoughtTokens': 640, 'totalTokens': 71724}
+   32.5s pid 2838250 event=grants when=after http=[401]
+   37.5s pid 2838250 event=exit code=0
+   37.7s pid 2842376 event=spawn
+   37.7s pid 2842376 event=request method=initialize grant=0
+   37.8s pid 2842376 event=request method=session/resume servers=1 grant=1
+   38.5s pid 2842376 event=request method=session/set_config_option grant=1
+   38.6s pid 2842376 event=request method=session/prompt grant=1
+   38.6s pid 2842376 event=grants when=during http=[200]
+   40.3s pid 2842376 event=tool title=MCP Tool dispatch_action
+   40.4s pid 2842376 event=tool result title=MCP Tool dispatch_action ok=True
+   41.7s pid 2842376 event=answered usage={'inputTokens': 5379, 'outputTokens': 163, 'cachedReadTokens': 35541, 'cachedWriteTokens': 0, 'thoughtTokens': 95, 'totalTokens': 41083}
+   43.3s pid 2842376 event=grants when=after http=[401]
+message sent -> agent has it, ms (CLI start included): [9556, 2283, 2171]
+CHECK ok   an OpenClaw tool call succeeded in messages 2 and 3 ([['File ../../.gemini/antigravity-cli/mcp/openclaw/tool_search.json', 'File ../../.gemini/antigravity-cli/mcp/openclaw/instructions.md', 'File ../../.gemini/antigravity-cli/mcp/openclaw/dispatch_action.json', 'MCP Tool tool_search', 'MCP Tool dispatch_action'], ['MCP Tool dispatch_action']])
+CHECK ok   all three answered as expected (got ['ok', 'KITE-4471', 'KITE-4471'])
+CHECK FAIL one agent process served all three (pids [2834653, 2838250, 2842376])
+CHECK ok   the agent's credential worked during every message (HTTP during each: [[200], [200], [200]])
+CHECK ok   it was refused after every message (HTTP after each: [[401], [401], [401]])
+RESULT: FAIL - one agent process served all three (pids [2834653, 2838250, 2842376])
