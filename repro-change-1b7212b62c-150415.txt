@@ -1,0 +1,30 @@
+package pkg-openclaw-2026.12.23-ea049d3de727, recording runs/chd/chd-fix7-150217
+warm_open: 8 messages, 0 sent as a number, 20841 bytes: complete
+switch_first: 8 messages, 0 sent as a number, 20900 bytes: complete
+open_W: 8 messages, 0 sent as a number, 46044 bytes: complete
+short: 21 messages, 8 sent as a number, 29907 bytes: complete
+short: 21 messages, 21 sent as a number, 4650 bytes: complete
+short: 22 messages, 20 sent as a number, 7547 bytes: complete
+short: 22 messages, 22 sent as a number, 4626 bytes: complete
+short2: 23 messages, 22 sent as a number, 6033 bytes: complete
+short2: 23 messages, 23 sent as a number, 4695 bytes: complete
+short2: 24 messages, 22 sent as a number, 7574 bytes: complete
+short2: 24 messages, 24 sent as a number, 4673 bytes: complete
+long: 25 messages, 24 sent as a number, 6072 bytes: complete
+long: 25 messages, 25 sent as a number, 4739 bytes: complete
+long: 26 messages, 24 sent as a number, 15028 bytes: complete
+long: 26 messages, 26 sent as a number, 4715 bytes: complete
+tools: 27 messages, 26 sent as a number, 6119 bytes: complete
+tools: 27 messages, 27 sent as a number, 4783 bytes: complete
+tools: 46 messages, 26 sent as a number, 44136 bytes: complete
+tools: 46 messages, 46 sent as a number, 8525 bytes: complete
+REBUILD: 19 pages, 16 shortened, 0 wrong
+on screen after short: 4703 characters, same as before the fix
+on screen after short2: 3682 characters, same as before the fix
+on screen after long: 13572 characters, same as before the fix
+on screen after tools: 13804 characters, same as before the fix
+short: 4 history answers, 46730 bytes, of which 0 are rows the page already had
+short2: 4 history answers, 22975 bytes, of which 0 are rows the page already had
+long: 4 history answers, 30554 bytes, of which 0 are rows the page already had
+tools: 4 history answers, 63563 bytes, of which 0 are rows the page already had
+RESULT: PASS - 0 bytes of rows downloaded again over 3 messages

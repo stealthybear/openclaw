@@ -1,0 +1,22 @@
+Compressed bytes on the connection per message, 3 alternating rounds: median [all rounds].
+before = main 7aa075bb24e, after = 1b7212b62c. Simulated line; the real web chat in Chrome with the real Claude Code and a scripted model.
+
+short echo_ms before: 22 [21, 22, 23] after: 20 [19, 20, 22]
+short first_ms before: 855 [822, 855, 855] after: 805 [772, 805, 820]
+short last_lag_ms before: 115 [69, 115, 116] after: 114 [80, 114, 122]
+short bytes before: 95458 [94893, 95458, 102596] after: 48012 [40570, 48012, 48381]
+short cpu_server_pct before: 42 [39, 42, 62] after: 39 [32, 39, 46]
+long last_lag_ms before: 658 [74, 658, 715] after: 697 [101, 697, 708]
+long bytes before: 237562 [237031, 237562, 239791] after: 179327 [176146, 179327, 179872]
+long cpu_server_pct before: 16 [12, 16, 18] after: 15 [10, 15, 17]
+tools echo_ms before: 33 [29, 33, 35] after: 29 [29, 29, 35]
+tools first_ms before: 836 [835, 836, 837] after: 853 [834, 853, 862]
+tools last_lag_ms before: 78 [66, 78, 84] after: 108 [82, 108, 114]
+tools bytes before: 334638 [329145, 334638, 337579] after: 252120 [245510, 252120, 252369]
+tools cpu_server_pct before: 31 [30, 31, 32] after: 30 [28, 30, 34]
+reconnect_1 ms before: 1835 [1827, 1835, 1862] after: 1839 [1829, 1839, 1851]
+reconnect_1 bytes before: 90364 [89668, 90364, 90466] after: 91234 [90498, 91234, 91404]
+reconnect_2 ms before: 1787 [1764, 1787, 1800] after: 1764 [1749, 1764, 1811]
+reconnect_2 bytes before: 91267 [90390, 91267, 91434] after: 92333 [91165, 92333, 92466]
+
+Gateway time to check one page (1b7212b62c, median of 60): 46 messages / 91203 bytes 0.65 ms; 138 messages / 273607 bytes 1.66 ms

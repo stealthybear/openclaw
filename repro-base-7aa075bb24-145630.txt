@@ -1,0 +1,27 @@
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording runs/chd/chd-base-145430
+warm_open: 8 messages, 0 sent as a number, 20676 bytes: complete
+switch_first: 8 messages, 0 sent as a number, 20735 bytes: complete
+open_W: 8 messages, 0 sent as a number, 45879 bytes: complete
+short: 21 messages, 0 sent as a number, 45596 bytes: complete
+short: 21 messages, 0 sent as a number, 45480 bytes: complete
+short: 22 messages, 0 sent as a number, 47298 bytes: complete
+short: 22 messages, 0 sent as a number, 47296 bytes: complete
+short2: 23 messages, 0 sent as a number, 48684 bytes: complete
+short2: 23 messages, 0 sent as a number, 48410 bytes: complete
+short2: 24 messages, 0 sent as a number, 50206 bytes: complete
+short2: 24 messages, 0 sent as a number, 50207 bytes: complete
+long: 25 messages, 0 sent as a number, 51587 bytes: complete
+long: 25 messages, 0 sent as a number, 51313 bytes: complete
+long: 26 messages, 0 sent as a number, 60530 bytes: complete
+long: 26 messages, 0 sent as a number, 60530 bytes: complete
+tools: 27 messages, 0 sent as a number, 61889 bytes: complete
+tools: 27 messages, 0 sent as a number, 61641 bytes: complete
+tools: 46 messages, 0 sent as a number, 99560 bytes: complete
+tools: 46 messages, 0 sent as a number, 99560 bytes: complete
+REBUILD: 19 pages, 0 shortened, 0 wrong
+short: 4 history answers, 185670 bytes, of which 128785 are rows the page already had
+short2: 4 history answers, 197507 bytes, of which 182535 are rows the page already had
+long: 4 history answers, 223960 bytes, of which 202101 are rows the page already had
+tools: 4 history answers, 322650 bytes, of which 270151 are rows the page already had
+RESULT: FAIL - 654787 bytes of rows downloaded again over 3 messages
+ocfix: repro.sh exited non-zero (rc=1)
