@@ -1,0 +1,423 @@
+{
+  "mode": "trace",
+  "scenario": "fence4",
+  "loadAvg": [
+    10.74,
+    12.55,
+    10.79
+  ],
+  "traces": [
+    {
+      "label": "base",
+      "scenario": "fence4",
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-CNYrd4AU.js",
+        "/assets/chat-transcript-runtime-B6v34EKa.js"
+      ],
+      "mappedFrames": 1402,
+      "unmappedFrames": 6,
+      "sampledMs": 3764.97,
+      "idleMs": 2147.97,
+      "activeMs": 1617,
+      "attributionMs": {
+        "toStreamingMarkdownDomParts": 347.44,
+        "renderSanitizedMarkdown": 421.33,
+        "markdownLiveTs": 347.44,
+        "markdownStreamingTs": 3.19,
+        "markdownTs": 422.39,
+        "dompurify": 295.78,
+        "markdownIt": 126.39
+      },
+      "topFilesByInclusiveMs": [
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/scheduler.js",
+          "inclusiveMs": 602.9
+        },
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/core.js",
+          "inclusiveMs": 556.34
+        },
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/heap.js",
+          "inclusiveMs": 536.12
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-message-text-preparation.ts",
+          "inclusiveMs": 429.84
+        },
+        {
+          "url": "ui/src/components/markdown.ts",
+          "inclusiveMs": 422.39
+        },
+        {
+          "url": "ui/src/components/markdown-dom-ref.ts",
+          "inclusiveMs": 378.84
+        },
+        {
+          "url": "ui/src/components/markdown-live.ts",
+          "inclusiveMs": 347.44
+        },
+        {
+          "url": "node_modules/.pnpm/dompurify@3.5.0/node_modules/dompurify/dist/purify.es.mjs",
+          "inclusiveMs": 295.78
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "inclusiveMs": 237.95
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-transcript-layout-solid.tsx",
+          "inclusiveMs": 178.41
+        },
+        {
+          "url": "node_modules/.pnpm/markdown-it@15.0.3/node_modules/markdown-it/dist/markdown-it.mjs",
+          "inclusiveMs": 126.33
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-message-text-view.tsx",
+          "inclusiveMs": 84.53
+        }
+      ],
+      "topFunctionsByInclusiveMs": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "line": -1,
+          "selfMs": 667.56,
+          "inclusiveMs": 667.56
+        },
+        {
+          "fn": "flush",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/scheduler.js",
+          "line": 1299,
+          "selfMs": 0.85,
+          "inclusiveMs": 599.7
+        },
+        {
+          "fn": "flush",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/scheduler.js",
+          "line": 722,
+          "selfMs": 0,
+          "inclusiveMs": 598.85
+        },
+        {
+          "fn": "recompute",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/core.js",
+          "line": 121,
+          "selfMs": 8.5,
+          "inclusiveMs": 549.94
+        },
+        {
+          "fn": "V.j._e",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/core.js",
+          "line": 21,
+          "selfMs": 2.13,
+          "inclusiveMs": 535.05
+        },
+        {
+          "fn": "runHeap",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/heap.js",
+          "line": 98,
+          "selfMs": 0,
+          "inclusiveMs": 535.05
+        },
+        {
+          "fn": "prepare",
+          "url": "ui/src/pages/chat/components/chat-message-text-preparation.ts",
+          "line": 58,
+          "selfMs": 0,
+          "inclusiveMs": 429.84
+        },
+        {
+          "fn": "renderSanitizedMarkdown",
+          "url": "ui/src/components/markdown.ts",
+          "line": 162,
+          "selfMs": 1.06,
+          "inclusiveMs": 421.33
+        },
+        {
+          "fn": "toStreamingMarkdownDomParts",
+          "url": "ui/src/components/markdown-live.ts",
+          "line": 48,
+          "selfMs": 2.13,
+          "inclusiveMs": 347.44
+        },
+        {
+          "fn": "createEffect",
+          "url": "ui/src/components/markdown-dom-ref.ts",
+          "line": 45,
+          "selfMs": 0,
+          "inclusiveMs": 347.44
+        },
+        {
+          "fn": "bn",
+          "url": "node_modules/.pnpm/dompurify@3.5.0/node_modules/dompurify/dist/purify.es.mjs",
+          "line": 2457,
+          "selfMs": 8.5,
+          "inclusiveMs": 295.78
+        },
+        {
+          "fn": "Rn.t.sanitize",
+          "url": "node_modules/.pnpm/dompurify@3.5.0/node_modules/dompurify/dist/purify.es.mjs",
+          "line": 2542,
+          "selfMs": 0,
+          "inclusiveMs": 295.78
+        },
+        {
+          "fn": "o",
+          "url": "ui/src/components/markdown.ts",
+          "line": 174,
+          "selfMs": 0,
+          "inclusiveMs": 295.78
+        },
+        {
+          "fn": "_n",
+          "url": "node_modules/.pnpm/dompurify@3.5.0/node_modules/dompurify/dist/purify.es.mjs",
+          "line": 2382,
+          "selfMs": 7.4,
+          "inclusiveMs": 266.27
+        },
+        {
+          "fn": "QU.reconcile",
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "line": 420,
+          "selfMs": 39.19,
+          "inclusiveMs": 231.6
+        }
+      ],
+      "timelineMs": {
+        "FunctionCall": {
+          "count": 720,
+          "totalMs": 769.82
+        },
+        "Paint": {
+          "count": 419,
+          "totalMs": 60.31
+        },
+        "UpdateLayoutTree": {
+          "count": 207,
+          "totalMs": 80.23
+        },
+        "Layout": {
+          "count": 26,
+          "totalMs": 23.5
+        },
+        "ParseHTML": {
+          "count": 64,
+          "totalMs": 17.66
+        },
+        "MinorGC": {
+          "count": 8,
+          "totalMs": 9.53
+        }
+      }
+    },
+    {
+      "label": "head",
+      "scenario": "fence4",
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-BuaYwUZy.js",
+        "/assets/chat-transcript-runtime-CUavs5iI.js"
+      ],
+      "mappedFrames": 1242,
+      "unmappedFrames": 10,
+      "sampledMs": 3774.77,
+      "idleMs": 2497.33,
+      "activeMs": 1277.44,
+      "attributionMs": {
+        "toStreamingMarkdownDomParts": 10.63,
+        "renderSanitizedMarkdown": 88.47,
+        "markdownLiveTs": 10.63,
+        "markdownStreamingTs": 2.13,
+        "markdownTs": 89.55,
+        "dompurify": 66.04,
+        "markdownIt": 25.79
+      },
+      "topFilesByInclusiveMs": [
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/scheduler.js",
+          "inclusiveMs": 268.05
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "inclusiveMs": 238.26
+        },
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/core.js",
+          "inclusiveMs": 215.96
+        },
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/heap.js",
+          "inclusiveMs": 188.27
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-transcript-layout-solid.tsx",
+          "inclusiveMs": 176.43
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-message-text-preparation.ts",
+          "inclusiveMs": 94.87
+        },
+        {
+          "url": "ui/src/components/markdown.ts",
+          "inclusiveMs": 89.55
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-message-text-view.tsx",
+          "inclusiveMs": 88.52
+        },
+        {
+          "url": "ui/src/pages/chat/components/chat-transcript-virtualizer-host.ts",
+          "inclusiveMs": 75.58
+        },
+        {
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/effect.js",
+          "inclusiveMs": 74.48
+        },
+        {
+          "url": "node_modules/.pnpm/dompurify@3.5.0/node_modules/dompurify/dist/purify.es.mjs",
+          "inclusiveMs": 66.04
+        },
+        {
+          "url": "ui/src/components/markdown-dom-ref.ts",
+          "inclusiveMs": 44.65
+        }
+      ],
+      "topFunctionsByInclusiveMs": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "line": -1,
+          "selfMs": 681.78,
+          "inclusiveMs": 681.78
+        },
+        {
+          "fn": "flush",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/scheduler.js",
+          "line": 1299,
+          "selfMs": 1.06,
+          "inclusiveMs": 265.92
+        },
+        {
+          "fn": "flush",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/scheduler.js",
+          "line": 722,
+          "selfMs": 0,
+          "inclusiveMs": 264.86
+        },
+        {
+          "fn": "QU.reconcile",
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "line": 420,
+          "selfMs": 40.47,
+          "inclusiveMs": 231.85
+        },
+        {
+          "fn": "recompute",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/core.js",
+          "line": 121,
+          "selfMs": 10.03,
+          "inclusiveMs": 208.48
+        },
+        {
+          "fn": "capture",
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "line": 236,
+          "selfMs": 0,
+          "inclusiveMs": 191.39
+        },
+        {
+          "fn": "readingContent",
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "line": 63,
+          "selfMs": 8.53,
+          "inclusiveMs": 189.26
+        },
+        {
+          "fn": "V.j._e",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/core.js",
+          "line": 21,
+          "selfMs": 2.13,
+          "inclusiveMs": 185.06
+        },
+        {
+          "fn": "runHeap",
+          "url": "node_modules/.pnpm/@solidjs+signals@2.0.5/node_modules/@solidjs/signals/dist/prod/core/heap.js",
+          "line": 98,
+          "selfMs": 0,
+          "inclusiveMs": 185.06
+        },
+        {
+          "fn": "",
+          "url": "ui/src/pages/chat/components/chat-transcript-layout-solid.tsx",
+          "line": 328,
+          "selfMs": 0,
+          "inclusiveMs": 172.19
+        },
+        {
+          "fn": "hasLateContent",
+          "url": "ui/src/pages/chat/components/chat-transcript-reading-position.ts",
+          "line": 54,
+          "selfMs": 96.61,
+          "inclusiveMs": 131.71
+        },
+        {
+          "fn": "prepare",
+          "url": "ui/src/pages/chat/components/chat-message-text-preparation.ts",
+          "line": 58,
+          "selfMs": 0,
+          "inclusiveMs": 94.87
+        },
+        {
+          "fn": "renderSanitizedMarkdown",
+          "url": "ui/src/components/markdown.ts",
+          "line": 162,
+          "selfMs": 0,
+          "inclusiveMs": 88.47
+        },
+        {
+          "fn": "prepareSanitizedMarkdown",
+          "url": "ui/src/components/markdown.ts",
+          "line": 260,
+          "selfMs": 0,
+          "inclusiveMs": 84.24
+        },
+        {
+          "fn": "toSanitizedMarkdownContent",
+          "url": "ui/src/components/markdown.ts",
+          "line": 233,
+          "selfMs": 0,
+          "inclusiveMs": 84.24
+        }
+      ],
+      "timelineMs": {
+        "ParseHTML": {
+          "count": 68,
+          "totalMs": 6.45
+        },
+        "FunctionCall": {
+          "count": 746,
+          "totalMs": 501.25
+        },
+        "UpdateLayoutTree": {
+          "count": 227,
+          "totalMs": 82.15
+        },
+        "Layout": {
+          "count": 28,
+          "totalMs": 26.86
+        },
+        "Paint": {
+          "count": 456,
+          "totalMs": 64.22
+        },
+        "MinorGC": {
+          "count": 3,
+          "totalMs": 6.57
+        }
+      }
+    }
+  ]
+}

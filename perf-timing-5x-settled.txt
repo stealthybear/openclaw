@@ -1,0 +1,4033 @@
+{
+  "mode": "timing",
+  "runs": 5,
+  "interleaved": true,
+  "paragraphs": 380,
+  "appendPairs": 8,
+  "chunkMs": 220,
+  "host": {
+    "cpus": 24,
+    "platform": "linux",
+    "node": "v26.15.0"
+  },
+  "parity": {
+    "fence2": {
+      "matching": true,
+      "hashes": [
+        "631d1a809837aa16"
+      ]
+    },
+    "fence4": {
+      "matching": true,
+      "hashes": [
+        "16a41047e8151881"
+      ]
+    },
+    "fenceAfterList": {
+      "matching": true,
+      "hashes": [
+        "603ca896e1d4ed2d"
+      ]
+    },
+    "fencedDiff": {
+      "matching": true,
+      "hashes": [
+        "7c15387d9d807c14"
+      ]
+    },
+    "listItemDiff": {
+      "matching": true,
+      "hashes": [
+        "7bbd355ac0edc1ae"
+      ]
+    }
+  },
+  "summary": {
+    "base": {
+      "fence2": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          8.05,
+          9.35,
+          9.1,
+          5.4,
+          7.8
+        ],
+        "renderRunMedian": {
+          "median": 8.05,
+          "p95": 9.1,
+          "min": 5.4,
+          "max": 9.35,
+          "spread": 3.95
+        },
+        "renderPooledMs": {
+          "median": 6.95,
+          "p95": 13.8,
+          "min": 3,
+          "max": 16.8,
+          "spread": 13.8
+        },
+        "frameRunMedian": {
+          "median": 17.2,
+          "p95": 17.5,
+          "min": 15.3,
+          "max": 18.4,
+          "spread": 3.1
+        },
+        "framePooledMs": {
+          "median": 16.7,
+          "p95": 27.4,
+          "min": 4.6,
+          "max": 29.4,
+          "spread": 24.8
+        },
+        "scriptCpuMs": {
+          "median": 965.64,
+          "p95": 1032.74,
+          "min": 915.32,
+          "max": 1198.64,
+          "spread": 283.32
+        },
+        "taskCpuMs": {
+          "median": 1636.76,
+          "p95": 1709.91,
+          "min": 1479.18,
+          "max": 2334.49,
+          "spread": 855.31
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "631d1a809837aa16"
+        ]
+      },
+      "fence4": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          26.65,
+          26,
+          25.35,
+          24.4,
+          24.05
+        ],
+        "renderRunMedian": {
+          "median": 25.35,
+          "p95": 26,
+          "min": 24.05,
+          "max": 26.65,
+          "spread": 2.6
+        },
+        "renderPooledMs": {
+          "median": 25,
+          "p95": 53.2,
+          "min": 2.8,
+          "max": 64.8,
+          "spread": 62
+        },
+        "frameRunMedian": {
+          "median": 34.45,
+          "p95": 35.1,
+          "min": 33.45,
+          "max": 35.55,
+          "spread": 2.1
+        },
+        "framePooledMs": {
+          "median": 33.8,
+          "p95": 64.4,
+          "min": 3.6,
+          "max": 69.4,
+          "spread": 65.8
+        },
+        "scriptCpuMs": {
+          "median": 1287.47,
+          "p95": 1311.03,
+          "min": 1216.01,
+          "max": 1323.15,
+          "spread": 107.14
+        },
+        "taskCpuMs": {
+          "median": 1871.21,
+          "p95": 1914.55,
+          "min": 1726.78,
+          "max": 1918.95,
+          "spread": 192.17
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "16a41047e8151881"
+        ]
+      },
+      "fenceAfterList": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          25.1,
+          27.45,
+          25.5,
+          25.6,
+          23.8
+        ],
+        "renderRunMedian": {
+          "median": 25.5,
+          "p95": 25.6,
+          "min": 23.8,
+          "max": 27.45,
+          "spread": 3.65
+        },
+        "renderPooledMs": {
+          "median": 24.9,
+          "p95": 57.7,
+          "min": 2.9,
+          "max": 63.4,
+          "spread": 60.5
+        },
+        "frameRunMedian": {
+          "median": 34.05,
+          "p95": 34.8,
+          "min": 32.3,
+          "max": 37.25,
+          "spread": 4.95
+        },
+        "framePooledMs": {
+          "median": 33.2,
+          "p95": 66.3,
+          "min": 3.8,
+          "max": 74.9,
+          "spread": 71.1
+        },
+        "scriptCpuMs": {
+          "median": 1305.49,
+          "p95": 1310.3,
+          "min": 1185.23,
+          "max": 1338.29,
+          "spread": 153.06
+        },
+        "taskCpuMs": {
+          "median": 1889.53,
+          "p95": 1937.12,
+          "min": 1778.62,
+          "max": 1958.9,
+          "spread": 180.28
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "603ca896e1d4ed2d"
+        ]
+      },
+      "fencedDiff": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          24.8,
+          25.95,
+          24.85,
+          24.25,
+          24.15
+        ],
+        "renderRunMedian": {
+          "median": 24.8,
+          "p95": 24.85,
+          "min": 24.15,
+          "max": 25.95,
+          "spread": 1.8
+        },
+        "renderPooledMs": {
+          "median": 24.7,
+          "p95": 52.9,
+          "min": 2.9,
+          "max": 66.2,
+          "spread": 63.3
+        },
+        "frameRunMedian": {
+          "median": 33.85,
+          "p95": 34.1,
+          "min": 33.25,
+          "max": 34.4,
+          "spread": 1.15
+        },
+        "framePooledMs": {
+          "median": 33.85,
+          "p95": 63.8,
+          "min": 4.3,
+          "max": 74.3,
+          "spread": 70
+        },
+        "scriptCpuMs": {
+          "median": 1243.73,
+          "p95": 1252.01,
+          "min": 1166.46,
+          "max": 1273.02,
+          "spread": 106.56
+        },
+        "taskCpuMs": {
+          "median": 1770.95,
+          "p95": 1821.6,
+          "min": 1725.92,
+          "max": 1914.3,
+          "spread": 188.38
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "7c15387d9d807c14"
+        ]
+      },
+      "listItemDiff": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          8.2,
+          8.4,
+          9.55,
+          8.3,
+          7.5
+        ],
+        "renderRunMedian": {
+          "median": 8.3,
+          "p95": 8.4,
+          "min": 7.5,
+          "max": 9.55,
+          "spread": 2.05
+        },
+        "renderPooledMs": {
+          "median": 8.8,
+          "p95": 15.2,
+          "min": 2.7,
+          "max": 19.3,
+          "spread": 16.6
+        },
+        "frameRunMedian": {
+          "median": 16.45,
+          "p95": 16.75,
+          "min": 16.1,
+          "max": 17.2,
+          "spread": 1.1
+        },
+        "framePooledMs": {
+          "median": 16.25,
+          "p95": 28.5,
+          "min": 4,
+          "max": 31.2,
+          "spread": 27.2
+        },
+        "scriptCpuMs": {
+          "median": 1125.73,
+          "p95": 1234.52,
+          "min": 1095.58,
+          "max": 1263.73,
+          "spread": 168.15
+        },
+        "taskCpuMs": {
+          "median": 1725.54,
+          "p95": 1862.32,
+          "min": 1686.79,
+          "max": 1962.03,
+          "spread": 275.24
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "7bbd355ac0edc1ae"
+        ]
+      }
+    },
+    "head": {
+      "fence2": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          8.35,
+          6.35,
+          8.3,
+          7.15,
+          7.5
+        ],
+        "renderRunMedian": {
+          "median": 7.5,
+          "p95": 8.3,
+          "min": 6.35,
+          "max": 8.35,
+          "spread": 2
+        },
+        "renderPooledMs": {
+          "median": 6.45,
+          "p95": 14.1,
+          "min": 3.1,
+          "max": 15.2,
+          "spread": 12.1
+        },
+        "frameRunMedian": {
+          "median": 16.8,
+          "p95": 16.85,
+          "min": 15.25,
+          "max": 17.95,
+          "spread": 2.7
+        },
+        "framePooledMs": {
+          "median": 16.7,
+          "p95": 26.3,
+          "min": 4.6,
+          "max": 27.4,
+          "spread": 22.8
+        },
+        "scriptCpuMs": {
+          "median": 989.31,
+          "p95": 1020.67,
+          "min": 933.57,
+          "max": 1052.12,
+          "spread": 118.55
+        },
+        "taskCpuMs": {
+          "median": 1617.25,
+          "p95": 1698.2,
+          "min": 1433.53,
+          "max": 1973.28,
+          "spread": 539.75
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "631d1a809837aa16"
+        ]
+      },
+      "fence4": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          8.05,
+          7.65,
+          8.1,
+          7.8,
+          7.9
+        ],
+        "renderRunMedian": {
+          "median": 7.9,
+          "p95": 8.05,
+          "min": 7.65,
+          "max": 8.1,
+          "spread": 0.45
+        },
+        "renderPooledMs": {
+          "median": 7.95,
+          "p95": 13.3,
+          "min": 3.1,
+          "max": 15,
+          "spread": 11.9
+        },
+        "frameRunMedian": {
+          "median": 16.65,
+          "p95": 16.9,
+          "min": 15.5,
+          "max": 17.5,
+          "spread": 2
+        },
+        "framePooledMs": {
+          "median": 16.5,
+          "p95": 26.8,
+          "min": 3.9,
+          "max": 29.4,
+          "spread": 25.5
+        },
+        "scriptCpuMs": {
+          "median": 988.83,
+          "p95": 1008.19,
+          "min": 915.63,
+          "max": 1042.83,
+          "spread": 127.2
+        },
+        "taskCpuMs": {
+          "median": 1542.81,
+          "p95": 1585.8,
+          "min": 1392.2,
+          "max": 1638.81,
+          "spread": 246.61
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "16a41047e8151881"
+        ]
+      },
+      "fenceAfterList": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          8.1,
+          8.05,
+          7.75,
+          8.65,
+          7.05
+        ],
+        "renderRunMedian": {
+          "median": 8.05,
+          "p95": 8.1,
+          "min": 7.05,
+          "max": 8.65,
+          "spread": 1.6
+        },
+        "renderPooledMs": {
+          "median": 8.2,
+          "p95": 13.8,
+          "min": 2.6,
+          "max": 17.6,
+          "spread": 15
+        },
+        "frameRunMedian": {
+          "median": 15.9,
+          "p95": 16.05,
+          "min": 15.65,
+          "max": 17.65,
+          "spread": 2
+        },
+        "framePooledMs": {
+          "median": 15.85,
+          "p95": 27.3,
+          "min": 4.4,
+          "max": 29.5,
+          "spread": 25.1
+        },
+        "scriptCpuMs": {
+          "median": 1035.41,
+          "p95": 1059.58,
+          "min": 960.58,
+          "max": 1083.2,
+          "spread": 122.62
+        },
+        "taskCpuMs": {
+          "median": 1668.37,
+          "p95": 1674.66,
+          "min": 1497.9,
+          "max": 1750.62,
+          "spread": 252.72
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "603ca896e1d4ed2d"
+        ]
+      },
+      "fencedDiff": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          8.4,
+          8.6,
+          7.85,
+          7.35,
+          7
+        ],
+        "renderRunMedian": {
+          "median": 7.85,
+          "p95": 8.4,
+          "min": 7,
+          "max": 8.6,
+          "spread": 1.6
+        },
+        "renderPooledMs": {
+          "median": 8.2,
+          "p95": 13.4,
+          "min": 3.1,
+          "max": 16.4,
+          "spread": 13.3
+        },
+        "frameRunMedian": {
+          "median": 16.05,
+          "p95": 16.55,
+          "min": 14.75,
+          "max": 17.5,
+          "spread": 2.75
+        },
+        "framePooledMs": {
+          "median": 16.2,
+          "p95": 26.7,
+          "min": 3.7,
+          "max": 31.7,
+          "spread": 28
+        },
+        "scriptCpuMs": {
+          "median": 928.61,
+          "p95": 976.9,
+          "min": 879.88,
+          "max": 1027.76,
+          "spread": 147.88
+        },
+        "taskCpuMs": {
+          "median": 1453.79,
+          "p95": 1517.12,
+          "min": 1382.46,
+          "max": 1621.61,
+          "spread": 239.15
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "7c15387d9d807c14"
+        ]
+      },
+      "listItemDiff": {
+        "runs": 5,
+        "perRunRenderMedians": [
+          9,
+          9,
+          7.7,
+          7.9,
+          7.95
+        ],
+        "renderRunMedian": {
+          "median": 7.95,
+          "p95": 9,
+          "min": 7.7,
+          "max": 9,
+          "spread": 1.3
+        },
+        "renderPooledMs": {
+          "median": 8.3,
+          "p95": 14.4,
+          "min": 3,
+          "max": 17,
+          "spread": 14
+        },
+        "frameRunMedian": {
+          "median": 15.55,
+          "p95": 16.75,
+          "min": 14.2,
+          "max": 17.3,
+          "spread": 3.1
+        },
+        "framePooledMs": {
+          "median": 16.35,
+          "p95": 25.1,
+          "min": 4.6,
+          "max": 30.4,
+          "spread": 25.8
+        },
+        "scriptCpuMs": {
+          "median": 1151.56,
+          "p95": 1199.46,
+          "min": 1097.6,
+          "max": 1638.98,
+          "spread": 541.38
+        },
+        "taskCpuMs": {
+          "median": 1749.65,
+          "p95": 1761.86,
+          "min": 1589.24,
+          "max": 2426.81,
+          "spread": 837.57
+        },
+        "allPrePreserved": true,
+        "allStreamingFinalParity": true,
+        "finalHtmlHashes": [
+          "7bbd355ac0edc1ae"
+        ]
+      }
+    }
+  },
+  "samples": [
+    {
+      "label": "base",
+      "runIndex": 1,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-CNYrd4AU.js",
+        "/assets/chat-transcript-runtime-B6v34EKa.js"
+      ],
+      "loadBefore": [
+        4.72,
+        4.14,
+        3.3
+      ],
+      "loadAfter": [
+        3.82,
+        4.04,
+        3.32
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.05,
+            "p95": 14.2,
+            "min": 3.7,
+            "max": 16.5,
+            "spread": 12.8
+          },
+          "frameMs": {
+            "median": 18.4,
+            "p95": 27,
+            "min": 6.4,
+            "max": 27.4,
+            "spread": 21
+          },
+          "cpuMs": {
+            "taskMs": 2334.49,
+            "scriptMs": 1198.64,
+            "layoutMs": 79.96,
+            "recalcStyleMs": 334.33
+          },
+          "renderSamples": [
+            14.2,
+            4.4,
+            12.8,
+            4.8,
+            12.4,
+            4.2,
+            11.9,
+            4.4,
+            16.5,
+            3.8,
+            14.1,
+            4.7,
+            12.7,
+            4.5,
+            11.3,
+            3.7
+          ],
+          "frameSamples": [
+            27,
+            16.7,
+            19,
+            7.2,
+            25.5,
+            14.3,
+            16.7,
+            20.4,
+            27.4,
+            13.4,
+            19.4,
+            6.4,
+            27,
+            17.8,
+            19,
+            6.6
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 26.65,
+            "p95": 55.3,
+            "min": 3.8,
+            "max": 64.8,
+            "spread": 61
+          },
+          "frameMs": {
+            "median": 35.1,
+            "p95": 68.8,
+            "min": 9.3,
+            "max": 69.4,
+            "spread": 60.1
+          },
+          "cpuMs": {
+            "taskMs": 1918.95,
+            "scriptMs": 1323.15,
+            "layoutMs": 54.27,
+            "recalcStyleMs": 180.28
+          },
+          "renderSamples": [
+            51.7,
+            4,
+            55.3,
+            4.3,
+            52.7,
+            3.8,
+            47.8,
+            3.9,
+            52,
+            5.5,
+            48.4,
+            4,
+            64.8,
+            4.5,
+            53.5,
+            4.1
+          ],
+          "frameSamples": [
+            64.4,
+            13.5,
+            59.9,
+            19.9,
+            64.2,
+            11.2,
+            50.3,
+            18.3,
+            62.1,
+            11.1,
+            50.3,
+            17.3,
+            68.8,
+            9.3,
+            69.4,
+            16.3
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 25.1,
+            "p95": 54.5,
+            "min": 3.5,
+            "max": 63.4,
+            "spread": 59.9
+          },
+          "frameMs": {
+            "median": 34.8,
+            "p95": 63.8,
+            "min": 4.8,
+            "max": 74.6,
+            "spread": 69.8
+          },
+          "cpuMs": {
+            "taskMs": 1889.53,
+            "scriptMs": 1305.49,
+            "layoutMs": 48.62,
+            "recalcStyleMs": 172.22
+          },
+          "renderSamples": [
+            54.3,
+            4.3,
+            54.5,
+            4.2,
+            63.4,
+            4.2,
+            51.7,
+            4.7,
+            50,
+            4.2,
+            51.7,
+            4.5,
+            48.7,
+            3.6,
+            45.5,
+            3.5
+          ],
+          "frameSamples": [
+            63.8,
+            10.9,
+            57.5,
+            4.8,
+            74.6,
+            11.8,
+            54.4,
+            20.6,
+            61.9,
+            11.7,
+            54.5,
+            20.1,
+            59.5,
+            11.2,
+            49,
+            17.9
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 24.8,
+            "p95": 49,
+            "min": 3.2,
+            "max": 53.5,
+            "spread": 50.3
+          },
+          "frameMs": {
+            "median": 33.25,
+            "p95": 62.9,
+            "min": 4.3,
+            "max": 63.8,
+            "spread": 59.5
+          },
+          "cpuMs": {
+            "taskMs": 1770.95,
+            "scriptMs": 1243.73,
+            "layoutMs": 46.23,
+            "recalcStyleMs": 166.13
+          },
+          "renderSamples": [
+            48.3,
+            4.1,
+            53.5,
+            3.4,
+            48.5,
+            3.4,
+            48.1,
+            3.6,
+            45.4,
+            3.5,
+            49,
+            3.4,
+            48.8,
+            3.2,
+            48.9,
+            4.2
+          ],
+          "frameSamples": [
+            59.2,
+            11.9,
+            56.2,
+            17,
+            56.5,
+            6.3,
+            63.8,
+            12.2,
+            49.5,
+            4.3,
+            62.9,
+            12,
+            53.4,
+            5.6,
+            62.9,
+            13
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.2,
+            "p95": 12.3,
+            "min": 3.4,
+            "max": 12.5,
+            "spread": 9.1
+          },
+          "frameMs": {
+            "median": 16.45,
+            "p95": 25.2,
+            "min": 5.8,
+            "max": 28.5,
+            "spread": 22.7
+          },
+          "cpuMs": {
+            "taskMs": 1725.54,
+            "scriptMs": 1125.73,
+            "layoutMs": 49.37,
+            "recalcStyleMs": 165.63
+          },
+          "renderSamples": [
+            12.3,
+            3.6,
+            11.7,
+            4.8,
+            11.6,
+            3.5,
+            12.5,
+            3.7,
+            11.7,
+            3.5,
+            11.7,
+            3.4,
+            11.9,
+            3.5,
+            11.9,
+            4
+          ],
+          "frameSamples": [
+            22.7,
+            10.9,
+            13.3,
+            17.4,
+            19.9,
+            7.4,
+            28.5,
+            15.1,
+            18.9,
+            5.8,
+            25.2,
+            11.7,
+            15.5,
+            19.4,
+            23.6,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "label": "head",
+      "runIndex": 1,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-BuaYwUZy.js",
+        "/assets/chat-transcript-runtime-CUavs5iI.js"
+      ],
+      "loadBefore": [
+        3.82,
+        4.04,
+        3.32
+      ],
+      "loadAfter": [
+        4.27,
+        4.1,
+        3.38
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.35,
+            "p95": 12.6,
+            "min": 3.3,
+            "max": 14.8,
+            "spread": 11.5
+          },
+          "frameMs": {
+            "median": 15.25,
+            "p95": 23.5,
+            "min": 4.7,
+            "max": 25.5,
+            "spread": 20.8
+          },
+          "cpuMs": {
+            "taskMs": 1973.28,
+            "scriptMs": 1020.67,
+            "layoutMs": 57.27,
+            "recalcStyleMs": 267.09
+          },
+          "renderSamples": [
+            12.5,
+            6,
+            14.8,
+            3.7,
+            11.5,
+            5.2,
+            11.5,
+            4,
+            12.3,
+            4.2,
+            12.6,
+            3.3,
+            11.1,
+            3.9,
+            10.7,
+            3.7
+          ],
+          "frameSamples": [
+            23,
+            14.7,
+            20.2,
+            4.7,
+            25.5,
+            13.1,
+            14.2,
+            18.1,
+            23.5,
+            11.1,
+            14.3,
+            17.9,
+            21.7,
+            10.2,
+            11.2,
+            15.8
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.05,
+            "p95": 14.1,
+            "min": 3.6,
+            "max": 14.7,
+            "spread": 11.1
+          },
+          "frameMs": {
+            "median": 17.5,
+            "p95": 25.1,
+            "min": 5,
+            "max": 26.5,
+            "spread": 21.5
+          },
+          "cpuMs": {
+            "taskMs": 1542.81,
+            "scriptMs": 988.83,
+            "layoutMs": 42.96,
+            "recalcStyleMs": 148.87
+          },
+          "renderSamples": [
+            13.3,
+            4,
+            14.1,
+            3.6,
+            11.1,
+            3.7,
+            12.4,
+            5,
+            14.7,
+            3.9,
+            13,
+            4,
+            12,
+            4,
+            12.2,
+            4.3
+          ],
+          "frameSamples": [
+            25.1,
+            12.7,
+            16.4,
+            18.6,
+            22,
+            9.8,
+            15,
+            20,
+            26.5,
+            13.1,
+            18.7,
+            5,
+            24.8,
+            12.6,
+            16.1,
+            20.1
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.1,
+            "p95": 13.8,
+            "min": 3.3,
+            "max": 15.5,
+            "spread": 12.2
+          },
+          "frameMs": {
+            "median": 15.85,
+            "p95": 27.4,
+            "min": 8.3,
+            "max": 29.2,
+            "spread": 20.9
+          },
+          "cpuMs": {
+            "taskMs": 1674.66,
+            "scriptMs": 1035.41,
+            "layoutMs": 49.51,
+            "recalcStyleMs": 164.18
+          },
+          "renderSamples": [
+            15.5,
+            5.2,
+            12.8,
+            3.6,
+            13,
+            3.3,
+            13.8,
+            3.6,
+            11.6,
+            4.4,
+            11.6,
+            3.9,
+            11,
+            3.9,
+            11.4,
+            4.5
+          ],
+          "frameSamples": [
+            23.4,
+            10.1,
+            13.8,
+            15.9,
+            21,
+            8.3,
+            29.2,
+            17.2,
+            20.1,
+            9.3,
+            27.3,
+            14.8,
+            15.7,
+            8.6,
+            27.4,
+            15.8
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.4,
+            "p95": 13.8,
+            "min": 3.8,
+            "max": 14.7,
+            "spread": 10.9
+          },
+          "frameMs": {
+            "median": 17.5,
+            "p95": 28.2,
+            "min": 7.1,
+            "max": 28.6,
+            "spread": 21.5
+          },
+          "cpuMs": {
+            "taskMs": 1517.12,
+            "scriptMs": 976.9,
+            "layoutMs": 40.03,
+            "recalcStyleMs": 152.33
+          },
+          "renderSamples": [
+            13.4,
+            5.5,
+            14.7,
+            3.8,
+            13.8,
+            4.4,
+            11.8,
+            4,
+            12.3,
+            3.8,
+            11.3,
+            4,
+            13.4,
+            4.3,
+            12.3,
+            4.3
+          ],
+          "frameSamples": [
+            16.1,
+            20.8,
+            25.6,
+            9.3,
+            16.5,
+            18.3,
+            22,
+            8.3,
+            28.2,
+            16.5,
+            18.9,
+            7.1,
+            28.6,
+            16.7,
+            20.4,
+            7.6
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 9,
+            "p95": 14.3,
+            "min": 3.8,
+            "max": 15.1,
+            "spread": 11.3
+          },
+          "frameMs": {
+            "median": 17.3,
+            "p95": 26.8,
+            "min": 5.2,
+            "max": 30.4,
+            "spread": 25.2
+          },
+          "cpuMs": {
+            "taskMs": 2426.81,
+            "scriptMs": 1638.98,
+            "layoutMs": 54.67,
+            "recalcStyleMs": 220.14
+          },
+          "renderSamples": [
+            13.5,
+            4.9,
+            14.3,
+            3.9,
+            13.2,
+            3.8,
+            13.7,
+            5,
+            15.1,
+            5.6,
+            12.7,
+            4.6,
+            13.2,
+            4,
+            12.4,
+            4.2
+          ],
+          "frameSamples": [
+            14.2,
+            18,
+            24.7,
+            8.6,
+            13.7,
+            16.6,
+            20.1,
+            7.6,
+            30.4,
+            18.5,
+            20.8,
+            6.8,
+            26.8,
+            15.5,
+            18.8,
+            5.2
+          ]
+        }
+      }
+    },
+    {
+      "label": "base",
+      "runIndex": 2,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-CNYrd4AU.js",
+        "/assets/chat-transcript-runtime-B6v34EKa.js"
+      ],
+      "loadBefore": [
+        4.27,
+        4.1,
+        3.38
+      ],
+      "loadAfter": [
+        4.94,
+        4.3,
+        3.48
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 9.35,
+            "p95": 12.4,
+            "min": 3.7,
+            "max": 12.9,
+            "spread": 9.2
+          },
+          "frameMs": {
+            "median": 17.2,
+            "p95": 23.8,
+            "min": 11.6,
+            "max": 23.9,
+            "spread": 12.3
+          },
+          "cpuMs": {
+            "taskMs": 1636.76,
+            "scriptMs": 965.64,
+            "layoutMs": 56.23,
+            "recalcStyleMs": 197.75
+          },
+          "renderSamples": [
+            11.9,
+            7.3,
+            12,
+            3.7,
+            12.1,
+            3.8,
+            12.1,
+            5.3,
+            12.4,
+            4.1,
+            12.9,
+            3.7,
+            11.4,
+            3.7,
+            11.5,
+            5
+          ],
+          "frameSamples": [
+            22.5,
+            16.5,
+            16.5,
+            19.5,
+            23.9,
+            11.6,
+            15,
+            20.7,
+            23.8,
+            12.6,
+            15.6,
+            17.9,
+            21.5,
+            11.6,
+            14.6,
+            19.2
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 26,
+            "p95": 51.3,
+            "min": 3.3,
+            "max": 53.2,
+            "spread": 49.9
+          },
+          "frameMs": {
+            "median": 34.45,
+            "p95": 61.2,
+            "min": 9.8,
+            "max": 64.9,
+            "spread": 55.1
+          },
+          "cpuMs": {
+            "taskMs": 1871.21,
+            "scriptMs": 1287.47,
+            "layoutMs": 49.83,
+            "recalcStyleMs": 177.27
+          },
+          "renderSamples": [
+            50.7,
+            4.1,
+            49.5,
+            3.8,
+            49.8,
+            4.3,
+            53.2,
+            4.1,
+            48,
+            3.3,
+            51.3,
+            3.9,
+            47.2,
+            4.1,
+            51.3,
+            4.8
+          ],
+          "frameSamples": [
+            53.3,
+            19.8,
+            60.6,
+            10.4,
+            51.5,
+            20.2,
+            64.9,
+            11.3,
+            50.7,
+            18.9,
+            61.2,
+            9.8,
+            48.7,
+            17.8,
+            60.1,
+            18.4
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 27.45,
+            "p95": 57.7,
+            "min": 3.6,
+            "max": 59.5,
+            "spread": 55.9
+          },
+          "frameMs": {
+            "median": 37.25,
+            "p95": 73.6,
+            "min": 6.9,
+            "max": 74.9,
+            "spread": 68
+          },
+          "cpuMs": {
+            "taskMs": 1937.12,
+            "scriptMs": 1338.29,
+            "layoutMs": 52.47,
+            "recalcStyleMs": 185.71
+          },
+          "renderSamples": [
+            57.7,
+            4.3,
+            54.9,
+            4.1,
+            59.5,
+            4.5,
+            51.9,
+            4.7,
+            51,
+            3.6,
+            52.5,
+            3.6,
+            50.1,
+            5.7,
+            49.2,
+            4.1
+          ],
+          "frameSamples": [
+            73.6,
+            17.5,
+            63.4,
+            8.1,
+            74.9,
+            17.2,
+            59.8,
+            8.9,
+            66.3,
+            15.4,
+            59.8,
+            6.9,
+            65.3,
+            18.4,
+            56.1,
+            7
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 25.95,
+            "p95": 53.8,
+            "min": 3.9,
+            "max": 66.2,
+            "spread": 62.3
+          },
+          "frameMs": {
+            "median": 33.85,
+            "p95": 69.1,
+            "min": 6.9,
+            "max": 74.3,
+            "spread": 67.4
+          },
+          "cpuMs": {
+            "taskMs": 1914.3,
+            "scriptMs": 1273.02,
+            "layoutMs": 51.77,
+            "recalcStyleMs": 177.53
+          },
+          "renderSamples": [
+            52.2,
+            3.9,
+            51.2,
+            4,
+            53.8,
+            4.4,
+            66.2,
+            4.6,
+            48.6,
+            4,
+            51.1,
+            3.9,
+            48.2,
+            5.2,
+            46.7,
+            4.5
+          ],
+          "frameSamples": [
+            52.9,
+            16.4,
+            60.3,
+            7.6,
+            69.1,
+            16.5,
+            74.3,
+            6.9,
+            64,
+            15.4,
+            58.6,
+            13.7,
+            48.7,
+            19,
+            56.1,
+            9.4
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.4,
+            "p95": 15.5,
+            "min": 2.7,
+            "max": 16.2,
+            "spread": 13.5
+          },
+          "frameMs": {
+            "median": 17.2,
+            "p95": 26,
+            "min": 5.1,
+            "max": 31.2,
+            "spread": 26.1
+          },
+          "cpuMs": {
+            "taskMs": 1962.03,
+            "scriptMs": 1263.73,
+            "layoutMs": 55.15,
+            "recalcStyleMs": 195.01
+          },
+          "renderSamples": [
+            12.9,
+            4.5,
+            12.1,
+            4,
+            14.6,
+            4,
+            15,
+            4.7,
+            15.5,
+            4.1,
+            16.2,
+            4,
+            13.1,
+            4.1,
+            13.1,
+            2.7
+          ],
+          "frameSamples": [
+            21.8,
+            11.5,
+            16.1,
+            18.6,
+            24.5,
+            9.6,
+            16.2,
+            12.6,
+            25.7,
+            8.6,
+            31.2,
+            13.2,
+            18.2,
+            5.1,
+            26,
+            21.9
+          ]
+        }
+      }
+    },
+    {
+      "label": "head",
+      "runIndex": 2,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-BuaYwUZy.js",
+        "/assets/chat-transcript-runtime-CUavs5iI.js"
+      ],
+      "loadBefore": [
+        4.94,
+        4.3,
+        3.48
+      ],
+      "loadAfter": [
+        4.35,
+        4.26,
+        3.5
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 6.35,
+            "p95": 12.8,
+            "min": 3.4,
+            "max": 13.4,
+            "spread": 10
+          },
+          "frameMs": {
+            "median": 17.95,
+            "p95": 26.5,
+            "min": 6.2,
+            "max": 27.2,
+            "spread": 21
+          },
+          "cpuMs": {
+            "taskMs": 1617.25,
+            "scriptMs": 989.31,
+            "layoutMs": 46.86,
+            "recalcStyleMs": 170.88
+          },
+          "renderSamples": [
+            12.1,
+            4.4,
+            12.5,
+            4.6,
+            12.8,
+            4.4,
+            13.4,
+            4.9,
+            12.6,
+            3.4,
+            12.2,
+            5.8,
+            6.9,
+            4.1,
+            11.6,
+            3.7
+          ],
+          "frameSamples": [
+            13.7,
+            19.5,
+            22,
+            8.4,
+            26.5,
+            17.6,
+            21.5,
+            7.4,
+            27.2,
+            15.9,
+            19.8,
+            8.4,
+            24.3,
+            15.5,
+            18.3,
+            6.2
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.65,
+            "p95": 12.3,
+            "min": 3.4,
+            "max": 15,
+            "spread": 11.6
+          },
+          "frameMs": {
+            "median": 15.5,
+            "p95": 24.4,
+            "min": 3.9,
+            "max": 24.6,
+            "spread": 20.7
+          },
+          "cpuMs": {
+            "taskMs": 1585.8,
+            "scriptMs": 1008.19,
+            "layoutMs": 43.43,
+            "recalcStyleMs": 146.39
+          },
+          "renderSamples": [
+            15,
+            3.6,
+            10.9,
+            4.4,
+            12.3,
+            3.8,
+            11.4,
+            3.5,
+            11.1,
+            3.7,
+            11.5,
+            3.5,
+            11.7,
+            3.4,
+            11.6,
+            3.9
+          ],
+          "frameSamples": [
+            20.1,
+            6.3,
+            24.6,
+            14.9,
+            17.9,
+            5.4,
+            24.4,
+            13.1,
+            16.2,
+            4.9,
+            23.9,
+            12.4,
+            16.1,
+            3.9,
+            24.2,
+            12.2
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.05,
+            "p95": 12.4,
+            "min": 2.6,
+            "max": 12.4,
+            "spread": 9.8
+          },
+          "frameMs": {
+            "median": 16.05,
+            "p95": 24.7,
+            "min": 4.4,
+            "max": 25,
+            "spread": 20.6
+          },
+          "cpuMs": {
+            "taskMs": 1558.81,
+            "scriptMs": 1021.11,
+            "layoutMs": 43.71,
+            "recalcStyleMs": 153.48
+          },
+          "renderSamples": [
+            12.4,
+            4.7,
+            11.3,
+            3.6,
+            12.4,
+            4.9,
+            11.8,
+            4.1,
+            11.6,
+            4,
+            11.3,
+            2.6,
+            12.4,
+            3.8,
+            11.2,
+            3.8
+          ],
+          "frameSamples": [
+            25,
+            14.4,
+            16.8,
+            4.4,
+            24.7,
+            13,
+            15.3,
+            19.8,
+            23.6,
+            12.6,
+            14.5,
+            23.4,
+            23.2,
+            10.9,
+            12.6,
+            17.5
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.6,
+            "p95": 12.9,
+            "min": 3.6,
+            "max": 13.2,
+            "spread": 9.6
+          },
+          "frameMs": {
+            "median": 16.05,
+            "p95": 25.8,
+            "min": 5.9,
+            "max": 26.4,
+            "spread": 20.5
+          },
+          "cpuMs": {
+            "taskMs": 1621.61,
+            "scriptMs": 1027.76,
+            "layoutMs": 42.86,
+            "recalcStyleMs": 169.1
+          },
+          "renderSamples": [
+            12.9,
+            4.2,
+            12.3,
+            4.1,
+            12.2,
+            3.6,
+            13.2,
+            6,
+            12.3,
+            4.3,
+            11.3,
+            4.5,
+            12,
+            4.4,
+            11.2,
+            4.2
+          ],
+          "frameSamples": [
+            22.2,
+            11.5,
+            15.8,
+            16.4,
+            24.5,
+            13,
+            19.5,
+            6.9,
+            25.8,
+            15.1,
+            16.3,
+            5.9,
+            26.4,
+            15.8,
+            18.4,
+            6.1
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 9,
+            "p95": 14.6,
+            "min": 3.4,
+            "max": 14.9,
+            "spread": 11.5
+          },
+          "frameMs": {
+            "median": 16.75,
+            "p95": 24.3,
+            "min": 6.6,
+            "max": 29.3,
+            "spread": 22.7
+          },
+          "cpuMs": {
+            "taskMs": 1761.86,
+            "scriptMs": 1199.46,
+            "layoutMs": 39.84,
+            "recalcStyleMs": 166.15
+          },
+          "renderSamples": [
+            14.9,
+            5,
+            13.2,
+            4,
+            13.5,
+            4.4,
+            14.4,
+            4.8,
+            13.2,
+            3.8,
+            14.6,
+            3.4,
+            13.4,
+            5.1,
+            12.9,
+            4
+          ],
+          "frameSamples": [
+            16.7,
+            17.8,
+            23.2,
+            9.5,
+            14.2,
+            18.8,
+            24.3,
+            7,
+            13.8,
+            16.8,
+            22.2,
+            12.6,
+            29.3,
+            16.6,
+            20.2,
+            6.6
+          ]
+        }
+      }
+    },
+    {
+      "label": "base",
+      "runIndex": 3,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-CNYrd4AU.js",
+        "/assets/chat-transcript-runtime-B6v34EKa.js"
+      ],
+      "loadBefore": [
+        4.35,
+        4.26,
+        3.5
+      ],
+      "loadAfter": [
+        4.27,
+        4.25,
+        3.54
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 9.1,
+            "p95": 13.6,
+            "min": 4,
+            "max": 13.8,
+            "spread": 9.8
+          },
+          "frameMs": {
+            "median": 17.5,
+            "p95": 26.3,
+            "min": 6.3,
+            "max": 29.4,
+            "spread": 23.1
+          },
+          "cpuMs": {
+            "taskMs": 1709.91,
+            "scriptMs": 1032.74,
+            "layoutMs": 57.71,
+            "recalcStyleMs": 197.09
+          },
+          "renderSamples": [
+            12.9,
+            5.3,
+            13.3,
+            4.2,
+            13.6,
+            4,
+            13.8,
+            6.2,
+            12,
+            4.3,
+            12.5,
+            4.2,
+            13.5,
+            4.1,
+            12.8,
+            4.1
+          ],
+          "frameSamples": [
+            16.3,
+            6.3,
+            26.3,
+            11.4,
+            16.3,
+            19.6,
+            25,
+            12.7,
+            14,
+            17.8,
+            20.4,
+            8.5,
+            29.4,
+            17.2,
+            21.7,
+            19.1
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 25.35,
+            "p95": 52.9,
+            "min": 2.8,
+            "max": 56.7,
+            "spread": 53.9
+          },
+          "frameMs": {
+            "median": 35.55,
+            "p95": 64.1,
+            "min": 3.6,
+            "max": 68,
+            "spread": 64.4
+          },
+          "cpuMs": {
+            "taskMs": 1914.55,
+            "scriptMs": 1311.03,
+            "layoutMs": 50.99,
+            "recalcStyleMs": 173.87
+          },
+          "renderSamples": [
+            56.7,
+            3.5,
+            50.6,
+            4.1,
+            51.8,
+            4.1,
+            46.6,
+            4,
+            52.6,
+            3.6,
+            52.9,
+            4,
+            49.6,
+            3.8,
+            47.5,
+            2.8
+          ],
+          "frameSamples": [
+            68,
+            13.6,
+            55.5,
+            19.9,
+            64,
+            13.3,
+            51.2,
+            19.5,
+            64.1,
+            12.4,
+            56.1,
+            19.6,
+            62.8,
+            13,
+            52.3,
+            3.6
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 25.5,
+            "p95": 59.1,
+            "min": 3.6,
+            "max": 59.3,
+            "spread": 55.7
+          },
+          "frameMs": {
+            "median": 32.75,
+            "p95": 65.5,
+            "min": 7.9,
+            "max": 68.8,
+            "spread": 60.9
+          },
+          "cpuMs": {
+            "taskMs": 1958.9,
+            "scriptMs": 1310.3,
+            "layoutMs": 51.13,
+            "recalcStyleMs": 184.92
+          },
+          "renderSamples": [
+            59.1,
+            3.9,
+            59.3,
+            4.4,
+            52.9,
+            3.7,
+            47.5,
+            3.6,
+            46.6,
+            4,
+            50.3,
+            3.9,
+            56.5,
+            4.2,
+            49.6,
+            3.8
+          ],
+          "frameSamples": [
+            68.8,
+            10.1,
+            60.5,
+            17.3,
+            61.7,
+            9.1,
+            48.2,
+            16.7,
+            55,
+            9.1,
+            65.5,
+            16.3,
+            64.8,
+            7.9,
+            64.5,
+            15.4
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 24.85,
+            "p95": 52.9,
+            "min": 3.5,
+            "max": 53.1,
+            "spread": 49.6
+          },
+          "frameMs": {
+            "median": 34.1,
+            "p95": 62.1,
+            "min": 10.4,
+            "max": 64.4,
+            "spread": 54
+          },
+          "cpuMs": {
+            "taskMs": 1821.6,
+            "scriptMs": 1252.01,
+            "layoutMs": 46.98,
+            "recalcStyleMs": 172.89
+          },
+          "renderSamples": [
+            53.1,
+            3.6,
+            48,
+            3.5,
+            52.9,
+            4.1,
+            52.6,
+            3.7,
+            45.8,
+            3.6,
+            45.6,
+            3.8,
+            49.4,
+            3.9,
+            47.1,
+            3.9
+          ],
+          "frameSamples": [
+            64.4,
+            10.7,
+            50.3,
+            17.4,
+            62.1,
+            11.5,
+            54.2,
+            17.8,
+            56,
+            10.4,
+            48.6,
+            19.2,
+            61,
+            12.3,
+            51.2,
+            19.6
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 9.55,
+            "p95": 16.4,
+            "min": 3.9,
+            "max": 19.3,
+            "spread": 15.4
+          },
+          "frameMs": {
+            "median": 16.3,
+            "p95": 30.8,
+            "min": 7.9,
+            "max": 31.2,
+            "spread": 23.3
+          },
+          "cpuMs": {
+            "taskMs": 1862.32,
+            "scriptMs": 1234.52,
+            "layoutMs": 53.42,
+            "recalcStyleMs": 201.24
+          },
+          "renderSamples": [
+            13.3,
+            4.8,
+            12.9,
+            3.9,
+            19.3,
+            4.1,
+            13.2,
+            4.1,
+            12.8,
+            6.3,
+            16.4,
+            5,
+            15.2,
+            4.3,
+            15.1,
+            4.5
+          ],
+          "frameSamples": [
+            23.6,
+            13.1,
+            16.2,
+            18.9,
+            29.8,
+            9.3,
+            14.3,
+            16.4,
+            20.3,
+            9.7,
+            31.2,
+            16.1,
+            22.6,
+            7.9,
+            30.8,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "label": "head",
+      "runIndex": 3,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-BuaYwUZy.js",
+        "/assets/chat-transcript-runtime-CUavs5iI.js"
+      ],
+      "loadBefore": [
+        4.27,
+        4.25,
+        3.54
+      ],
+      "loadAfter": [
+        4.66,
+        4.36,
+        3.6
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.3,
+            "p95": 13.8,
+            "min": 3.7,
+            "max": 14.1,
+            "spread": 10.4
+          },
+          "frameMs": {
+            "median": 15.65,
+            "p95": 25.2,
+            "min": 4.6,
+            "max": 26.2,
+            "spread": 21.6
+          },
+          "cpuMs": {
+            "taskMs": 1698.2,
+            "scriptMs": 1052.12,
+            "layoutMs": 51.97,
+            "recalcStyleMs": 174
+          },
+          "renderSamples": [
+            13.6,
+            4.1,
+            13.8,
+            4.2,
+            12.4,
+            4.2,
+            14.1,
+            4.9,
+            11.7,
+            3.7,
+            12.8,
+            4.6,
+            13,
+            4.2,
+            12.1,
+            3.8
+          ],
+          "frameSamples": [
+            20.8,
+            4.6,
+            26.2,
+            13.3,
+            15.8,
+            4.9,
+            25.2,
+            11.8,
+            14.8,
+            19.5,
+            24.1,
+            10.9,
+            15.5,
+            19.8,
+            23,
+            10
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.1,
+            "p95": 12.7,
+            "min": 3.5,
+            "max": 13.3,
+            "spread": 9.8
+          },
+          "frameMs": {
+            "median": 16.65,
+            "p95": 26.9,
+            "min": 6.7,
+            "max": 27.7,
+            "spread": 21
+          },
+          "cpuMs": {
+            "taskMs": 1638.81,
+            "scriptMs": 1042.83,
+            "layoutMs": 45.18,
+            "recalcStyleMs": 166.62
+          },
+          "renderSamples": [
+            12.7,
+            4.2,
+            12.2,
+            3.8,
+            13.3,
+            3.7,
+            12.3,
+            4.9,
+            11.3,
+            3.5,
+            11.3,
+            3.9,
+            12.2,
+            3.8,
+            12.4,
+            4.3
+          ],
+          "frameSamples": [
+            21.3,
+            9,
+            12.7,
+            16.6,
+            21.3,
+            7.6,
+            26.1,
+            16.7,
+            18.9,
+            6.7,
+            26.9,
+            15.1,
+            19.6,
+            7.3,
+            27.7,
+            13.9
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.75,
+            "p95": 13.5,
+            "min": 3.7,
+            "max": 14.1,
+            "spread": 10.4
+          },
+          "frameMs": {
+            "median": 15.9,
+            "p95": 27.3,
+            "min": 8.5,
+            "max": 29.5,
+            "spread": 21
+          },
+          "cpuMs": {
+            "taskMs": 1668.37,
+            "scriptMs": 1083.2,
+            "layoutMs": 44.53,
+            "recalcStyleMs": 170.08
+          },
+          "renderSamples": [
+            14.1,
+            3.7,
+            11.2,
+            3.7,
+            11.3,
+            4.3,
+            12.3,
+            3.9,
+            11.8,
+            4,
+            12,
+            4.1,
+            11.3,
+            3.9,
+            13.5,
+            4
+          ],
+          "frameSamples": [
+            21.2,
+            8.6,
+            11.7,
+            15,
+            18.6,
+            9.1,
+            27.3,
+            15.9,
+            19.7,
+            9.3,
+            12.8,
+            15.9,
+            19.7,
+            8.5,
+            29.5,
+            17.2
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.85,
+            "p95": 11.6,
+            "min": 3.6,
+            "max": 11.9,
+            "spread": 8.3
+          },
+          "frameMs": {
+            "median": 16.55,
+            "p95": 22.4,
+            "min": 7.1,
+            "max": 23.3,
+            "spread": 16.2
+          },
+          "cpuMs": {
+            "taskMs": 1453.79,
+            "scriptMs": 928.61,
+            "layoutMs": 38.76,
+            "recalcStyleMs": 141.58
+          },
+          "renderSamples": [
+            11.6,
+            3.6,
+            11.4,
+            4,
+            11.9,
+            4.8,
+            11.5,
+            4.1,
+            10.9,
+            3.6,
+            11.6,
+            3.6,
+            11.6,
+            3.9,
+            11.2,
+            3.8
+          ],
+          "frameSamples": [
+            22.4,
+            10.5,
+            13.5,
+            17.1,
+            21,
+            10.3,
+            12.5,
+            17.5,
+            21.1,
+            9.3,
+            12.4,
+            17.1,
+            19.4,
+            7.1,
+            23.3,
+            16
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.7,
+            "p95": 12.5,
+            "min": 3,
+            "max": 13,
+            "spread": 10
+          },
+          "frameMs": {
+            "median": 15.55,
+            "p95": 24.4,
+            "min": 9,
+            "max": 28,
+            "spread": 19
+          },
+          "cpuMs": {
+            "taskMs": 1749.65,
+            "scriptMs": 1151.56,
+            "layoutMs": 45.27,
+            "recalcStyleMs": 151.67
+          },
+          "renderSamples": [
+            12.3,
+            3.4,
+            11.9,
+            3.4,
+            11,
+            3.5,
+            12.5,
+            3.5,
+            11.4,
+            4.4,
+            11.5,
+            3.7,
+            13,
+            3,
+            12,
+            3.4
+          ],
+          "frameSamples": [
+            24.4,
+            11.3,
+            15,
+            17.6,
+            20.5,
+            9,
+            13.2,
+            16.1,
+            20.6,
+            10.3,
+            13.2,
+            17.3,
+            18.8,
+            9.5,
+            28,
+            14.6
+          ]
+        }
+      }
+    },
+    {
+      "label": "base",
+      "runIndex": 4,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-CNYrd4AU.js",
+        "/assets/chat-transcript-runtime-B6v34EKa.js"
+      ],
+      "loadBefore": [
+        4.66,
+        4.36,
+        3.6
+      ],
+      "loadAfter": [
+        3.36,
+        4.08,
+        3.54
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 5.4,
+            "p95": 11.7,
+            "min": 3,
+            "max": 11.9,
+            "spread": 8.9
+          },
+          "frameMs": {
+            "median": 15.3,
+            "p95": 27.7,
+            "min": 4.6,
+            "max": 27.9,
+            "spread": 23.3
+          },
+          "cpuMs": {
+            "taskMs": 1479.18,
+            "scriptMs": 915.32,
+            "layoutMs": 52,
+            "recalcStyleMs": 161.93
+          },
+          "renderSamples": [
+            11.9,
+            3.5,
+            11.7,
+            3.5,
+            11.2,
+            3,
+            11.1,
+            3.2,
+            11.3,
+            3.3,
+            10.8,
+            4.2,
+            6.6,
+            3.2,
+            11.4,
+            3.9
+          ],
+          "frameSamples": [
+            27.7,
+            15.7,
+            17.6,
+            6,
+            24.1,
+            12.8,
+            16.4,
+            6.3,
+            24.9,
+            11.3,
+            14.9,
+            4.6,
+            27.9,
+            11.9,
+            14.7,
+            19.3
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 24.4,
+            "p95": 50.8,
+            "min": 3.1,
+            "max": 52,
+            "spread": 48.9
+          },
+          "frameMs": {
+            "median": 33.95,
+            "p95": 60.3,
+            "min": 3.8,
+            "max": 61.3,
+            "spread": 57.5
+          },
+          "cpuMs": {
+            "taskMs": 1816.24,
+            "scriptMs": 1244.32,
+            "layoutMs": 46.75,
+            "recalcStyleMs": 160.67
+          },
+          "renderSamples": [
+            50.8,
+            3.2,
+            46.2,
+            3.2,
+            50,
+            3.1,
+            49,
+            3.6,
+            52,
+            3.5,
+            47.8,
+            3.5,
+            45.5,
+            3.1,
+            44.8,
+            4
+          ],
+          "frameSamples": [
+            59.1,
+            6.7,
+            60.3,
+            14.3,
+            55.2,
+            3.8,
+            61.3,
+            11.9,
+            55.7,
+            19.5,
+            59.4,
+            10.7,
+            48.4,
+            19,
+            55.2,
+            11
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 25.6,
+            "p95": 48.9,
+            "min": 3.2,
+            "max": 51.4,
+            "spread": 48.2
+          },
+          "frameMs": {
+            "median": 32.3,
+            "p95": 60.8,
+            "min": 8.3,
+            "max": 62.2,
+            "spread": 53.9
+          },
+          "cpuMs": {
+            "taskMs": 1874.18,
+            "scriptMs": 1235.69,
+            "layoutMs": 57.25,
+            "recalcStyleMs": 168.76
+          },
+          "renderSamples": [
+            51.4,
+            3.4,
+            48.9,
+            3.3,
+            47.9,
+            3.3,
+            45.3,
+            3.3,
+            46,
+            3.2,
+            45.5,
+            5.9,
+            46.8,
+            3.4,
+            46.5,
+            4.4
+          ],
+          "frameSamples": [
+            62.2,
+            11.1,
+            51.3,
+            18.2,
+            58.2,
+            9,
+            45.8,
+            17.5,
+            55.1,
+            8.3,
+            46.1,
+            18.8,
+            56.4,
+            9.1,
+            60.8,
+            18.1
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 24.25,
+            "p95": 48.4,
+            "min": 2.9,
+            "max": 51,
+            "spread": 48.1
+          },
+          "frameMs": {
+            "median": 34.4,
+            "p95": 62.5,
+            "min": 4.5,
+            "max": 62.8,
+            "spread": 58.3
+          },
+          "cpuMs": {
+            "taskMs": 1725.92,
+            "scriptMs": 1166.46,
+            "layoutMs": 46.12,
+            "recalcStyleMs": 163.75
+          },
+          "renderSamples": [
+            51,
+            3.2,
+            47,
+            3.3,
+            47.2,
+            3.2,
+            48.4,
+            3.2,
+            46,
+            3.6,
+            45.9,
+            2.9,
+            46.6,
+            3.5,
+            44.9,
+            2.9
+          ],
+          "frameSamples": [
+            51.7,
+            17.2,
+            58.4,
+            8.5,
+            62.8,
+            15.2,
+            56.1,
+            7.1,
+            62.5,
+            15.7,
+            53,
+            5.8,
+            61.5,
+            14.3,
+            51.6,
+            4.5
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.3,
+            "p95": 12.4,
+            "min": 3.3,
+            "max": 12.6,
+            "spread": 9.3
+          },
+          "frameMs": {
+            "median": 16.75,
+            "p95": 23.3,
+            "min": 7.1,
+            "max": 25,
+            "spread": 17.9
+          },
+          "cpuMs": {
+            "taskMs": 1686.79,
+            "scriptMs": 1095.58,
+            "layoutMs": 46.2,
+            "recalcStyleMs": 172.44
+          },
+          "renderSamples": [
+            12.4,
+            4.2,
+            11.8,
+            3.3,
+            11.9,
+            4,
+            11.4,
+            5.3,
+            11.3,
+            3.5,
+            12,
+            3.6,
+            12,
+            4.1,
+            12.6,
+            3.6
+          ],
+          "frameSamples": [
+            20,
+            7.1,
+            25,
+            12.5,
+            16.1,
+            20.7,
+            23.3,
+            13.4,
+            15.1,
+            18.8,
+            21.6,
+            8.8,
+            12.6,
+            17.4,
+            21,
+            7.1
+          ]
+        }
+      }
+    },
+    {
+      "label": "head",
+      "runIndex": 4,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-BuaYwUZy.js",
+        "/assets/chat-transcript-runtime-CUavs5iI.js"
+      ],
+      "loadBefore": [
+        3.36,
+        4.08,
+        3.54
+      ],
+      "loadAfter": [
+        2.58,
+        3.8,
+        3.47
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.15,
+            "p95": 12.8,
+            "min": 3.2,
+            "max": 15.2,
+            "spread": 12
+          },
+          "frameMs": {
+            "median": 16.85,
+            "p95": 26.8,
+            "min": 8,
+            "max": 27.4,
+            "spread": 19.4
+          },
+          "cpuMs": {
+            "taskMs": 1433.53,
+            "scriptMs": 937.33,
+            "layoutMs": 43.85,
+            "recalcStyleMs": 139.45
+          },
+          "renderSamples": [
+            12.8,
+            3.6,
+            11.3,
+            3.4,
+            11.6,
+            3.4,
+            15.2,
+            3.4,
+            11,
+            3.3,
+            10.5,
+            3.2,
+            10.9,
+            3.8,
+            10.7,
+            3.4
+          ],
+          "frameSamples": [
+            27.4,
+            13,
+            15.3,
+            19.4,
+            22.8,
+            9,
+            16.6,
+            18.7,
+            21.1,
+            9.7,
+            11.2,
+            16.9,
+            19.3,
+            8,
+            26.8,
+            16.8
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.8,
+            "p95": 12.3,
+            "min": 3.1,
+            "max": 13.2,
+            "spread": 10.1
+          },
+          "frameMs": {
+            "median": 15.5,
+            "p95": 26.4,
+            "min": 4.9,
+            "max": 26.8,
+            "spread": 21.9
+          },
+          "cpuMs": {
+            "taskMs": 1419.69,
+            "scriptMs": 924.21,
+            "layoutMs": 36.85,
+            "recalcStyleMs": 136.83
+          },
+          "renderSamples": [
+            11.6,
+            3.5,
+            11,
+            3.7,
+            11.2,
+            3.5,
+            12,
+            4.2,
+            12.3,
+            3.1,
+            11.5,
+            4.2,
+            13.2,
+            3.8,
+            12.3,
+            4.6
+          ],
+          "frameSamples": [
+            12.3,
+            17,
+            18.9,
+            5.9,
+            26.4,
+            13.4,
+            18.1,
+            6,
+            25.9,
+            12.9,
+            17.1,
+            4.9,
+            26.8,
+            14,
+            17.7,
+            5.1
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 8.65,
+            "p95": 14,
+            "min": 3.7,
+            "max": 17.6,
+            "spread": 13.9
+          },
+          "frameMs": {
+            "median": 17.65,
+            "p95": 24.9,
+            "min": 10.1,
+            "max": 27.3,
+            "spread": 17.2
+          },
+          "cpuMs": {
+            "taskMs": 1750.62,
+            "scriptMs": 1059.58,
+            "layoutMs": 47.72,
+            "recalcStyleMs": 186.75
+          },
+          "renderSamples": [
+            13.4,
+            4.6,
+            12.6,
+            4,
+            14,
+            4.3,
+            17.6,
+            4,
+            12,
+            3.7,
+            11.4,
+            5.9,
+            12.9,
+            4.4,
+            13.4,
+            4.4
+          ],
+          "frameSamples": [
+            14.6,
+            20.1,
+            23.3,
+            10.1,
+            15.7,
+            20,
+            27.3,
+            12.3,
+            14.1,
+            19.6,
+            22.7,
+            12.1,
+            15.6,
+            20.2,
+            24.9,
+            12.3
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.35,
+            "p95": 12.1,
+            "min": 3.3,
+            "max": 16,
+            "spread": 12.7
+          },
+          "frameMs": {
+            "median": 15.15,
+            "p95": 26.7,
+            "min": 5.1,
+            "max": 27.3,
+            "spread": 22.2
+          },
+          "cpuMs": {
+            "taskMs": 1382.46,
+            "scriptMs": 896.06,
+            "layoutMs": 36.42,
+            "recalcStyleMs": 139.36
+          },
+          "renderSamples": [
+            11.6,
+            3.7,
+            12.1,
+            3.7,
+            11,
+            3.3,
+            16,
+            3.4,
+            11.1,
+            3.3,
+            11.6,
+            3.8,
+            11.3,
+            3.7,
+            10.9,
+            3.4
+          ],
+          "frameSamples": [
+            12.6,
+            18.5,
+            21.3,
+            7.5,
+            27.3,
+            14.4,
+            22.2,
+            5.2,
+            26.4,
+            15.8,
+            21,
+            7,
+            26.7,
+            14.5,
+            14.5,
+            5.1
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.9,
+            "p95": 13.4,
+            "min": 3.2,
+            "max": 14.1,
+            "spread": 10.9
+          },
+          "frameMs": {
+            "median": 14.2,
+            "p95": 24.8,
+            "min": 4.6,
+            "max": 25.1,
+            "spread": 20.5
+          },
+          "cpuMs": {
+            "taskMs": 1589.24,
+            "scriptMs": 1097.6,
+            "layoutMs": 37.13,
+            "recalcStyleMs": 137.43
+          },
+          "renderSamples": [
+            12.1,
+            4.4,
+            12.4,
+            3.5,
+            11.5,
+            3.3,
+            11.4,
+            3.2,
+            13.4,
+            3.8,
+            12.5,
+            3.8,
+            14.1,
+            3.6,
+            11.5,
+            3.6
+          ],
+          "frameSamples": [
+            21.5,
+            9.7,
+            12.8,
+            14.6,
+            18.2,
+            5.8,
+            24.7,
+            13.8,
+            20.5,
+            5.1,
+            24.8,
+            12.6,
+            16.8,
+            4.6,
+            25.1,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "label": "base",
+      "runIndex": 5,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-CNYrd4AU.js",
+        "/assets/chat-transcript-runtime-B6v34EKa.js"
+      ],
+      "loadBefore": [
+        2.58,
+        3.8,
+        3.47
+      ],
+      "loadAfter": [
+        2.69,
+        3.67,
+        3.44
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.8,
+            "p95": 12.2,
+            "min": 3.3,
+            "max": 16.8,
+            "spread": 13.5
+          },
+          "frameMs": {
+            "median": 16.5,
+            "p95": 27.4,
+            "min": 8.5,
+            "max": 27.4,
+            "spread": 18.9
+          },
+          "cpuMs": {
+            "taskMs": 1519.32,
+            "scriptMs": 961.55,
+            "layoutMs": 53.4,
+            "recalcStyleMs": 177.41
+          },
+          "renderSamples": [
+            16.8,
+            4.6,
+            12.2,
+            3.7,
+            11.5,
+            4.9,
+            12,
+            4.3,
+            11.7,
+            3.3,
+            10.7,
+            3.7,
+            10.8,
+            3.3,
+            11.3,
+            3.8
+          ],
+          "frameSamples": [
+            27.4,
+            11.9,
+            14.1,
+            17.5,
+            20.7,
+            10.5,
+            12.6,
+            16,
+            20.4,
+            8.5,
+            27,
+            16.5,
+            19.9,
+            8.8,
+            27.4,
+            16.5
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 24.05,
+            "p95": 52,
+            "min": 3.2,
+            "max": 52.2,
+            "spread": 49
+          },
+          "frameMs": {
+            "median": 33.45,
+            "p95": 60.5,
+            "min": 4.3,
+            "max": 61.7,
+            "spread": 57.4
+          },
+          "cpuMs": {
+            "taskMs": 1726.78,
+            "scriptMs": 1216.01,
+            "layoutMs": 45.47,
+            "recalcStyleMs": 153.11
+          },
+          "renderSamples": [
+            47.8,
+            3.5,
+            46.9,
+            3.4,
+            52.2,
+            3.4,
+            44.5,
+            3.3,
+            45.6,
+            3.4,
+            52,
+            3.6,
+            45.6,
+            3.6,
+            45.4,
+            3.2
+          ],
+          "frameSamples": [
+            52.5,
+            4.3,
+            60.1,
+            12,
+            55.5,
+            19.5,
+            56.6,
+            10.8,
+            47.4,
+            16.7,
+            60.5,
+            8.1,
+            61.7,
+            15.7,
+            53.6,
+            6.6
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 23.8,
+            "p95": 50.5,
+            "min": 2.9,
+            "max": 53.8,
+            "spread": 50.9
+          },
+          "frameMs": {
+            "median": 34.05,
+            "p95": 65.9,
+            "min": 3.8,
+            "max": 66.3,
+            "spread": 62.5
+          },
+          "cpuMs": {
+            "taskMs": 1778.62,
+            "scriptMs": 1185.23,
+            "layoutMs": 49.17,
+            "recalcStyleMs": 157.88
+          },
+          "renderSamples": [
+            50.5,
+            3.7,
+            46.7,
+            3.4,
+            45.7,
+            2.9,
+            53.8,
+            3.3,
+            43.9,
+            3.1,
+            46.8,
+            3.2,
+            46.6,
+            3.3,
+            44.5,
+            3.1
+          ],
+          "frameSamples": [
+            56.4,
+            5.8,
+            60.4,
+            11.8,
+            50.1,
+            5.6,
+            66.3,
+            12.4,
+            48.8,
+            3.8,
+            65.9,
+            11.5,
+            50.2,
+            19.3,
+            53.4,
+            11.3
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 24.15,
+            "p95": 47.3,
+            "min": 3.2,
+            "max": 48,
+            "spread": 44.8
+          },
+          "frameMs": {
+            "median": 33.85,
+            "p95": 57.4,
+            "min": 5.9,
+            "max": 59.7,
+            "spread": 53.8
+          },
+          "cpuMs": {
+            "taskMs": 1736.83,
+            "scriptMs": 1173.24,
+            "layoutMs": 44.51,
+            "recalcStyleMs": 156.11
+          },
+          "renderSamples": [
+            46.6,
+            3.4,
+            46.2,
+            3.6,
+            48,
+            3.4,
+            44.9,
+            3.3,
+            45.8,
+            3.4,
+            45.5,
+            4.1,
+            47.3,
+            3.3,
+            44.2,
+            3.2
+          ],
+          "frameSamples": [
+            53.6,
+            5.9,
+            59.7,
+            11.9,
+            51.9,
+            19.7,
+            57.4,
+            10,
+            48,
+            18.6,
+            57.3,
+            11.8,
+            50.6,
+            19.3,
+            56.3,
+            10.1
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.5,
+            "p95": 12.5,
+            "min": 3.3,
+            "max": 12.6,
+            "spread": 9.3
+          },
+          "frameMs": {
+            "median": 16.1,
+            "p95": 25,
+            "min": 4,
+            "max": 26.2,
+            "spread": 22.2
+          },
+          "cpuMs": {
+            "taskMs": 1700.17,
+            "scriptMs": 1107.68,
+            "layoutMs": 46.93,
+            "recalcStyleMs": 164.62
+          },
+          "renderSamples": [
+            12.5,
+            3.7,
+            11.6,
+            3.4,
+            11.5,
+            3.4,
+            11.3,
+            3.6,
+            11.4,
+            3.5,
+            12.6,
+            3.7,
+            11.3,
+            3.3,
+            11.9,
+            3.3
+          ],
+          "frameSamples": [
+            26.2,
+            13.7,
+            16.8,
+            5.2,
+            25,
+            12.3,
+            16.3,
+            4,
+            23.1,
+            11.2,
+            15.9,
+            17.6,
+            23.1,
+            9.9,
+            15.5,
+            18.4
+          ]
+        }
+      }
+    },
+    {
+      "label": "head",
+      "runIndex": 5,
+      "assets": [
+        "/assets/control-ui-connection-DqAUMzar.css",
+        "/assets/control-ui-connection-BuaYwUZy.js",
+        "/assets/chat-transcript-runtime-CUavs5iI.js"
+      ],
+      "loadBefore": [
+        2.69,
+        3.67,
+        3.44
+      ],
+      "loadAfter": [
+        2.3,
+        3.45,
+        3.38
+      ],
+      "scenarios": {
+        "fence2": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72262,
+          "finalHtmlSha256": "631d1a809837aa16",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.5,
+            "p95": 14.5,
+            "min": 3.1,
+            "max": 14.5,
+            "spread": 11.4
+          },
+          "frameMs": {
+            "median": 16.8,
+            "p95": 23.1,
+            "min": 9,
+            "max": 26.3,
+            "spread": 17.3
+          },
+          "cpuMs": {
+            "taskMs": 1441.84,
+            "scriptMs": 933.57,
+            "layoutMs": 43.33,
+            "recalcStyleMs": 144.1
+          },
+          "renderSamples": [
+            14.5,
+            3.6,
+            14.5,
+            3.7,
+            12,
+            4.3,
+            12,
+            3.9,
+            11.2,
+            3.1,
+            10.9,
+            3.3,
+            11.1,
+            3.6,
+            10.7,
+            3.4
+          ],
+          "frameSamples": [
+            26.3,
+            12,
+            18.2,
+            18.1,
+            23.1,
+            12,
+            14.2,
+            18.6,
+            21.3,
+            10.9,
+            12.8,
+            16.5,
+            20.1,
+            9,
+            12.2,
+            17.1
+          ]
+        },
+        "fence4": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72270,
+          "finalHtmlSha256": "16a41047e8151881",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.9,
+            "p95": 13.3,
+            "min": 3.3,
+            "max": 15,
+            "spread": 11.7
+          },
+          "frameMs": {
+            "median": 16.9,
+            "p95": 27.8,
+            "min": 4.2,
+            "max": 29.4,
+            "spread": 25.2
+          },
+          "cpuMs": {
+            "taskMs": 1392.2,
+            "scriptMs": 915.63,
+            "layoutMs": 36.27,
+            "recalcStyleMs": 134.53
+          },
+          "renderSamples": [
+            11.8,
+            3.6,
+            11.2,
+            3.9,
+            11,
+            3.4,
+            15,
+            4.8,
+            13.3,
+            3.9,
+            12.3,
+            4,
+            12.2,
+            3.6,
+            12.3,
+            3.3
+          ],
+          "frameSamples": [
+            12.9,
+            17.1,
+            20.3,
+            9,
+            26.4,
+            15.8,
+            22.1,
+            8.2,
+            29.4,
+            16.7,
+            20.3,
+            6.7,
+            27.8,
+            15.1,
+            18.6,
+            4.2
+          ]
+        },
+        "fenceAfterList": {
+          "deltas": 20,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72301,
+          "finalHtmlSha256": "603ca896e1d4ed2d",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.05,
+            "p95": 11.3,
+            "min": 3.1,
+            "max": 12.3,
+            "spread": 9.2
+          },
+          "frameMs": {
+            "median": 15.65,
+            "p95": 25.9,
+            "min": 6.3,
+            "max": 28.3,
+            "spread": 22
+          },
+          "cpuMs": {
+            "taskMs": 1497.9,
+            "scriptMs": 960.58,
+            "layoutMs": 38.65,
+            "recalcStyleMs": 139.7
+          },
+          "renderSamples": [
+            11.3,
+            3.4,
+            10.5,
+            3.4,
+            11,
+            3.3,
+            12.3,
+            3.6,
+            10.5,
+            3.3,
+            10.7,
+            3.1,
+            10.6,
+            3.3,
+            11.1,
+            3.2
+          ],
+          "frameSamples": [
+            19.1,
+            8.4,
+            11.8,
+            15.6,
+            18.1,
+            7.1,
+            28.3,
+            15.7,
+            17.2,
+            6.5,
+            25.4,
+            13.8,
+            15.9,
+            6.3,
+            25.9,
+            11.5
+          ]
+        },
+        "fencedDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72074,
+          "finalHtmlSha256": "7c15387d9d807c14",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7,
+            "p95": 12,
+            "min": 3.1,
+            "max": 16.4,
+            "spread": 13.3
+          },
+          "frameMs": {
+            "median": 14.75,
+            "p95": 24.6,
+            "min": 3.7,
+            "max": 31.7,
+            "spread": 28
+          },
+          "cpuMs": {
+            "taskMs": 1408.34,
+            "scriptMs": 879.88,
+            "layoutMs": 36.25,
+            "recalcStyleMs": 139.68
+          },
+          "renderSamples": [
+            12,
+            3.4,
+            16.4,
+            3.3,
+            11.5,
+            3.2,
+            11.6,
+            3.6,
+            10.7,
+            3.1,
+            10.6,
+            3.3,
+            10.4,
+            3.2,
+            11.3,
+            3.4
+          ],
+          "frameSamples": [
+            20.7,
+            7.9,
+            31.7,
+            14.5,
+            18.2,
+            4.7,
+            24.6,
+            12.6,
+            15.5,
+            3.9,
+            23,
+            12,
+            15,
+            3.7,
+            22.7,
+            9.7
+          ]
+        },
+        "listItemDiff": {
+          "deltas": 19,
+          "measuredDeltas": 16,
+          "prePreserved": true,
+          "finalHtmlLen": 72043,
+          "finalHtmlSha256": "7bbd355ac0edc1ae",
+          "streamingFinalParity": true,
+          "renderMs": {
+            "median": 7.95,
+            "p95": 13.2,
+            "min": 3.4,
+            "max": 17,
+            "spread": 13.6
+          },
+          "frameMs": {
+            "median": 15.45,
+            "p95": 21.7,
+            "min": 8.7,
+            "max": 24.8,
+            "spread": 16.1
+          },
+          "cpuMs": {
+            "taskMs": 1677.48,
+            "scriptMs": 1151.23,
+            "layoutMs": 40.39,
+            "recalcStyleMs": 150.41
+          },
+          "renderSamples": [
+            13.2,
+            3.9,
+            12.7,
+            4,
+            12.7,
+            3.6,
+            17,
+            4.3,
+            11.6,
+            3.5,
+            11.8,
+            3.5,
+            12.3,
+            3.4,
+            11.9,
+            4.2
+          ],
+          "frameSamples": [
+            24.8,
+            10.3,
+            15.1,
+            17.3,
+            21.7,
+            8.7,
+            17.9,
+            17.1,
+            21.5,
+            9.5,
+            12.4,
+            15.8,
+            21.1,
+            10,
+            13.1,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

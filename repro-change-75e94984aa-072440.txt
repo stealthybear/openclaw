@@ -1,0 +1,28 @@
+healthy after 9s (unit ocfix-gw-b-239a74-markdown-cache-4spac)
+ocfix: pnpm-lock.yaml is newer than node_modules: reinstalling first
+ocfix: container cap 26g, 16/24 CPUs; host available 51517 MB, load 1.25 2.58 3.13, io-stall 0.93%, containers running 0
+Scope: all 214 workspace projects
+[WARN] The store at ~/.cache/openclaw-fixes/devhome/.local/share/pnpm/store/v11 is not used because packages cannot be hard linked from it into this project. Using the store at ~/projects/openclaw-fixes/.pnpm-store/v11 instead. Set storeDir to choose the store.
+. pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+. pnpm:devPreinstall: Done
+. preinstall$ node scripts/preinstall-package-manager-warning.mjs
+. preinstall: Done
+Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+Run "pnpm approve" to review them.
+✓ Lockfile passes supply-chain policies (verified 6h ago)
+Lockfile is up to date, resolution step is skipped
+Done in 185ms using pnpm v12.15.0
+$ node scripts/ui.js build
+Control UI build: reused content cache; refreshed release identity
+verified 571 finalized Control UI sidecars
+ocfix: exit 0
+stopped
+healthy after 9s (unit ocfix-gw-b-239a74-markdown-cache-4spac)
+REPRO_ASSETS /assets/index-XNQj6bCN.js /assets/chat-transcript-runtime-CUavs5iI.js
+REPRO_TRACE fence2 deltas=19 measured=17 prePreserved=true hash=4f328b385944e4e4 render_ms={"median":8.6,"p95":11.6,"max":87.7} frame_ms={"median":16.5,"p95":24.5,"max":99.4}
+REPRO_TRACE fence4 deltas=19 measured=17 prePreserved=true hash=d0a472d897300b48 render_ms={"median":8.6,"p95":13,"max":115.7} frame_ms={"median":16.7,"p95":57.5,"max":126.9}
+REPRO_TRACE fenceAfterList deltas=20 measured=17 prePreserved=true hash=a33970a9ecf29538 render_ms={"median":8.7,"p95":11.4,"max":99.1} frame_ms={"median":17.7,"p95":25.1,"max":114.3}
+REPRO_TRACE fencedDiff deltas=19 measured=17 prePreserved=true hash=e6756103c4191519 render_ms={"median":8.7,"p95":9.8,"max":79.2} frame_ms={"median":14.8,"p95":25.7,"max":91.7}
+REPRO_TRACE listItemDiff deltas=19 measured=17 prePreserved=true hash=18f28afa759784ce render_ms={"median":9.3,"p95":73.9,"max":211.7} frame_ms={"median":17.8,"p95":94.5,"max":222.1}
+REPRO_FINAL_PARITY streamingLen=71846 finalLen=71846 match=true
+RESULT: PASS - real composer+SSE built-UI render_ms median fence4=8.6 (1.0x) fenceAfterList=8.7 fencedDiff=8.7 listItemDiff=9.3 vs fence2=8.6 (frame_ms fence4=16.7 vs fence2=16.5), prePreserved=true, finalParity=true, assets=/assets/index-XNQj6bCN.js,/assets/chat-transcript-runtime-CUavs5iI.js
