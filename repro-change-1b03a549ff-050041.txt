@@ -1,0 +1,16 @@
+healthy after 16s (unit ocfix-gw-b-96f358-prompt-worker-capaci)
+== mode=large count=12 msgs=160 msg_kb=100 mark=repro-mark-1797505051-4108966 before_inline=0
+warmup: status=200 body={"id":"chatcmpl_c7a1a6f3-6c3b-4f8d-b595-8851bbd0ce47","object":"chat.completion","created":1797505052,"model":"openclaw/main","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finis
+responses: ok=12/12 err=0 wall_ms=81788.0 p50_ms=73934.3 p95_ms=81777.6 max_ms=81777.6
+health_probes: count=1815 errs=0 p50_ms=1.4 p95_ms=46.7 max_ms=1504.8
+stub_requests=13 inline_history_fallbacks=0 overload_log_lines=0
+== real-shared-pool contention proof (256 MiB cap, unmocked promptHashPool.run) ==
+[agent/embedded] [prompt-cache] history preparation worker unavailable; preparing locally
+[openclaw] log directory unavailable; records dropped (file=openclaw-2026-12-17.log): Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory.
+{"scenario":"provider","ok":true,"before":{"dispatched":false,"calls":1,"refusals":1,"workerSuccesses":0,"otherRejects":0},"after":{"dispatched":true,"digestMatch":true,"calls":2,"refusals":1,"workerSuccesses":1,"otherRejects":0},"digestPrefix":"3b5499dcd71c"}
+{"scenario":"history","ok":true,"before":{"done":false,"calls":1,"refusals":1,"workerSuccesses":0,"otherRejects":0},"after":{"done":true,"calls":2,"refusals":1,"workerSuccesses":1,"otherRejects":0}}
+{"scenario":"abort","ok":true,"provider":{"ok":false,"same":true,"err":"Error: abort-provider"},"history":{"ok":false,"same":true,"err":"Error: abort-history"},"listeners":0,"stateRecorded":false}
+{"scenario":"pool_close","ok":true,"before":{"pDone":false,"hDone":false,"refusals":2},"after":{"pDone":true,"hDone":true,"otherRejects":2,"hasDigest":true}}
+POOL_PROOF_RESULT: PASS
+pool_proof=PASS
+RESULT: PASS - large ok=12/12 inline_history_fallbacks=0 pool_proof=PASS

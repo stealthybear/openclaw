@@ -1,0 +1,18 @@
+healthy after 75s (unit ocfix-gw-r-96f358-prompt-worker-capaci)
+== mode=small count=2 msgs=1 msg_kb=1 mark=repro-mark-1797504514-4055317 before_inline=0
+warmup: status=200 body={"id":"chatcmpl_863c582e-f595-4140-aadc-21317371439c","object":"chat.completion","created":1797504519,"model":"openclaw/main","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finis
+responses: ok=2/2 err=0 wall_ms=945.8 p50_ms=943.6 p95_ms=943.6 max_ms=943.6
+health_probes: count=28 errs=0 p50_ms=4.0 p95_ms=17.7 max_ms=123.3
+stub_requests=3 inline_history_fallbacks=0 overload_log_lines=0
+== real-shared-pool contention proof (256 MiB cap, unmocked promptHashPool.run) ==
+[agent/embedded] [prompt-cache] history preparation worker unavailable; preparing locally
+[agent/embedded] [prompt-cache] history preparation worker unavailable; preparing locally
+[agent/embedded] [prompt-cache] history preparation worker unavailable; preparing locally
+[openclaw] log directory unavailable; records dropped (file=openclaw-2026-12-17.log): Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory.
+{"scenario":"provider","ok":false,"before":{"dispatched":true,"calls":1,"refusals":1,"workerSuccesses":0,"otherRejects":0},"after":{"dispatched":true,"digestMatch":true,"calls":1,"refusals":1,"workerSuccesses":0,"otherRejects":0},"digestPrefix":"3b5499dcd71c"}
+{"scenario":"history","ok":false,"before":{"done":true,"calls":1,"refusals":1,"workerSuccesses":0,"otherRejects":0},"after":{"done":true,"calls":1,"refusals":1,"workerSuccesses":0,"otherRejects":0}}
+{"scenario":"abort","ok":false,"provider":{"ok":true},"history":{"ok":true},"listeners":0,"stateRecorded":true}
+{"scenario":"pool_close","ok":false,"before":{"pDone":true,"hDone":true,"refusals":2},"after":{"pDone":true,"hDone":true,"otherRejects":0,"hasDigest":true}}
+POOL_PROOF_RESULT: FAIL
+pool_proof=FAIL rc=1
+RESULT: FAIL - small ok=2/2 inline_history_fallbacks=0 pool_proof=FAIL
