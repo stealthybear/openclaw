@@ -1,0 +1,69 @@
+The chat only shows message-tool replies (messages.visibleReplies: message_tool). A scripted OpenCode agent starts a helper, pauses, asks for a native permission, gets refused and ends without more text.
+DENY: no note, no text. NOTED: pauses with the note "Waiting for the helper.". LINED: writes "Let me start a helper." first, no note.
+With a note, OpenClaw keeps the chat's live progress message ("Working ... Subagent running") in place of the note, for every agent (#166101). The recording lists only messages that stay, and the progress message goes away when the helper is done.
+The helper's own result shows on neither build: main refuses that wake-up, this branch runs it without OpenClaw's tools (as #217939 set up for helper results), so the agent has no message tool to answer with.
+
+AFTER
+Telegram Test Server, OpenClaw 2026.12.23 (73dc521)
+ 400.1s person TRIAL-START MODE=DENY
+ 403.7s bot    ✅ Plugin approval resolved
+Recorded result: Denied
+Resolved by: gateway:plugin.approval.resolve
+ID: plugin:<id>
+
+Request:
+Use OpenCode’s native permissions?
+OpenCode will run on the Gateway host under its own permissions. OpenClaw’s optional native tool and sandbox restrictions, including workspace-only restrictions, will not be enforced for this harness. OpenClaw-hosted tools keep their own policy checks.
+
+Remember this choice for Main. New chats using OpenCode will use Full access with sandbox off, and your scheduled automations on Main can use it unless they limit their tools.
+ 409.6s bot    ✅ Plugin approval resolved
+Recorded result: Denied
+Resolved by: gateway:plugin.approval.resolve
+ID: plugin:<id>
+
+Request:
+OpenCode permission request
+rm -rf build
+ 410.6s bot    ⚠️ OpenCode Action Without Permission blocked
+ 470.2s person TRIAL-START MODE=NOTED
+ 475.0s bot    ✅ Plugin approval resolved
+Recorded result: Denied
+Resolved by: gateway:plugin.approval.resolve
+ID: plugin:<id>
+
+Request:
+OpenCode permission request
+rm -rf build
+ 540.2s person TRIAL-START MODE=LINED
+ 544.9s bot    ✅ Plugin approval resolved
+Recorded result: Denied
+Resolved by: gateway:plugin.approval.resolve
+ID: plugin:<id>
+
+Request:
+OpenCode permission request
+rm -rf build
+ 545.9s bot    ⚠️ OpenCode Action Without Permission blocked
+
+BEFORE (main at d100e3f7831, no pause tool)
+Telegram Test Server, OpenClaw 2026.12.23 (d100e3f)
+ 150.2s person TRIAL-START MODE=DENY
+ 153.7s bot    ✅ Plugin approval resolved
+Recorded result: Denied
+Resolved by: gateway:plugin.approval.resolve
+ID: plugin:<id>
+
+Request:
+Use OpenCode’s native permissions?
+OpenCode will run on the Gateway host under its own permissions. OpenClaw’s optional native tool and sandbox restrictions, including workspace-only restrictions, will not be enforced for this harness. OpenClaw-hosted tools keep their own policy checks.
+
+Remember this choice for Main. New chats using OpenCode will use Full access with sandbox off, and your scheduled automations on Main can use it unless they limit their tools.
+ 159.5s bot    ✅ Plugin approval resolved
+Recorded result: Denied
+Resolved by: gateway:plugin.approval.resolve
+ID: plugin:<id>
+
+Request:
+OpenCode permission request
+rm -rf build
+ 160.5s bot    OpenClaw couldn’t finish this reply.

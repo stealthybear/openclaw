@@ -1,0 +1,61 @@
+== exec
+   4.4s row {"status": "running", "hasActiveRun": true}
+  16.9s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  23.1s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  29.6s row {"hasActiveRun": false, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  60.5s row {"hasActiveRun": false}
+  63.6s row {"status": "running", "hasActiveRun": true}
+  69.7s row {"status": "done", "hasActiveRun": false}
+PROOF   21.7s sessions_yield accepted
+PROOF   26.1s chat reply: Waiting for the command to finish.
+PROOF   67.6s chat reply: RESUMED:WAKE_OK_42
+PROOF openclaw agent printed: ["Waiting for the command to finish."]
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK ok   the pause was accepted
+CHECK ok   shown as waiting while idle
+== native
+   4.3s row {"status": "running", "hasActiveRun": true}
+  43.7s row {"status": "running", "hasActiveRun": true, "hasActiveSubagentRun": true}
+ 110.4s row {"status": "running", "hasActiveRun": true}
+ 161.7s row {"status": "done", "hasActiveRun": false}
+PROOF  160.1s chat reply: RESUMED:HELPER_OK_42
+PROOF openclaw agent printed: ["Request timed out before a response was generated: the run reached its 3m limit. Please try again, or raise the limit with `--timeout <seconds>` for `openclaw agent`, or `agents.defaults.timeoutSeconds` in your config."]
+PROOF  135.6s Antigravity's own command wrote its file
+CHECK ok   answered in the chat
+CHECK FAIL openclaw agent printed the answer
+CHECK FAIL the pause was accepted
+CHECK ok   Antigravity's own command finished
+== plain
+   4.3s row {"status": "running", "hasActiveRun": true}
+  10.4s row {"status": "done", "hasActiveRun": false}
+PROOF    9.6s chat reply: RESUMED:PLAIN_OK_42
+PROOF openclaw agent printed: ["RESUMED:PLAIN_OK_42"]
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK ok   never shown as waiting
+== web-exec
+   4.3s row {"status": "running", "hasActiveRun": true}
+  13.4s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  22.5s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  31.7s row {"hasActiveRun": false, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  59.0s row {"status": "running", "hasActiveRun": true}
+  68.1s row {"status": "done", "hasActiveRun": false}
+PROOF   20.1s sessions_yield accepted
+PROOF   29.1s chat reply: Waiting for the background command to complete.
+PROOF   65.3s chat reply: RESUMED:WAKE_OK_42
+CHECK ok   answered in the chat
+CHECK ok   the pause was accepted
+CHECK ok   shown as waiting while idle
+== web-helper
+   4.2s row {"status": "running", "hasActiveRun": true}
+  25.6s row {"status": "running", "hasActiveRun": true, "hasActiveSubagentRun": true}
+  35.1s row {"hasActiveRun": false, "hasActiveSubagentRun": true, "yieldWaitReasons": ["children"]}
+  81.2s row {"status": "running", "hasActiveRun": true}
+  87.3s row {"status": "done", "hasActiveRun": false}
+PROOF   27.7s sessions_yield accepted
+PROOF   85.1s chat reply: RESUMED:HELPER_OK_42
+CHECK ok   answered in the chat
+CHECK ok   the pause was accepted
+CHECK ok   shown as waiting for the helper while idle
+RESULT: FAIL - native: the ACP chat could not pause (see the CHECK lines)

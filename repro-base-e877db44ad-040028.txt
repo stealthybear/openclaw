@@ -1,0 +1,45 @@
+== exec
+   4.3s row {"status": "running", "hasActiveRun": true}
+  22.8s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  32.1s row {"status": "done", "hasActiveRun": false, "backgroundProcessCount": 1}
+  66.8s row {"status": "done", "hasActiveRun": false}
+  69.9s row {"status": "running", "hasActiveRun": true}
+  76.1s row {"status": "done", "hasActiveRun": false}
+CHECK ok   answered in the chat
+CHECK FAIL openclaw agent printed the answer
+CHECK FAIL the pause was accepted
+CHECK FAIL shown as waiting while idle
+== native
+   4.2s row {"status": "running", "hasActiveRun": true}
+  35.1s row {"status": "running", "hasActiveRun": true, "hasActiveSubagentRun": true}
+  79.0s row {"status": "running", "hasActiveRun": true}
+ 122.8s row {"status": "done", "hasActiveRun": false}
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK FAIL the pause was accepted
+CHECK ok   Antigravity's own command finished
+== plain
+   5.8s row {"status": "running", "hasActiveRun": true}
+  16.4s row {"status": "done", "hasActiveRun": false}
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK ok   never shown as waiting
+== web-exec
+   4.8s row {"status": "running", "hasActiveRun": true}
+  17.4s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  35.9s row {"status": "done", "hasActiveRun": false, "backgroundProcessCount": 1}
+  60.4s row {"status": "running", "hasActiveRun": true}
+  69.5s row {"status": "done", "hasActiveRun": false}
+CHECK ok   answered in the chat
+CHECK FAIL the pause was accepted
+CHECK FAIL shown as waiting while idle
+== web-helper
+   4.2s row {"status": "running", "hasActiveRun": true}
+  31.7s row {"status": "running", "hasActiveRun": true, "hasActiveSubagentRun": true}
+  56.2s row {"status": "done", "hasActiveRun": false, "hasActiveSubagentRun": true}
+  89.3s row {"status": "running", "hasActiveRun": true}
+  95.4s row {"status": "done", "hasActiveRun": false}
+CHECK ok   answered in the chat
+CHECK FAIL the pause was accepted
+CHECK FAIL shown as waiting for the helper while idle
+RESULT: FAIL - exec native web-exec web-helper: the ACP chat could not pause (see the CHECK lines)

@@ -1,0 +1,23 @@
+SPAN: the agent writes "Let me start a helper.", pauses and answers under the same ACP message ID.
+
+Telegram Test Server, OpenClaw 2026.12.23 (73dc521)
+ 400.1s person TRIAL-START MODE=BARE
+ 411.9s bot    The dev server is up at http://localhost:5173. I'll report when the helper is done.
+ 433.0s bot    RESUMED:HELPER_OK_42
+ 470.2s person TRIAL-START MODE=LATE
+ 479.0s bot    The dev server is up at http://localhost:5173. I'll report when the helper is done.
+ 501.0s bot    RESUMED:HELPER_OK_42
+ 540.3s person TRIAL-START MODE=SPAN
+ 547.8s bot    The dev server is up at http://localhost:5173. I'll report when the helper is done.
+ 570.4s bot    RESUMED:HELPER_OK_42
+ 610.3s person TRIAL-START MODE=SILENT
+ 640.5s bot    RESUMED:HELPER_OK_42
+ 680.1s person TRIAL-START MODE=PLAIN
+ 710.1s bot    RESUMED:HELPER_OK_42
+
+SPAN on the previous version of this branch, 459b41ff13: both texts arrive as one reply
+
+Telegram Test Server, OpenClaw 2026.12.23 (459b41f)
+ 400.3s person TRIAL-START MODE=SPAN
+ 412.4s bot    Let me start a helper.The dev server is up at http://localhost:5173. I'll report when the helper is done.
+ 434.5s bot    RESUMED:HELPER_OK_42

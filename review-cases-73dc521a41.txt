@@ -1,0 +1,48 @@
+Built Gateway from 73dc521a41. Four cases from the review; the refused permission in a Telegram chat is in telegram-refused.txt.
+
+1. Real Antigravity + Gemini 4 Neon, restricted chat: it pauses for a 45 s command, then fetches the result itself in the same turn (watched for 100 s more)
+   4.7s row {"status": "running", "hasActiveRun": true}
+  14.1s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  20.3s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  61.2s row {"status": "running", "hasActiveRun": true, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  64.5s row {"status": "running", "hasActiveRun": true}
+  67.9s row {"status": "done", "hasActiveRun": false}
+PROOF   17.5s sessions_yield accepted
+PROOF   66.2s chat reply: RESUMED:WAKE_OK_42
+CHECK ok   answered in the chat
+CHECK ok   the pause was accepted
+
+2. Real Antigravity + Gemini 4 Neon, restricted chat, with a plugin whose before_prompt_build hook returns toolsAllow [exec, process, message], the list that worked before this PR
+  19.9s openclaw agent exit=0 printed: 'HOOK_OK_42' ''
+ROW {"status": "done", "hasActiveRun": false, "lastRunError": null, "spawnedCwd": null, "cwd": null, "projectId": null}
+
+3. Scripted OpenCode agent without native permissions: starts a helper, pauses, asks for a native permission, gets refused and ends without text
+no note:
+  34.6s openclaw agent exit=0 printed: '⚠️ OpenCode Action Without Permission blocked\nRESUMED:HELPER_OK_42' ''
+-- assistant [{"type": "toolCall", "id": "dfbca2fd", "name": "dispatch_action", "arguments": {"id": "sessions_spawn", "args": {"task": "HELPER-TASK do the slow thing", "agentId": "helper"}}}]
+-- assistant [{"type": "toolCall", "id": "755fc899", "name": "sessions_yield", "arguments": {}}]
+-- assistant [{"type": "subagent_completion"}]
+-- assistant [{"type": "text", "text": "RESUMED:HELPER_OK_42"}]
+ROW {"status": "done", "hasActiveRun": false, "lastRunError": null, "spawnedCwd": null, "cwd": null, "projectId": null}
+with a note:
+  34.5s openclaw agent exit=0 printed: '⚠️ OpenCode Action Without Permission blocked\nRESUMED:HELPER_OK_42' ''
+-- assistant [{"type": "toolCall", "id": "75ab60ad", "name": "dispatch_action", "arguments": {"id": "sessions_spawn", "args": {"task": "HELPER-TASK do the slow thing", "agentId": "helper"}}}]
+-- assistant [{"type": "toolCall", "id": "ca0d6a93", "name": "sessions_yield", "arguments": {"acknowledgment": "Waiting for the helper."}}]
+-- assistant [{"type": "subagent_completion"}]
+-- assistant [{"type": "text", "text": "RESUMED:HELPER_OK_42"}]
+ROW {"status": "done", "hasActiveRun": false, "lastRunError": null, "spawnedCwd": null, "cwd": null, "projectId": null}
+a sentence before the pause, no note:
+  34.3s openclaw agent exit=0 printed: '⚠️ OpenCode Action Without Permission blocked\nRESUMED:HELPER_OK_42' ''
+-- assistant [{"type": "toolCall", "id": "945514f4", "name": "dispatch_action", "arguments": {"id": "sessions_spawn", "args": {"task": "HELPER-TASK do the slow thing", "agentId": "helper"}}}]
+-- assistant [{"type": "toolCall", "id": "86cbd6e9", "name": "sessions_yield", "arguments": {}}]
+-- assistant [{"type": "text", "text": "Let me start a helper."}]
+-- assistant [{"type": "subagent_completion"}]
+-- assistant [{"type": "text", "text": "RESUMED:HELPER_OK_42"}]
+ROW {"status": "done", "hasActiveRun": false, "lastRunError": null, "spawnedCwd": null, "cwd": null, "projectId": null}
+
+4. Scripted agent asks for a plugin reload that continues the chat: refused, as on main, because only sessions_yield gets the pause callback
+   4.8s openclaw agent exit=1 printed: 'No answer was returned. Ask again if you still need one. Note: some tool actions may have already been executed — please verify before retrying.' ''
+-- assistant [{"type": "toolCall", "id": "21075a05", "name": "tool_search", "arguments": {"query": "plugins"}}]
+-- assistant [{"type": "toolCall", "id": "68e1867a", "name": "dispatch_action", "arguments": {"id": "plugins", "args": {"action": "reloadAndResume", "pluginId": "hook-list"}}}]
+-- toolResult [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"68e1867a\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Plugin reload requires an active Gateway conversation with turn yielding.\"}],\"isError\":true}}"}]
+ROW {"status": "failed", "hasActiveRun": false, "lastRunError": "No answer was returned. Ask again if you still need one. Note: some tool actions may have already been executed \u2014 please verify before retrying.", "spawnedCwd": null, "cwd": null, "projectId": null}

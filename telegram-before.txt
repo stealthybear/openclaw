@@ -1,0 +1,12 @@
+Telegram Test Server, OpenClaw 2026.12.21 (e877db4)
+ 150.1s person TRIAL-START MODE=BARE
+ 160.8s bot    The dev server is up at http://localhost:5173. I'll report when the helper is done.
+ 182.3s bot    RESUMED:HELPER_OK_42
+ 220.1s person TRIAL-START MODE=TALK
+ 227.8s bot    EARLY-ANSWER while the helper still works.
+ 250.3s bot    RESUMED:HELPER_OK_42
+ 290.2s person TRIAL-START MODE=SILENT
+ 293.1s bot    Let me start a helper.
+ 320.3s bot    RESUMED:HELPER_OK_42
+ 360.1s person TRIAL-START MODE=STOP
+ 390.3s bot    RESUMED:HELPER_OK_42

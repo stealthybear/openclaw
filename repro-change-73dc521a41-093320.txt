@@ -1,0 +1,64 @@
+== exec
+   4.2s row {"status": "running", "hasActiveRun": true}
+  13.5s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  19.5s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  22.8s row {"hasActiveRun": false, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  56.6s row {"hasActiveRun": false, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  59.7s row {"status": "running", "hasActiveRun": true, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  65.8s row {"status": "done", "hasActiveRun": false}
+PROOF   17.4s sessions_yield accepted
+PROOF   22.1s chat reply: Waiting for the command to finish.
+PROOF   63.4s chat reply: RESUMED:WAKE_OK_42
+PROOF openclaw agent printed: ["Waiting for the command to finish.", "RESUMED:WAKE_OK_42"]
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK ok   the pause was accepted
+CHECK ok   shown as waiting while idle
+== native
+   4.4s row {"status": "running", "hasActiveRun": true}
+  34.6s row {"status": "running", "hasActiveRun": true, "hasActiveSubagentRun": true}
+  82.7s row {"status": "running", "hasActiveRun": true}
+ 156.1s row {"status": "done", "hasActiveRun": false}
+PROOF   37.5s sessions_yield accepted
+PROOF  147.8s chat reply: Still waiting for the helper result.
+PROOF  155.3s chat reply: RESUMED:HELPER_OK_42
+PROOF openclaw agent printed: ["Still waiting for the helper result.", "RESUMED:HELPER_OK_42"]
+PROOF  116.2s Antigravity's own command wrote its file
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK ok   the pause was accepted
+CHECK ok   Antigravity's own command finished
+== plain
+   6.0s row {"status": "running", "hasActiveRun": true}
+  13.8s row {"status": "done", "hasActiveRun": false}
+PROOF   12.9s chat reply: RESUMED:PLAIN_OK_42
+PROOF openclaw agent printed: ["RESUMED:PLAIN_OK_42"]
+CHECK ok   answered in the chat
+CHECK ok   openclaw agent printed the answer
+CHECK ok   never shown as waiting
+== web-exec
+   4.4s row {"status": "running", "hasActiveRun": true}
+  13.9s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1}
+  23.2s row {"status": "running", "hasActiveRun": true, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  32.4s row {"hasActiveRun": false, "backgroundProcessCount": 1, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  57.3s row {"hasActiveRun": false, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  60.4s row {"status": "running", "hasActiveRun": true, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  69.4s row {"status": "done", "hasActiveRun": false}
+PROOF   22.6s sessions_yield accepted
+PROOF   30.6s chat reply: Waiting for the command to finish.
+PROOF   66.5s chat reply: RESUMED:WAKE_OK_42
+CHECK ok   answered in the chat
+CHECK ok   the pause was accepted
+CHECK ok   shown as waiting while idle
+== web-helper
+   4.3s row {"status": "running", "hasActiveRun": true}
+  28.9s row {"status": "running", "hasActiveRun": true, "hasActiveSubagentRun": true}
+  47.3s row {"hasActiveRun": false, "hasActiveSubagentRun": true, "yieldWaitReasons": ["children"]}
+  87.6s row {"status": "running", "hasActiveRun": true}
+  94.0s row {"status": "done", "hasActiveRun": false}
+PROOF   39.4s sessions_yield accepted
+PROOF   92.2s chat reply: RESUMED:HELPER_OK_42
+CHECK ok   answered in the chat
+CHECK ok   the pause was accepted
+CHECK ok   shown as waiting for the helper while idle
+RESULT: PASS - paused ACP chats show that they wait, wake up and keep Antigravity's own command alive

@@ -1,0 +1,64 @@
+A restricted Antigravity chat that only shows message-tool replies (messages.visibleReplies: message_tool), on a built Gateway.
+The agent runs `sleep 45; echo WAKE_OK_42` with OpenClaw's exec, pauses without a note, asks for a permission and ends without text when OpenClaw refuses it. When the command's result wakes it, it answers with the message tool.
+A scripted ACP agent stands in for the `agy` program here, because real restricted Antigravity never gets to ask: a hook blocks its own tools first. The permission request, the refusal and the wake-up go through the shipped Gateway and ACPX route.
+"now" is this branch at 73dc521a41. "before" is its previous version, 459b41ff13: there the woken turn had no message tool, so the result was missing on Telegram.
+
+1. Telegram Test Server
+
+NOW
+Telegram Test Server, OpenClaw 2026.12.23 (73dc521)
+ 400.3s person TRIAL-START MODE=COMMAND
+ 408.3s bot    ⚠️ Google Antigravity Action Without Permission blocked
+ 451.3s bot    RESUMED:WAKE_OK_42
+
+BEFORE
+Telegram Test Server, OpenClaw 2026.12.23 (459b41f)
+ 400.3s person TRIAL-START MODE=COMMAND
+ 409.6s bot    ⚠️ Google Antigravity Action Without Permission blocked
+
+2. Web chat ("main" is the chat's row from sessions.list, then its transcript)
+
+NOW
+   1.3s sent: 'TRIAL-START MODE=COMMAND' {"runId": "662e8d12-6ca3-40bf-a123-f61c8fd4695f", "status": "started"}
+   2.4s main   {"status": "running", "hasActiveRun": true}
+   7.9s main   {"hasActiveRun": false, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  50.6s main   {"status": "running", "hasActiveRun": true, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  55.1s main   {"status": "done", "hasActiveRun": false}
+-- user    1.2s "TRIAL-START MODE=COMMAND"
+-- assistant    3.4s [{"type": "toolCall", "id": "62de35e4", "name": "exec", "arguments": {"command": "sleep 45; echo WAKE_OK_42", "yieldMs": 1000}}]
+-- toolResult    4.9s [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"62de35e4\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Command still running (session briny-pine:a39faeb91791, pid 379154), times out in 29m59s. Its exit wakes this conversation with the result, silent success included. If only waiting remains, call sessions_yield with a short acknowledgment now; do not poll it or start another command for the same result. To wait for a condition or a time, run one command that loops until it holds, exits non-zero on failure states and prints the result. To wait on a change you caused, pin the
+-- assistant    4.9s [{"type": "toolCall", "id": "dd442f4d", "name": "sessions_yield", "arguments": {}}]
+-- toolResult    4.9s [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"dd442f4d\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"yielded\\\"}\"}],\"isError\":false}}"}]
+-- assistant    6.2s [{"type": "text", "text": "\u26a0\ufe0f Google Antigravity Action Without Permission blocked"}]
+-- assistant   50.6s [{"type": "text", "text": "RESUMED:WAKE_OK_42"}]
+-- assistant   50.5s [{"type": "toolCall", "id": "b4dfccb0", "name": "message", "arguments": {"action": "send", "message": "RESUMED:WAKE_OK_42"}}]
+-- toolResult   50.6s [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"b4dfccb0\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Sent visible reply to the current source conversation via internal-ui.\"}],\"isError\":false}}"}]
+CHECK ok   the command's result arrived
+CHECK ok   the woken turn answered with the message tool
+CHECK ok   paused only when asked to
+CHECK ok   the permission was refused
+
+BEFORE
+   1.7s sent: 'TRIAL-START MODE=COMMAND' {"runId": "2daea77d-6750-4a30-80be-afa492cde1c2", "status": "started"}
+   3.5s main   {"status": "running", "hasActiveRun": true}
+   8.8s main   {"hasActiveRun": false, "waitingForBackgroundProcess": true, "yieldWaitReasons": ["background-command"]}
+  56.6s main   {"status": "done", "hasActiveRun": false}
+-- user    1.6s "TRIAL-START MODE=COMMAND"
+-- assistant    4.9s [{"type": "toolCall", "id": "13f75d39", "name": "exec", "arguments": {"command": "sleep 45; echo WAKE_OK_42", "yieldMs": 1000}}]
+-- toolResult    6.6s [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"13f75d39\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Command still running (session vivid-rook:34b9dc7e4762, pid 3753232), times out in 29m59s. Its exit wakes this conversation with the result, silent success included. If only waiting remains, call sessions_yield with a short acknowledgment now; do not poll it or start another command for the same result. To wait for a condition or a time, run one command that loops until it holds, exits non-zero on failure states and prints the result. To wait on a change you caused, pin th
+-- assistant    6.6s [{"type": "toolCall", "id": "e5986c40", "name": "sessions_yield", "arguments": {}}]
+-- toolResult    6.6s [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"e5986c40\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"yielded\\\"}\"}],\"isError\":false}}"}]
+-- assistant    8.4s [{"type": "text", "text": "\u26a0\ufe0f Google Antigravity Action Without Permission blocked"}]
+-- assistant   52.7s [{"type": "toolCall", "id": "37cfcc71", "name": "tool", "arguments": {"action": "send", "message": "RESUMED:WAKE_OK_42"}}]
+-- toolResult   52.8s [{"type": "text", "text": "{\"jsonrpc\":\"2.0\",\"id\":\"37cfcc71\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"message is outside the tools this run's grant allows. Do not retry message.\"}],\"isError\":true}}"}]
+-- assistant   53.8s [{"type": "text", "text": "RESUMED:WAKE_OK_42"}]
+CHECK ok   the command's result arrived as text in the web chat
+CHECK ok   paused only when asked to
+CHECK ok   the permission was refused
+
+3. Every tool of the chat, called by the agent when the command woke it, at 73dc521a41 ("nothing_pending": the pause tool works, there is nothing left to wait for)
+
+09:45:51 390501 process -> {"jsonrpc":"2.0","id":"2fef3091","result":{"content":[{"type":"text","text":"amber-nudibranch:8588be6eff6f completed 45s :: sleep 45;"}],"isError":false}}
+09:45:51 390501 exec -> {"jsonrpc":"2.0","id":"c71a4295","result":{"content":[{"type":"text","text":"PROBE"}],"isError":false}}
+09:45:52 390501 sessions_yield -> {"jsonrpc":"2.0","id":"815a6990","result":{"content":[{"type":"text","text":"{\"status\":\"nothing_pending\",\"message\":\"Nothing is pending that can resume this session: no child completion, background command with a complet
+09:45:52 390501 message -> {"jsonrpc":"2.0","id":"67381853","result":{"content":[{"type":"text","text":"Sent visible reply to the current source conversation via internal-ui."}],"isError":false}}
