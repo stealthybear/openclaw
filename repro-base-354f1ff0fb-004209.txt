@@ -1,0 +1,6 @@
+== 1. accept valid update.auto.window=4h
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+.
+Config change declined. No settings were saved.
+Config validation failed: update.auto: Unrecognized key: "window"
+Correct the setting above and retry. Run openclaw --profile ocfix-r-f15578-update-auto-window config schema to inspect supported settings and values.
+RESULT: FAIL - valid update.auto.window=4h was rejected

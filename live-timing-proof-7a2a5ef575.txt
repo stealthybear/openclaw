@@ -1,0 +1,287 @@
+# Live real-clock timing proof for update.auto.window (commit 7a2a5ef5757)
+#
+# Artifact: openclaw-2026.12.14.tgz packed via `npm pack --ignore-scripts` from 7a2a5ef5757
+#           (no .git directory; install.kind = "package", node_modules symlinked read-only).
+# Runtime:  Node v26.13.1 inside isolated Docker containers (`--network none`, TZ=UTC,
+#           `OPENCLAW_NO_AUTO_UPDATE` unset, foreground `openclaw.mjs gateway run` with
+#           `OPENCLAW_NO_RESPAWN` set so apply stops cleanly with `reason: restart-unavailable`
+#           after logging `forced: false` / `forced: true`).
+# Stubs:    Loopback HTTPS mock registry (`registry.npmjs.org` -> 127.0.0.1 via `--add-host`
+#           and `NODE_EXTRA_CA_CERTS`) serving `2026.12.15` metadata on `channel: "beta"`
+#           (avoids the multi-hour `stable` rollout-window delay without changing OpenClaw code),
+#           plus a holdable local model endpoint on 127.0.0.1:18081 to keep agent turns active.
+#
+# Scenarios (run in parallel, all 4 passed, exit 0):
+#   1. hold_late           - late update.hold extends forceAtMs to holdUntilMs + 15m (diff=0ms)
+#   2. reload_restart_hold - early hold preserves T0+4h; hot-reload 4h->2h (same PID) updates
+#                            to T0+2h; mid-window restart stays anchored at T0+2h (diff=0ms)
+#   3. idle_and_reset      - stays waiting-for-idle past 15m; enters 60s countdown when idle;
+#                            renewed work resets to waiting-for-idle; second countdown shifts
+#                            +55004ms and enters applying with forced=false at applyAtMs+1ms
+#   4. force_at_deadline   - stays waiting-for-idle past 15m while continuously busy; enters
+#                            applying at T0+20m (+1ms) with forced=true
+
+
+[2026-12-18T11:00:40.577373Z] === SCENARIO: hold_late ===
+[2026-12-18T11:00:40.623988Z] env: node=v26.13.1 openclaw_version=OpenClaw 2026.12.14 (7a2a5ef) commit=7a2a5ef5757 pkg_dir=/tmp/oc-pkg network=none TZ=UTC
+[2026-12-18T11:00:40.624027Z] OPENCLAW_NO_AUTO_UPDATE=<unset>
+[2026-12-18T11:00:40.624055Z] anchor T0=2026-12-18T11:00:00Z (1797591600000) schedule='0 11 * * *'
+[2026-12-18T11:00:41.736360Z] wrote config schedule='0 11 * * *' window='20m'
+[2026-12-18T11:00:48.706241Z] gateway ready pid=26 health_ok=True
+[2026-12-18T11:00:48.706825Z] started busy turn label=1 sid=proof-hold_late-1-6c76be pid=180
+[2026-12-18T11:01:52.452567Z] poll[initial] state=waiting-for-idle id=e3c40746-b037-4572-add2-5c1cc75c3a79 applyAt=null holdUntil=null forceAt=2026-12-18T11:20:00.000000Z
+[2026-12-18T11:01:53.568625Z] update.status.schedule={"channel": "beta", "autoEnabled": true, "install": {"kind": "package"}, "target": {"kind": "package", "version": "2026.12.15"}, "campaign": {"id": "e3c40746-b037-4572-add2-5c1cc75c3a79", "state": "waiting-for-idle", "announcedAtMs": 1797591709324, "forceAtMs": 1797592800000, "updatedAtMs": 1797591709324}}
+[2026-12-18T11:01:53.568683Z] PASS check initial forceAtMs (T0+20m): 2026-12-18T11:20:00.000000Z (diff=0ms)
+[2026-12-18T11:01:54.444485Z] update.hold response: {"ok": true, "schedule": {"channel": "beta", "autoEnabled": true, "install": {"kind": "package"}, "target": {"kind": "package", "version": "2026.12.15"}, "campaign": {"id": "e3c40746-b037-4572-add2-5c1cc75c3a79", "state": "waiting-for-idle", "announcedAtMs": 1797591709324, "holdUntilMs": 1797595314420, "forceAtMs": 1797596214420, "updatedAtMs": 1797591714420}}}
+[2026-12-18T11:01:54.444541Z] PASS check late holdUntilMs (~now+60m): 2026-12-18T12:01:54.420000Z (diff=852ms)
+[2026-12-18T11:01:54.444556Z] PASS check late forceAtMs (holdUntilMs+15m): 2026-12-18T12:16:54.420000Z (diff=0ms)
+[2026-12-18T11:01:54.444659Z] released busy flag (removed /tmp/busy)
+[2026-12-18T11:01:55.109170Z] RESULT: PASS - hold_late
+[2026-12-18T11:01:55.109261Z] stopping gateway pid=26
+[2026-12-18T11:01:55.874190Z] gateway stopped pid=26 rc=0
+[2026-12-18T11:01:55.874256Z] === FILTERED GATEWAY LOGS (campaign / hold / auto-update) ===
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"e3c40746-b037-4572-add2-5c1cc75c3a79","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797592800000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"6bdf24f9f624","date":"2026-12-18T11:01:49.325Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:49.325+00:00","hostname":"6bdf24f9f624","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"e3c40746-b037-4572-add2-5c1cc75c3a79","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","holdUntilMs":1797595314420,"forceAtMs":1797596214420},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"6bdf24f9f624","date":"2026-12-18T11:01:54.420Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:54.420+00:00","hostname":"6bdf24f9f624","message":"update campaign waiting-for-idle","channel":"beta","traceId":"ec2af840342246c7803c776a99445c85","spanId":"dbb991b45a380b96","traceFlags":"01"}
+{"0":"{\"subsystem\":\"gateway\"}","1":"update.hold granted actor=cli device=unknown-device ip=unknown-ip conn=cd408310-db61-4c9b-a0ab-967c8508425a holdUntilMs=1797595314420 forceAtMs=1797596214420","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"6bdf24f9f624","date":"2026-12-18T11:01:54.421Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:54.421+00:00","hostname":"6bdf24f9f624","message":"update.hold granted actor=cli device=unknown-device ip=unknown-ip conn=cd408310-db61-4c9b-a0ab-967c8508425a holdUntilMs=1797595314420 forceAtMs=1797596214420","traceId":"ec2af840342246c7803c776a99445c85","spanId":"dbb991b45a380b96","traceFlags":"01"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"e3c40746-b037-4572-add2-5c1cc75c3a79","channel":"beta","target":"2026.12.15"},"2":"update campaign ended","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"6bdf24f9f624","date":"2026-12-18T11:01:55.121Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:55.121+00:00","hostname":"6bdf24f9f624","message":"update campaign ended","channel":"beta"}
+[2026-12-18T11:01:55.874653Z] === STUB LOG ===
+[2026-12-18T11:00:40.772472Z] stubs ready registry=127.0.0.1:18080 https=127.0.0.1:443 model=127.0.0.1:18081 target=2026.12.15
+[2026-12-18T11:00:52.649566Z] model POST /v1/messages req=652649 busy=True
+[2026-12-18T11:01:49.142886Z] registry GET /pnpm/latest
+[2026-12-18T11:01:49.304289Z] registry GET /openclaw/beta
+[2026-12-18T11:01:49.317171Z] registry GET /openclaw/latest
+[2026-12-18T11:01:49.329611Z] registry GET /pnpm/latest
+[2026-12-18T11:01:54.676667Z] model RESPOND req=652649 waited=62.00s busy=False
+
+[2026-12-18T11:00:40.614061Z] === SCENARIO: reload_restart_hold ===
+[2026-12-18T11:00:40.664446Z] env: node=v26.13.1 openclaw_version=OpenClaw 2026.12.14 (7a2a5ef) commit=7a2a5ef5757 pkg_dir=/tmp/oc-pkg network=none TZ=UTC
+[2026-12-18T11:00:40.664484Z] OPENCLAW_NO_AUTO_UPDATE=<unset>
+[2026-12-18T11:00:40.664513Z] anchor T0=2026-12-18T11:00:00Z (1797591600000) schedule='0 11 * * *'
+[2026-12-18T11:00:41.791062Z] wrote config schedule='0 11 * * *' window='4h'
+[2026-12-18T11:00:48.803878Z] gateway ready pid=26 health_ok=True
+[2026-12-18T11:00:48.804411Z] started busy turn label=1 sid=proof-reload_restart_hold-1-3e26c1 pid=180
+[2026-12-18T11:01:51.866274Z] poll[initial-4h] state=waiting-for-idle id=1969ded5-3bdc-4678-9917-4dc816e84508 applyAt=null holdUntil=null forceAt=2026-12-18T15:00:00.000000Z
+[2026-12-18T11:01:51.866329Z] PASS check initial forceAtMs (T0+4h): 2026-12-18T15:00:00.000000Z (diff=0ms)
+[2026-12-18T11:01:52.852904Z] early update.hold response: {"ok": true, "schedule": {"channel": "beta", "autoEnabled": true, "install": {"kind": "package"}, "target": {"kind": "package", "version": "2026.12.15"}, "campaign": {"id": "1969ded5-3bdc-4678-9917-4dc816e84508", "state": "waiting-for-idle", "announcedAtMs": 1797591709625, "holdUntilMs": 1797595312820, "forceAtMs": 1797606000000, "updatedAtMs": 1797591712820}}}
+[2026-12-18T11:01:52.852976Z] PASS check early holdUntilMs (~now+60m): 2026-12-18T12:01:52.820000Z (diff=954ms)
+[2026-12-18T11:01:52.852988Z] PASS check early hold preserves forceAtMs (T0+4h): 2026-12-18T15:00:00.000000Z (diff=0ms)
+[2026-12-18T11:01:54.918697Z] reloaded update.auto.window 4h -> 2h
+[2026-12-18T11:01:55.944527Z] poll[reloaded-2h] ('be071b9a-4c44-4c75-8713-55be47607dd3', 'waiting-for-idle', 1797598800000, None)
+[2026-12-18T11:01:55.944581Z] PASS check reloaded forceAtMs (T0+2h): 2026-12-18T13:00:00.000000Z (diff=0ms)
+[2026-12-18T11:01:55.944596Z] sleeping 64.1s before mid-window restart
+[2026-12-18T11:03:00.000728Z] stopping gateway pid=26
+[2026-12-18T11:03:00.966186Z] gateway stopped pid=26 rc=0
+[2026-12-18T11:03:00.966388Z] released busy flag (removed /tmp/busy)
+[2026-12-18T11:03:09.529826Z] gateway ready pid=968 health_ok=True
+[2026-12-18T11:03:09.530470Z] started busy turn label=2 sid=proof-reload_restart_hold-2-f1d491 pid=1172
+[2026-12-18T11:04:10.451012Z] poll[post-restart] state=waiting-for-idle id=b567762c-d0a8-44f0-83bb-c74343ed34ef applyAt=null holdUntil=null forceAt=2026-12-18T13:00:00.000000Z
+[2026-12-18T11:04:10.451047Z] PASS check post-restart forceAtMs still anchored at T0+2h: 2026-12-18T13:00:00.000000Z (diff=0ms)
+[2026-12-18T11:04:10.451160Z] released busy flag (removed /tmp/busy)
+[2026-12-18T11:04:11.065515Z] RESULT: PASS - reload_restart_hold
+[2026-12-18T11:04:11.065590Z] stopping gateway pid=968
+[2026-12-18T11:04:12.331144Z] gateway stopped pid=968 rc=0
+[2026-12-18T11:04:12.331212Z] === FILTERED GATEWAY LOGS (campaign / hold / auto-update) ===
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"1969ded5-3bdc-4678-9917-4dc816e84508","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797606000000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:01:49.625Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:49.625+00:00","hostname":"956ad29e4ead","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"1969ded5-3bdc-4678-9917-4dc816e84508","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","holdUntilMs":1797595312820,"forceAtMs":1797606000000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:01:52.820Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:52.820+00:00","hostname":"956ad29e4ead","message":"update campaign waiting-for-idle","channel":"beta","traceId":"7d3b899676e232fdd0ccc310e8ce58a5","spanId":"5c73849e5592a627","traceFlags":"01"}
+{"0":"{\"subsystem\":\"gateway\"}","1":"update.hold granted actor=cli device=unknown-device ip=unknown-ip conn=6b2271bb-6654-48f6-997f-d3c2d838413f holdUntilMs=1797595312820 forceAtMs=1797606000000","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:01:52.821Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:52.821+00:00","hostname":"956ad29e4ead","message":"update.hold granted actor=cli device=unknown-device ip=unknown-ip conn=6b2271bb-6654-48f6-997f-d3c2d838413f holdUntilMs=1797595312820 forceAtMs=1797606000000","traceId":"7d3b899676e232fdd0ccc310e8ce58a5","spanId":"5c73849e5592a627","traceFlags":"01"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"1969ded5-3bdc-4678-9917-4dc816e84508","channel":"beta","target":"2026.12.15"},"2":"update campaign ended","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:01:54.656Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:54.656+00:00","hostname":"956ad29e4ead","message":"update campaign ended","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"be071b9a-4c44-4c75-8713-55be47607dd3","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797598800000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:01:54.681Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:54.681+00:00","hostname":"956ad29e4ead","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"be071b9a-4c44-4c75-8713-55be47607dd3","channel":"beta","target":"2026.12.15"},"2":"update campaign ended","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:03:00.062Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:03:00.062+00:00","hostname":"956ad29e4ead","message":"update campaign ended","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"b567762c-d0a8-44f0-83bb-c74343ed34ef","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797598800000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:04:09.332Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:04:09.332+00:00","hostname":"956ad29e4ead","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"b567762c-d0a8-44f0-83bb-c74343ed34ef","channel":"beta","target":"2026.12.15"},"2":"update campaign ended","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"956ad29e4ead","date":"2026-12-18T11:04:11.078Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:04:11.078+00:00","hostname":"956ad29e4ead","message":"update campaign ended","channel":"beta"}
+[2026-12-18T11:04:12.331956Z] === STUB LOG ===
+[2026-12-18T11:00:40.823684Z] stubs ready registry=127.0.0.1:18080 https=127.0.0.1:443 model=127.0.0.1:18081 target=2026.12.15
+[2026-12-18T11:00:52.790651Z] model POST /v1/messages req=652790 busy=True
+[2026-12-18T11:01:49.429165Z] registry GET /pnpm/latest
+[2026-12-18T11:01:49.564026Z] registry GET /pnpm/latest
+[2026-12-18T11:01:49.609128Z] registry GET /openclaw/beta
+[2026-12-18T11:01:49.619561Z] registry GET /openclaw/latest
+[2026-12-18T11:01:54.677125Z] registry GET /openclaw/beta
+[2026-12-18T11:01:54.679093Z] registry GET /openclaw/latest
+[2026-12-18T11:03:01.104535Z] model RESPOND req=652790 waited=128.25s busy=False
+[2026-12-18T11:03:01.104882Z] model BROKEN_PIPE req=652790
+[2026-12-18T11:03:11.880235Z] model POST /v1/messages req=791880 busy=True
+[2026-12-18T11:03:11.970204Z] model POST /v1/messages req=791970 busy=True
+[2026-12-18T11:04:09.226564Z] registry GET /pnpm/latest
+[2026-12-18T11:04:09.310104Z] registry GET /openclaw/beta
+[2026-12-18T11:04:09.328348Z] registry GET /openclaw/latest
+[2026-12-18T11:04:09.344991Z] registry GET /pnpm/latest
+[2026-12-18T11:04:10.494962Z] model RESPOND req=791970 waited=58.50s busy=False
+[2026-12-18T11:04:10.655096Z] model RESPOND req=791880 waited=58.75s busy=False
+
+[2026-12-18T11:00:40.539974Z] === SCENARIO: idle_and_reset ===
+[2026-12-18T11:00:40.586842Z] env: node=v26.13.1 openclaw_version=OpenClaw 2026.12.14 (7a2a5ef) commit=7a2a5ef5757 pkg_dir=/tmp/oc-pkg network=none TZ=UTC
+[2026-12-18T11:00:40.586881Z] OPENCLAW_NO_AUTO_UPDATE=<unset>
+[2026-12-18T11:00:40.586914Z] anchor T0=2026-12-18T11:00:00Z (1797591600000) schedule='0 11 * * *'
+[2026-12-18T11:00:41.656671Z] wrote config schedule='0 11 * * *' window='25m'
+[2026-12-18T11:00:48.614265Z] gateway ready pid=26 health_ok=True
+[2026-12-18T11:00:48.615138Z] started busy turn label=1 sid=proof-idle_and_reset-1-365c26 pid=180
+[2026-12-18T11:01:51.085333Z] poll[initial-25m] state=waiting-for-idle id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=null holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:01:51.085369Z] PASS check initial forceAtMs (T0+25m): 2026-12-18T11:25:00.000000Z (diff=0ms)
+[2026-12-18T11:01:52.215506Z] heartbeat busy elapsed=111.1s state=waiting-for-idle
+[2026-12-18T11:02:23.160247Z] heartbeat busy elapsed=142.2s state=waiting-for-idle
+[2026-12-18T11:02:54.178749Z] heartbeat busy elapsed=173.2s state=waiting-for-idle
+[2026-12-18T11:03:25.214436Z] heartbeat busy elapsed=204.2s state=waiting-for-idle
+[2026-12-18T11:03:56.242134Z] heartbeat busy elapsed=235.2s state=waiting-for-idle
+[2026-12-18T11:04:27.208136Z] heartbeat busy elapsed=266.2s state=waiting-for-idle
+[2026-12-18T11:04:58.538688Z] heartbeat busy elapsed=297.2s state=waiting-for-idle
+[2026-12-18T11:05:29.566868Z] heartbeat busy elapsed=328.5s state=waiting-for-idle
+[2026-12-18T11:06:00.619114Z] heartbeat busy elapsed=359.6s state=waiting-for-idle
+[2026-12-18T11:06:31.667151Z] heartbeat busy elapsed=390.6s state=waiting-for-idle
+[2026-12-18T11:07:02.700300Z] heartbeat busy elapsed=421.7s state=waiting-for-idle
+[2026-12-18T11:07:33.701943Z] heartbeat busy elapsed=452.7s state=waiting-for-idle
+[2026-12-18T11:08:03.702751Z] started busy turn label=overlap sid=proof-idle_and_reset-overlap-a0b005 pid=1223
+[2026-12-18T11:08:06.202574Z] heartbeat busy elapsed=483.7s state=waiting-for-idle
+[2026-12-18T11:08:37.204115Z] heartbeat busy elapsed=516.2s state=waiting-for-idle
+[2026-12-18T11:09:08.194666Z] heartbeat busy elapsed=547.2s state=waiting-for-idle
+[2026-12-18T11:09:39.240404Z] heartbeat busy elapsed=578.2s state=waiting-for-idle
+[2026-12-18T11:10:10.246557Z] heartbeat busy elapsed=609.2s state=waiting-for-idle
+[2026-12-18T11:10:41.330283Z] heartbeat busy elapsed=640.2s state=waiting-for-idle
+[2026-12-18T11:11:12.358553Z] heartbeat busy elapsed=671.3s state=waiting-for-idle
+[2026-12-18T11:11:43.329860Z] heartbeat busy elapsed=702.4s state=waiting-for-idle
+[2026-12-18T11:12:14.322294Z] heartbeat busy elapsed=733.3s state=waiting-for-idle
+[2026-12-18T11:12:45.292885Z] heartbeat busy elapsed=764.3s state=waiting-for-idle
+[2026-12-18T11:13:16.326980Z] heartbeat busy elapsed=795.3s state=waiting-for-idle
+[2026-12-18T11:13:47.329803Z] heartbeat busy elapsed=826.3s state=waiting-for-idle
+[2026-12-18T11:14:18.328455Z] heartbeat busy elapsed=857.3s state=waiting-for-idle
+[2026-12-18T11:14:49.300001Z] heartbeat busy elapsed=888.3s state=waiting-for-idle
+[2026-12-18T11:15:20.315966Z] heartbeat busy elapsed=919.3s state=waiting-for-idle
+[2026-12-18T11:15:51.288438Z] PASS check busy past original 15m limit: elapsed=950.3s state=waiting-for-idle forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:15:51.288459Z] heartbeat busy elapsed=950.3s state=waiting-for-idle
+[2026-12-18T11:16:22.269537Z] released busy flag (removed /tmp/busy)
+[2026-12-18T11:16:23.780159Z] poll[countdown-1] state=waiting-for-idle id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=null holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:16:29.722394Z] poll[countdown-1] state=countdown id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=2026-12-18T11:17:29.306000Z holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:16:29.722419Z] countdown-1 started applyAtMs=1797592649306 (2026-12-18T11:17:29.306000Z)
+[2026-12-18T11:16:54.723145Z] started busy turn label=renew sid=proof-idle_and_reset-renew-5ede7c pid=1838
+[2026-12-18T11:16:57.196596Z] poll[reset-to-waiting] state=countdown id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=2026-12-18T11:17:29.306000Z holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:17:00.183773Z] poll[reset-to-waiting] state=waiting-for-idle id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=null holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:17:00.183803Z] PASS check renewed work reset countdown back to waiting-for-idle
+[2026-12-18T11:17:15.184029Z] released busy flag (removed /tmp/busy)
+[2026-12-18T11:17:16.404758Z] poll[countdown-2] state=waiting-for-idle id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=null holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:17:25.301343Z] poll[countdown-2] state=countdown id=f64cbbe7-238f-4806-88c6-69b489a57c32 applyAt=2026-12-18T11:18:24.310000Z holdUntil=null forceAt=2026-12-18T11:25:00.000000Z
+[2026-12-18T11:17:25.301370Z] PASS check countdown-2 applyAtMs=1797592704310 (2026-12-18T11:18:24.310000Z) shifted by +55004ms
+[2026-12-18T11:18:24.329373Z] log_match[applying]: update campaign applying
+[2026-12-18T11:18:33.333833Z] log_match[forced-false]: "forced":false
+[2026-12-18T11:18:33.333876Z] RESULT: PASS - idle_and_reset
+[2026-12-18T11:18:33.333908Z] stopping gateway pid=26
+[2026-12-18T11:18:33.999001Z] gateway stopped pid=26 rc=0
+[2026-12-18T11:18:33.999066Z] === FILTERED GATEWAY LOGS (campaign / hold / auto-update) ===
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"f64cbbe7-238f-4806-88c6-69b489a57c32","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797593100000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:01:49.239Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:49.239+00:00","hostname":"3d2133aa07f6","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"f64cbbe7-238f-4806-88c6-69b489a57c32","state":"countdown","channel":"beta","target":"2026.12.15","applyAtMs":1797592649306,"forceAtMs":1797593100000},"2":"update campaign countdown","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:16:29.306Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:16:29.306+00:00","hostname":"3d2133aa07f6","message":"update campaign countdown","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"f64cbbe7-238f-4806-88c6-69b489a57c32","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797593100000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:16:59.308Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:16:59.308+00:00","hostname":"3d2133aa07f6","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"f64cbbe7-238f-4806-88c6-69b489a57c32","state":"countdown","channel":"beta","target":"2026.12.15","applyAtMs":1797592704310,"forceAtMs":1797593100000},"2":"update campaign countdown","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:17:24.310Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:17:24.310+00:00","hostname":"3d2133aa07f6","message":"update campaign countdown","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"f64cbbe7-238f-4806-88c6-69b489a57c32","state":"applying","channel":"beta","target":"2026.12.15","forceAtMs":1797593100000},"2":"update campaign applying","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:18:24.311Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:18:24.311+00:00","hostname":"3d2133aa07f6","message":"update campaign applying","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"channel":"beta","forced":false,"tag":"beta","version":"2026.12.15","reason":"restart-unavailable","message":"This Gateway cannot restart because OPENCLAW_NO_RESPAWN is enabled. Stop the Gateway, run openclaw update, then start it again. To allow updates from the Gateway, relaunch it without OPENCLAW_NO_RESPAWN.","triage":"Triage diagnostics saved; no repair agent was started. See the Gateway host command output for saved diagnostics and the installation-specific openclaw triage command."},"2":"auto-update attempt failed","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:18:33.041Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:18:33.041+00:00","hostname":"3d2133aa07f6","message":"This Gateway cannot restart because OPENCLAW_NO_RESPAWN is enabled. Stop the Gateway, run openclaw update, then start it again. To allow updates from the Gateway, relaunch it without OPENCLAW_NO_RESPAWN. auto-update attempt failed","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"f64cbbe7-238f-4806-88c6-69b489a57c32","channel":"beta","target":"2026.12.15"},"2":"update campaign ended","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"3d2133aa07f6","date":"2026-12-18T11:18:33.047Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:18:33.047+00:00","hostname":"3d2133aa07f6","message":"update campaign ended","channel":"beta"}
+[2026-12-18T11:18:33.999643Z] === STUB LOG ===
+[2026-12-18T11:00:40.692815Z] stubs ready registry=127.0.0.1:18080 https=127.0.0.1:443 model=127.0.0.1:18081 target=2026.12.15
+[2026-12-18T11:00:52.557770Z] model POST /v1/messages req=652557 busy=True
+[2026-12-18T11:01:49.060327Z] registry GET /pnpm/latest
+[2026-12-18T11:01:49.206559Z] registry GET /openclaw/beta
+[2026-12-18T11:01:49.229991Z] registry GET /openclaw/latest
+[2026-12-18T11:01:49.240142Z] registry GET /pnpm/latest
+[2026-12-18T11:05:53.417790Z] model POST /v1/messages req=953417 busy=True
+[2026-12-18T11:08:04.947558Z] model POST /v1/messages req=84947 busy=True
+[2026-12-18T11:10:55.977043Z] model POST /v1/messages req=255977 busy=True
+[2026-12-18T11:13:06.080428Z] model POST /v1/messages req=386080 busy=True
+[2026-12-18T11:16:00.258944Z] model POST /v1/messages req=560258 busy=True
+[2026-12-18T11:16:22.270419Z] model RESPOND req=560258 waited=22.00s busy=False
+[2026-12-18T11:16:22.373597Z] model RESPOND req=255977 waited=326.25s busy=False
+[2026-12-18T11:16:22.373832Z] model BROKEN_PIPE req=255977
+[2026-12-18T11:16:22.417617Z] model RESPOND req=386080 waited=196.25s busy=False
+[2026-12-18T11:16:22.429624Z] model RESPOND req=84947 waited=497.25s busy=False
+[2026-12-18T11:16:22.429860Z] model BROKEN_PIPE req=84947
+[2026-12-18T11:16:22.443943Z] model RESPOND req=953417 waited=628.75s busy=False
+[2026-12-18T11:16:22.444229Z] model BROKEN_PIPE req=953417
+[2026-12-18T11:16:22.464171Z] model RESPOND req=652557 waited=929.50s busy=False
+[2026-12-18T11:16:22.464423Z] model BROKEN_PIPE req=652557
+[2026-12-18T11:16:55.945029Z] model POST /v1/messages req=615945 busy=True
+[2026-12-18T11:17:15.204177Z] model RESPOND req=615945 waited=19.25s busy=False
+
+[2026-12-18T11:00:40.597470Z] === SCENARIO: force_at_deadline ===
+[2026-12-18T11:00:40.646955Z] env: node=v26.13.1 openclaw_version=OpenClaw 2026.12.14 (7a2a5ef) commit=7a2a5ef5757 pkg_dir=/tmp/oc-pkg network=none TZ=UTC
+[2026-12-18T11:00:40.646996Z] OPENCLAW_NO_AUTO_UPDATE=<unset>
+[2026-12-18T11:00:40.647026Z] anchor T0=2026-12-18T11:00:00Z (1797591600000) schedule='0 11 * * *'
+[2026-12-18T11:00:41.774596Z] wrote config schedule='0 11 * * *' window='20m'
+[2026-12-18T11:00:48.799110Z] gateway ready pid=26 health_ok=True
+[2026-12-18T11:00:48.799780Z] started busy turn label=1 sid=proof-force_at_deadline-1-4a8980 pid=180
+[2026-12-18T11:01:51.858091Z] poll[initial-20m] state=waiting-for-idle id=a976d2f0-f1d2-4cfa-a885-cd39c1959f82 applyAt=null holdUntil=null forceAt=2026-12-18T11:20:00.000000Z
+[2026-12-18T11:01:51.858134Z] PASS check initial forceAtMs (T0+20m): 2026-12-18T11:20:00.000000Z (diff=0ms)
+[2026-12-18T11:01:53.007179Z] heartbeat busy elapsed=111.9s state=waiting-for-idle
+[2026-12-18T11:02:23.977934Z] heartbeat busy elapsed=143.0s state=waiting-for-idle
+[2026-12-18T11:02:55.019184Z] heartbeat busy elapsed=174.0s state=waiting-for-idle
+[2026-12-18T11:03:26.050911Z] heartbeat busy elapsed=205.0s state=waiting-for-idle
+[2026-12-18T11:03:57.044966Z] heartbeat busy elapsed=236.1s state=waiting-for-idle
+[2026-12-18T11:04:28.012033Z] heartbeat busy elapsed=267.0s state=waiting-for-idle
+[2026-12-18T11:04:59.330321Z] heartbeat busy elapsed=298.0s state=waiting-for-idle
+[2026-12-18T11:05:30.387243Z] heartbeat busy elapsed=329.3s state=waiting-for-idle
+[2026-12-18T11:06:01.454305Z] heartbeat busy elapsed=360.4s state=waiting-for-idle
+[2026-12-18T11:06:32.478827Z] heartbeat busy elapsed=391.5s state=waiting-for-idle
+[2026-12-18T11:07:03.528278Z] heartbeat busy elapsed=422.5s state=waiting-for-idle
+[2026-12-18T11:07:34.530828Z] heartbeat busy elapsed=453.5s state=waiting-for-idle
+[2026-12-18T11:08:04.531522Z] started busy turn label=overlap-484 sid=proof-force_at_deadline-overlap-484-c0188a pid=1223
+[2026-12-18T11:08:07.023903Z] heartbeat busy elapsed=484.5s state=waiting-for-idle
+[2026-12-18T11:08:38.025034Z] heartbeat busy elapsed=517.0s state=waiting-for-idle
+[2026-12-18T11:09:09.028980Z] heartbeat busy elapsed=548.0s state=waiting-for-idle
+[2026-12-18T11:09:40.022837Z] heartbeat busy elapsed=579.0s state=waiting-for-idle
+[2026-12-18T11:10:11.043884Z] heartbeat busy elapsed=610.0s state=waiting-for-idle
+[2026-12-18T11:10:42.071993Z] heartbeat busy elapsed=641.0s state=waiting-for-idle
+[2026-12-18T11:11:13.108969Z] heartbeat busy elapsed=672.1s state=waiting-for-idle
+[2026-12-18T11:11:44.104911Z] heartbeat busy elapsed=703.1s state=waiting-for-idle
+[2026-12-18T11:12:15.100463Z] heartbeat busy elapsed=734.1s state=waiting-for-idle
+[2026-12-18T11:12:46.110035Z] heartbeat busy elapsed=765.1s state=waiting-for-idle
+[2026-12-18T11:13:17.133267Z] heartbeat busy elapsed=796.1s state=waiting-for-idle
+[2026-12-18T11:13:48.131803Z] heartbeat busy elapsed=827.1s state=waiting-for-idle
+[2026-12-18T11:14:19.109193Z] heartbeat busy elapsed=858.1s state=waiting-for-idle
+[2026-12-18T11:14:50.081268Z] heartbeat busy elapsed=889.1s state=waiting-for-idle
+[2026-12-18T11:15:21.100558Z] PASS check busy past 15m without forcing: elapsed=920.1s state=waiting-for-idle
+[2026-12-18T11:15:21.100604Z] heartbeat busy elapsed=920.1s state=waiting-for-idle
+[2026-12-18T11:15:52.070429Z] heartbeat busy elapsed=951.1s state=waiting-for-idle
+[2026-12-18T11:16:22.071146Z] started busy turn label=overlap-982 sid=proof-force_at_deadline-overlap-982-767d22 pid=1716
+[2026-12-18T11:16:24.572045Z] heartbeat busy elapsed=982.1s state=waiting-for-idle
+[2026-12-18T11:16:55.573333Z] heartbeat busy elapsed=1014.6s state=waiting-for-idle
+[2026-12-18T11:17:26.535791Z] heartbeat busy elapsed=1045.6s state=waiting-for-idle
+[2026-12-18T11:17:57.497382Z] heartbeat busy elapsed=1076.5s state=waiting-for-idle
+[2026-12-18T11:18:28.506987Z] heartbeat busy elapsed=1107.5s state=waiting-for-idle
+[2026-12-18T11:18:59.476518Z] heartbeat busy elapsed=1138.5s state=waiting-for-idle
+[2026-12-18T11:19:30.497114Z] heartbeat busy elapsed=1169.5s state=waiting-for-idle
+[2026-12-18T11:20:01.521158Z] approaching deadline elapsed=1200.5s state=applying
+[2026-12-18T11:20:01.521777Z] log_match[applying-forced]: update campaign applying
+[2026-12-18T11:20:01.521827Z] PASS check forced apply time (~T0+20m): 2026-12-18T11:20:01.521000Z (diff=1521ms)
+[2026-12-18T11:20:09.526222Z] log_match[forced-true]: "forced":true
+[2026-12-18T11:20:09.526378Z] released busy flag (removed /tmp/busy)
+[2026-12-18T11:20:10.054240Z] RESULT: PASS - force_at_deadline
+[2026-12-18T11:20:10.054308Z] stopping gateway pid=26
+[2026-12-18T11:20:10.769328Z] gateway stopped pid=26 rc=0
+[2026-12-18T11:20:10.769397Z] === FILTERED GATEWAY LOGS (campaign / hold / auto-update) ===
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"a976d2f0-f1d2-4cfa-a885-cd39c1959f82","state":"waiting-for-idle","channel":"beta","target":"2026.12.15","forceAtMs":1797592800000},"2":"update campaign waiting-for-idle","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"45ed4c3565cc","date":"2026-12-18T11:01:49.581Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:01:49.581+00:00","hostname":"45ed4c3565cc","message":"update campaign waiting-for-idle","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"a976d2f0-f1d2-4cfa-a885-cd39c1959f82","state":"applying","channel":"beta","target":"2026.12.15","forceAtMs":1797592800000},"2":"update campaign applying","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"45ed4c3565cc","date":"2026-12-18T11:20:00.001Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:20:00.001+00:00","hostname":"45ed4c3565cc","message":"update campaign applying","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"channel":"beta","forced":true,"tag":"beta","version":"2026.12.15","reason":"restart-unavailable","message":"This Gateway cannot restart because OPENCLAW_NO_RESPAWN is enabled. Stop the Gateway, run openclaw update, then start it again. To allow updates from the Gateway, relaunch it without OPENCLAW_NO_RESPAWN.","triage":"Triage diagnostics saved; no repair agent was started. See the Gateway host command output for saved diagnostics and the installation-specific openclaw triage command."},"2":"auto-update attempt failed","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"45ed4c3565cc","date":"2026-12-18T11:20:08.734Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:20:08.734+00:00","hostname":"45ed4c3565cc","message":"This Gateway cannot restart because OPENCLAW_NO_RESPAWN is enabled. Stop the Gateway, run openclaw update, then start it again. To allow updates from the Gateway, relaunch it without OPENCLAW_NO_RESPAWN. auto-update attempt failed","channel":"beta"}
+{"0":"{\"subsystem\":\"gateway\"}","1":{"campaignId":"a976d2f0-f1d2-4cfa-a885-cd39c1959f82","channel":"beta","target":"2026.12.15"},"2":"update campaign ended","_meta":{"runtime":"node","runtimeVersion":"26.13.1","hostname":"45ed4c3565cc","date":"2026-12-18T11:20:08.740Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-18T11:20:08.740+00:00","hostname":"45ed4c3565cc","message":"update campaign ended","channel":"beta"}
+[2026-12-18T11:20:10.769975Z] === STUB LOG ===
+[2026-12-18T11:00:40.812758Z] stubs ready registry=127.0.0.1:18080 https=127.0.0.1:443 model=127.0.0.1:18081 target=2026.12.15
+[2026-12-18T11:00:52.785905Z] model POST /v1/messages req=652785 busy=True
+[2026-12-18T11:01:49.322713Z] registry GET /pnpm/latest
+[2026-12-18T11:01:49.461776Z] registry GET /pnpm/latest
+[2026-12-18T11:01:49.549641Z] registry GET /openclaw/beta
+[2026-12-18T11:01:49.563143Z] registry GET /openclaw/latest
+[2026-12-18T11:05:53.678800Z] model POST /v1/messages req=953678 busy=True
+[2026-12-18T11:08:05.824494Z] model POST /v1/messages req=85824 busy=True
+[2026-12-18T11:10:55.098910Z] model POST /v1/messages req=255098 busy=True
+[2026-12-18T11:13:07.370171Z] model POST /v1/messages req=387370 busy=True
+[2026-12-18T11:15:59.419082Z] model POST /v1/messages req=559419 busy=True
+[2026-12-18T11:16:23.364305Z] model POST /v1/messages req=583364 busy=True
+[2026-12-18T11:18:10.108473Z] model POST /v1/messages req=690108 busy=True
+[2026-12-18T11:20:09.560489Z] model RESPOND req=559419 waited=250.00s busy=False
+[2026-12-18T11:20:09.571159Z] model RESPOND req=953678 waited=855.50s busy=False
+[2026-12-18T11:20:09.571203Z] model RESPOND req=387370 waited=422.00s busy=False
+[2026-12-18T11:20:09.571383Z] model RESPOND req=652785 waited=1156.25s busy=False
+[2026-12-18T11:20:09.571426Z] model BROKEN_PIPE req=953678
+[2026-12-18T11:20:09.571571Z] model BROKEN_PIPE req=387370
+[2026-12-18T11:20:09.571781Z] model BROKEN_PIPE req=652785
+[2026-12-18T11:20:09.607974Z] model RESPOND req=255098 waited=554.25s busy=False
+[2026-12-18T11:20:09.608214Z] model BROKEN_PIPE req=255098
+[2026-12-18T11:20:09.663895Z] model RESPOND req=85824 waited=723.50s busy=False
+[2026-12-18T11:20:09.664122Z] model BROKEN_PIPE req=85824
+[2026-12-18T11:20:09.674400Z] model RESPOND req=690108 waited=119.50s busy=False
+[2026-12-18T11:20:09.742739Z] model RESPOND req=583364 waited=226.25s busy=False
