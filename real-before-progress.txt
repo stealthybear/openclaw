@@ -1,0 +1,12 @@
+Released 2026.12.12-beta.3 (81a976f), real Telegram bot, real model (claude-haiku-5-5)
+
+Agent's message tool call:
+{"action":"send","channel":"telegram","target":"<user-dm>","message":"PROGRESS-MARK (cpf2-rel) checking the data","final":false}
+Agent's final answer: FINAL-REPORT (cpf2-rel) all checks passed
+
+Posted to the chat:
+  1. PROGRESS-MARK (cpf2-rel) checking the data
+  (no report: 0 automation announces queued)
+
+Run record:
+{"status": "ok", "model": "claude-haiku-5-5", "provider": "anthropic", "summary": "FINAL-REPORT (cpf2-rel) all checks passed", "deliveryStatus": "delivered", "fallbackUsed": false, "messageToolSentTo": [{"channel": "telegram", "to": "telegram:<user-dm>"}], "delivered": true}

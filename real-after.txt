@@ -1,0 +1,17 @@
+Fix head 541e868c64 (packed), real Telegram bot, real model (claude-haiku-5-5)
+
+progress: final:false send, then a report
+  tool: {"action":"send",...,"message":"PROGRESS-MARK (cpf2-fix) checking the data","final":false}
+  posted: 1. PROGRESS-MARK (cpf2-fix) checking the data  2. FINAL-REPORT (cpf2-fix) all checks passed (1 announce)
+  run: {"status": "ok", "model": "claude-haiku-5-5", "provider": "anthropic", "summary": "FINAL-REPORT (cpf2-fix) all checks passed", "deliveryStatus": "delivered", "fallbackUsed": true, "messageToolSentTo": [{"channel": "telegram", "to": "telegram:<user-dm>"}], "delivered": true}
+
+final: report sent by the agent with final:true, then NO_REPLY
+  tool: {"action":"send",...,"message":"FINAL-REPORT (cpf2-fix) all checks passed","final":true}
+  posted: 1 message, no duplicate announce
+  run: {"status": "ok", "model": "claude-haiku-5-5", "provider": "anthropic", "summary": null, "deliveryStatus": "delivered", "fallbackUsed": false, "messageToolSentTo": [{"channel": "telegram", "to": "telegram:<user-dm>", "accountId": "default"}], "delivered": true}
+
+silent: final:false send, then NO_REPLY
+  tool: {"action":"send",...,"message":"PROGRESS-MARK (cpf2-fix) checking the data","final":false}
+  posted: the progress line only, no announce
+  run: {"status": "ok", "model": "claude-haiku-5-5", "provider": "anthropic", "summary": null, "deliveryStatus": "not-delivered", "fallbackUsed": true, "messageToolSentTo": [{"channel": "telegram", "to": "telegram:<user-dm>", "accountId": "default"}], "delivered": false}
+  runs.json: deliverySuppressionReason "silent", completionStatus "succeeded"

@@ -1,0 +1,8 @@
+healthy after 22s (unit ocfix-gw-b-c7c176-cron-progress-final-)
+== progress on b-c7c176-cron-progress-final-; message tool args: {"action":"send","channel":"telegram","target":"1001","message":"PROGRESS-MARK checking the data","final":false}
+No --agent specified; the job will run with the configured default agent. Specify --agent to choose a specific agent, or set agents.defaults.systemAgent.agentId.
+-- model requests: 2
+  12.3s sendMessage chat=1001 'PROGRESS-MARK checking the data'
+  13.4s sendMessage chat=1001 '[cpf-progress]\nFINAL-REPORT all checks passed'
+-- run record: {"status": "ok", "delivered": true, "deliveryStatus": "delivered", "fallbackUsed": true, "deliverySuppressionReason": null}
+RESULT: PASS - 1 progress post(s), 1 report post(s), run ok, deliveryStatus delivered
