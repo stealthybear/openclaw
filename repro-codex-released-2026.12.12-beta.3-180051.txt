@@ -1,0 +1,4 @@
+OpenClaw 2026.12.12-beta.3 (81a976f)
+agent answer: start, status, result, resume, cancel, capabilities
+gateway log: no conflicting-schema line for deep_research
+RESULT: PASS - Claude CLI agent sees all six deep_research actions; no schema conflict logged

@@ -1,0 +1,4 @@
+OpenClaw 2026.12.12-beta.3 (81a976f)
+agent answer: start, capabilities
+gateway log: 2026-12-14T17:52:22.853-06:00 [mcp-loopback] conflicting schema definitions for "deep_research.action", keeping the first variant
+RESULT: FAIL - missing actions: status result resume cancel; conflict logged: yes
