@@ -1,0 +1,509 @@
+
+=================== A: no manifest
+manifest: none
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T17:35:39.204Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== B: manifest, no activation (bug)
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false}}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== C: manifest, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T17:39:18.914Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== D: manifest, onStartup false
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":false}}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== E: memory slot, manifest without kind or activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false}}
+plugins.slots.memory: hook-probe
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== F: memory slot, manifest with kind memory, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"memory"}
+plugins.slots.memory: hook-probe
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T17:45:11.829Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- what else plugins doctor says (first lines)
+Diagnostics:
+- memory-core: memory plugin not selected for the memory slot; skipping its indexing runtime and recall registration (consolidation lifecycle preserved)
+Compatibility:
+- hook-probe is hook-only. This remains a supported compatibility path, but it has not migrated to explicit capability registration yet. [info]
+Docs: https://docs.openclaw.ai/plugin
+(node:806) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:806) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+
+=================== G: owner of the selected context engine, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"context-engine","contextEngineIds":["probe-engine"]}
+plugins.slots.contextEngine: probe-engine
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T17:47:08.103Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== H: allowed by a legacy ID, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"legacyPluginIds":["old-hook-probe"]}
+plugins.allow: old-hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with old-hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with old-hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- what else plugins doctor says (first lines)
+Plugin configuration:
+- Stale plugin references (plugins.allow/deny/entries): old-hook-probe.
+- Run "openclaw doctor --fix" to remove stale plugin ids and dangling channel references.
+No plugin install-tree issues detected; configuration warnings remain.
+Docs: https://docs.openclaw.ai/plugin
+(node:756) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:756) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+
+=================== I: allowed by a legacy ID, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"legacyPluginIds":["old-hook-probe"],"activation":{"onStartup":true}}
+plugins.allow: old-hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with old-hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with old-hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- what else plugins doctor says (first lines)
+Plugin configuration:
+- Stale plugin references (plugins.allow/deny/entries): old-hook-probe.
+- Run "openclaw doctor --fix" to remove stale plugin ids and dangling channel references.
+No plugin install-tree issues detected; configuration warnings remain.
+Docs: https://docs.openclaw.ai/plugin
+(node:757) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:757) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+
+=================== K: allowed by its current ID, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false}}
+plugins.allow: hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== L: allowed by its current ID, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+plugins.allow: hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T17:54:15.289Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== R: activation holds only onCapabilities hook
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onCapabilities":["hook"]}}
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T17:55:54.458Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== S: its channel is switched off, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"channels":["probe-chat"],"channelConfigs":{"probe-chat":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}}}
+channels.probe-chat: {"enabled":false}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== T: its channel is switched off, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"channels":["probe-chat"],"channelConfigs":{"probe-chat":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}},"activation":{"onStartup":true}}
+channels.probe-chat: {"enabled":false}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== U: its channel is on, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"channels":["probe-chat"],"channelConfigs":{"probe-chat":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}}}
+channels.probe-chat: {"enabled":true}
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:02:31.270Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== J: activation holds only onCommands
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onCommands":["policy-check"]}}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== M: kind memory, memory slot off, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"memory"}
+plugins.slots.memory: none
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 39, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== N: kind memory, memory slot off, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"memory","activation":{"onStartup":true}}
+plugins.slots.memory: none
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 39, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== O: allowed, denied by a built-in alias, no activation
+manifest: {"id":"minimax","configSchema":{"type":"object","additionalProperties":false}}
+plugins.allow: minimax (no plugins.entries)
+plugins.deny: minimax-portal
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect minimax: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with minimax in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with minimax in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== P: allowed, denied by a built-in alias, onStartup true
+manifest: {"id":"minimax","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+plugins.allow: minimax (no plugins.entries)
+plugins.deny: minimax-portal
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect minimax: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with minimax in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with minimax in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== Q: allowed under the same ID, not denied, onStartup true
+manifest: {"id":"minimax","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+plugins.allow: minimax (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:15:03.879Z","event":"gateway_start","pid":7}
+-- plugins inspect minimax: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with minimax in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with minimax in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+phase  started  inspect  doctor  plugins-doctor,allowlisted(reported/exit)  plugins-doctor,as-enabled(exit)  json,allowlisted  json,as-enabled  doctor(exit)  lint --all(ours/hint of all)  lint --all/workspace-status only(exit)
+A      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+B      no no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+C      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+D      no no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+E      no no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+F      yes no no no/1   1   false/0/0 false/0/0   0   0/0 of 38   1/0
+G      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+H      no no no no/1   1   false/0/0 false/0/0   0   0/0 of 38   1/0
+I      no no no no/1   1   false/0/0 false/0/0   0   0/0 of 38   1/0
+J      no no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+K      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+L      yes no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+M      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 39   1/0
+N      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 39   1/0
+O      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+P      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+Q      yes no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+R      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+S      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+T      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+U      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+RESULT: FAIL - started, inspect, doctor, plugins doctor/exit, its JSON allowlisted and as enabled, lint; B: no no no no/0 true/0/0 false/0/0 0/0 (want no yes yes yes/0 true/1/0 false/1/0 1/1); E: no no no no/0 true/0/0 false/0/0 0/0 (want no yes yes yes/0 true/1/0 false/1/0 1/1); J: no no no no/0 true/0/0 false/0/0 0/0 (want no yes yes yes/0 true/1/0 false/1/0 1/1); K: no no no no/0 true/0/0 true/0/0 0/0 (want no yes yes yes/0 true/1/0 true/1/0 1/1); R: yes no no no/0 true/0/0 false/0/0 0/0 (want yes yes yes yes/0 true/1/0 false/1/0 1/1); U: yes no no no/0 true/0/0 false/0/0 0/0 (want yes yes yes yes/0 true/1/0 false/1/0 1/1)

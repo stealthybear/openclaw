@@ -1,0 +1,515 @@
+
+=================== A: no manifest
+manifest: none
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:18:48.957Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== B: manifest, no activation (bug)
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false}}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+WARN: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+-- doctor --non-interactive: lines about it
+[config] warnings: plugins.entries.hook-probe: plugin hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/1/0 implicit-startup-lost
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+1/1 of 39, exit 1
+   only core/doctor/workspace-status:
+      warning core/doctor/workspace-status implicit-startup-lost
+1/1 of 1
+   exit 1
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+- hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+
+=================== C: manifest, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:22:32.172Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== D: manifest, onStartup false
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":false}}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== E: memory slot, manifest without kind or activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false}}
+plugins.slots.memory: hook-probe
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+WARN: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+-- doctor --non-interactive: lines about it
+[config] warnings: plugins.entries.hook-probe: plugin hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/1/0 implicit-startup-lost
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+1/1 of 39, exit 1
+   only core/doctor/workspace-status:
+      warning core/doctor/workspace-status implicit-startup-lost
+1/1 of 1
+   exit 1
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+- hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+
+=================== F: memory slot, manifest with kind memory, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"memory"}
+plugins.slots.memory: hook-probe
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:29:03.398Z","event":"gateway_start","pid":8}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- what else plugins doctor says (first lines)
+Diagnostics:
+- memory-core: memory plugin not selected for the memory slot; skipping its indexing runtime and recall registration (consolidation lifecycle preserved)
+Compatibility:
+- hook-probe is hook-only. This remains a supported compatibility path, but it has not migrated to explicit capability registration yet. [info]
+Docs: https://docs.openclaw.ai/plugin
+(node:803) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:803) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+
+=================== G: owner of the selected context engine, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"context-engine","contextEngineIds":["probe-engine"]}
+plugins.slots.contextEngine: probe-engine
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:31:04.040Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== H: allowed by a legacy ID, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"legacyPluginIds":["old-hook-probe"]}
+plugins.allow: old-hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with old-hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with old-hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- what else plugins doctor says (first lines)
+Plugin configuration:
+- Stale plugin references (plugins.allow/deny/entries): old-hook-probe.
+- Run "openclaw doctor --fix" to remove stale plugin ids and dangling channel references.
+No plugin install-tree issues detected; configuration warnings remain.
+Docs: https://docs.openclaw.ai/plugin
+(node:756) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:756) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+
+=================== I: allowed by a legacy ID, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"legacyPluginIds":["old-hook-probe"],"activation":{"onStartup":true}}
+plugins.allow: old-hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- doctor --lint --all, with old-hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with old-hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 1
+   --json (ok/warnings/configurationWarnings, code): false/0/0 
+-- what else plugins doctor says (first lines)
+Plugin configuration:
+- Stale plugin references (plugins.allow/deny/entries): old-hook-probe.
+- Run "openclaw doctor --fix" to remove stale plugin ids and dangling channel references.
+No plugin install-tree issues detected; configuration warnings remain.
+Docs: https://docs.openclaw.ai/plugin
+(node:756) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:756) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+
+=================== K: allowed by its current ID, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false}}
+plugins.allow: hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+WARN: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+-- doctor --non-interactive: lines about it
+[config] warnings: plugins.allow: plugin hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+1/1 of 39, exit 1
+   only core/doctor/workspace-status:
+      warning core/doctor/workspace-status implicit-startup-lost
+1/1 of 1
+   exit 1
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+- hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+
+=================== L: allowed by its current ID, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+plugins.allow: hook-probe (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:38:58.720Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== R: activation holds only onCapabilities hook
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onCapabilities":["hook"]}}
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:41:45.488Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+WARN: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+-- doctor --non-interactive: lines about it
+[config] warnings: plugins.entries.hook-probe: plugin hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/1/0 implicit-startup-lost
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+1/1 of 39, exit 1
+   only core/doctor/workspace-status:
+      warning core/doctor/workspace-status implicit-startup-lost
+1/1 of 1
+   exit 1
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+- hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+
+=================== S: its channel is switched off, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"channels":["probe-chat"],"channelConfigs":{"probe-chat":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}}}
+channels.probe-chat: {"enabled":false}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== T: its channel is switched off, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"channels":["probe-chat"],"channelConfigs":{"probe-chat":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}},"activation":{"onStartup":true}}
+channels.probe-chat: {"enabled":false}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== U: its channel is on, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"channels":["probe-chat"],"channelConfigs":{"probe-chat":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}}}
+channels.probe-chat: {"enabled":true}
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T18:48:54.904Z","event":"gateway_start","pid":7}
+-- plugins inspect hook-probe: diagnostic lines
+WARN: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+-- doctor --non-interactive: lines about it
+[config] warnings: plugins.entries.hook-probe: plugin hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/1/0 implicit-startup-lost
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+1/1 of 39, exit 1
+   only core/doctor/workspace-status:
+      warning core/doctor/workspace-status implicit-startup-lost
+1/1 of 1
+   exit 1
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+- hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+
+=================== J: activation holds only onCommands
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"activation":{"onCommands":["policy-check"]}}
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+WARN: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+-- doctor --non-interactive: lines about it
+[config] warnings: plugins.entries.hook-probe: plugin hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+-- plugins doctor, as enabled above: exit 1
+   --json (ok/warnings/configurationWarnings, code): false/1/0 implicit-startup-lost
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+1/1 of 39, exit 1
+   only core/doctor/workspace-status:
+      warning core/doctor/workspace-status implicit-startup-lost
+1/1 of 1
+   exit 1
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+- hook-probe: Plugin file "hook-probe" has a manifest without activation.onStartup, so it does not get the implicit activation.onStartup: true that a plugin file without a manifest gets; other triggers can still start it. Set activation.onStartup to true to request startup with the Gateway, or to false to rely on other triggers. See the activation reference: https://docs.openclaw.ai/plugins/manifest/capabilities#activation-reference
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/1/0 implicit-startup-lost
+
+=================== M: kind memory, memory slot off, no activation
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"memory"}
+plugins.slots.memory: none
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 39, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== N: kind memory, memory slot off, onStartup true
+manifest: {"id":"hook-probe","configSchema":{"type":"object","additionalProperties":false},"kind":"memory","activation":{"onStartup":true}}
+plugins.slots.memory: none
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect hook-probe: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with hook-probe in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 39, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with hook-probe in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== O: allowed, denied by a built-in alias, no activation
+manifest: {"id":"minimax","configSchema":{"type":"object","additionalProperties":false}}
+plugins.allow: minimax (no plugins.entries)
+plugins.deny: minimax-portal
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect minimax: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with minimax in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with minimax in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== P: allowed, denied by a built-in alias, onStartup true
+manifest: {"id":"minimax","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+plugins.allow: minimax (no plugins.entries)
+plugins.deny: minimax-portal
+-- probe log (gateway_start = the Gateway started it)
+(empty: not started)
+-- plugins inspect minimax: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with minimax in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with minimax in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+=================== Q: allowed under the same ID, not denied, onStartup true
+manifest: {"id":"minimax","configSchema":{"type":"object","additionalProperties":false},"activation":{"onStartup":true}}
+plugins.allow: minimax (no plugins.entries)
+-- probe log (gateway_start = the Gateway started it)
+{"at":"2026-12-15T19:01:23.237Z","event":"gateway_start","pid":7}
+-- plugins inspect minimax: diagnostic lines
+(none)
+-- doctor --non-interactive: lines about it
+(none)
+exit 0
+-- plugins doctor, as enabled above: exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+-- doctor --lint --all, with minimax in plugins.allow: our findings/with our fix hint, and its exit code
+0/0 of 38, exit 1
+   only core/doctor/workspace-status:
+0/0 of 0
+   exit 0
+-- plugins doctor, with minimax in plugins.allow: lines about it, and its exit code
+(none)
+exit 0
+   --json (ok/warnings/configurationWarnings, code): true/0/0 
+
+phase  started  inspect  doctor  plugins-doctor,allowlisted(reported/exit)  plugins-doctor,as-enabled(exit)  json,allowlisted  json,as-enabled  doctor(exit)  lint --all(ours/hint of all)  lint --all/workspace-status only(exit)
+A      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+B      no yes yes yes/0   1   true/1/0 false/1/0   0   1/1 of 39   1/1
+C      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+D      no no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+E      no yes yes yes/0   1   true/1/0 false/1/0   0   1/1 of 39   1/1
+F      yes no no no/1   1   false/0/0 false/0/0   0   0/0 of 38   1/0
+G      yes no no no/0   1   true/0/0 false/0/0   0   0/0 of 38   1/0
+H      no no no no/1   1   false/0/0 false/0/0   0   0/0 of 38   1/0
+I      no no no no/1   1   false/0/0 false/0/0   0   0/0 of 38   1/0
+J      no yes yes yes/0   1   true/1/0 false/1/0   0   1/1 of 39   1/1
+K      no yes yes yes/0   0   true/1/0 true/1/0   0   1/1 of 39   1/1
+L      yes no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+M      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 39   1/0
+N      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 39   1/0
+O      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+P      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+Q      yes no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+R      yes yes yes yes/0   1   true/1/0 false/1/0   0   1/1 of 39   1/1
+S      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+T      no no no no/0   0   true/0/0 true/0/0   0   0/0 of 38   1/0
+U      yes yes yes yes/0   1   true/1/0 false/1/0   0   1/1 of 39   1/1
+RESULT: PASS - in these twenty-one setups, only enabled plugins whose manifest sets no onStartup are reported, kept out of startup (B, E, J, K) or started by another trigger (R, U), in all three commands and once in the JSON and in doctor --lint --all, without failing plugins doctor; a legacy ID alone does not enable a plugin (H, I), and a switched-off memory slot (M, N), a denied alias (O, P) and a switched-off channel (S, T) each keep onStartup from starting one
