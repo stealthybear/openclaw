@@ -1,0 +1,19 @@
+tree under test: cf148ac55f473fc20402c3d0575f172e4644da26
+registered project: sample-project
+created session: agent:main:repro-move-att-1797462799
+created failure-notice session: agent:main:repro-move-fail-1797462808
+final_reply: REPORT_READ=CURRENT_ATTACHMENT_SECRET_98765 || MARKER_READ=PROJECT_MARKER_OK
+session projectId: sample-project
+isolation check: scanned 6 worktree files; current payload present=True; prior filenames/payloads absent=True
+failure-notice session projectId: sample-project continuation_fault_injected: True
+failure-notice chat capture:
+  [user] MOVE_EXPIRED_FAIL_CONT: Move to Sample project and summarize expired-report.txt
+  [toolResult] {"status":"started","async":true,"yielded":true,"message":"Conversation move will run after turn cleanup. Started is not success: its result, which may be a refusal, resumes this session as the next turn."}
+  [custom:openclaw.project-move] {"projectName": "Sample project"}
+  [custom:run-failed-before-reply] {}
+  [assistant] The conversation moved to the project, but one or more attachments from your message couldn’t be transferred into the new workspace. Attach any missing files again if they are still needed. OpenClaw couldn’t continue automatically after the move. Send a message here to continue.
+runtime log excerpt:
+  [WARN] Staging skipped for media://inbound/expired-report---bca535f5-3485-4ab9-9aa8-bef270465ccf.txt: unable to resolve a stageable source
+  [WARN] project move attachment staging failed
+  [ERROR] Conversation move handoff failed: ⚠️ Couldn't sign in to the AI service. Sign in again under Models in the OpenClaw app or run `openclaw configure`.  Error details: No API key found for provider "google". Auth store: [path] (agentDi
+RESULT: PASS - current attachment re-staged & isolated, and failure notice reports re-upload + continuation guidance

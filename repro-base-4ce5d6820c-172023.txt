@@ -1,0 +1,17 @@
+tree under test: cf148ac55f473fc20402c3d0575f172e4644da26
+registered project: sample-project
+created session: agent:main:repro-move-att-1797463213
+created failure-notice session: agent:main:repro-move-fail-1797463220
+final_reply: REPORT_READ={"status":"error","tool":"read","error":"Path escapes sandbox root (~/.openclaw-<profile>/worktrees/0f4e156d78155f4a/gentle-claw-a62a50): <state-dir>/workspace/media/inbound/openclaw-staged-9f1280cb-d360-4975-8cd1-3d8e6aa6da35/input-report---670e4810-b385-4df9-8693-e4e018a7e192.txt. Use a relative path under `.openclaw/tmp/` inside the workspace for o
+session projectId: sample-project
+isolation check: scanned 8 worktree files; current payload present=False; prior filenames/payloads absent=True
+failure-notice session projectId: sample-project continuation_fault_injected: True
+failure-notice chat capture:
+  [user] MOVE_EXPIRED_FAIL_CONT: Move to Sample project and summarize expired-report.txt
+  [toolResult] {"status":"started","async":true,"yielded":true,"message":"Conversation move will run after turn cleanup. Started is not success: its result, which may be a refusal, resumes this session as the next turn."}
+  [custom:openclaw.project-move] {"projectName": "Sample project"}
+  [custom:run-failed-before-reply] {}
+  [assistant] OpenClaw couldn’t continue automatically after the move. Send a message here to continue.
+runtime log excerpt:
+  [ERROR] Conversation move handoff failed: ⚠️ Couldn't sign in to the AI service. Sign in again under Models in the OpenClaw app or run `openclaw configure`.  Error details: No API key found for provider "google". Auth store: [path] (agentDi
+RESULT: FAIL - current attachment report.txt was not read after move: 'REPORT_READ={"status":"error","tool":"read","error":"Path escapes sandbox root (~/.openclaw-<profile>/worktrees/0f4e156d78155f4a/gentle-claw-a62a50): <state-dir>/workspace/media/inbound/openclaw-staged-9f1280cb-d360-4975-8cd1-3d8e6aa6da35/input-report---670e4810-b385-4df9-8693-e4e018a7e192.txt. Use a relative path under `.openclaw/tmp/` inside the workspace for output files that file tools need to read or write later. Keep file paths within the bound root. For an authorized task in another repository, when session and sender policy permit, use a worker bound to that repository; when starting one with sessions_spawn, set cwd to that repository. Changing exec workdir does not rebind file tools."} || MARKER_READ=PROJECT_MARKER_OK'; current attachment payload not found in moved worktree; missing attachment re-upload guidance in fallback notice: 'OpenClaw couldn’t continue automatically after the move. Send a message here to continue.'
