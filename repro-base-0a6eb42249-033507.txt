@@ -1,0 +1,53 @@
+WIRE + 4951ms [boot        ] C->G subscribe id=24:e7b3cfb2-cc1e-440a-a85f-cc70cdfefbf2 held=False active=[] passive=['agent:main:repro-6897-base', ..., 'agent:main:repro-6897-trig'] (n=10)
+WIRE + 5248ms [boot        ] G->C ACK id=24:e7b3cfb2-cc1e-440a-a85f-cc70cdfefbf2 ok=True
+WIRE + 5274ms [boot        ] C->G subscribe id=27:ac6f67da-8b2f-456d-9750-9bb9796c8db4 held=False active=["agent:main:main"] passive=['agent:main:repro-6897-base', ..., 'agent:main:repro-6897-trig'] (n=10)
+WIRE + 5334ms [boot        ] G->C ACK id=27:ac6f67da-8b2f-456d-9750-9bb9796c8db4 ok=True
+WIRE + 7892ms [boot        ] C->G subscribe id=49:194f6249-65d2-48af-8e11-70bca76b2430 held=False active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=11)
+WIRE + 7907ms [boot        ] G->C ACK id=49:194f6249-65d2-48af-8e11-70bca76b2430 ok=True
+WIRE +13099ms [churn       ] C->G subscribe id=52:f5f2b0f8-b101-427c-996f-8a44a411de42 held=True active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=12)
+WIRE +13110ms [churn       ] G->C ACK(held) id=52:f5f2b0f8-b101-427c-996f-8a44a411de42 ok=True
+WIRE +18191ms [churn       ] C->G subscribe id=55:edf4295f-0feb-4a5a-b8a7-aeb0a73413a6 held=True active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=13)
+WIRE +18203ms [churn       ] G->C ACK(held) id=55:edf4295f-0feb-4a5a-b8a7-aeb0a73413a6 ok=True
+WIRE +23553ms [churn       ] C->G subscribe id=57:a31cbc57-a363-4909-85a0-e3899e856447 held=True active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=14)
+WIRE +23556ms [churn       ] G->C ACK(held) id=57:a31cbc57-a363-4909-85a0-e3899e856447 ok=True
+WIRE +28581ms [churn       ] C->G subscribe id=59:a9a204c0-02c3-4e88-b4de-933e12f33660 held=True active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=15)
+WIRE +28585ms [churn       ] G->C ACK(held) id=59:a9a204c0-02c3-4e88-b4de-933e12f33660 ok=True
+WIRE +33618ms [churn       ] C->G subscribe id=61:608c5a3a-25ec-43fc-a399-6febef7bb616 held=True active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=16)
+WIRE +33622ms [churn       ] G->C ACK(held) id=61:608c5a3a-25ec-43fc-a399-6febef7bb616 ok=True
+WIRE +34414ms [churn-ack   ] G->C ACK(released) id=52:f5f2b0f8-b101-427c-996f-8a44a411de42
+WIRE +34414ms [churn-ack   ] G->C ACK(released) id=55:edf4295f-0feb-4a5a-b8a7-aeb0a73413a6
+WIRE +34414ms [churn-ack   ] G->C ACK(released) id=57:a31cbc57-a363-4909-85a0-e3899e856447
+WIRE +34414ms [churn-ack   ] G->C ACK(released) id=59:a9a204c0-02c3-4e88-b4de-933e12f33660
+WIRE +34414ms [churn-ack   ] G->C ACK(released) id=61:608c5a3a-25ec-43fc-a399-6febef7bb616
+WIRE +40449ms [fg-switch   ] C->G subscribe id=63:35671898-7155-4dd9-ab3c-cd424aec896a held=True active=["agent:main:main"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=17)
+WIRE +40455ms [fg-switch   ] G->C ACK(held) id=63:35671898-7155-4dd9-ab3c-cd424aec896a ok=True
+WIRE +40676ms [fg-switch   ] C->G subscribe id=74:3ed089be-723a-4170-b6f5-2cac592be6fb held=True active=[] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=17)
+WIRE +40764ms [fg-switch   ] C->G subscribe id=78:8248c6d8-6d08-43e7-b9b8-56ecf3dcfef0 held=True active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=16)
+WIRE +40804ms [fg-switch   ] G->C ACK(held) id=74:3ed089be-723a-4170-b6f5-2cac592be6fb ok=True
+WIRE +40879ms [fg-switch   ] G->C ACK(held) id=78:8248c6d8-6d08-43e7-b9b8-56ecf3dcfef0 ok=True
+WIRE +41403ms [fg-switch   ] G->C ACK(released) id=63:35671898-7155-4dd9-ab3c-cd424aec896a
+WIRE +41403ms [fg-switch   ] G->C ACK(released) id=74:3ed089be-723a-4170-b6f5-2cac592be6fb
+WIRE +41403ms [fg-switch   ] G->C ACK(released) id=78:8248c6d8-6d08-43e7-b9b8-56ecf3dcfef0
+WIRE +43075ms [return-setup] G->C event:controlUi.sessionPullRequests.changed agent:main:repro-43-p-02 PR #17
+WIRE +47159ms [return-badge] C->G subscribe id=97:8e0fdb52-61ce-41f1-b9a5-c1dc675d5df3 held=True active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=17)
+WIRE +47176ms [return-badge] G->C ACK(held) id=97:8e0fdb52-61ce-41f1-b9a5-c1dc675d5df3 ok=True
+WIRE +47521ms [return-badge] C->G subscribe id=98:fc3d515c-2a4c-4a15-a304-9997361a2dd9 held=True active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=15)
+WIRE +47530ms [return-badge] G->C ACK(held) id=98:fc3d515c-2a4c-4a15-a304-9997361a2dd9 ok=True
+WIRE +47532ms [return-badge] G->C event:controlUi.sessionPullRequests.changed agent:main:repro-43-p-02 PR #18 (hidden)
+WIRE +47754ms [return-badge] C->G subscribe id=99:13eab6d6-01ee-490b-8efb-19cbe91ff882 held=True active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=17)
+WIRE +47763ms [return-badge] G->C ACK(held) id=99:13eab6d6-01ee-490b-8efb-19cbe91ff882 ok=True
+WIRE +48072ms [return-badge] G->C ACK(released) id=97:8e0fdb52-61ce-41f1-b9a5-c1dc675d5df3
+WIRE +48072ms [return-badge] G->C ACK(released) id=98:fc3d515c-2a4c-4a15-a304-9997361a2dd9
+WIRE +48072ms [return-badge] G->C ACK(released) id=99:13eab6d6-01ee-490b-8efb-19cbe91ff882
+WIRE +48878ms [return-badge] DOM  return-badge init='#17 · Open' returned='' subsBefore=3 subsAfter=3
+WIRE +53764ms [mixed-refresh] C->G subscribe id=101:cc5787bc-fc63-4f2c-b38c-1f431306c952 held=True active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=18)
+WIRE +53768ms [mixed-refresh] G->C ACK(held) id=101:cc5787bc-fc63-4f2c-b38c-1f431306c952 ok=True
+WIRE +58863ms [mixed-refresh] C->G subscribe id=103:86a3946a-9e04-453e-a7df-8ecf869a7814 held=True active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=19)
+WIRE +58880ms [mixed-refresh] G->C ACK(held) id=103:86a3946a-9e04-453e-a7df-8ecf869a7814 ok=True
+WIRE +59498ms [mixed-refresh] G->C event:agent tool result on agent:main:repro-43-p-01
+WIRE +67592ms [mixed-refresh] G->C ACK(released) id=101:cc5787bc-fc63-4f2c-b38c-1f431306c952
+WIRE +67592ms [mixed-refresh] G->C ACK(released) id=103:86a3946a-9e04-453e-a7df-8ecf869a7814
+WIRE +67594ms [mixed-refresh] C->G subscribe id=105:130b70f9-5254-405b-8ab1-a51cb580861a held=False active=["agent:main:repro-43-p-01"] passive=['agent:main:repro-43-base', ..., 'agent:main:repro-6897-trig'] (n=19) refresh=["agent:main:repro-43-p-01"]
+WIRE +67596ms [mixed-refresh] G->C ACK id=105:130b70f9-5254-405b-8ab1-a51cb580861a ok=True
+REPRO_LIVE: created=5 beforeAck=5 heldAcks=5 afterAck=5 allPresent=true fgBeforeClick=1 fgImmediate=true returnBadge=false refDeferred=2 refreshImmediate=false
+RESULT: FAIL - live_chrome_ws churn=5 beforeAck=5 afterAck=5 allPresent=true fgImmediate=true returnBadge=false refreshImmediate=false
