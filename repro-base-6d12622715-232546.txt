@@ -1,0 +1,138 @@
+tree under test: 6d1262271555da6d58e396b80b882c2d094c8cbc
+
+== The Gateway owner on the Gateway's machine (shared token) ==
+
+$ openclaw system presence --json
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+$ openclaw gateway call system-presence --json
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+$ openclaw gateway call system-presence --admin --json   (control)
+  row: host=<set>, ip=<set>, version="2026.12.12", platform="linux 7.0.0-48-generic", deviceFamily="Linux", modelIdentifier="System Product Name", mode="gateway", reason="self", instanceId=<set>, text=<set>
+  exit 0, full rows -> ok
+
+== An operator on another device, approved for operator.read ==
+scopes this device keeps with its token: ["operator.read"]
+
+$ openclaw system presence --json   (stored device token)
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+$ openclaw gateway call system-presence --json   (stored device token)
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+$ openclaw system presence --json   (shared token)
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+$ openclaw gateway call system-presence --json   (shared token)
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+== The same device after the owner replaced its token with one for operator.sessions.read only ==
+pending requests: none | approved: ['operator.read'] | device token scopes: ['operator.sessions.read']
+scopes this device still keeps with its old token: ["operator.sessions.read"]
+
+$ openclaw gateway call system-presence --json   (shared token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw system presence --json   (shared token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+  sign-ins the Gateway refused: none -> ok
+  grant and requests afterwards: pending requests: none | approved: ['operator.read'] | device token scopes: ['operator.sessions.read'] -> ok
+
+== A device approved only for operator.sessions.read ==
+pending requests: none | approved: ['operator.sessions.read'] | device token scopes: ['operator.sessions.read']
+
+$ openclaw system presence --json   (shared token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json   (shared token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw system presence --json   (stored device token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json   (stored device token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw system presence --json   (OPENCLAW_GATEWAY_TOKEN=<device token>)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json   (OPENCLAW_GATEWAY_TOKEN=<device token>)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw system presence --json --token <device token>
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json --token <device token>
+  row: text=""
+  exit 0, stripped rows -> ok
+
+  sign-ins the Gateway refused: none -> ok
+  grant and requests afterwards: pending requests: none | approved: ['operator.sessions.read'] | device token scopes: ['operator.sessions.read'] -> ok
+
+$ openclaw gateway call system-presence --json --url ws://127.0.0.1:<port> --token <device token>   (sends no device, refused on main too)
+  exit 1, reason: token mismatch -> ok
+
+== The same device with a sign-in limit of 2 failures (loopback not exempt) ==
+
+$ openclaw system presence --json   (stored device token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json   (stored device token)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw system presence --json   (OPENCLAW_GATEWAY_TOKEN=<device token>)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json   (OPENCLAW_GATEWAY_TOKEN=<device token>)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw system presence --json --token <device token>
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json --token <device token>
+  row: text=""
+  exit 0, stripped rows -> ok
+
+  sign-ins the Gateway refused: none -> ok
+
+$ openclaw system presence --json --token <wrong token>
+  exit 1, reason: token mismatch -> ok
+
+$ openclaw gateway call system-presence --json   (shared token, after one failure)
+  row: text=""
+  exit 0, stripped rows -> ok
+
+$ openclaw gateway call system-presence --json   (the owner, same address)
+  row: text=""
+  exit 0, stripped rows -> NOT OK, expected full
+
+$ openclaw system presence --json --token <wrong token>
+  exit 1, reason: token mismatch -> ok
+
+$ openclaw system presence --json --token <wrong token>   (limit reached: both wrong tokens were counted)
+  exit 1, reason: too many failed -> ok
+  sign-ins the Gateway refused: token_mismatch x1, rate_limited x1
+
+RESULT: FAIL - see the NOT OK lines
