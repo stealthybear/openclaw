@@ -1,0 +1,203 @@
+healthy after 9s (unit ocfix-gw-b-a9e07a-update-restart-defer)
+== step 0: idle update.auto restart (should stay quiet)
+{
+  "ok": true,
+  "status": "scheduled",
+  "preflight": {
+    "safe": true,
+    "counts": {
+      "queueSize": 0,
+      "pendingReplies": 0,
+      "embeddedRuns": 0,
+      "backgroundExecSessions": 0,
+      "agentRuns": 0,
+      "acpRuns": 0,
+      "mediaRuns": 0,
+      "sessionAdmissions": 0,
+      "chatRuns": 0,
+      "queuedTurns": 0,
+      "terminalSessions": 0,
+      "rootRequests": 0,
+      "cronRuns": 0,
+      "sessionMutations": 0,
+      "terminalPersistence": 0,
+      "lifecycleWrites": 0,
+      "totalActive": 0
+    },
+    "blockers": [],
+    "summary": "safe to restart now"
+  },
+  "restart": {
+    "ok": true,
+    "pid": 7,
+    "signal": "SIGUSR2",
+    "reason": "update.auto",
+    "mode": "emit",
+    "cooldownMsApplied": 0,
+    "delayMs": 0,
+    "coalesced": false,
+    "emitHooksQueued": false
+  }
+}
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== step 1: start 4s foreground exec turn, then request update.auto restart
+{
+  "ok": true,
+  "status": "deferred",
+  "preflight": {
+    "safe": false,
+    "counts": {
+      "queueSize": 1,
+      "pendingReplies": 0,
+      "embeddedRuns": 1,
+      "backgroundExecSessions": 0,
+      "agentRuns": 1,
+      "acpRuns": 0,
+      "mediaRuns": 0,
+      "sessionAdmissions": 1,
+      "chatRuns": 0,
+      "queuedTurns": 0,
+      "terminalSessions": 0,
+      "rootRequests": 1,
+      "cronRuns": 0,
+      "sessionMutations": 0,
+      "terminalPersistence": 0,
+      "lifecycleWrites": 0,
+      "totalActive": 5
+    },
+    "blockers": [
+      {
+        "kind": "queue",
+        "count": 1,
+        "message": "1 queued or active operation(s): main (active=1, queued=0)"
+      },
+      {
+        "kind": "embedded-run",
+        "count": 1,
+        "message": "1 active embedded run(s)"
+      },
+      {
+        "kind": "agent-run",
+        "count": 1,
+        "message": "1 admitted agent run(s)"
+      },
+      {
+        "kind": "root-request",
+        "count": 1,
+        "message": "1 active gateway request(s): ws:agent"
+      },
+      {
+        "kind": "session-admission",
+        "count": 1,
+        "message": "1 admitted session turn(s): agent:main:explicit:repro-defer-459333"
+      }
+    ],
+    "summary": "1 queued or active operation(s): main (active=1, queued=0); 1 active embedded run(s); 1 admitted agent run(s); 1 active gateway request(s): ws:agent; 1 admitted session turn(s): agent:main:explicit:repro-defer-459333"
+  },
+  "restart": {
+    "ok": true,
+    "pid": 7,
+    "signal": "SIGUSR2",
+    "reason": "update.auto",
+    "mode": "emit",
+    "cooldownMsApplied": 0,
+    "delayMs": 0,
+    "coalesced": false,
+    "emitHooksQueued": false
+  }
+}
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== step 2: start 90s foreground exec turn (yieldMs=90000), then request update.auto restart (no skipDeferral)
+{
+  "ok": true,
+  "status": "deferred",
+  "preflight": {
+    "safe": false,
+    "counts": {
+      "queueSize": 1,
+      "pendingReplies": 0,
+      "embeddedRuns": 1,
+      "backgroundExecSessions": 0,
+      "agentRuns": 1,
+      "acpRuns": 0,
+      "mediaRuns": 0,
+      "sessionAdmissions": 1,
+      "chatRuns": 0,
+      "queuedTurns": 0,
+      "terminalSessions": 0,
+      "rootRequests": 1,
+      "cronRuns": 0,
+      "sessionMutations": 0,
+      "terminalPersistence": 0,
+      "lifecycleWrites": 0,
+      "totalActive": 5
+    },
+    "blockers": [
+      {
+        "kind": "queue",
+        "count": 1,
+        "message": "1 queued or active operation(s): main (active=1, queued=0)"
+      },
+      {
+        "kind": "embedded-run",
+        "count": 1,
+        "message": "1 active embedded run(s)"
+      },
+      {
+        "kind": "agent-run",
+        "count": 1,
+        "message": "1 admitted agent run(s)"
+      },
+      {
+        "kind": "root-request",
+        "count": 1,
+        "message": "1 active gateway request(s): ws:agent"
+      },
+      {
+        "kind": "session-admission",
+        "count": 1,
+        "message": "1 admitted session turn(s): agent:main:explicit:repro-kill-459333"
+      }
+    ],
+    "summary": "1 queued or active operation(s): main (active=1, queued=0); 1 active embedded run(s); 1 admitted agent run(s); 1 active gateway request(s): ws:agent; 1 admitted session turn(s): agent:main:explicit:repro-kill-459333"
+  },
+  "restart": {
+    "ok": true,
+    "pid": 7,
+    "signal": "SIGUSR2",
+    "reason": "update.auto",
+    "mode": "emit",
+    "cooldownMsApplied": 0,
+    "delayMs": 0,
+    "coalesced": false,
+    "emitHooksQueued": false
+  }
+}
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== step 3: interrupt foreground shell turn, rotate gateway.auth.token while stopped, restart -> admission-failed with pendingShellCalls=1
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+healthy after 10s (unit ocfix-gw-b-a9e07a-update-restart-defer)
+== matching log lines ==
+INFO startup restart resume: []
+INFO received SIGUSR2; restarting; blockers=[]
+INFO shutdown restart resume: []
+INFO startup restart resume: []
+INFO gateway restart reason=update.auto deferring for active work pending=5
+INFO gateway restart reason=update.auto active work drained
+INFO received SIGUSR2; restarting; blockers=[]
+INFO shutdown restart resume: []
+INFO startup restart resume: []
+INFO gateway restart reason=update.auto deferring for active work pending=5
+WARN gateway restart reason=update.auto still deferred after 30004ms pending=5
+WARN gateway restart reason=update.auto timeout after 60007ms pending=5; forcing restart
+WARN received SIGUSR2 3 times in 5 min: another supervisor may be managing this Gateway — see `openclaw gateway status --deep`
+INFO received SIGUSR2; restarting; blockers=[{"kind":"queue","count":1,"message":"1 queued or active operation(s): main (active=1, queued=0)"},{"kind":"embedded-run","count":1,"message":"1 active embedded run(s)"},{"kind":"agent-run","count":1,"message":"1 admitted agent run(s)"},{"kind":"root-request","count":1,"message":"1 active gateway request(s): ws:agent"},{"kind":"session-admission","count":1,"message":"1 admitted session turn(s): agent:main:explicit:repro-kill-459333"}]
+INFO shutdown restart resume: [{"agentId":"main","marked":1,"skipped":0,"reasons":{}}]
+INFO startup restart resume outcome: {"agentId":"main","sessionKey":"agent:main:explicit:repro-kill-459333","outcome":"resumed","pendingShellCalls":1}
+INFO startup restart resume: [{"agentId":"main","resumed":1,"parked":0,"skipped":0,"reasons":{},"pendingShellCalls":1}]
+INFO shutdown restart resume: [{"agentId":"main","marked":2,"skipped":0,"reasons":{}}]
+INFO startup restart resume outcome: {"agentId":"main","sessionKey":"agent:main:explicit:repro-kill-459333","outcome":"skipped","reason":"admission-failed","pendingShellCalls":1}
+INFO startup restart resume outcome: {"agentId":"main","sessionKey":"agent:main:explicit:repro-refuse-459333","outcome":"skipped","reason":"admission-failed","pendingShellCalls":1}
+INFO startup restart resume: [{"agentId":"main","resumed":0,"parked":0,"skipped":2,"reasons":{"admission-failed":2},"pendingShellCalls":2}]
+checks: idle_clean=1 has_defer=1 has_drain=1 has_still_deferred=1 has_timeout=1 has_resumed_shell=1 has_refused_shell=1
+RESULT: PASS - idle stayed quiet; logged deferral, clean drain, 30s warning, 60s timeout force, resumed pendingShellCalls=1, and revoked admission-failed pendingShellCalls=1
