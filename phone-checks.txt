@@ -1,0 +1,18 @@
+== before: main at a8adb4b708
+WORKING after 3 s: question on screen: True
+WORKING after 6 s: question on screen: True
+WORKING after 9 s: question on screen: True
+WORKING after 12 s: question on screen: True
+WORKING after 15 s: question on screen: True
+WORKING after 18 s: question on screen: True
+FINISHED: question on screen: False
+RESTARTED: question on screen: False
+== after: this change at 14c33846a5
+WORKING after 3 s: question on screen: True
+WORKING after 6 s: question on screen: True
+WORKING after 9 s: question on screen: True
+WORKING after 12 s: question on screen: True
+WORKING after 15 s: question on screen: True
+WORKING after 18 s: question on screen: True
+FINISHED: question on screen: True
+RESTARTED: question on screen: True

@@ -1,0 +1,6 @@
+Android emulator, scripted model replies. Old app: built from v2026.12.27. New app: this change at 14c33846a5, installed over it with adb install -r, app data kept.
+1 old app, online: chat opens: True | question and choices on screen: False | last reply on screen: True | folded work row: True
+2 old app, offline: chat opens: True | question and choices on screen: False | last reply on screen: True | folded work row: True
+3 updated app, still offline, chat saved by the old app: chat opens: True | question and choices on screen: False | last reply on screen: True | folded work row: True
+4 updated app, online again: chat opens: True | question and choices on screen: True | last reply on screen: True | folded work row: True
+5 updated app, offline again: chat opens: True | question and choices on screen: True | last reply on screen: True | folded work row: True
