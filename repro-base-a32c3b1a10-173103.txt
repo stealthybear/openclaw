@@ -1,0 +1,27 @@
+Claude Code's own file: 3 blank thinking rows (3 directly before a tool call), 5308 signature bytes
+first page: 8 rows, 7 show something, 1 blank thinking; 8985 bytes, 1632 of them signatures
+scrolled page 1: 8 rows, 7 show something, 1 blank thinking; 8986 bytes, 1632 of them signatures
+  ids: b99de6ba 09896711 30b03a42 99d284ac f3bc72d3 1bdf6a7a 95007c81 a8fdfe05
+scrolled page 2: 7 rows, 5 show something, 2 blank thinking; 9572 bytes, 3676 of them signatures
+  ids: c3909a05 e22552ff ad794be8 edcc54bd 73e6bee8 489a7766 9ef604ca
+  empty steps in this stretch of Claude Code's own file: 2
+whole chat: 18 rows, 15 show something, 3 blank thinking; 21360 bytes, 5308 of them signatures
+kept: 2 questions, 11 tool calls, answer shown 2 time(s)
+sessions_history tool: 18 rows, 15 show something, 3 blank thinking; 19741 bytes, 5308 of them signatures
+newest page, limit 1: 1 rows show something, 0 blank thinking
+newest page, limit 2: 2 rows show something, 0 blank thinking
+newest page, limit 3: 3 rows show something, 0 blank thinking
+newest page, limit 4: 4 rows show something, 0 blank thinking
+newest page, limit 5: 5 rows show something, 0 blank thinking
+newest page, limit 6: 6 rows show something, 0 blank thinking
+newest page, limit 7: 6 rows show something, 1 blank thinking
+newest page, limit 8: 7 rows show something, 1 blank thinking
+newest page, limit 9: 8 rows show something, 1 blank thinking
+newest page, limit 10: 9 rows show something, 1 blank thinking
+newest page, limit 11: 10 rows show something, 1 blank thinking
+newest page, limit 12: 11 rows show something, 1 blank thinking
+newest page, limit 13: 12 rows show something, 1 blank thinking
+newest page, limit 14: 13 rows show something, 1 blank thinking
+newest page, limit 15: 13 rows show something, 2 blank thinking
+RESULT: FAIL - 9 of 15 page sizes come back with too few rows that show something, 5308 signature bytes sent for the whole chat
+ocfix: repro.sh exited non-zero (rc=1)

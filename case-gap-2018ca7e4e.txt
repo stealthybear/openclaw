@@ -1,0 +1,32 @@
+Claude Code saved [["thinking"],["tool_use"],["tool_use"],["thinking"]]
+whole chat: 14 rows
+   {"role":"user","content":"text"}
+   {"role":"assistant","content":["thinking"],"usage":{"input":2,"output":443}}
+   {"role":"assistant","content":["text"],"usage":{"input":2,"output":443}}
+   {"role":"user","content":"text"}
+   {"role":"assistant","content":["thinking"],"usage":{"input":2,"output":185}}
+   {"role":"assistant","content":["toolcall","tool_result"],"usage":{"input":2,"output":185}}
+   {"role":"assistant","content":["thinking"],"usage":{"input":2,"output":223}}
+   {"role":"assistant","content":["toolcall","tool_result"],"usage":{"input":2,"output":223}}
+   {"role":"assistant","content":["thinking","canvas(widget)","canvas(widget)"],"usage":{"input":2,"output":358}}
+   {"role":"assistant","content":["toolcall","tool_result"],"usage":{"input":2,"output":358}}
+   {"role":"assistant","content":["toolcall","tool_result"],"usage":{"input":2,"output":116}}
+   {"role":"assistant","content":["thinking"],"usage":{"input":2,"output":258}}
+   {"role":"user","content":"text"}
+   {"role":"assistant","content":["text"],"usage":{"input":2,"output":3}}
+limit 1: newest page 1 rows, 0 empty, 0 widget call(s), 0 widget(s) shown, 0 under the next answer; all 14 pages 2
+limit 2: newest page 2 rows, 0 empty, 0 widget call(s), 0 widget(s) shown, 0 under the next answer; all 7 pages 2
+limit 3: newest page 4 rows, 1 empty, 1 widget call(s), 1 widget(s) shown, 0 under the next answer; all 5 pages 2
+limit 4: newest page 5 rows, 1 empty, 1 widget call(s), 1 widget(s) shown, 0 under the next answer; all 4 pages 2
+limit 5: newest page 7 rows, 2 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 3 pages 2
+limit 6: newest page 9 rows, 3 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 2 pages 2
+limit 7: newest page 11 rows, 4 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 2 pages 2
+limit 8: newest page 12 rows, 4 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 2 pages 2
+limit 9: newest page 14 rows, 5 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 1 pages 2
+limit 10: newest page 14 rows, 5 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 1 pages 2
+limit 11: newest page 14 rows, 5 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 1 pages 2
+limit 12: newest page 14 rows, 5 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 1 pages 2
+limit 13: newest page 14 rows, 5 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 1 pages 2
+limit 14: newest page 14 rows, 5 empty, 2 widget call(s), 2 widget(s) shown, 0 under the next answer; all 1 pages 2
+pages of 1 to 14 entries: 14 right, 0 wrong
+RESULT: PASS - each widget whose tool step is on the page shows on an empty step of its own turn, none under the next answer

@@ -1,0 +1,16 @@
+First history page of five real Claude CLI chats, read from copies of their Claude Code files with the real page reader of both versions.
+main a32c3b1a105, this change 2018ca7e4e1. Limits 8 (512 characters per tool result) and 80 (2,000), 256 KB, as the web app asks.
+
+limit 8, chat 1: main 8 entries, 6 show something, 15581 bytes, 3192 of them signatures; this change 10 entries, 8 show something, 13967 bytes, 0 signatures
+limit 8, chat 2: main 8 entries, 5 show something, 12498 bytes, 4336 of them signatures; this change 11 entries, 8 show something, 11016 bytes, 0 signatures
+limit 8, chat 3: main 8 entries, 6 show something, 18524 bytes, 2800 of them signatures; this change 11 entries, 8 show something, 18688 bytes, 0 signatures
+limit 8, chat 4: main 8 entries, 6 show something, 19548 bytes, 4868 of them signatures; this change 11 entries, 8 show something, 20829 bytes, 0 signatures
+limit 8, chat 5: main 8 entries, 6 show something, 16485 bytes, 5964 of them signatures; this change 10 entries, 8 show something, 14150 bytes, 0 signatures
+limit 8, all: main 29 of 40 places show something, signatures 26% of 82636 bytes; this change 40 show something, 78650 bytes (-5%)
+
+limit 80, chat 1: main 80 entries, 65 show something, 162723 bytes, 31408 of them signatures; this change 100 entries, 80 show something, 173016 bytes, 0 signatures
+limit 80, chat 2: main 80 entries, 60 show something, 145417 bytes, 37212 of them signatures; this change 106 entries, 80 show something, 140156 bytes, 0 signatures
+limit 80, chat 3: main 80 entries, 62 show something, 185019 bytes, 33760 of them signatures; this change 102 entries, 80 show something, 193091 bytes, 0 signatures
+limit 80, chat 4: main 80 entries, 59 show something, 196012 bytes, 45976 of them signatures; this change 104 entries, 80 show something, 185588 bytes, 0 signatures
+limit 80, chat 5: main 80 entries, 62 show something, 176757 bytes, 46256 of them signatures; this change 103 entries, 80 show something, 166372 bytes, 0 signatures
+limit 80, all: main 308 of 400 places show something, signatures 22% of 865928 bytes; this change 400 show something, 858223 bytes (-1%)

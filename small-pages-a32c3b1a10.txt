@@ -1,0 +1,5 @@
+chat: 1 question, 1 answer of 18 blocks, then 150 empty thinking steps (one redacted)
+HTTP history, limit 2: 76 pages, 152 rows; page sizes [2]; next cursors [151, 149, 147, 145] ... [5, 3]
+sessions_history, limit 1: first call returned 1 row(s); 151 calls, 0 placeholders, 18 of 18 answer blocks reached; largest page 72775 bytes
+opaque signature or redacted data sent: yes
+RESULT: FAIL - opaque data
