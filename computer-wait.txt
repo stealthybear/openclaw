@@ -1,0 +1,6 @@
+58f20d19adc, Claude CLI, cua-computer plugin on an Xvfb desktop; message sent in the Control UI during computer action wait
+wait called with {"action": "wait", "target": "gateway", "duration": 60}
+message sent 8.0 s into the 60 s wait
+the wait returned 0.1 s after the message: Interrupted by a new message.
+the agent acted 2.0 s after the message
+RESULT: PASS - 50.0 s before the wait would have ended

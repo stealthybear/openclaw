@@ -1,0 +1,7 @@
+== stw-base (stw-base running 2026.12.11 port 19889 /home/openclaw/.cache/openclaw-fixes/pkgs/steer-ends-tool-waits/df834ba4a3/openclaw-2026.12.11.tgz), mode exec, model gateway default
+message sent 8.1 s after the command started: {"runId": "253864af-1373-452b-858f-cf28ccf0ea30", "status": "started"}
+command: started once = True, finished = 60.0 s after its start
+agent acted on the message: 54.5 s after it was sent
+tool results Claude got: 4, of them 'Interrupted by a new message.': 0
+final answer: "OUT455940ff\n\nThe `acted` file is created as you asked (empty, 0 bytes, at `/home/openclaw/.openclaw/workspace/.openclaw/tmp/steer-wait-jk3zhcqe/acted`). I didn'"; contains the command's output: True
+RESULT: FAIL - the agent acted only 2.5 s AFTER the command ended (54 s wait)

@@ -1,0 +1,8 @@
+58f20d19adc, Claude CLI (Haiku 5.5), tools.exec.mode=auto, real reviewer model openai/gpt-6.1-sol; message sent during the review
+command started before the message: False
+the review passed and the command started 10.1 s after the message
+asked a person instead: False
+command runs: 1; finished: True
+answered the message 1.9 s after the command started
+RESULT: PASS - answered 38.1 s before the command ended
+tool result: "Exec auto-review allowed once (risk=medium): The command only creates temporary marker files and waits briefly" ... "Command still running"

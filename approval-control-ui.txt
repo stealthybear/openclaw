@@ -1,0 +1,60 @@
+Control UI, message sent while the command's approval was pending, then "Allow once".
+
+== OpenClaw 2026.12.11, main at df834ba4a32, built-in runtime with a scripted model
+command started before the approval: False
+after the approval the command NEVER started
+command runs: 0; finished: False
+the model received: "Interrupted by a new message."
+RESULT: FAIL
+
+== OpenClaw 2026.12.11 + this change (df990554ba), built-in runtime with a scripted model
+command started before the approval: False
+after the approval the command started in 0.0 s
+command runs: 1; finished: True
+answered the message 0.5 s after the approval
+the model received: "Command still running (session dawn-sage:942e0cbd7114, pid 1181464), times out in 30m. ..."
+RESULT: PASS - answered 39.5 s before the command ended
+
+== OpenClaw 2026.12.11 + this change (df990554ba), Claude CLI with Claude Haiku 5.5
+command started before the approval: False
+after the approval the command started in 0.0 s
+command runs: 1; finished: True
+answered the message 1.4 s after the approval
+RESULT: PASS - answered 38.6 s before the command ended
+
+Same setup, this change (df990554ba), but "Deny" or "Stop" instead of "Allow once".
+
+== Claude CLI with Claude Haiku 5.5, Deny
+command ran: False; approval prompt still open: False; answered the message: True
+RESULT: PASS
+== Claude CLI with Claude Haiku 5.5, Stop
+command ran: False; approval prompt still open: False; answered the message: True (in a new turn)
+RESULT: PASS
+== built-in runtime with a scripted model, Deny
+command ran: False; approval prompt still open: False; answered the message: True
+the model received: "Exec denied (... user-denied): ... Command did not run: an operator declined this execution approval."
+RESULT: PASS
+== built-in runtime with a scripted model, Stop
+command ran: False; approval prompt still open: False; answered the message: True (in a new turn)
+the model received: "Tool call interrupted. The user stopped this run on purpose. ..."
+RESULT: PASS
+
+Same setup, built-in runtime with a scripted model. Instead of a click, the session's permission mode changes to read-only while the approval is pending.
+
+== this change (99c5916e23), after a message
+command ran: False; approval prompt still open: False
+the model received: "Aborted"
+RESULT: PASS
+== main at df834ba4a32, no message (what the model should be told)
+command ran: False; approval prompt still open: False
+the model received: "Aborted"
+== main at df834ba4a32, after a message
+command ran: False; approval prompt still open: False
+the model received: "Exec denied (... approval-request-failed): ... Command did not run: approval request failed. Interrupted by a new message."
+
+Same setup, the command's folder becomes unusable while the approval is pending, then "Allow once".
+
+== this change (99c5916e23), after a message
+command ran: False; approval prompt still open: False
+the model received: "{\"status\":\"error\",\"tool\":\"exec\",\"error\":\"spawn /usr/bin/bash EACCES\"}"
+RESULT: PASS

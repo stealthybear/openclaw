@@ -1,0 +1,8 @@
+== stw-fix (stw-fix running 2026.12.11 port 19891 /home/openclaw/.cache/openclaw-fixes/pkgs/steer-ends-tool-waits/df990554ba/openclaw-2026.12.11.tgz), mode exec, model gateway default
+message sent 8.0 s after the command started: {"runId": "d3d4ed71-9f18-40b8-8863-2118729c6c56", "status": "started"}
+command: started once = True, finished = 60.0 s after its start
+agent acted on the message: 2.5 s after it was sent
+tool results Claude got: 3, of them 'Interrupted by a new message.': 1
+trajectory of the cut wait: exec status=cancelled success=False
+final answer: 'OUT4aacf652'; contains the command's output: True
+RESULT: PASS - the agent acted 2.5 s after the message, 49.4 s before the command ended

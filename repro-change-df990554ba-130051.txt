@@ -1,0 +1,5 @@
+== stw-fix (stw-fix running 2026.12.11 port 19891 /home/openclaw/.cache/openclaw-fixes/pkgs/steer-ends-tool-waits/df990554ba/openclaw-2026.12.11.tgz), mode quiet, model gateway default
+command: started once = True, finished = 60.0 s after its start
+tool results Claude got: 2, of them 'Interrupted by a new message.': 0
+final answer: 'OUT1e473aab'; contains the command's output: True
+RESULT: PASS - no message: the wait lasted until the command ended

@@ -1,0 +1,8 @@
+== stw-base (stw-base running 2026.12.11 port 19889 openclaw-2026.12.11.tgz), mode stop, model gateway default
+stop: {"ok": true, "aborted": true, "runIds": ["763cf210-4625-4d1a-a870-3dd5663b6f92"]}
+command runs: 1; reached its end: False; agent still running: False
+RESULT: PASS - Stop ended the run and its command
+== stw-fix (stw-fix running 2026.12.11 port 19891 openclaw-2026.12.11.tgz, d8bfa03312), mode stop, model gateway default
+stop: {"ok": true, "aborted": true, "runIds": ["fec027a9-bba8-411d-8838-96d119eb05ff"]}
+command runs: 1; reached its end: False; agent still running: False
+RESULT: PASS - Stop ended the run and its command
