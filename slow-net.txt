@@ -1,0 +1,42 @@
+main = 9bd0bafc93f, fix = fc07e7bdd32; order main, fix, fix, main; 8 rounds per block
+flaky-3g: 250 ms round trip (+-80), 1.5 Mbit/s down, 4% of deliveries stall 0.4 s; airplane-sat: 600 ms (+-120), 0.75 Mbit/s down, 3% stall 0.6 s
+STATUS: main (9bd0bafc93f), seed 1, load 3.96
+build checked: main
+{"code": "main", "case": "no delay, open, first messages", "median_s": 2.02, "all_s": [2.18, 2.0, 2.16, 1.94, 2.04, 1.93, 1.92, 2.26]}
+{"code": "main", "case": "no delay, open, full page", "median_s": 2.08, "all_s": [2.27, 2.05, 2.23, 1.99, 2.11, 1.97, 1.99, 2.3]}
+{"code": "main", "case": "flaky-3g, open, first messages", "median_s": 2.58, "all_s": [2.75, 2.8, 2.89, 2.28, 2.42, 2.2, 2.75, 2.26]}
+{"code": "main", "case": "flaky-3g, open, full page", "median_s": 3.04, "all_s": [3.38, 3.42, 3.46, 2.8, 2.88, 2.65, 3.21, 2.72]}
+{"code": "main", "case": "flaky-3g, dropped mid-load, first messages", "median_s": 4.16, "all_s": [4.06, 4.93, 4.38, 4.12, 4.19, 4.22, 3.87, 4.09]}
+{"code": "main", "case": "airplane-sat, open, first messages", "median_s": 2.73, "all_s": [2.8, 2.73, 2.72, 3.43, 2.65, 3.06, 2.51, 2.68]}
+{"code": "main", "case": "airplane-sat, open, full page", "median_s": 3.58, "all_s": [3.6, 3.56, 4.04, 4.23, 3.38, 3.73, 3.23, 3.34]}
+{"code": "main", "case": "airplane-sat, dropped mid-load, first messages", "median_s": 5.64, "all_s": [5.81, 5.17, 5.42, 5.15, 5.62, 5.67, 5.74, 5.8]}
+STATUS: fix (fc07e7bdd320a2e0371286cae9b2717e4b83ab44), seed 1, load 3.44
+build checked: fix
+{"code": "fix", "case": "no delay, open, first messages", "median_s": 1.15, "all_s": [1.18, 1.14, 1.21, 1.15, 1.14, 1.18, 1.15, 1.12]}
+{"code": "fix", "case": "no delay, open, full page", "median_s": 1.23, "all_s": [1.23, 1.23, 1.28, 1.2, 1.22, 1.24, 1.19, 1.19]}
+{"code": "fix", "case": "flaky-3g, open, first messages", "median_s": 1.48, "all_s": [1.34, 1.37, 1.46, 1.37, 1.81, 1.8, 2.31, 1.5]}
+{"code": "fix", "case": "flaky-3g, open, full page", "median_s": 2.13, "all_s": [2.37, 2.02, 2.02, 1.9, 2.26, 2.25, 2.77, 1.9]}
+{"code": "fix", "case": "flaky-3g, dropped mid-load, first messages", "median_s": 2.54, "all_s": [2.88, 2.45, 3.0, 2.54, 2.48, 2.51, 2.85, 2.54]}
+{"code": "fix", "case": "airplane-sat, open, first messages", "median_s": 1.83, "all_s": [1.76, 1.83, 1.78, 2.51, 1.82, 1.71, 1.85, 1.86]}
+{"code": "fix", "case": "airplane-sat, open, full page", "median_s": 2.55, "all_s": [2.56, 2.65, 3.1, 3.31, 2.55, 2.37, 2.49, 2.52]}
+{"code": "fix", "case": "airplane-sat, dropped mid-load, first messages", "median_s": 4.82, "all_s": [4.88, 4.79, 4.46, 4.22, 4.8, 4.85, 4.95, 4.88]}
+STATUS: fix (fc07e7bdd320a2e0371286cae9b2717e4b83ab44), seed 2, load 3.74
+build checked: fix
+{"code": "fix", "case": "no delay, open, first messages", "median_s": 1.15, "all_s": [1.15, 1.15, 1.17, 1.15, 1.16, 1.17, 1.17, 1.13]}
+{"code": "fix", "case": "no delay, open, full page", "median_s": 1.22, "all_s": [1.21, 1.23, 1.24, 1.2, 1.24, 1.24, 1.21, 1.2]}
+{"code": "fix", "case": "flaky-3g, open, first messages", "median_s": 1.43, "all_s": [1.49, 1.43, 1.44, 1.43, 1.43, 1.36, 1.48, 1.38]}
+{"code": "fix", "case": "flaky-3g, open, full page", "median_s": 1.94, "all_s": [2.48, 2.04, 1.98, 1.9, 1.97, 1.85, 1.87, 1.77]}
+{"code": "fix", "case": "flaky-3g, dropped mid-load, first messages", "median_s": 2.55, "all_s": [2.96, 2.64, 2.5, 2.56, 2.5, 2.87, 2.55, 2.44]}
+{"code": "fix", "case": "airplane-sat, open, first messages", "median_s": 1.88, "all_s": [1.87, 1.85, 1.91, 1.82, 1.88, 1.88, 1.96, 1.88]}
+{"code": "fix", "case": "airplane-sat, open, full page", "median_s": 2.65, "all_s": [3.22, 2.68, 2.73, 2.54, 2.55, 2.65, 2.64, 2.54]}
+{"code": "fix", "case": "airplane-sat, dropped mid-load, first messages", "median_s": 4.37, "all_s": [4.99, 4.41, 4.5, 4.17, 4.32, 4.2, 4.39, 4.34]}
+STATUS: main (9bd0bafc93f), seed 2, load 5.34
+build checked: main
+{"code": "main", "case": "no delay, open, first messages", "median_s": 1.92, "all_s": [1.89, 1.86, 2.05, 1.96, 1.89, 1.88, 1.94, 2.0]}
+{"code": "main", "case": "no delay, open, full page", "median_s": 1.98, "all_s": [1.97, 1.91, 2.13, 2.01, 1.95, 1.93, 1.99, 2.05]}
+{"code": "main", "case": "flaky-3g, open, first messages", "median_s": 2.1, "all_s": [2.2, 2.23, 2.18, 2.09, 2.1, 2.09, 2.08, 2.1]}
+{"code": "main", "case": "flaky-3g, open, full page", "median_s": 2.6, "all_s": [3.19, 2.82, 2.72, 2.55, 2.62, 2.58, 2.47, 2.49]}
+{"code": "main", "case": "flaky-3g, dropped mid-load, first messages", "median_s": 3.47, "all_s": [3.72, 3.61, 3.42, 3.34, 3.37, 3.61, 3.52, 3.42]}
+{"code": "main", "case": "airplane-sat, open, first messages", "median_s": 2.54, "all_s": [2.56, 2.54, 2.51, 2.51, 2.55, 2.48, 2.54, 2.55]}
+{"code": "main", "case": "airplane-sat, open, full page", "median_s": 3.27, "all_s": [3.9, 3.31, 3.33, 3.15, 3.26, 3.2, 3.29, 3.26]}
+{"code": "main", "case": "airplane-sat, dropped mid-load, first messages", "median_s": 5.08, "all_s": [5.61, 5.03, 5.15, 4.73, 5.13, 4.9, 4.86, 5.23]}
