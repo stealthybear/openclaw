@@ -1,0 +1,10 @@
+healthy after 10s (unit ocfix-gw-note2-base)
+cut while the page showed: ' 2 of 3 is starting now.\n\n\n\n\n\n\n\n\n\n\n\n\n\nMessage Assistant\n\n\nDefault\n\nHaiku 5.5\n\n\nMedium\n\n\n\n\n'
+turn finished, saved rows: 15
++8s notes shown: {'1': 2, '2': 2, '3': 1, "repeated paragraph: I'll load the shell tool first, then run": 2, 'repeated paragraph: NOTE-01: Step 1 of 3 is starting. I load': 2, 'repeated paragraph: NOTE-02: Step 1 finished and printed 1. ': 2}
++12s notes shown: {'1': 2, '2': 2, '3': 1, "repeated paragraph: I'll load the shell tool first, then run": 2, 'repeated paragraph: NOTE-01: Step 1 of 3 is starting. I load': 2, 'repeated paragraph: NOTE-02: Step 1 finished and printed 1. ': 2}
++20s notes shown: {'1': 2, '2': 2, '3': 1, "repeated paragraph: I'll load the shell tool first, then run": 2, 'repeated paragraph: NOTE-01: Step 1 of 3 is starting. I load': 2, 'repeated paragraph: NOTE-02: Step 1 finished and printed 1. ': 2}
+notes saved: {'1': 1, '2': 1, '3': 1}
+RESULT: FAIL - on the page more often than saved: ['1', '2', "repeated paragraph: I'll load the shell tool first, then run", 'repeated paragraph: NOTE-01: Step 1 of 3 is starting. I load', 'repeated paragraph: NOTE-02: Step 1 finished and printed 1. ']
+title: note-away-031214-28869 — OpenClaw url path: http://127.0.0.1:20194/chat/main/note-away-031214-28869
+ocfix: repro.sh exited non-zero (rc=1)

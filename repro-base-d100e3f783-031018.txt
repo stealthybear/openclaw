@@ -1,0 +1,10 @@
+healthy after 11s (unit ocfix-gw-note2-base)
+cut while the page showed: ' command that sleeps for\n\n\n\n\n\n\n\n\n\n\n\n\n\nMessage Assistant\n\n\nDefault\n\nHaiku 5.5\n\n\nMedium\n\n\n\n\n'
+turn finished, saved rows: 14
++8s notes shown: {'1': 2, '2': 1, '3': 1, "repeated paragraph: NOTE-01 Starting step 1 of 3. I'm runnin": 2}
++12s notes shown: {'1': 2, '2': 1, '3': 1, "repeated paragraph: NOTE-01 Starting step 1 of 3. I'm runnin": 2}
++20s notes shown: {'1': 2, '2': 1, '3': 1, "repeated paragraph: NOTE-01 Starting step 1 of 3. I'm runnin": 2}
+notes saved: {'1': 1, '2': 1, '3': 1}
+RESULT: FAIL - on the page more often than saved: ['1', "repeated paragraph: NOTE-01 Starting step 1 of 3. I'm runnin"]
+title: note-away-030855-23625 — OpenClaw url path: http://127.0.0.1:20194/chat/main/note-away-030855-23625
+ocfix: repro.sh exited non-zero (rc=1)

@@ -1,0 +1,33 @@
+Every browser run behind the tables: real Claude Code, connection cut while a message was being typed, restored after the turn.
+cut=1: in the first message; cut=2: in the second; helper: turn started by a finished helper agent.
+'notes saved' counts the messages in the saved chat; FAIL lists what the page showed more often than that.
+
+## main at d100e3f7831, chat visible
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: FAIL - on the page more often than saved: ['1', "repeated paragraph: I'll load the shell tool first, then sta", "repeated paragraph: NOTE-01 Step 1 of 3 starts now. I'm runn"]
+cut=2 try=2 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: FAIL - on the page more often than saved: ['1', '2', 'repeated paragraph: NOTE-01 Starting the progress-display te', 'repeated paragraph: NOTE-02 Step 1 finished. The four-second']
+cut=1 helper try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: FAIL - on the page more often than saved: ['1', 'repeated paragraph: NOTE-01 Starting the progress-display te']
+
+## main plus the fix (3efa159e4e9), chat visible
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=2 try=2 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=1 helper try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=2 helper try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+
+## 2026.12.24-beta.3, chat visible
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=1 helper try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+
+## 2026.12.24-beta.3, chat in a background tab
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: FAIL - on the page more often than saved: ['1', "repeated paragraph: NOTE-01 Starting step 1 of 3. I'll give "]
+cut=1 helper try=2 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: FAIL - on the page more often than saved: ['1', 'repeated paragraph: The helper replied PONG. Starting the pr', "repeated paragraph: NOTE-01 Step one of three. I'm starting "]
+
+## 2026.12.24-beta.3 plus the fix, chat visible
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=2 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=1 helper try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+
+## 2026.12.24-beta.3 plus the fix, chat in a background tab
+cut=1 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=1 helper try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
+cut=2 try=1 | notes saved: {'1': 1, '2': 1, '3': 1} | RESULT: PASS
