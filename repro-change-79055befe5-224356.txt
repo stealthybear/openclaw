@@ -1,0 +1,28 @@
+tree under test: 79055befe5cfcdb0edbb6ec5ea84c8694d8ac3da
+registered projects: gh_public=gh-public gh_hidden=gh-hidden owner_ctrl=owner-ctrl
+created guest session: agent:main:repro-move-1797482627
+1. cold-cache projects.moveSession (503): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"Project gh-public is not available to you; nothing was moved."}}
+2. guest projects.list (200 public): {"ok":true,"payload":{"projects":[{"id":"gh-public","displayName":"gh-public","source":"registered","repositoryIdentity":"example-org/public-repo"},{"id":"workspace:main","displayName":"workspace","source":"workspace","agentId":"main"}],"githubHost":"localhost","recents":[{"kind":"project","projectId":"gh-public","displayName":"gh-public"}]}}
+3a. confirmed->503 projects.moveSession: {"ok":false,"error":{"code":"UNAVAILABLE","message":"Could not verify project access right now; try again.","retryable":true}}
+3b. confirmed->503 sessions.create(projectId): {"ok":false,"error":{"code":"UNAVAILABLE","message":"Could not verify project access right now; try again.","retryable":true}}
+3c. confirmed->503 sessions.create(projectGitUrl): {"ok":false,"error":{"code":"UNAVAILABLE","message":"Could not verify project access right now; try again.","retryable":true}}
+3d. hidden->503 sessions.create(projectGitUrl, zero-oracle control): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"This repository isn't a project this session can open. Pass the projectId of a registered project, or ask a Gateway admin to register the repository."}}
+3e. confirmed->drop projects.moveSession (transport error): {"ok":false,"error":{"code":"UNAVAILABLE","message":"Could not verify project access right now; try again.","retryable":true}}
+3f. confirmed->429 projects.moveSession (rate limit): {"ok":false,"error":{"code":"UNAVAILABLE","message":"Could not verify project access right now; try again.","retryable":true}}
+4. confirmed 404 projects.moveSession: {"ok":false,"error":{"code":"INVALID_REQUEST","message":"Project gh-public is not available to you; nothing was moved."}}
+5a. recovery projects.moveSession (guest moves into gh-public): {"ok":true,"payload":{"status":"moved","projectId":"gh-public","branch":"openclaw/amber-langoustine-9bf8ea"}}
+5b. recovery projects.list: {"ok":true,"payload":{"projects":[{"id":"gh-public","displayName":"gh-public","source":"registered","repositoryIdentity":"example-org/public-repo"},{"id":"workspace:main","displayName":"workspace","source":"workspace","agentId":"main"}],"githubHost":"localhost","recents":[{"kind":"project","projectId":"gh-public","displayName":"gh-public"}]}}
+5c. owner control projects.moveSession: {"ok":true,"payload":{"status":"moved","projectId":"owner-ctrl","branch":"openclaw/good-crab-4a1114"}}
+--- gh-stub HTTP trace ---
+{"ts": 1797482628.868, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797482629.018, "path": "/api/v3/repos/example-org/hidden-repo", "status": 404, "body": {"message": "stub status 404"}}
+{"ts": 1797482629.028, "path": "/api/v3/repos/example-org/public-repo", "status": 200, "body": {"visibility": "public"}}
+{"ts": 1797482629.174, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797482629.31, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797482629.423, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797482629.535, "path": "/api/v3/repos/example-org/hidden-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797482629.652, "path": "/api/v3/repos/example-org/public-repo", "status": "connection-dropped"}
+{"ts": 1797482629.78, "path": "/api/v3/repos/example-org/public-repo", "status": 403, "body": {"message": "API rate limit exceeded"}}
+{"ts": 1797482631.109, "path": "/api/v3/repos/example-org/public-repo", "status": 404, "body": {"message": "stub status 404"}}
+{"ts": 1797482631.228, "path": "/api/v3/repos/example-org/public-repo", "status": 200, "body": {"visibility": "public"}}
+RESULT: PASS - cold 503 stays neutral, confirmed->503 returns retryable UNAVAILABLE across move/create(id/url), hidden->503 stays neutral, 404 stays refusal, and 200 recovers

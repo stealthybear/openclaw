@@ -1,0 +1,24 @@
+tree under test: 4ce5d6820c6ba202921a8a96c3e4902d382ac1f8
+registered projects: gh_public=gh-public gh_hidden=gh-hidden owner_ctrl=owner-ctrl
+created guest session: agent:main:repro-move-1797452139
+1. cold-cache projects.moveSession (503): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"Project gh-public is not available to you; nothing was moved."}}
+2. guest projects.list (200 public): {"ok":true,"payload":{"projects":[{"id":"gh-public","displayName":"gh-public","source":"registered","repositoryIdentity":"example-org/public-repo"},{"id":"workspace:main","displayName":"workspace","source":"workspace","agentId":"main"}],"githubHost":"localhost","recents":[]}}
+3a. confirmed->503 projects.moveSession: {"ok":false,"error":{"code":"INVALID_REQUEST","message":"Project gh-public is not available to you; nothing was moved."}}
+3b. confirmed->503 sessions.create(projectId): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"unknown project id: gh-public"}}
+3c. confirmed->503 sessions.create(projectGitUrl): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"This repository isn't a project this session can open. Pass the projectId of a registered project, or ask a Gateway admin to register the repository."}}
+3d. hidden->503 sessions.create(projectGitUrl, zero-oracle control): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"This repository isn't a project this session can open. Pass the projectId of a registered project, or ask a Gateway admin to register the repository."}}
+4. confirmed 404 projects.moveSession: {"ok":false,"error":{"code":"INVALID_REQUEST","message":"Project gh-public is not available to you; nothing was moved."}}
+5a. recovery projects.moveSession (fresh check passes access): {"ok":false,"error":{"code":"INVALID_REQUEST","message":"Remote default branch is unavailable. Repair origin or choose an explicit worktree base ref. git ls-remote origin HEAD failed (exit code 128):\nfatal: unable to access 'https://localhost/example-org/public-repo.git/': Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server"}}
+5b. recovery projects.list: {"ok":true,"payload":{"projects":[{"id":"gh-public","displayName":"gh-public","source":"registered","repositoryIdentity":"example-org/public-repo"},{"id":"workspace:main","displayName":"workspace","source":"workspace","agentId":"main"}],"githubHost":"localhost","recents":[]}}
+5c. owner control projects.moveSession: {"ok":true,"payload":{"status":"moved","projectId":"owner-ctrl","branch":"openclaw/wild-barnacle-71d533"}}
+--- gh-stub HTTP trace ---
+{"ts": 1797452140.56, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797452140.645, "path": "/api/v3/repos/example-org/hidden-repo", "status": 404, "body": {"message": "stub status 404"}}
+{"ts": 1797452140.648, "path": "/api/v3/repos/example-org/public-repo", "status": 200, "body": {"visibility": "public"}}
+{"ts": 1797452140.734, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797452140.82, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797452140.9, "path": "/api/v3/repos/example-org/public-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797452140.975, "path": "/api/v3/repos/example-org/hidden-repo", "status": 503, "body": {"message": "stub status 503"}}
+{"ts": 1797452141.053, "path": "/api/v3/repos/example-org/public-repo", "status": 404, "body": {"message": "stub status 404"}}
+{"ts": 1797452141.139, "path": "/api/v3/repos/example-org/public-repo", "status": 200, "body": {"visibility": "public"}}
+RESULT: FAIL - move_503 expected UNAVAILABLE retryable=true, got {'code': 'INVALID_REQUEST', 'message': 'Project gh-public is not available to you; nothing was moved.'}; create_id_503 expected UNAVAILABLE retryable=true, got {'code': 'INVALID_REQUEST', 'message': 'unknown project id: gh-public'}; create_url_503 expected UNAVAILABLE retryable=true, got {'code': 'INVALID_REQUEST', 'message': "This repository isn't a project this session can open. Pass the projectId of a registered project, or ask a Gateway admin to register the repository."}
