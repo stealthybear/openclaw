@@ -1,0 +1,54 @@
+build under test: 9500aaa906d459396e6cae5c5373978948635d43 (tree HEAD 9500aaa906d459396e6cae5c5373978948635d43)
+RUNNING: exit 0 after 3.8 s, model turns 1, "retrying in" lines 0, "waiting up to 60s" lines 0
+Gateway restarts without an update and answers 503, paused until the command has connected; launcher trial file: false
+its port is closed now, paused for another 12 s
+RESTART: exit 1 after 8.9 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0, Gateway ready 18.5 s after the client started
+    Gateway is restarting; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+STOPPED: exit 1 after 8.8 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+real update prepared: OpenClaw 2026.12.15-beta.1 (71bdfd1) -> 2026.12.15-beta.2, phase pending
+PENDING: exit 1 after 8.8 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+LIMIT: exit 1 after 8.8 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0, Gateway ready 0.1 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+new version still starting, launcher phase trial; now it crashes twice
+launcher phase rolled-back, OpenClaw 2026.12.15-beta.1 (71bdfd1) starts again, paused for 12 s
+RESTORED: exit 1 after 8.8 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0, Gateway ready 21.8 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+ROLLBACK: exit 1 after 8.8 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0, Gateway ready 33.9 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+real update prepared: OpenClaw 2026.12.15-beta.1 (71bdfd1) -> 2026.12.15-beta.2, phase pending
+DROP: exit 1 after 9.1 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0, command had given up 12.1 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+DROP: "agent" requests the Gateway accepted: 0, on 0 connection(s); requests after the kill: 0
+real update prepared: OpenClaw 2026.12.15-beta.1 (71bdfd1) -> 2026.12.15-beta.2, phase pending
+new version starting, launcher phase trial, paused for 12 s
+new version has opened its port but is not ready; paused for another 15 s, longer than one connection attempt lasts
+UPDATING: exit 1 after 9.1 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0, Gateway ready 39.9 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+update finished: launcher phase committed
+RESULT: FAIL - not met: the client outlasts a slow restart without an update; the wait ends after about 60 more seconds; the client outlasts a rollback; a command started after the rollback waits too; a turn cut off after the wait is not sent again; the client outlasts the update; the client says once that it waits

@@ -1,0 +1,66 @@
+build under test: 81a123dd392294d745c56aab3ed520c2c56966c2 (tree HEAD 81a123dd392294d745c56aab3ed520c2c56966c2)
+RUNNING: exit 0 after 3.9 s, model turns 1, "retrying in" lines 0, "waiting up to 60s" lines 0
+Gateway restarts without an update and answers 503, paused until the command has connected; launcher trial file: false
+its port is closed now, paused for another 12 s
+RESTART: exit 0 after 21.2 s, model turns 1, "retrying in" lines 3, "waiting up to 60s" lines 1, Gateway ready 19.1 s after the client started
+    Gateway is restarting; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Gateway appears to be restarting; waiting up to 60s for it to return.
+STOPPED: exit 1 after 8.9 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+real update prepared: OpenClaw 2026.12.15-beta.1 (71bdfd1) -> 2026.12.15-beta.2, phase pending
+PENDING: exit 1 after 8.8 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 0
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Couldn't connect to OpenClaw.
+LIMIT: exit 1 after 69.6 s, model turns 0, "retrying in" lines 3, "waiting up to 60s" lines 1, Gateway ready 0.1 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Gateway appears to be restarting; waiting up to 60s for it to return.
+    Couldn't connect to OpenClaw.
+new version still starting, launcher phase trial; now it crashes twice
+launcher phase rolled-back, OpenClaw 2026.12.15-beta.1 (71bdfd1) starts again, paused for 12 s
+RESTORED: exit 0 after 32.6 s, model turns 1, "retrying in" lines 3, "waiting up to 60s" lines 1, Gateway ready 27.1 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Gateway appears to be restarting; waiting up to 60s for it to return.
+ROLLBACK: exit 0 after 44.8 s, model turns 1, "retrying in" lines 3, "waiting up to 60s" lines 1, Gateway ready 44.8 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Gateway appears to be restarting; waiting up to 60s for it to return.
+real update prepared: OpenClaw 2026.12.15-beta.1 (71bdfd1) -> 2026.12.15-beta.2, phase pending
+new version has accepted the turn and the model is working on it; its process is killed now and the launcher starts it again
+DROP: exit 1 after 28.6 s, model turns 1, "retrying in" lines 3, "waiting up to 60s" lines 1, Gateway killed and starting again 29.6 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Gateway appears to be restarting; waiting up to 60s for it to return.
+    Gateway agent call connection closed; the Gateway may still be running this turn (accepted run f84a13eb-c824-4dd4-acc6-9ae012a5a814). Check `openclaw gateway st
+        "message": "gateway closed (1006 abnormal closure (no close frame)): no close reason\nGateway target: ws://127.0.0.1:29889\nSource: local loopback\nConfig: 
+    Gateway log: 2026-12-16T08:40:01.772+00:00 [ws] ← req agent conn=a7ff638e…be55 id=2:7b44b4b1-2…dc1d
+    Gateway log: 2026-12-16T08:40:01.789+00:00 [ws] → res ✗ agent 17ms errorCode=UNAVAILABLE errorMessage=agent unavailable during gatewa
+    Gateway log: 2026-12-16T08:40:02.290+00:00 [ws] ← req agent conn=a7ff638e…be55 id=2:7b44b4b1-2…dc1d
+    Gateway log: 2026-12-16T08:40:02.291+00:00 [ws] → res ✗ agent 1ms errorCode=UNAVAILABLE errorMessage=agent unavailable during gateway
+    Gateway log: 2026-12-16T08:40:03.549+00:00 [ws] ← req agent conn=a7ff638e…be55 id=2:7b44b4b1-2…dc1d
+    Gateway log: 2026-12-16T08:40:03.551+00:00 [ws] → res ✗ agent 2ms errorCode=UNAVAILABLE errorMessage=agent unavailable during gateway
+    Gateway log: 2026-12-16T08:40:05.557+00:00 [ws] ← req agent conn=a7ff638e…be55 id=2:7b44b4b1-2…dc1d
+    Gateway log: 2026-12-16T08:40:06.146+00:00 [ws] → res ✓ agent 590ms runId=f84a13eb-c824-4dd4-acc6-9ae012a5a814 bytes=224 conn=a7ff638
+DROP: "agent" requests the Gateway accepted: 1, on 1 connection(s); requests after the kill: 0
+real update prepared: OpenClaw 2026.12.15-beta.1 (71bdfd1) -> 2026.12.15-beta.2, phase pending
+new version starting, launcher phase trial, paused for 12 s
+new version has opened its port but is not ready; paused for another 15 s, longer than one connection attempt lasts
+UPDATING: exit 0 after 55.6 s, model turns 1, "retrying in" lines 3, "waiting up to 60s" lines 1, Gateway ready 45.7 s after the client started
+    Gateway refused the connection; retrying in 1000ms before failing.
+    Gateway refused the connection; retrying in 2000ms before failing.
+    Gateway refused the connection; retrying in 5000ms before failing.
+    Gateway appears to be restarting; waiting up to 60s for it to return.
+update finished: launcher phase committed
+RESULT: PASS - the agent run outlasted the update and ran once; also through a rollback; stopped and prepared-only cases still fail quickly
