@@ -1,0 +1,17 @@
+sessions on the gateway: 2000
+console error: Failed to load resource: the server responded with a status of 404 (Not Found)
+chat: Escape during a pending search: list opened False, stop requests 0, reply still running True, reply finished True
+chat: Escape with no search running (control): stop requests 1
+chat: unloaded session listed 206 ms after the last key, 1 title search(es)
+chat: exact title found behind newer matches, 1 title search(es)
+chat: composer text after Enter: 'see [Release checklist](/chat?session=agent:main:dashboard:aa2b59d8-5627-474b-bbff-95e5acab5711) '
+chat: mid-sentence text after Enter: 'compare [Release checklist](/chat?session=agent:main:dashboard:aa2b59d8-5627-474b-bbff-95e5acab5711) and tell me why'
+chat: inside-a-word text after Enter: 'compare [Release checklist](/chat?session=agent:main:dashboard:aa2b59d8-5627-474b-bbff-95e5acab5711) '
+console error: Failed to load resource: the server responded with a status of 404 (Not Found)
+console error: Failed to load resource: the server responded with a status of 404 (Not Found)
+new: unloaded session listed 183 ms after the last key, 1 title search(es)
+new: exact title found behind newer matches, 1 title search(es)
+new: composer text after Enter: 'see [Release checklist](/chat?session=agent:main:dashboard:aa2b59d8-5627-474b-bbff-95e5acab5711) '
+new: mid-sentence text after Enter: 'compare [Release checklist](/chat?session=agent:main:dashboard:aa2b59d8-5627-474b-bbff-95e5acab5711) and tell me why'
+new: inside-a-word text after Enter: 'compare [Release checklist](/chat?session=agent:main:dashboard:aa2b59d8-5627-474b-bbff-95e5acab5711) '
+RESULT: PASS - # links a session in /chat and /new, controls unchanged

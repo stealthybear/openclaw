@@ -1,0 +1,10 @@
+console error: Failed to load resource: the server responded with a status of 404 (Not Found)
+chat: unloaded session listed 187 ms after the last key, 1 title search(es)
+chat: "see [Release checklist](/chat?session=agent:main:dashboard:2a81236c-2f92-4802-80ab-869fe612505f) ", shown as a chip: true
+chat: mid-sentence "compare [Release checklist](/chat?session=agent:main:dashboard:2a81236c-2f92-4802-80ab-869fe612505f) and tell me why"
+console error: Failed to load resource: the server responded with a status of 404 (Not Found)
+new: unloaded session listed 183 ms after the last key, 1 title search(es)
+new: "see [Release checklist](/chat?session=agent:main:dashboard:2a81236c-2f92-4802-80ab-869fe612505f) ", shown as a chip: true
+new: mid-sentence "compare [Release checklist](/chat?session=agent:main:dashboard:2a81236c-2f92-4802-80ab-869fe612505f) and tell me why"
+WebKit 27.2
+RESULT: PASS - # links a session in /chat and /new in WebKit
