@@ -1,0 +1,9 @@
+healthy after 18s (unit ocfix-gw-b-ff801b-pre-restart-exec-hol)
+== start busy turn (agent:busy:repro-2243032)
+busy exec started
+== request deferred restart (reason=update.run)
+{  "ok": true,  "status": "deferred",  "preflight": {    "safe": false,    "counts": {      "queueSize": 1,      "pendingReplies": 0,      "embeddedRuns": 1,      "backgroundExecSessions": 0,      "ag
+
+== start second ordinary exec turn while deferral is active
+before_restart: calls=2 ran=1
+RESULT: FAIL - new ordinary exec spawned during active update.run deferral

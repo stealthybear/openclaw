@@ -1,0 +1,11 @@
+healthy after 9s (unit ocfix-gw-b-ff801b-pre-restart-exec-hol)
+== start busy turn (agent:busy:repro-2435638)
+busy exec started
+== request deferred restart (reason=update.auto)
+{  "ok": true,  "status": "deferred",  "preflight": {    "safe": false,    "counts": {      "queueSize": 1,      "pendingReplies": 1,      "embeddedRuns": 1,      "backgroundExecSessions": 0,      "ag
+
+== start second ordinary exec turn while deferral is active
+before_restart: calls=1 ran=0
+== wait 65s to confirm update.auto stays deferred past the old 60s cap
+at_65s: calls=1 ran=0 sigusr2=no
+RESULT: PASS - update.auto held exec and stayed deferred past 65s (old 60s cap)
