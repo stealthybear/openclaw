@@ -1,0 +1,25 @@
+Android app 3cfd06edfaa in the emulator, real Gateway served under /openclaw, 2026-12-28
+GATEWAY 2002 sessions
+CHECK ok   control: the old session is outside the newest 200
+CHECK ok   # alone lists recent sessions, not the old one
+CHECK ok   the tap inserts the link: 'See [Old budget plan](/openclaw/chat?session=agent:main:dashboard:2eb0eebc-777a-48ff-86cd-ee1ce688b311) '
+CHECK ok   typing goes on after the link: 'See [Old budget plan](/openclaw/chat?session=agent:main:dashboard:2eb0eebc-777a-48ff-86cd-ee1ce688b311) again'
+CHECK ok   the agent's session holds the link
+CHECK ok   tapping the sent link opens that session in the app: ['Show Sidebar', 'Old budget plan, Ready', 'Chat actions', 'Ready when you are', 'Start with a prompt, or use voice.', '1', 'Catch me up', 'Summarize recent threads and next steps.', '2', 'Plan the work', 'Turn a goal into an actionable checklist.', '3']
+CHECK ok   the session to delete exists first
+CHECK ok   a link to a deleted session says so and stays in this chat
+CHECK ok   a link to a deleted session creates none: {'ok': False}
+CHECK ok   mid-message: the tap keeps the rest of the message: 'compare [Release checklist](/openclaw/chat?session=agent:main:dashboard:573d637c-36c8-4b47-bb67-c75e2f5f502f) and tell me why'
+CHECK ok   mid-message: typing goes on after the link: 'compare [Release checklist](/openclaw/chat?session=agent:main:dashboard:573d637c-36c8-4b47-bb67-c75e2f5f502f) again and tell me why'
+CHECK ok   no list inside an open code fence: 'compare [Release checklist](/openclaw/chat?session=agent:main:dashboard:573d637c-36c8-4b47-bb67-c75e2f5f502f) again and tell me why\n```\nx #release check'
+CHECK ok   the list is back after the fence closes
+RESULT: PASS - 13 checks
+
+Gateway stopped, the link to an existing session tapped four times (its own run):
+OFFLINE 1 ['Show Sidebar', 'Home server check, Not ready', 'Chat actions', 'Done in 2 seconds', 'OpenClaw', 'Home server check', '12:52 PM', 'You', 'Open Release checklist now', '12:52 PM', 'Chat needs attention', 'Could not check the linked thread. Check the Gateway connection and try again.', 'Gateway offline', 'Gateway error: unexpected end of stream on http://127.0.0.1:18789/...']
+OFFLINE 2 ['Show Sidebar', 'Home server check, Not ready', 'Chat actions', 'Done in 2 seconds', 'OpenClaw', 'Home server check', '12:52 PM', 'You', 'Open Release checklist now', '12:52 PM', 'Gateway offline', 'Gateway error: unexpected end of stream on http://127.0.0.1:18789/...', 'Fix connection', 'Copy diagnostics']
+OFFLINE 3 ['Show Sidebar', 'Home server check, Not ready', 'Chat actions', 'Done in 2 seconds', 'OpenClaw', 'Home server check', '12:52 PM', 'You', 'Open Release checklist now', '12:52 PM', 'Chat needs attention', 'Could not check the linked thread. Check the Gateway connection and try again.', 'Gateway offline', 'Gateway error: unexpected end of stream on http://127.0.0.1:18789/...']
+OFFLINE 4 ['Show Sidebar', 'Home server check, Not ready', 'Chat actions', 'Done in 2 seconds', 'OpenClaw', 'Home server check', '12:52 PM', 'You', 'Open Release checklist now', '12:52 PM', 'Chat needs attention', 'Could not check the linked thread. Check the Gateway connection and try again.', 'Gateway offline', 'Gateway error: unexpected end of stream on http://127.0.0.1:18789/...']
+CHECK ok   a link tapped while disconnected says it could not check
+CHECK ok   it neither leaves the chat nor calls the session gone
+RESULT: PASS - 2 checks
