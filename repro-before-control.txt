@@ -1,0 +1,4 @@
+already running
+== embedded turn (control, model stubapi/m1, tools.web.search.provider=pinned-broker)
+tool_result_data: {"broker": "pinned-broker", "mode": "direct", "query": "direct-only"}
+RESULT: PASS - direct pinned-broker search returned cleanly

@@ -1,0 +1,7 @@
+healthy after 9s (unit ocfix-gw-ws-before)
+== embedded turn (run, model stubapi/m1, tools.web.search.provider=pinned-broker)
+tool_result_data: {"broker": "pinned-broker", "listedIds": ["pinned-broker"], "delegated": {"ok": false, "error": "web_search provider \"pinned-broker\" is selected, but its plugin is disabled or not loaded."}, "disabledControl": {"ok": false, "error": "web_search provider \"pinned-broker\" is selected, but its plugin is disabled or not loaded."}}
+listedIds=["pinned-broker"]
+delegated={"ok": false, "error": "web_search provider \"pinned-broker\" is selected, but its plugin is disabled or not loaded."}
+disabledControl={"ok": false, "error": "web_search provider \"pinned-broker\" is selected, but its plugin is disabled or not loaded."}
+RESULT: FAIL - embedded turn missed delegate-search and failed delegated search
