@@ -1,0 +1,16 @@
+ocfix: pnpm-lock.yaml is newer than node_modules: reinstalling first
+ocfix: container cap 26g, 8/24 CPUs; host available 49775 MB, load 8.82 10.21 10.29, io-stall 1.72%, containers running 1
+Scope: all 214 workspace projects
+[WARN] The store at /home/openclaw/.cache/openclaw-fixes/devhome/.local/share/pnpm/store/v11 is not used because packages cannot be hard linked from it into this project. Using the store at /home/openclaw/projects/openclaw-fixes/.pnpm-store/v11 instead. Set storeDir to choose the store.
+. pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+. pnpm:devPreinstall: Done
+. preinstall$ node scripts/preinstall-package-manager-warning.mjs
+. preinstall: Done
+Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+Run "pnpm approve" to review them.
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Done in 184ms using pnpm v12.15.0
+{"files":247,"writeCalls":3,"writeSizes":[130914,131070,38617],"writeStringifyCalls":3,"writeEnvelopeSerializedBytes":300601,"maxInputBytes":131070,"limitBytes":131072}
+RESULT: PASS - linear serialization: writeStringifyCalls=3 === writeCalls=3 (writeEnvelopeSerializedBytes=300601, maxInputBytes=131070)
+ocfix: exit 0
