@@ -1,0 +1,22 @@
+healthy after 11s (unit ocfix-gw-b-e4f5ea-fallback-notice-unwr)
+-- 0) Reset direct-chat session so fallback transition is always fresh
+-- 1) Direct chat fallback notice (Telegram DM -> stubgoogle/m1 429 -> stubbackup/m1)
+-- 2) Shipped TUI terminal error (tui-only -> stubgoogle/m1 429 + Retry-After: 30)
+-- 3) Exhausted generic 429 chain via Gateway chat.send + chat.history (stubgeneric1/m1 -> stubgeneric2/m1)
+chat.send sessionKey=agent:generic-429:proof-1797228498 providers=stubgeneric1/m1->stubgeneric2/m1 (both HTTP 429 Too many requests. + Retry-After: 30; agent retry.provider.maxRetryDelayMs=1000)
+{
+  "runId": "proof-generic-429-1797228498",
+  "status": "started"
+}
+Google 429 stub calls: total=4 quota=2 generic=2
+Telegram sendMessage texts:
+  > '✅ New session started.'
+  > "↪️ Model Fallback: stubbackup/m1 (selected stubgoogle/m1; HTTP 429: You've reached your monthly Google AI Ultra allowance in third-party…)"
+  > 'BACKUP_MODEL_ANSWER'
+TUI matching lines:
+  > run error: ⚠️ You've reached your monthly Google AI Ultra allowance in third-party apps.; Retry-After: 30 seconds
+Gateway chat.history replies (generic-429 exhausted chain):
+  > [assistant] 'Model switched from stubgeneric1/m1 to stubgeneric2/m1 (rate_limit).'
+  > [custom] '⚠️ The AI service needs a short break. Please try again in ~30s.'
+has_backup=True notice_readable=True tui_readable=True generic_wait_ok=True
+RESULT: PASS - direct chat fallback notice, shipped TUI, and exhausted generic-429 ~30s wait all verified

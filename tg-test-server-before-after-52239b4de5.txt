@@ -1,0 +1,30 @@
+Telegram Test Server real direct-chat before/after proof for PR #221992
+Runner: upstream telegram-e2e-userbot (run-mock-sut-user-e2e.mjs @ a1ced09cd7fc, --dm --create-dm-topic)
+Fixture: controlled local Google Interactions upstream returning HTTP 429, Retry-After: 30,
+  body: {"error":{"message":"You've reached your monthly Google AI Ultra allowance in third-party apps."}}
+  plus backup model stub returning BACKUP_MODEL_ANSWER.
+All Telegram account/chat IDs, phone numbers, and bot tokens are redacted by telegram-test-server.
+
+=== BEFORE: unfixed base 94cc086e7d4 ===
+Recipient-visible Telegram DM events (from redacted events.ndjson):
+  [message] Check quota fallback
+  [message] ↪️ Model Fallback: stubbackup/m1 (selected stubgoogle/m1; HTTP 429: Google Interactions API error HTTP 429: {"error": {"message": "You've…)
+  [message] BACKUP_MODEL_ANSWER
+  [message] Check exhausted fallback chain
+  [message] ⚠️ ⚠️ Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds
+  [message] Check no-backup rate limit
+  [message] ⚠️ The AI service needs a short break. Please try again in a few minutes.
+  [gateway.log] Embedded agent failed before reply: All models failed (2): stubgoogle/m1: 429: Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds (rate_limit) | stubdown/m1: 429: Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds (rate_limit) | ⚠️ Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds | 429
+  [gateway.log] Embedded agent failed before reply: ⚠️ Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds
+
+=== AFTER:  PR head 52239b4de58 ===
+Recipient-visible Telegram DM events (from redacted events.ndjson):
+  [message] Check quota fallback
+  [message] ↪️ Model Fallback: stubbackup/m1 (selected stubgoogle/m1; HTTP 429: You've reached your monthly Google AI Ultra allowance in third-party…)
+  [message] BACKUP_MODEL_ANSWER
+  [message] Check exhausted fallback chain
+  [message] ⚠️ You've reached your monthly Google AI Ultra allowance in third-party apps.; Retry-After: 30 seconds
+  [message] Check no-backup rate limit
+  [message] ⚠️ The AI service needs a short break. Please try again in a few minutes.
+  [gateway.log] Embedded agent failed before reply: All models failed (2): stubgoogle/m1: 429: Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds (rate_limit) | stubdown/m1: 429: Google Interactions API error HTTP 429: {"error": {"message": "You've reached your monthly Google AI Ultra allowance in third-party apps."}}; Retry-After: 30 seconds (rate_limit) | ⚠️ You've reached your monthly Google AI Ultra allowance in third-party apps.; Retry-After: 30 seconds | 429
+  [gateway.log] Embedded agent failed before reply: ⚠️ You've reached your monthly Google AI Ultra allowance in third-party apps.; Retry-After: 30 seconds
