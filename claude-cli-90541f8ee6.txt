@@ -1,0 +1,95 @@
+OpenClaw source build at commit 90541f8ee659cb71c506a3c5ff3d7645533c12bd
+One owner, one Gateway, Claude Haiku on the real Claude CLI (API key account), real Control UI page; the task is four 8-second commands, sent from another web chat. Three runs, each on a fresh Gateway. The steps under each run are from the Claude CLI's own transcript, shortened.
+
+## run 1
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 37 s after sending, no reload
+   page: in one line: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-3085672 9e991704 6cb6bc19 9c7cf166 0e57948f BANANA-ui-3085672\n\nEach of the four commands ran in order, one after another, and each `values/N` file printed its value. You asked for BANANA-ui-3085672 to be added to the line, and I added it at the end."}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got the same: True; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and the sender got it
+Steps:
+     0.0s to Claude: the task (four commands, shortened)
+     1.5s Claude answers: I'll run the four commands one at a time, starting with the first.
+     2.0s Claude calls exec: {"command": "sleep 8; cat values/1", "awaitResults": true}
+     6.5s result: Command still running (session good-harbor:583095d3a66b, pid 3089707), times out in 29m56s. Its exit wakes this conversation with the result, silent success included. If only waiting remains, end this turn now; do not poll it or start another command for the same result. To wait for a condition or a time, run one command that lo
+     6.5s to Claude, the person's message: PERSON-ui-3085672: also add the word BANANA-ui-3085672 to that line.
+     7.6s Claude answers: The first command is still running in the background, so I'll wait for it to finish before starting the next one.
+     7.9s Claude calls process: {"action": "poll", "sessionId": "good-harbor:583095d3a66b", "timeout": 30000}
+    10.4s result: 9e991704 Process still running.
+    11.3s Claude calls process: {"action": "poll", "sessionId": "good-harbor:583095d3a66b", "timeout": 30000}
+    11.4s result: (no new output) Process exited with code 0.
+    12.3s Claude calls process: {"action": "log", "sessionId": "good-harbor:583095d3a66b"}
+    12.3s result: 9e991704 Process exited with code 0.
+    13.0s Claude answers: Value 1 is `9e991704`. Next, value 2.
+    13.4s Claude calls exec: {"command": "sleep 8; cat values/2", "awaitResults": true}
+    21.6s result: 6cb6bc19
+    22.6s Claude calls exec: {"command": "sleep 8; cat values/3", "awaitResults": true}
+    33.0s result: 9c7cf166
+    34.0s Claude calls exec: {"command": "sleep 8; cat values/4", "awaitResults": true}
+    42.1s result: 0e57948f
+    43.2s Claude answers: PEERDONE-ui-3085672 9e991704 6cb6bc19 9c7cf166 0e57948f BANANA-ui-3085672 Each of the four commands ran in order, one after another, and each `values/N` file printed its value. You asked for BANANA-ui-3085672 to be added to the line, and I added it at the end.
+
+## run 2
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 36 s after sending, no reload
+   page: in one line: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-3101545 BANANA-ui-3101545 values: 70f83f08, 5b931d07, 82c318a0, 9efbe255\n\nI ran the four commands one at a time, each after the previous finished. The first one went to the background and I waited for it to exit with code 0. The word BANANA-ui-3101545 is adde
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got the same: True; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and the sender got it
+Steps:
+     0.0s to Claude: the task (four commands, shortened)
+     1.3s Claude answers: I'll run the four commands one at a time, starting with the first.
+     1.7s Claude calls exec: {"command": "sleep 8; cat values/1", "awaitResults": true}
+     6.9s result: Command still running (session young-lagoon:31b20cead640, pid 3105394), times out in 29m55s. Its exit wakes this conversation with the result, silent success included. If only waiting remains, end this turn now; do not poll it or start another command for the same result. To wait for a condition or a time, run one command that l
+     6.9s to Claude, the person's message: PERSON-ui-3101545: also add the word BANANA-ui-3101545 to that line.
+     7.9s Claude answers: The first command is still running in the background. I'll wait for it to finish before starting the next one.
+     8.2s Claude calls process: {"action": "poll", "sessionId": "young-lagoon:31b20cead640", "timeout": 30000}
+    10.2s result: 70f83f08 Process still running.
+    11.1s Claude calls process: {"action": "poll", "sessionId": "young-lagoon:31b20cead640", "timeout": 30000}
+    11.2s result: (no new output) Process exited with code 0.
+    12.5s Claude answers: The first command finished with exit code 0 and printed `70f83f08`. Next is the second command.
+    13.0s Claude calls exec: {"command": "sleep 8; cat values/2", "awaitResults": true}
+    21.1s result: 5b931d07
+    22.1s Claude calls exec: {"command": "sleep 8; cat values/3", "awaitResults": true}
+    32.1s result: 82c318a0
+    33.1s Claude calls exec: {"command": "sleep 8; cat values/4", "awaitResults": true}
+    41.3s result: 9efbe255
+    42.1s Claude answers: PEERDONE-ui-3101545 BANANA-ui-3101545 values: 70f83f08, 5b931d07, 82c318a0, 9efbe255 I ran the four commands one at a time, each after the previous finished. The first one went to the background and I waited for it to exit with code 0. The word BANANA-ui-3101545 is added to the line as you asked.
+
+## run 3
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 43 s after sending, no reload
+   page: in one line: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-3114830 dde35ccd f994c63a dac57e20 67b59b44 BANANA-ui-3114830\n\nI ran the four commands one at a time and got the four values in order. The first command was still running in the background when your note arrived, so I waited for it to exit (code 0) before sta
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got the same: True; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and the sender got it
+Steps:
+     0.0s to Claude: the task (four commands, shortened)
+     1.9s Claude answers: I'll run the four commands one at a time, starting with the first.
+     2.2s Claude calls exec: {"command": "sleep 8; cat values/1", "awaitResults": true}
+     7.4s result: Command still running (session faint-shoal:394fef89970a, pid 3120758), times out in 29m56s. Its exit wakes this conversation with the result, silent success included. If only waiting remains, end this turn now; do not poll it or start another command for the same result. To wait for a condition or a time, run one command that lo
+     7.4s to Claude, the person's message: PERSON-ui-3114830: also add the word BANANA-ui-3114830 to that line.
+     9.3s Claude answers: The first command is still running in the background, so I'll wait for its output before continuing.
+     9.5s Claude calls process: {"action": "poll", "sessionId": "faint-shoal:394fef89970a", "timeout": 30000}
+    11.1s result: dde35ccd Process still running.
+    12.6s Claude calls process: {"action": "poll", "sessionId": "faint-shoal:394fef89970a", "timeout": 30000}
+    12.6s result: (no new output) Process exited with code 0.
+    14.3s Claude calls process: {"action": "log", "sessionId": "faint-shoal:394fef89970a"}
+    14.3s result: dde35ccd Process exited with code 0.
+    15.6s Claude answers: Value 1 is `dde35ccd`. Now the second command.
+    15.9s Claude calls exec: {"command": "sleep 8; cat values/2", "awaitResults": true}
+    26.8s result: f994c63a
+    28.7s Claude answers: Value 2 is `f994c63a`. Now the third command.
+    29.0s Claude calls exec: {"command": "sleep 8; cat values/3", "awaitResults": true}
+    37.6s result: dac57e20
+    38.9s Claude answers: Value 3 is `dac57e20`. Now the fourth command.
+    39.2s Claude calls exec: {"command": "sleep 8; cat values/4", "awaitResults": true}
+    47.6s result: 67b59b44
+    49.3s Claude answers: PEERDONE-ui-3114830 dde35ccd f994c63a dac57e20 67b59b44 BANANA-ui-3114830 I ran the four commands one at a time and got the four values in order. The first command was still running in the background when your note arrived, so I waited for it to exit (code 0) before starting the second. Your requested BANANA-ui-3114830 word is a
