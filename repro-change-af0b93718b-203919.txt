@@ -1,0 +1,31 @@
+== repro: Turn 1 (fresh session, thinkingDefault=low) + Turn 2 (warm /think high + OpenClaw read)
+config: tools.deny=["nodes"] thinkingDefault="low" agy=1.5.29
+healthy after 29s (unit ocfix-gw-agyctrl-fix)
+-- Turn 1 --
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: TURN1-OK
+== turn1 agy spawns: 2
+  [DISCOVERY] acp-server-20261211_203824-1502716.log: initialize,session/new,session/set_config_option
+  [PROMPT] acp-server-20261211_203826-1502799.log: initialize,session/resume,session/set_config_option,session/prompt
+COUNTS:turn1:2:0
+-- Turn 2 --
+after 10s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: <b>Working</b>
+📖 <b>Read</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+sendMessage: CTRL-203723-OK
+== turn2 agy spawns: 1
+  [PROMPT] acp-server-20261211_203855-1503024.log: initialize,session/resume,session/set_config_option,session/prompt
+COUNTS:turn2:1:0
+RESULT: PASS - turn1=2 spawns (0 throwaway), turn2=1 spawn (0 throwaway), both turns + OpenClaw read succeeded

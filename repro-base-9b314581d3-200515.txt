@@ -1,0 +1,33 @@
+== repro: Turn 1 (fresh session, thinkingDefault=low) + Turn 2 (warm /think high + OpenClaw read)
+config: tools.deny=["nodes"] thinkingDefault="low" agy=1.5.29
+healthy after 27s (unit ocfix-gw-agyctrl-base)
+-- Turn 1 --
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: TURN1-OK
+== turn1 agy spawns: 3
+  [DISCOVERY] acp-server-20261211_200421-1397403.log: initialize,session/new
+  [THROWAWAY-CONTROL] acp-server-20261211_200422-1397498.log: initialize,session/resume,session/set_config_option
+  [PROMPT] acp-server-20261211_200427-1397643.log: initialize,session/resume,session/set_config_option,session/prompt
+COUNTS:turn1:3:1
+-- Turn 2 --
+after 10s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: <b>Working</b>
+📖 <b>Read</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+sendMessage: CTRL-200321-OK
+== turn2 agy spawns: 2
+  [THROWAWAY-CONTROL] acp-server-20261211_200451-1397823.log: initialize,session/resume,session/set_config_option
+  [PROMPT] acp-server-20261211_200453-1397954.log: initialize,session/resume,session/set_config_option,session/prompt
+COUNTS:turn2:2:1
+RESULT: FAIL - turn1=3 spawns (1 throwaway), turn2=2 spawns (1 throwaway)

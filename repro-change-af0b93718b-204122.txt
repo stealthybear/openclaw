@@ -1,0 +1,27 @@
+== control: warm follow-up with unchanged thinking still reattaches (1 spawn) and calls OpenClaw read
+config: tools.deny=["nodes"] thinkingDefault="high" agy=1.5.29
+healthy after 23s (unit ocfix-gw-agyctrl-fix)
+-- Turn 1 --
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: CTRL1-OK
+-- Turn 2 (unchanged thinking) --
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: <b>Working</b>
+📖 <b>Read</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b> <i>running</i>
+editMessageText: <b>Working</b>
+🧩 <b>Execute</b>
+sendChatAction: 
+sendMessage: CTRL-203921-OK
+== control-t2 agy spawns: 1
+  [PROMPT] acp-server-20261211_204049-1509021.log: initialize,session/resume,session/prompt
+COUNTS:control-t2:1:0
+RESULT: PASS - control: unchanged warm turn spawned 1 fresh agy process (bearer rotated) and read returned CTRL-203921-OK
