@@ -1,0 +1,17 @@
+healthy after 11s (unit ocfix-gw-b-d3c2c8-exec-notice-blocks-s)
+-- a person gives the agent a task (desktop)
+   openclaw-macos sent "TASK-desktop-4014799: tidy the notes." (no mode): started
+-- the person writes again while the agent works; background notices waiting: 1
+   openclaw-macos sent "PERSON-desktop-4014799: also check the secon" (no mode): started
+   entries ahead of the message as it arrived: 1
+   model call +  0.0s: person's message: -; notice: no
+   model call +  1.0s: person's message: -; notice: no
+   model call +  9.2s: person's message: -; notice: no
+   model call + 17.4s: person's message: -; notice: no
+   model call + 25.7s: person's message: -; notice: no
+   model call + 33.9s: person's message: -; notice: no
+   model call + 42.1s: person's message: -; notice: no
+   model call + 42.7s: person's message: later turn; notice: no
+   model call + 43.1s: person's message: later turn; notice: yes
+   the model saw the message 35 s after it was sent: later turn; shown in the chat: 1x
+RESULT: FAIL - the message waited until the task was over

@@ -1,0 +1,17 @@
+healthy after 11s (unit ocfix-gw-b-d3c2c8-exec-notice-blocks-s)
+-- a person gives the agent a task (helper)
+-- the person writes again while the agent works; background notices waiting: 0
+   page, 2.5 s after sending: PERSON-helper-4057510: also check the second file. | Queued | Steer | Chat composer | Message Assistant | Assistant is working | Full access | Stub | Off | Connected
+   page, at the end: PERSON-helper-4057510: also check the second file. | G | Just now | TASKDONE-helper-4057510 | A background command finished | · 1s later | TASKDONE-helper-4057510 | Assistant | Just now | Chat composer | Message Assistant | Full access | Stub | Off | Connected
+   entries ahead of the message as it arrived: 1
+   model call +  0.0s: person's message: -; notice: no
+   model call +  0.4s: person's message: -; notice: no
+   model call +  2.3s: person's message: -; notice: no
+   model call + 10.6s: person's message: -; notice: no
+   model call + 18.8s: person's message: -; notice: no
+   model call + 27.0s: person's message: -; notice: no
+   model call + 35.3s: person's message: -; notice: no
+   model call + 35.9s: person's message: later turn; notice: no
+   model call + 36.3s: person's message: later turn; notice: no
+   the model saw the message 22 s after it was sent: later turn; shown in the chat: 1x
+RESULT: FAIL - the message waited until the task was over

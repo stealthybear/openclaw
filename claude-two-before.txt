@@ -1,0 +1,16 @@
+-- OpenClaw package built from main d9e3453fe85 (its dist/build-info.json)
+-- a person gives Claude Haiku a task (burst)
+-- the person writes while Claude works; background notices waiting: 0
+   page, 2.5 s after sending: PERSON-burst-4101498: also add the word BANANA-burst-4101498 to that line. | G | Waiting to send | Steering… | Chat composer | Message Assistant | Default | Haiku 5.5 | Medium | Connected
+   page, 2.5 s after sending: PERSON-burst-4101498: also add the word BANANA-burst-4101498 to that line. | G | Waiting to send | Steering… | G | SECOND-burst-4101498: and add the word CHERRY-burst-4101498 to that line too. | Queued | Steer | Chat composer | Message Assistant | Default | Haiku 5.5 | Medium | Connected
+   page, at the end: (not on the page)
+   entries ahead at each hand-over try: 0 0 1 
+   +    0s user: 'TASK-burst-4101498: first write a story of about 3000 words about a lighthouse, as plain text in this chat, without any tool. Right after the story, in the same turn, use'
+   +   14s user: 'PERSON-burst-4101498: also add the word BANANA-burst-4101498 to that line.'
+   +   39s assistant: 'Here is the story.\n\n**The Keeper of Gannet Rock**\n\nThe light on Gannet Rock had been burning for one hundred and twelve years, and for most of that time, Elsie Marr had b'
+   +   40s assistant: 'Running the first command now.'
+   +   58s assistant: 'TASKDONE-burst-4101498 values: 25a3fcc3, 94c476a7, cd3ac86c BANANA-burst-4101498'
+   +   17s user: 'SECOND-burst-4101498: and add the word CHERRY-burst-4101498 to that line too.'
+   +   60s assistant: 'TASKDONE-burst-4101498 values: 25a3fcc3, 94c476a7, cd3ac86c BANANA-burst-4101498 CHERRY-burst-4101498'
+   the task's own last line has: BANANA
+RESULT: FAIL - a message waited until the task was over

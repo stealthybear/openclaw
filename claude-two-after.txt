@@ -1,0 +1,15 @@
+-- OpenClaw package built from this branch, 2d853bd77ad (its dist/build-info.json)
+-- a person gives Claude Haiku a task (burst)
+-- the person writes while Claude works; background notices waiting: 0
+   page, 2.5 s after sending: PERSON-burst-234864: also add the word BANANA-burst-234864 to that line. | G | Waiting to send | Steering… | Chat composer | Message Assistant | Default | Haiku 5.5 | Medium | Connected
+   page, 2.5 s after sending: PERSON-burst-234864: also add the word BANANA-burst-234864 to that line. | G | Waiting to send | Steering… | SECOND-burst-234864: and add the word CHERRY-burst-234864 to that line too. | G | Waiting to send | Steering… | Chat composer | Message Assistant | Default | Haiku 5.5 | Medium | Connected
+   page, at the end: (not on the page)
+   entries ahead at each hand-over try: 0 0 1 1 
+   +    0s user: 'TASK-burst-234864: first write a story of about 3000 words about a lighthouse, as plain text in this chat, without any tool. Right after the story, in the same turn, use '
+   +   13s user: 'PERSON-burst-234864: also add the word BANANA-burst-234864 to that line.'
+   +   16s user: 'SECOND-burst-234864: and add the word CHERRY-burst-234864 to that line too.'
+   +   40s assistant: '**The Keeper of Halden Rock**\n\nThe light had been dark for eleven days when Nora Vance rowed out to Halden Rock, and the silence of it reached her before the tower did. G'
+   +   42s assistant: "I'll add BANANA and CHERRY to the final line as you asked. Running the first command now."
+   +   61s assistant: 'TASKDONE-burst-234864 values: 79150242, 5179c217, 5d9c0fcd, BANANA-burst-234864, CHERRY-burst-234864'
+   the task's own last line has: BANANA, CHERRY
+RESULT: PASS - Claude saw the message while it worked

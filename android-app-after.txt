@@ -1,0 +1,22 @@
+-- OpenClaw package built from this branch, 2d853bd77ad (its dist/build-info.json)
+-- a person types a task in the Android app
+-- the person types again while the agent works; background notices waiting: 1
+   phone, 3 s after sending: TASKDONE-app-239992, Working|Chat actions|OpenClaw|Working|24s|·|8 tokens|Tool activity|OpenClaw is working|Exec ×4|You|PERSON-app-239992: also check the second file.|1:48 AM|Message main|Add attachment|Model|Stub|Thinking|Dictation|Stop
+   phone, at the end: TASKDONE-app-239992, Ready|Chat actions|OpenClaw|TASKDONE-app-239992|1:49 AM|OpenClaw|TASKDONE-app-239992|1:49 AM|Message main|Add attachment|Model|Stub|Thinking|Dictation|Start Talk
+   entries ahead of the message as it arrived: 1
+   model call +  0.0s: person's message: -; notice: no
+   model call +  1.6s: person's message: -; notice: no
+   model call +  3.0s: person's message: -; notice: no
+   model call + 11.5s: person's message: -; notice: no
+   model call + 20.1s: person's message: in the task; notice: no
+   model call + 28.6s: person's message: in the task; notice: no
+   model call + 37.0s: person's message: in the task; notice: no
+   model call + 45.5s: person's message: in the task; notice: no
+   model call + 54.0s: person's message: in the task; notice: no
+   model call + 62.5s: person's message: in the task; notice: no
+   model call + 70.9s: person's message: in the task; notice: no
+   model call + 79.4s: person's message: in the task; notice: no
+   model call + 87.8s: person's message: in the task; notice: no
+   model call + 88.6s: person's message: in the task; notice: yes
+   the model saw the message 1 s after it was sent: in the task; shown in the chat: 1x
+RESULT: PASS - the message joined the running task

@@ -1,0 +1,18 @@
+healthy after 9s (unit ocfix-gw-b-d3c2c8-exec-notice-blocks-s)
+-- a person gives the agent a task (preparing)
+   openclaw-android sent "TASK-preparing-464121: tidy the notes." (no mode): started
+   openclaw-android sent "PERSON-preparing-464121: also check the seco" (no mode): started
+-- the person wrote again the moment the command's result was reserved
+   entries ahead of the message as it arrived: 1
+   gateway at 1798166541775 ms: reserved, from a person: false
+   gateway at 1798166541885 ms: ahead of the new message: preparing, a background result
+   model call +  0.0s: person's message: -; notice: no
+   model call +  1.4s: person's message: -; notice: no
+   model call +  9.7s: person's message: in the task; notice: no
+   model call + 17.9s: person's message: in the task; notice: no
+   model call + 26.1s: person's message: in the task; notice: no
+   model call + 34.3s: person's message: in the task; notice: no
+   model call + 42.5s: person's message: in the task; notice: no
+   model call + 43.2s: person's message: in the task; notice: yes
+   the model saw the message 2 s after it was sent: in the task; shown in the chat: 1x
+RESULT: PASS - the message joined the running task

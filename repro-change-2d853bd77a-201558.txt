@@ -1,0 +1,17 @@
+healthy after 15s (unit ocfix-gw-b-d3c2c8-exec-notice-blocks-s)
+-- a person gives the agent a task (slash)
+   openclaw-android sent "TASK-slash-353524: tidy the notes." (no mode): started
+-- the person writes again while the agent works; background notices waiting: 0
+   openclaw-android sent "/followup EARLIER-slash-353524: do this one " (no mode): started
+   openclaw-android sent "PERSON-slash-353524: also check the second f" (no mode): started
+   entries ahead of the message as it arrived: 1
+   model call +  0.0s: person's message: -; earlier one: -; notice: no
+   model call +  3.5s: person's message: -; earlier one: -; notice: no
+   model call + 11.8s: person's message: in the task; earlier one: -; notice: no
+   model call + 20.0s: person's message: in the task; earlier one: -; notice: no
+   model call + 28.2s: person's message: in the task; earlier one: -; notice: no
+   model call + 36.3s: person's message: in the task; earlier one: -; notice: no
+   model call + 44.5s: person's message: in the task; earlier one: -; notice: no
+   model call + 45.0s: person's message: in the task; earlier one: later turn; notice: no
+   the model saw the message 6 s after it was sent: in the task; shown in the chat: 1x
+RESULT: PASS - the message joined the running task, the /followup message ran after it

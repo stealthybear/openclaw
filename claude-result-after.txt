@@ -1,0 +1,15 @@
+-- OpenClaw package built from this branch, 2d853bd77ad (its dist/build-info.json)
+-- a person gives Claude Haiku a task (notice)
+-- the person writes while Claude works; background notices waiting: 1
+   page, 2.5 s after sending: PERSON-notice-219689: also add the word BANANA-notice-219689 to that line. | G | Just now | The values/1 command is still running and I need its output before the next step, so I'll load the process tool to collect it. | Selected tools · select:mcp__openclaw__process | Working | 18s | Chat composer | Message Assistant | Assistan
+   page, at the end: PERSON-notice-219689: also add the word BANANA-notice-219689 to that line. | G | 2m ago | I'll load the exec tool first, then start the background command. | The background job is running and I'm leaving it alone. Next is the first of the five sequential reads. | The values/1 command is still running and I need its output before
+   entries ahead at each hand-over try: 1 1 
+   +    0s user: 'TASK-notice-219689: use the OpenClaw exec tool. First call it with command `sleep 3; echo BACKGROUND-DONE` and yieldMs 500: that one goes on in the background; never chec'
+   +   15s user: 'PERSON-notice-219689: also add the word BANANA-notice-219689 to that line.'
+   +    7s assistant: "I'll load the exec tool first, then start the background command."
+   +    9s assistant: "The background job is running and I'm leaving it alone. Next is the first of the five sequential reads."
+   +   17s assistant: "The `values/1` command is still running and I need its output before the next step, so I'll load the process tool to collect it."
+   +   19s assistant: '`values/1` printed `5785577b`. Next is `values/2`.'
+   +   55s assistant: 'TASKDONE-notice-219689 5785577b 013a9185 702b132d fcf65e94 b62130d7 BANANA-notice-219689'
+   the task's own last line has: BANANA
+RESULT: PASS - Claude saw the message while it worked

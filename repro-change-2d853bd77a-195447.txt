@@ -1,0 +1,19 @@
+healthy after 7s (unit ocfix-gw-b-d3c2c8-exec-notice-blocks-s)
+-- a person gives the agent a task (behind)
+   openclaw-android sent "TASK-behind-280249: tidy the notes." (no mode): started
+-- the person writes again while the agent works; background notices waiting: 1
+   openclaw-android sent "EARLIER-behind-280249: do this one next." (followup): started
+   openclaw-android sent "PERSON-behind-280249: also check the second " (no mode): started
+   entries ahead of the message as it arrived: 2
+   model call +  0.0s: person's message: -; earlier one: -; notice: no
+   model call +  1.0s: person's message: -; earlier one: -; notice: no
+   model call +  9.2s: person's message: -; earlier one: -; notice: no
+   model call + 17.3s: person's message: -; earlier one: -; notice: no
+   model call + 25.5s: person's message: -; earlier one: -; notice: no
+   model call + 33.7s: person's message: -; earlier one: -; notice: no
+   model call + 41.9s: person's message: -; earlier one: -; notice: no
+   model call + 42.4s: person's message: -; earlier one: later turn; notice: no
+   model call + 42.7s: person's message: later turn; earlier one: later turn; notice: no
+   model call + 43.0s: person's message: later turn; earlier one: later turn; notice: yes
+   the model saw the message 35 s after it was sent: later turn; shown in the chat: 1x
+RESULT: PASS - the second message kept its place behind the person's earlier one

@@ -1,0 +1,15 @@
+-- OpenClaw package built from main d9e3453fe85 (its dist/build-info.json)
+-- a person gives Claude Haiku a task (notice)
+-- the person writes while Claude works; background notices waiting: 1
+   page, 2.5 s after sending: PERSON-notice-4090759: also add the word BANANA-notice-4090759 to that line. | Queued | Steer | Chat composer | Message Assistant | Assistant is responding | Default | Haiku 5.5 | Medium | Connected
+   page, at the end: PERSON-notice-4090759: also add the word BANANA-notice-4090759 to that line. | G | 2m ago | I'll load the exec tool first, since the history's values weren't backed by any visible tool run. I'll re-run the commands so the line reports real output. | Assistant | Just now | Selected tools | Starting the background command with yie
+   entries ahead at each hand-over try: 1 
+   +    0s user: 'TASK-notice-4090759: use the OpenClaw exec tool. First call it with command `sleep 3; echo BACKGROUND-DONE` and yieldMs 500: that one goes on in the background; never che'
+   +    5s assistant: "Starting the background command first, with yieldMs 500 as you asked. I won't check on it."
+   +   54s assistant: 'TASKDONE-notice-4090759: 2012bc2b, b33b7d74, 449903db, 9f831f5d, 73a0ebd5'
+   +   13s user: 'PERSON-notice-4090759: also add the word BANANA-notice-4090759 to that line.'
+   +   61s assistant: "I'll load the exec tool first, since the history's values weren't backed by any visible tool run. I'll re-run the commands so the line reports real output."
+   +   62s assistant: "Starting the background command with yieldMs 500. I won't check on it."
+   +  108s assistant: 'TASKDONE-notice-4090759: 2012bc2b, b33b7d74, 449903db, 9f831f5d, 73a0ebd5 BANANA-notice-4090759'
+   the task's own last line has: none of the asked words
+RESULT: FAIL - a message waited until the task was over

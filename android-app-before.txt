@@ -1,0 +1,23 @@
+-- OpenClaw package built from main d9e3453fe85 (its dist/build-info.json)
+-- a person types a task in the Android app
+-- the person types again while the agent works; background notices waiting: 1
+   phone, 3 s after sending: TASKDONE-app-239992, Working|Chat actions|OpenClaw|Working|4s|Tool activity|OpenClaw is working|Exec ×4|You|PERSON-app-239992: also check the second file.|1:45 AM|Message main|Add attachment|Model|Stub|Thinking|Dictation|Stop
+   phone, at the end: TASKDONE-app-239992, Ready|Chat actions|OpenClaw|TASKDONE-app-239992|1:46 AM|OpenClaw|TASKDONE-app-239992|1:46 AM|Message main|Add attachment|Model|Stub|Thinking|Dictation|Start Talk
+   entries ahead of the message as it arrived: 1
+   model call +  0.0s: person's message: -; notice: no
+   model call +  1.5s: person's message: -; notice: no
+   model call +  2.8s: person's message: -; notice: no
+   model call + 11.3s: person's message: -; notice: no
+   model call + 19.7s: person's message: -; notice: no
+   model call + 28.2s: person's message: -; notice: no
+   model call + 36.6s: person's message: -; notice: no
+   model call + 45.1s: person's message: -; notice: no
+   model call + 53.5s: person's message: -; notice: no
+   model call + 62.0s: person's message: -; notice: no
+   model call + 70.6s: person's message: -; notice: no
+   model call + 79.1s: person's message: -; notice: no
+   model call + 87.6s: person's message: -; notice: no
+   model call + 88.5s: person's message: later turn; notice: no
+   model call + 89.1s: person's message: later turn; notice: yes
+   the model saw the message 70 s after it was sent: later turn; shown in the chat: 1x
+RESULT: FAIL - the message waited until the task was over
