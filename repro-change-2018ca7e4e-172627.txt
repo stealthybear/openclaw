@@ -1,0 +1,26 @@
+Claude Code's own file: 2 blank thinking rows (2 directly before a tool call), 3548 signature bytes
+first page: 9 rows, 8 show something, 1 blank thinking; 8284 bytes, 0 of them signatures
+scrolled page 1: 8 rows, 7 show something, 1 blank thinking; 7264 bytes, 0 of them signatures
+  ids: 07a8a5e9 ced9f4dd ac60e071 08bf51fa dca7eee3 45f33d22 c5c52ea8 cc35d30d
+scrolled page 2: 5 rows, 4 show something, 1 blank thinking; 4406 bytes, 0 of them signatures
+  ids: b29d090d f77004bf 3a939a22 6ca27892 2f475c23
+  empty steps in this stretch of Claude Code's own file: 1
+whole chat: 17 rows, 15 show something, 2 blank thinking; 15318 bytes, 0 of them signatures
+kept: 2 questions, 11 tool calls, answer shown 2 time(s)
+sessions_history tool: 17 rows, 15 show something, 2 blank thinking; 13778 bytes, 0 of them signatures
+newest page, limit 1: 1 rows show something, 0 blank thinking
+newest page, limit 2: 2 rows show something, 0 blank thinking
+newest page, limit 3: 3 rows show something, 0 blank thinking
+newest page, limit 4: 4 rows show something, 0 blank thinking
+newest page, limit 5: 5 rows show something, 0 blank thinking
+newest page, limit 6: 6 rows show something, 0 blank thinking
+newest page, limit 7: 7 rows show something, 1 blank thinking
+newest page, limit 8: 8 rows show something, 1 blank thinking
+newest page, limit 9: 9 rows show something, 1 blank thinking
+newest page, limit 10: 10 rows show something, 1 blank thinking
+newest page, limit 11: 11 rows show something, 1 blank thinking
+newest page, limit 12: 12 rows show something, 1 blank thinking
+newest page, limit 13: 13 rows show something, 1 blank thinking
+newest page, limit 14: 14 rows show something, 1 blank thinking
+newest page, limit 15: 15 rows show something, 2 blank thinking
+RESULT: PASS - all 15 page sizes are filled with rows that show something, no signatures, every row kept
