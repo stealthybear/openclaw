@@ -1,0 +1,66 @@
+Build under test: openclaw-2026.12.12.tgz, commit e6e9c3c08a65af40d7165cdcf19693d2f69267c2, sha256 70dbba0755307c75
+Each block: real npm packages, a real systemd user Gateway, one real 'openclaw update --tag'. Last block: the published 2026.12.13, without this fix.
+
+== away, json: 2026.12.12 (70dbba075530) -> --tag file: 2026.12.14 (crashes on start), --timeout 400
+   [57 s] the launcher rolled back: {"runId":"3ff77854-6757-40b0-8fb3-56635b8f28ad","phase":"rolled-back","attempts":2}
+== openclaw update: exit 1 after 119 s, 62 s after the rollback; restored Gateway /readyz: no answer (2 processes paused)
+   | {
+   |  "runId": "3ff77854-6757-40b0-8fb3-56635b8f28ad",
+   |  "status": "failed",
+   |  "phase": "finished",
+   |  "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 2448731, 73 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448766, 69 ms, exit 1); the previous release was restored",
+   |  "verification": {
+   |   "rollbackOutcome": {
+   |    "status": "succeeded",
+   |    "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 2448731, 73 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448766, 69 ms, exit 1); the previous release was restored"
+   |   }
+   |  }
+   | }
+== Gateway log, launcher lines:
+   | test release: the Gateway exits on its first start
+   | test release: the Gateway exits on its first start
+   | openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 2448731, 73 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448766, 69 ms, exit 1); switched back to ~/.ocfix-rt-work-2435456/gw/npm/lib/node_modules/openclaw
+VERDICT away/json pass
+
+== away, text: 2026.12.12 (70dbba075530) -> --tag file: 2026.12.14 (crashes on start), --timeout 400
+   [57 s] the launcher rolled back: {"runId":"ac5ee5e0-3166-4d86-97b4-19f5f537f088","phase":"rolled-back","attempts":2}
+== openclaw update: exit 1 after 119 s, 62 s after the rollback; restored Gateway /readyz: no answer (2 processes paused)
+   | Update run: ac5ee5e0-3166-4d86-97b4-19f5f537f088
+   | activating: activating
+   | 2026-12-16T04:29:54.737-06:00 [database] slow database statement engine=sqlite id=174b50015efecec3 operation=PRAGMA durationMs=5046.11 rows=1 outcome=ok threadId=2 isMainThread=false
+   | ⚠️ OpenClaw couldn't finish updating.
+   | Update failed while activating (new build failed to start; attempt 1, last startup phase: unknown (PID 2448730, 62 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448758, 68 ms, exit 1); the previous release was restored). new build failed to start; attempt 1, last startup phase: unknown (PID 2448730, 62 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448758, 68 ms, exit 1); the previous release w
+   | Run `openclaw triage` to diagnose and repair the failed update. For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+== Gateway log, launcher lines:
+   | test release: the Gateway exits on its first start
+   | test release: the Gateway exits on its first start
+   | openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 2448730, 62 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448758, 68 ms, exit 1); switched back to ~/.ocfix-rt-work-2435457/gw/npm/lib/node_modules/openclaw
+VERDICT away/text pass
+
+== returns, text: 2026.12.12 (70dbba075530) -> --tag file: 2026.12.14 (crashes on start), --timeout 400
+   [57 s] the launcher rolled back: {"runId":"a86d201c-58ef-4a6d-b634-5dc2a35a20d9","phase":"rolled-back","attempts":2}
+== openclaw update: exit 1 after 68 s, 10 s after the rollback; restored Gateway /readyz: 200
+   | Update run: a86d201c-58ef-4a6d-b634-5dc2a35a20d9
+   | activating: activating
+   | finished: activated-gateway-startup
+   | 2026-12-16T04:29:53.622-06:00 [database] slow database statement engine=sqlite id=174b50015efecec3 operation=PRAGMA durationMs=3873.94 rows=1 outcome=ok threadId=2 isMainThread=false
+   | ⚠️ OpenClaw couldn't finish updating.
+   | Update failed while restarting the Gateway (new build failed to start; attempt 1, last startup phase: unknown (PID 2448729, 69 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448759, 65 ms, exit 1); v2026.12.12 is still running). Failing check update (update-failed) test release: the Gateway exits on its first start new build failed to start; attempt 1, last startup phase: unknown (PID 2448729, 69 ms, exit 
+   | Run `openclaw triage` to diagnose and repair the failed update. For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+== Gateway log, launcher lines:
+   | test release: the Gateway exits on its first start
+   | test release: the Gateway exits on its first start
+   | openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 2448729, 69 ms, exit 1); attempt 2, last startup phase: unknown (PID 2448759, 65 ms, exit 1); switched back to ~/.ocfix-rt-work-2435458/gw/npm/lib/node_modules/openclaw
+VERDICT returns/text pass
+
+##### BEFORE (published 2026.12.13; 'fail' is the bug)
+== away, text: 2026.12.13 (ef1ccd7228bb) -> --tag file: 2026.12.14 (crashes on start), --timeout 400
+   [67 s] the launcher rolled back: {"runId":"8a80ed08-673b-4a77-8e9d-84c16471e1ea","phase":"rolled-back","attempts":2}
+== openclaw update: exit 0 after 403 s, 336 s after the rollback; restored Gateway /readyz: no answer (2 processes paused)
+   | Update run: 8a80ed08-673b-4a77-8e9d-84c16471e1ea
+   | The CLI's update time limit ended, but the update is still switching to the new release and continues without the CLI. Run `openclaw update status` to see the result.
+== Gateway log, launcher lines:
+   | test release: the Gateway exits on its first start
+   | test release: the Gateway exits on its first start
+   | openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 2450362, 68 ms, exit 1); attempt 2, last startup phase: unknown (PID 2450376, 70 ms, exit 1); switched back to ~/.ocfix-rt-work-2435459/gw/npm/lib/node_modules/openclaw
+VERDICT away/text fail

@@ -1,0 +1,79 @@
+build under test: 5ddf978ad0fa101f6b971137e70a33a55884e063 (tree HEAD 5ddf978ad0fa101f6b971137e70a33a55884e063)
+
+== away, --json: exit 0 after 102 s
+  launcher's trial: {"phase": "rolled-back", "attempts": 2, "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 102, 55 ms, exit 1); attempt 2, last startup phase: unknown (PID 110, 47 ms, exit 1)"}, serving link: <state>/git-install/releases/prev/openclaw
+  launcher: [0.1s] current release: answering
+  launcher: [2.6s] previous release: exits to restart into the update
+  launcher: [2.8s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: [2.9s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 102, 55 ms, exit 1); attempt 2, last startup phase: unknown (PID 110, 47 ms, exit 1); switched back to releases/prev/openclaw
+  launcher: [2.9s] previous release: started again, never answers
+  {"status": "running", "phase": "activating", "reason": null, "target": {"kind": "package", "version": "2026.12.12"}, "steps": [{"step": "activating", "status": "in_progress", "startedAtMs": 1797370224272}], "verification": {"serviceRunning": true, "runningVersion": "2026.12.10", "coreReady": true}}
+
+== away, text: exit 0 after 103 s
+  launcher's trial: {"phase": "rolled-back", "attempts": 2, "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 102, 56 ms, exit 1); attempt 2, last startup phase: unknown (PID 110, 53 ms, exit 1)"}, serving link: <state>/git-install/releases/prev/openclaw
+  launcher: [0.1s] current release: answering
+  launcher: [2.8s] previous release: exits to restart into the update
+  launcher: [3.0s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: [3.0s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 102, 56 ms, exit 1); attempt 2, last startup phase: unknown (PID 110, 53 ms, exit 1); switched back to releases/prev/openclaw
+  launcher: [3.1s] previous release: started again, never answers
+  | Update run: 11111111-1111-4111-8111-111111111111
+  | activating: activating
+  | The CLI's update time limit ended, but the update is still switching to the new release and continues without the CLI. Run `openclaw update status` to see the result.
+  | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <state>/tmp/openclaw-1000
+
+== returns, --json: exit 1 after 19 s
+  launcher's trial: {"phase": "rolled-back", "attempts": 2, "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 103, 59 ms, exit 1); attempt 2, last startup phase: unknown (PID 111, 53 ms, exit 1)"}, serving link: <state>/git-install/releases/prev/openclaw
+  launcher: [0.1s] current release: answering
+  launcher: [3.0s] previous release: exits to restart into the update
+  launcher: [3.2s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: [3.3s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 103, 59 ms, exit 1); attempt 2, last startup phase: unknown (PID 111, 53 ms, exit 1); switched back to releases/prev/openclaw
+  launcher: [3.4s] previous release: started again, answers in 15 s
+  launcher: [18.4s] restored release: answering
+  {"status": "failed", "phase": "finished", "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 103, 59 ms, exit 1); attempt 2, last startup phase: unknown (PID 111, 53 ms, exit 1); the previous release was restored", "target": {"kind": "package", "version": "2026.12.12"}, "steps": [{"step": "activating", "status": "failed", "startedAtMs": 1797370459601}], "verification": {"rollbackOutcome": {"status": "succeeded", "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 103, 59 ms, exit 1); attempt 2, last startup phase: unknown (PID 111, 53 ms, exit 1)"}}}
+
+== returns, text: exit 1 after 20 s
+  launcher's trial: {"phase": "rolled-back", "attempts": 2, "reason": "new build failed to start; attempt 1, last startup phase: unknown (PID 101, 92 ms, exit 1); attempt 2, last startup phase: unknown (PID 109, 91 ms, exit 1)"}, serving link: <state>/git-install/releases/prev/openclaw
+  launcher: [0.1s] current release: answering
+  launcher: [4.1s] previous release: exits to restart into the update
+  launcher: [4.3s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: [4.4s] candidate: crashes on start
+  launcher: Error: simulated candidate startup failure
+  launcher: openclaw: new build failed to start; attempt 1, last startup phase: unknown (PID 101, 92 ms, exit 1); attempt 2, last startup phase: unknown (PID 109, 91 ms, exit 1); switched back to releases/prev/openclaw
+  launcher: [4.5s] previous release: started again, answers in 15 s
+  launcher: [19.6s] restored release: answering
+  | Update run: 11111111-1111-4111-8111-111111111111
+  | activating: activating
+  | finished: activating
+  | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <state>/tmp/openclaw-1000
+  | ⚠️ OpenClaw couldn't finish updating.
+  | Update failed while activating (new build failed to start; attempt 1, last startup phase: unknown (PID 101, 92 ms, exit 1); attempt 2, last startup phase: unknown (PID 109, 91 ms, exit 1); the previous release was restored). new build failed to start; attempt 1, last startup phase: unknown (PID 101, 92 ms, exit 1); attempt 2, last startup phase: unknown (PID 109, 91 ms, exit 1) Failed step: activating.
+  | Run `openclaw triage` to diagnose and repair the failed update. For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+
+== activating, --json: exit 0 after 16 s
+  launcher's trial: {"phase": "trial", "attempts": 1}, serving link: <state>/git-install/releases/cand/openclaw
+  launcher: [0.1s] current release: answering
+  launcher: [4.4s] previous release: exits to restart into the update
+  launcher: [4.6s] candidate: starting, not answering yet
+  {"status": "running", "phase": "activating", "reason": null, "target": {"kind": "package", "version": "2026.12.12"}, "steps": [{"step": "activating", "status": "in_progress", "startedAtMs": 1797370496297}], "verification": {"serviceRunning": true, "runningVersion": "2026.12.10", "coreReady": true}}
+
+== activating, text: exit 0 after 16 s
+  launcher's trial: {"phase": "trial", "attempts": 1}, serving link: <state>/git-install/releases/cand/openclaw
+  launcher: [0.1s] current release: answering
+  launcher: [4.2s] previous release: exits to restart into the update
+  launcher: [4.4s] candidate: starting, not answering yet
+  | Update run: 11111111-1111-4111-8111-111111111111
+  | activating: activating
+  | The CLI's update time limit ended, but the update is still switching to the new release and continues without the CLI. Run `openclaw update status` to see the result.
+  | [openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: <state>/tmp/openclaw-1000
+
+RESULT: FAIL - away/json (exit 0, took 102 s, status running, no reason, open step, stale verification); away/text (exit 0, took 103 s, no reason, does not say the previous version was restored) | ok: returns/json exit 1 in 19 s; returns/text exit 1 in 20 s; activating/json exit 0 in 16 s; activating/text exit 0 in 16 s
