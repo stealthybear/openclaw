@@ -1,0 +1,6 @@
+fts query=prtok1798362077019 total_hits=25 distinct_sessions=3 truncated=True
+  23 hits  agent:main:dashboard:chatty-prtok1798362077019
+   1 hits  agent:work:dashboard:quiet-prtok1798362077019
+   1 hits  agent:main:dashboard:quiet-prtok1798362077019
+cjk query=开会 total_hits=25 distinct_sessions=6 quiet_found=True truncated=True
+RESULT: PASS - FTS (main + work stores) and CJK substring search both surfaced all quieter chats
