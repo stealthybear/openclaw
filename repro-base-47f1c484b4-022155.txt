@@ -1,0 +1,35 @@
+healthy after 30s (unit ocfix-gw-r-a2acd0-prompt-cache-observe)
+== Phase 1 turn 1 (measured baseline cacheWrite=9000)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+Phase 1 sessionId=33b2d4df-0425-400e-b2e8-b300f67442fd
+== Sleeping 6s before unmeasured turn 2
+== Phase 1 turn 2 (unmeasured: no cache_read_input_tokens)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== Phase 1 turn 3 (measured drop cacheRead=0)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+turn 2 -> turn 3 start gap: 3644ms
+== Phase 2 turn 1 (m1, measured baseline cacheWrite=9000)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+Phase 2 sessionId=112dd617-6d89-4ba8-8a7b-5ad23bb961e9
+== Phase 2: sessions.patch model -> stubapi/m2
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== Phase 2 turn 2 (m2, measured drop cacheRead=0)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== Phase 3 turn 1 (m1, measured baseline cacheWrite=9000)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+Phase 3 sessionId=67534fbf-230a-495b-a319-2abf4dfc1784
+== Phase 3: config set tools.deny -> ["web_fetch"] (triggers declarePromptToolPin)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== Phase 3 turn 2 (m1, measured drop cacheRead=0)
+openclaw: SECURITY WARNING: Node.js 26.13.1 is below the recommended security patch level: JSON.parse can corrupt memory on malformed input (CVE-2026-143945), which can let a remote attacker crash the process or run code; it lacks the December 9, 2026 Node.js security fixes. Upgrade to Node 24.24.0+ on the 24.x line or Node 26.15.1+. Restart all affected Node.js processes after upgrading.
+== stub requests: 7 (expect 7)
+== [prompt-cache] drop lines for this run's sessions ==
+Phase 1 drop: [prompt-cache] cache read dropped 9000 -> 0 (previous read 0 + write 9000) runId=7a6a884e-3658-4abf-91ed-f12dd0f4a13f request=1 for stubapi/m1 via boundary-aware:anthropic-messages; unattributed:provider-prompt-unavailable; requestGapMs=3495 promptTokens=10000 responseId=msg_seq_3 sessionId=33b2d4df-0425-400e-b2e8-b300f67442fd trigger=user provenance=none replyMode=unset senderIsOwner=true systemPromptSeries=pinned providerPrefix=unavailable requests=undefined
+Phase 2 drop: [prompt-cache] cache read dropped 9000 -> 0 (previous read 0 + write 9000) runId=53200d68-732b-4f33-ad1e-400c8deda6fe request=1 for stubapi/m2 via boundary-aware:anthropic-messages; model(stubapi/m1 -> stubapi/m2), systemPromptSuffix(system prompt suffix digest changed (sections: Runtime); facts: Runtime.model identity changed, Runtime.model changed); requestGapMs=6492 promptTokens=10000 responseId=msg_seq_5 sessionId=112dd617-6d89-4ba8-8a7b-5ad23bb961e9 trigger=user provenance=none replyMode=unset senderIsOwner=true systemPromptSeries=restarted:route:model providerPrefix=unavailable requests=undefined
+Phase 3 drop: [prompt-cache] cache read dropped 9000 -> 0 (previous read 0 + write 9000) runId=95c67a2d-bd45-4a6d-8048-912ad7c7c4b2 request=1 for stubapi/m1 via boundary-aware:anthropic-messages; tools(70 -> 69 tools; removed: tool[69]); requestGapMs=11970 promptTokens=10000 responseId=msg_seq_7 sessionId=67534fbf-230a-495b-a319-2abf4dfc1784 trigger=user provenance=none replyMode=unset senderIsOwner=true systemPromptSeries=pinned providerPrefix=unavailable requests=undefined
+Observed requestGapMs=3495 baselineGapMs=missing
+baselineGapMs BAD: missing (expected >=6000ms from Turn 1 baseline while requestGapMs=3495)
+declared rebuild BAD: missing trailing (declared rebuild) label
+declared repin BAD: missing trailing (declared repin) label
+RESULT: FAIL - baselineGapMs=missing, declared rebuild unlabelled, declared repin unlabelled
+ocfix: repro.sh exited non-zero (rc=1)
