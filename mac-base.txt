@@ -1,0 +1,33 @@
+app release: 2026.12.13 78818ae5838
+  Gateway: {"ok":true,"status":"live"} version 2026.12.13
+=== 1. publish, killed (SIGKILL) while it copies
+  exit 137
+.staging-2026.12.13-78818ae58385-2026-12-16T16-31-30.000Z
+.update.lock
+  left behind: 118 files
+=== 2. publish again
+  exit 1 after 0 s
+{
+  "ok": false,
+  "error": {
+    "type": "cli_error",
+    "message": "EEXIST: file already exists, mkdir '~/.openclaw/git-install/releases/.staging-2026.12.13-78818ae58385-2026-12-16T16-31-30.000Z'"
+  }
+}
+[openclaw] The CLI command failed.
+[openclaw] Reason: EEXIST: file already exists, mkdir '~/.openclaw/git-install/releases/.staging-2026.12.13-78818ae58385-2026-12-16T16-31-30.000Z'
+[openclaw] For help, run `openclaw doctor`.
+=== 3. publish again
+  exit 1 after 0 s
+{
+  "ok": false,
+  "error": {
+    "type": "cli_error",
+    "message": "EEXIST: file already exists, mkdir '~/.openclaw/git-install/releases/.staging-2026.12.13-78818ae58385-2026-12-16T16-31-30.000Z'"
+  }
+}
+[openclaw] The CLI command failed.
+[openclaw] Reason: EEXIST: file already exists, mkdir '~/.openclaw/git-install/releases/.staging-2026.12.13-78818ae58385-2026-12-16T16-31-30.000Z'
+[openclaw] For help, run `openclaw doctor`.
+.staging-2026.12.13-78818ae58385-2026-12-16T16-31-30.000Z
+  Gateway: {"ok":true,"status":"live"} version 2026.12.13

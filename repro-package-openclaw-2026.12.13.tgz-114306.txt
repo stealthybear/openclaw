@@ -1,0 +1,18 @@
+running: openclaw 2026.12.13 (published); desktop app release: the build under test as 2026.12.97, commit f3484c090a2a9d18b6ab08360751fb5777898882
+$ openclaw update publish-app   (killed with SIGKILL while it copies)
+   SIGKILL; left behind: releases/.staging-2026.12.13-release-f3484c090a2a-2026-12-16T05-00-08.000Z with 535 files and folders
+$ openclaw update publish-app   (again)
+   exit 1 after 1 s
+   {
+     "ok": false,
+     "error": {
+       "type": "cli_error",
+       "message": "EEXIST: file already exists, mkdir '<state>/git-install/releases/.staging-2026.12.13-release-f3484c090a2a-2026-12-16T05-00-08.000Z'"
+     }
+   }
+   [openclaw] The CLI command failed.
+   [openclaw] Reason: EEXIST: file already exists, mkdir '<state>/git-install/releases/.staging-2026.12.13-release-f3484c090a2a-2026-12-16T05-00-08.000Z'
+   [openclaw] For help, run `openclaw --profile <profile> doctor`.
+   on disk: releases/.staging-2026.12.13-release-f3484c090a2a-2026-12-16T05-00-08.000Z
+Gateway restarted: healthy on 2026.12.13
+RESULT: FAIL - the second try exited 1; the Gateway runs 2026.12.13

@@ -1,0 +1,14 @@
+app release: 2026.12.13 6c04f8da930
+  Gateway: {"ok":true,"status":"live"} version 2026.12.13
+=== 1. publish, killed (SIGKILL) while it copies
+  exit 137
+.staging-2026.12.13-6c04f8da9300-2026-12-16T16-46-02.000Z
+.update.lock
+  left behind: 320 files
+=== 2. publish again
+  exit 0 after 24 s
+Refreshed Gateway service definition. Backup: ~/Library/LaunchAgents/ai.openclaw.gateway.plist.reconcile-d89e8e96-e575-4f97-8a64-d8241052a397.bak, ~/.openclaw/service-env/ai.openclaw.gateway.env.reconcile-d89e8e96-e575-4f97-8a64-d8241052a397.bak, ~/.openclaw/service-env/ai.openclaw.gateway-env-wrapper.sh.reconcile-d89e8e96-e575-4f97-8a64-d8241052a397.bak, ~/Library/LaunchAgents/ai.openclaw.gateway
+{"runId":"16017a61-1d3f-4255-9f83-b27d063487e1","target":"releases/2026.12.13-6c04f8da9300-2026-12-16T16-46-02.000Z/openclaw","previous":"/opt/homebrew/lib/node_modules/openclaw","buildId":"2026.12.13-6c04f8da9300-2026-12-16T16-46-02.000Z","version":"2026.12.13","v":2,"phase":"pending","createdAt":0,"attempts":0,"config":"~/.openclaw/openclaw.json"}
+.trial
+2026.12.13-6c04f8da9300-2026-12-16T16-46-02.000Z
+  Gateway: {"ok":true,"status":"live"} version 2026.12.13

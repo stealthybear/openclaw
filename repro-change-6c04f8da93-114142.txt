@@ -1,0 +1,10 @@
+running: openclaw 2026.12.13 (published); desktop app release: the build under test as 2026.12.97, commit 6c04f8da9300207b2c47b4b89f60facf3f6f09fc
+$ openclaw update publish-app   (killed with SIGKILL while it copies)
+   SIGKILL; left behind: releases/.staging-2026.12.13-6c04f8da9300-2026-12-16T17-12-38.358Z with 513 files and folders
+$ openclaw update publish-app   (again)
+   exit 0 after 9 s
+   {"runId":"fbcfe799-d39a-4980-99fe-f6ef4d5dab45","target":"releases/2026.12.13-6c04f8da9300-2026-12-16T17-12-38.358Z/openclaw","previous":"<work>/npm/lib/node_modules/openclaw","buildId":"2026.12.13-6c04f8da9300-2026-12-16T17-12-38.358Z","version":"2026.12.97","v":2,"phase":"pending","createdAt":0,"attempts":0,"config":"<state>/openclaw.json"}
+   Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway-<profile>.service.reconcile-e0b2c62b-a6e2-4bd3-a382-8c5058c9cdc4.bak, ~/.config/systemd/user/openclaw-gateway-<profile>.service.reconcile-e0b2c62b-a6e2-4bd3-a382-8c5058c9cdc4.receipt.bak
+   on disk: releases/2026.12.13-6c04f8da9300-2026-12-16T17-12-38.358Z
+Gateway restarted: healthy on 2026.12.97
+RESULT: PASS - the second try published the release and the Gateway runs it
