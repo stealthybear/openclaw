@@ -1,0 +1,18 @@
+model stub for 'r-c10e5e-question-choice-comm': port 18904, log /home/openclaw/.cache/openclaw-fixes/stubs/r-c10e5e-question-choice-comm-model-stubapi.jsonl, unit ocfix-stub-r-c10e5e-question-choice-comm-model-stubapi
+healthy after 48s (unit ocfix-gw-r-c10e5e-question-choice-comm)
+question: [{"questionId": "target", "header": "Target", "question": "Where should I deploy?", "options": [{"label": "Staging"}, {"label": "Production"}], "isOther": true}]
+control, two options: refused
+control, two comments: refused
+choice + comment: {
+  "ok": false,
+  "error": {
+    "type": "gateway_request_error",
+    "code": "INVALID_REQUEST",
+    "message": "question 'target' does not allow multiple answers",
+    "details": {
+      "reason": "QUESTION_INVALID_ANSWER"
+    },
+    "retryable": false
+  }
+}
+RESULT: FAIL - the choice with a comment was refused
