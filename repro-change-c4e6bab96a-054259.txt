@@ -1,0 +1,9 @@
+healthy after 32s (unit ocfix-gw-sinaf4)
+== leg agy: tools={} model="acp-antigravity/gemini-4-hydrogen" build=/home/openclaw/.cache/openclaw-fixes/pkgs/spawn-inherit-native-authority/c4e6bab96a/openclaw-2026.12.8.tgz
+status: ok
+SUBAGENT SAID: READ: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools (call_mcp_tool openclaw/read also failed: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native call_mcp_tool in this conversation; use OpenClaw tools)
+CMD: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native run_command in this conversation; use OpenClaw tools (call_mcp_tool openclaw/exec also failed: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native call_mcp_tool in this conversation; use OpenClaw tools)
+child agent:main:subagent:f08f58d4-6289-47d7-aff6-75cb00dc47e0: stored list 56 tools; coding tools in it: ['ls', 'read', 'write', 'edit', 'exec', 'process']; deny: None
+child final reply: READ: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools (call_mcp_tool openclaw/read also failed: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native call_mcp_tool in this conversation; use OpenClaw tools)
+CMD: Encountered error in tool execution: tool call den
+RESULT: PASS - list ok (read=True exec=True); child reply read=False cmd=False (reply not required)

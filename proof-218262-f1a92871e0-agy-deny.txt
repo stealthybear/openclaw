@@ -1,0 +1,9 @@
+healthy after 21s (unit ocfix-gw-sinap3)
+== leg agy-deny: tools={"deny":["exec"]} model="acp-antigravity/gemini-4-hydrogen" build=/home/openclaw/.cache/openclaw-fixes/pkgs/spawn-inherit-proof/f1a92871e0/openclaw-2026.12.8.tgz
+status: ok
+SUBAGENT SAID: READ: READ-054307-OK
+CMD: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native run_command in this conversation; use OpenClaw tools
+child agent:main:subagent:222055af-6c94-454a-934e-45dd99db805d: stored list 57 tools; coding tools in it: ['ls', 'read', 'write', 'edit', 'apply_patch', 'process']; deny: ['exec']
+child final reply: READ: READ-054307-OK
+CMD: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native run_command in this conversation; use OpenClaw tools
+RESULT: PASS - list ok (read=True exec=False); child reply read=True cmd=False

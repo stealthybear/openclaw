@@ -1,0 +1,9 @@
+healthy after 32s (unit ocfix-gw-sinap3)
+== leg agy: tools={} model="acp-antigravity/gemini-4-hydrogen" build=/home/openclaw/.cache/openclaw-fixes/pkgs/spawn-inherit-proof/f1a92871e0/openclaw-2026.12.8.tgz
+status: ok
+SUBAGENT SAID: READ: READ-053629-OK
+CMD: CMD-053629-OK
+child agent:main:subagent:a53ec074-0c06-4ca2-870f-0dada918c216: stored list 56 tools; coding tools in it: ['ls', 'read', 'write', 'edit', 'exec', 'process']; deny: None
+child final reply: READ: READ-053629-OK
+CMD: CMD-053629-OK
+RESULT: PASS - list ok (read=True exec=True); child reply read=True cmd=True

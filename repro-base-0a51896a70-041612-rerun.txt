@@ -1,0 +1,9 @@
+healthy after 24s (unit ocfix-gw-sinab)
+== leg agy: tools={} model="acp-antigravity/gemini-4-hydrogen" build=/home/openclaw/.cache/openclaw-fixes/pkgs/spawn-inherit-native-authority/0a51896a70/openclaw-2026.12.8.tgz
+status: ok
+SUBAGENT SAID: READ: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools
+CMD: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native run_command in this conversation; use OpenClaw tools
+child agent:main:subagent:36bfe9db-b786-4bfa-adfb-cbc47df46fb9: stored list 51 tools; coding tools in it: []; deny: None
+child final reply: READ: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native read_file in this conversation; use OpenClaw tools
+CMD: Encountered error in tool execution: tool call denied by pre-tool hook: OpenClaw denies native run_command in this conversation; use OpenClaw tools
+RESULT: FAIL - list WRONG (read=False exec=False); child reply read=False cmd=False (reply not required)
