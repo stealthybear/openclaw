@@ -1,0 +1,208 @@
+== build under test: /home/openclaw/.cache/openclaw-fixes/pkgs/plugin-settings-after-update/2708b5e4f8/openclaw-2026.12.12.tgz
+== sha256: c32155a74b87a157
+== retired: 2026.12.13 ef1ccd7228bb -> 2026.12.12 c32155a74b87
+   start-up maintenance idle after 6084 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+   record before update: config_machine_state spec=ocfix-schema-probe integrity=yes approval=yes keys=16
+== openclaw update: exit 0 after 76 s; output (last lines):
+      | Update run: dfafdc25-bcb9-47e1-b10c-34e392f42247
+      | activating: activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-63a2fca6abb10c48) | entry {"enabled":true,"config":{"mode":"fast"}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ 7713663f-3843-4e57-b7be-6af06ed68d94 · version 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-  │
+      | │                │ 16T09-23-21.239Z · in use                                                                           │
+      | │ Update         │ npm · npm update 2026.12.13 · deps unknown                                                          │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T10:17:45.863Z, historical):
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+      | 
+      | Update available (npm 2026.12.13). Run: openclaw --profile ubench-ps-retired-2333406 update
+== openclaw config validate: exit 0
+
+== Gateway log lines about the plugin since the update:
+      | 2026-12-16T04:18:55.108-06:00 [plugins] schema-probe 1.0.0 registered
+      | 2026-12-16T04:18:55.109-06:00 [gateway] startup trace: plugins.gateway-load.plugin.schema-probe configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=305.3 modulePreparationMs=266.2 loadFailedCount=0.0 registerMs=1.1 loadAndRegisterMs=306.4 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+      | 2026-12-16T04:18:55.119-06:00 [gateway] http server listening (18 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, llama-cpp, memory-core, ollama, openai, schema-probe, skill-workshop, talk-voice, xai; 4.1s)
+      | 2026-12-16T04:19:05.807-06:00 [reload] config change detected; evaluating reload (plugins.entries.schema-probe.config.extra, plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.installs.schema-probe.integrity, plugins.installs.schema-probe.shasum, plugins.installs.schema-probe.resolvedAt, p
+      | 2026-12-16T04:19:06.158-06:00 [plugins] schema-probe 2.0.0 registered
+      | 2026-12-16T04:19:06.172-06:00 [gateway] Plugin replacement applied: schema-probe
+      | 2026-12-16T04:19:06.249-06:00 [reload] config hot reload applied (plugins.entries.schema-probe.config.extra, plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.installs.schema-probe.integrity, plugins.installs.schema-probe.shasum, plugins.installs.schema-probe.acceptedSurfaceIntegrity, plu
+      | 2026-12-16T04:19:07.139-06:00 [plugins] schema-probe 2.0.0 registered
+      | 2026-12-16T04:19:07.149-06:00 [gateway] Plugin replacement applied: schema-probe
+   [after service restart: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-63a2fca6abb10c48) | entry {"enabled":true,"config":{"mode":"fast"}}
+
+VERDICT {"case":"retired","valid":true,"updated":true,"ready":true,"settings":{"mode":"fast"},"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T101559-retired
+== codex: 2026.12.13 ef1ccd7228bb -> 2026.12.12 c32155a74b87
+   start-up maintenance idle after 6086 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 2026.11.5 (npm/projects/openclaw-codex-8902d781d4) | entry {"enabled":true,"config":{"appServer":{"loopDetectionPreToolUseRelay":false}}}
+   record before update: config_machine_state spec=@openclaw/codex integrity=yes approval=NO keys=12
+== openclaw update: exit 0 after 67 s; output (last lines):
+      | Update run: 689a5a5e-5892-403f-b2a8-00ea7610f684
+      | activating: activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 2026.11.5 (npm/projects/openclaw-codex-8902d781d4) | entry {"enabled":true,"config":{"appServer":{"loopDetectionPreToolUseRelay":false}}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 2026.11.5 (npm/projects/openclaw-codex-8902d781d4), 2026.12.12 (npm/projects/openclaw-codex-8902d781d4__openclaw-generation__g-1f1cab92051f81f3) | entry {"enabled":true}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ 9d089146-204a-4071-a535-de5fdd0741be · version 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-  │
+      | │                │ 16T09-23-21.239Z · in use                                                                           │
+      | │ Update         │ npm · npm update 2026.12.13 · deps unknown                                                          │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T10:18:34.154Z, historical):
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+      | 
+      | Update available (npm 2026.12.13). Run: openclaw --profile ubench-ps-codex-2333407 update
+== openclaw config validate: exit 0
+      | Config valid: ~/.openclaw-ubench-ps-codex-2333407/openclaw.json
+== Gateway log lines about the plugin since the update:
+
+   [after service restart: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 2026.11.5 (npm/projects/openclaw-codex-8902d781d4), 2026.12.12 (npm/projects/openclaw-codex-8902d781d4__openclaw-generation__g-1f1cab92051f81f3) | entry {"enabled":true}
+
+VERDICT {"case":"codex","valid":true,"updated":true,"ready":true,"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T101559-codex
+== control: 2026.12.13 ef1ccd7228bb -> 2026.12.12 c32155a74b87
+   start-up maintenance idle after 4061 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast"}}
+   record before update: config_machine_state spec=ocfix-schema-probe integrity=yes approval=yes keys=16
+== openclaw update: exit 0 after 76 s; output (last lines):
+      | Update run: 7b96bbb4-e815-4123-8631-f59d3c7ca105
+      | activating: activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast"}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-2bd933e5db513387) | entry {"enabled":true,"config":{"mode":"fast"}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ a81825bb-eebc-4a76-b87b-c35528974063 · version 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-  │
+      | │                │ 16T09-23-21.239Z · in use                                                                           │
+      | │ Update         │ npm · npm update 2026.12.13 · deps unknown                                                          │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T10:17:45.905Z, historical):
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+      | 
+      | Update available (npm 2026.12.13). Run: openclaw --profile ubench-ps-control-2333408 update
+== openclaw config validate: exit 0
+
+== Gateway log lines about the plugin since the update:
+      | 2026-12-16T04:18:55.281-06:00 [plugins] schema-probe 1.0.0 registered
+      | 2026-12-16T04:18:55.282-06:00 [gateway] startup trace: plugins.gateway-load.plugin.schema-probe configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=301.0 modulePreparationMs=267.0 loadFailedCount=0.0 registerMs=0.8 loadAndRegisterMs=301.8 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+      | 2026-12-16T04:18:55.293-06:00 [gateway] http server listening (18 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, llama-cpp, memory-core, ollama, openai, schema-probe, skill-workshop, talk-voice, xai; 4.1s)
+      | 2026-12-16T04:19:06.385-06:00 [reload] config change detected; evaluating reload (plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.installs.schema-probe.integrity, plugins.installs.schema-probe.shasum, plugins.installs.schema-probe.resolvedAt, plugins.installs.schema-probe.installedAt, p
+      | 2026-12-16T04:19:06.698-06:00 [plugins] schema-probe 2.0.0 registered
+      | 2026-12-16T04:19:06.716-06:00 [gateway] Plugin replacement applied: schema-probe
+      | 2026-12-16T04:19:06.760-06:00 [reload] config hot reload applied (plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.installs.schema-probe.integrity, plugins.installs.schema-probe.shasum, plugins.installs.schema-probe.acceptedSurfaceIntegrity, plugins.installs.schema-probe.sourceSnapshotDi
+   [after service restart: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-2bd933e5db513387) | entry {"enabled":true,"config":{"mode":"fast"}}
+
+VERDICT {"case":"control","valid":true,"updated":true,"ready":true,"settings":{"mode":"fast"},"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T101559-control
+== moved: 2026.12.13 ef1ccd7228bb -> 2026.12.12 c32155a74b87
+   start-up maintenance idle after 6092 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+   record before update: config_machine_state spec=ocfix-schema-probe integrity=yes approval=yes keys=16
+== openclaw update: exit 0 after 75 s; output (last lines):
+      | Update run: e0462224-2fe8-4d03-91c2-d80702e1bb05
+      | activating: activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-ad9d4c1cffe1637a) | entry {"enabled":true,"config":{"mode":"fast","dir":"${HOME}/probe"}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-16T09-23-21.239Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ 06a9f7bf-f371-4910-98a9-b222cd414a13 · version 2026.12.12 · build 2026.12.12-2708b5e4f8c3-2026-12-  │
+      | │                │ 16T09-23-21.239Z · in use                                                                           │
+      | │ Update         │ npm · npm update 2026.12.13 · deps unknown                                                          │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T10:17:46.742Z, historical):
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+      | 
+      | Update available (npm 2026.12.13). Run: openclaw --profile ubench-ps-moved-2333409 update
+== openclaw config validate: exit 0
+
+== Gateway log lines about the plugin since the update:
+      | 2026-12-16T04:18:55.157-06:00 [plugins] schema-probe 1.0.0 registered
+      | 2026-12-16T04:18:55.157-06:00 [gateway] startup trace: plugins.gateway-load.plugin.schema-probe configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=317.0 modulePreparationMs=267.7 loadFailedCount=0.0 registerMs=1.1 loadAndRegisterMs=318.2 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+      | 2026-12-16T04:18:55.187-06:00 [gateway] http server listening (18 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, llama-cpp, memory-core, ollama, openai, schema-probe, skill-workshop, talk-voice, xai; 4.2s)
+      | 2026-12-16T04:19:06.182-06:00 [reload] config reload skipped (invalid config): plugins.entries.schema-probe.config: invalid config: must not have additional properties: "dir"
+      | 2026-12-16T04:19:07.355-06:00 [reload] config change detected; evaluating reload (plugins.entries.schema-probe.config.oldDir, plugins.entries.schema-probe.config.dir, plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.installs.schema-probe.integrity, plugins.installs.schema-probe.shasum, p
+      | 2026-12-16T04:19:07.733-06:00 [plugins] schema-probe 2.0.0 registered
+      | 2026-12-16T04:19:07.748-06:00 [gateway] Plugin replacement applied: schema-probe
+      | 2026-12-16T04:19:07.823-06:00 [reload] config hot reload applied (plugins.entries.schema-probe.config.oldDir, plugins.entries.schema-probe.config.dir, plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.installs.schema-probe.integrity, plugins.installs.schema-probe.shasum, plugins.installs.
+== later edit of agents.defaults.timeoutSeconds, Gateway log:
+      | 2026-12-16T04:19:41.562-06:00 [reload] config change detected; evaluating reload (agents.defaults.timeoutSeconds)
+      | 2026-12-16T04:19:41.652-06:00 [reload] config hot reload applied (agents.defaults.timeoutSeconds)
+      | 2026-12-16T04:19:41.656-06:00 [reload] config source revision 3 accepted (file)
+   [after service restart: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-ad9d4c1cffe1637a) | entry {"enabled":true,"config":{"mode":"fast","dir":"${HOME}/probe"}}
+
+VERDICT {"case":"moved","valid":true,"updated":true,"ready":true,"settings":{"mode":"fast","dir":"${HOME}/probe"},"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T101559-moved
+RESULT: PASS - retired=pass codex=pass control=pass moved=pass : plugin updated, settings valid, Gateway ready after the next restart

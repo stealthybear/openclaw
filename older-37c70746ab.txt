@@ -1,0 +1,63 @@
+== codex: 2026.11.5 a57d1272b7d8 -> 2026.12.12 9fbcc29b68af
+   start-up maintenance idle after 4056 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 2026.11.5 (npm/projects/openclaw-codex-8902d781d4) | entry {"enabled":true,"config":{"appServer":{"loopDetectionPreToolUseRelay":false}}}
+   record before update: config_machine_state spec=@openclaw/codex integrity=yes approval=NO keys=11
+== openclaw update: exit 0 after 368 s; output (last lines):
+      | ◇  Memory search ─────────────────────────────────╮
+      | │                                                 │
+      | │  Dreaming: enabled (cadence 0 3 * * *).         │
+      | │  Last recorded dreaming run: none recorded.     │
+      | │  Next scheduled run: 2026-12-16T09:00:00.000Z.  │
+      | │                                                 │
+      | ├─────────────────────────────────────────────────╯
+      | Updated config: ~/.openclaw-ubench-ps-codex-1973809/openclaw.json
+      |   Backup: ~/.openclaw-ubench-ps-codex-1973809.update-captures/8acf00da-7dcd-4a6c-b1ad-05153d3a8127/payload/3
+      | Update changed config; pre-update backup: ~/.openclaw-ubench-ps-codex-1973809/openclaw.json.pre-update
+      | │
+      | └  Doctor complete.
+      | 
+      | Restarting service...
+      | Gateway readiness (readiness): waiting for Gateway listener; service=running PID=1990483; listener=free; listener PIDs=none; health=unverified
+      | Gateway: restarted and verified.
+      | 
+      | ✅ OpenClaw updated to 2026.12.12.
+      | Next: After confirming the update and your conversations are healthy, preview retained migration originals eligible for permanent cleanup with `openclaw --profile ubench-ps-codex-1973809 update cleanup --dry-run` for state `/home/openclaw/.openclaw-ubench-ps-codex-1973809`. Before applying cleanup, stop the Gateway first (`openclaw --profile ubench-ps-codex-1973809 gateway stop --force`). Use the same profile, state, and config settings.
+      | Warning: Doctor lint warning [core/doctor/browser]: Legacy Browser Relay Authentication is enabled (browser.extensionRelay.allowLegacyAuth=true).: Update paired extensions and external CDP clients to Browser Relay Authentication v2, then set browser.extensionRelay.allowLegacyAuth=false.
+      | Warning: WARNING: openclaw.json contains plaintext secret-bearing config fields.
+      | Warning: Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway-ubench-ps-codex-1973809.service.reconcile-52422f8f-31f4-4ef1-a153-9ffc0f66941e.bak, ~/.config/systemd/user/openclaw-gateway-ubench-ps-codex-1973809.service.reconcile-52422f8f-31f4-4ef1-a153-9ffc0f66941e.receipt.bak
+      | Warning: Terminal default unchanged: another profile is configured; this Gateway: ~/.openclaw-ubench-ps-codex-1973809/bin/openclaw
+      | Update backup cleanup removed 2 items (7074086 logical bytes, 7 MiB). Kept 1 the updater still needs.
+      | [infra:temp-artifacts] Runtime retained at /home/openclaw/.ocfix-ps-work-1973809/tmp/openclaw-update-runtime-CAwONK: worker generation settled; cleanup deferred to the next eligible update or openclaw doctor --fix
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 2026.12.12 (npm/projects/openclaw-codex-8902d781d4__openclaw-generation__g-1f1cab92051f81f3) | entry {"enabled":true,"config":{"appServer":{}}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 2026.12.12 (npm/projects/openclaw-codex-8902d781d4__openclaw-generation__g-1f1cab92051f81f3) | entry {"enabled":true,"config":{"appServer":{}}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌──────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item             │ Value                                                                                             │
+      | ├──────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install          │ npm                                                                                               │
+      | │ Channel          │ stable (default)                                                                                  │
+      | │ Package recovery │ complete (fde395d7-c1c0-4fd0-a79f-793121f265a6)                                                   │
+      | │ Update           │ npm · up to date · npm latest 2026.12.12 · deps unknown                                           │
+      | └──────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Warning: Systemd Service.Delegate differs from the installer value yes.
+      | Warning: Systemd Service.DelegateSubgroup differs from the installer value gateway.
+      | Last recorded update (2026-12-16T08:54:10.516Z, historical):
+      | ✅ OpenClaw updated to 2026.12.12.
+      | Next: After confirming the update and your conversations are healthy, preview retained migration originals eligible for permanent cleanup with `openclaw --profile ubench-ps-codex-1973809 update cleanup --dry-run` for state `~/.openclaw-ubench-ps-codex-1973809`. Before applying cleanup, stop the Gateway first (`openclaw --profile ubench-ps-codex-1973809 gateway stop --force`). Use the same profile, state, and config settings.
+      | Warning: Doctor lint warning [core/doctor/browser]: Legacy Browser Relay Authentication is enabled (browser.extensionRelay.allowLegacyAuth=true).: Update paired extensions and external CDP clients to Browser Relay Authentication v2, then set browser.extensionRelay.allowLegacyAuth=false.
+      | Warning: WARNING: openclaw.json contains plaintext secret-bearing config fields.
+      | Warning: Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway-ubench-ps-codex-1973809.service.reconcile-52422f8f-31f4-4ef1-a153-9ffc0f66941e.bak, ~/.config/systemd/user/openclaw-gateway-ubench-ps-codex-1973809.service.reconcile-52422f8f-31f4-4ef1-a153-9ffc0f66941e.receipt.bak
+      | Warning: Terminal default unchanged: another profile is configured; this Gateway: ~/.openclaw-ubench-ps-codex-1973809/bin/openclaw
+== openclaw config validate: exit 0
+      | Config valid: ~/.openclaw-ubench-ps-codex-1973809/openclaw.json
+== Gateway log lines about the plugin since the update:
+
+   [after service restart: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 2026.12.12 (npm/projects/openclaw-codex-8902d781d4__openclaw-generation__g-1f1cab92051f81f3) | entry {"enabled":true,"config":{"appServer":{}}}
+
+VERDICT {"case":"codex","valid":true,"updated":true,"ready":true,"settings":{"appServer":{}},"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T085205-codex

@@ -1,0 +1,55 @@
+== moved: 2026.12.11 36573062b585 -> 2026.12.12 6a349db5313b
+   start-up maintenance idle after 4056 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+   record before update: config_machine_state spec=ocfix-schema-probe integrity=yes approval=yes keys=16
+== openclaw update: exit 0 after 80 s; output (last lines):
+      | Update run: fe13f8ab-1c03-4417-92ff-046900c39b34
+      | activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-ad9d4c1cffe1637a) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-82222f84aafe-2026-12-15T20-30-27.910Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-82222f84aafe-2026-12-15T20-30-27.910Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-82222f84aafe-2026-12-15T20-30-27.910Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-82222f84aafe-2026-12-15T20-30-27.910Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ d498ee15-88c9-47bd-b64d-36c69c0a6753 · version 2026.12.12 · build 2026.12.12-82222f84aafe-2026-12-  │
+      | │                │ 15T20-30-27.910Z · in use                                                                           │
+      | │ Update         │ npm · up to date · npm latest 2026.12.12 · deps unknown                                             │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T04:10:26.277Z, historical):
+      | ⚠️ OpenClaw updated to 2026.12.12.
+      | Failed step: plugins.
+      | Next: Run `openclaw plugins reload schema-probe` to retry activation.
+      | 
+      | Warning: Plugin convergence is owed: Gateway generation 2: replacement not applied. Run `openclaw plugins reload schema-probe` to retry activation. Retried by the next `openclaw update`; run `openclaw update repair` to retry it now.
+== openclaw config validate: exit 1
+      | - plugins.entries.schema-probe.config: invalid config: must not have additional properties: "oldDir"
+      | Run `openclaw --profile ubench-ps-moved-224851 doctor --fix` to repair, or fix the keys above manually.
+== Gateway log lines about the plugin since the update:
+      | 2026-12-15T22:11:40.638-06:00 [plugins] schema-probe 1.0.0 registered
+      | 2026-12-15T22:11:40.638-06:00 [gateway] startup trace: plugins.gateway-load.plugin.schema-probe configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=293.8 modulePreparationMs=259.7 loadFailedCount=0.0 registerMs=0.7 loadAndRegisterMs=294.6 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+      | 2026-12-15T22:11:40.648-06:00 [gateway] http server listening (18 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, llama-cpp, memory-core, ollama, openai, schema-probe, skill-workshop, talk-voice, xai; 3.9s)
+== later edit of agents.defaults.timeoutSeconds, Gateway log:
+      | 2026-12-15T22:12:24.140-06:00 [reload] config change detected; evaluating reload (agents.defaults.timeoutSeconds, plugins.installs.schema-probe.installPath, plugins.installs.schema-probe.version, plugins.installs.schema-probe.resolvedVersion, plugins.installs.schema-probe.resolvedSpec, plugins.insta
+      | 2026-12-15T22:12:24.315-06:00 [reload] config reload failed: PluginRuntimeApplicationError: Plugin operation failed during prepare: plugin load failed: schema-probe: invalid config: <root>: must not have additional properties: "oldDir"
+   [after service restart: NOT READY after 120 s (no answer)] /readyz no answer | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-ad9d4c1cffe1637a) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+      | [plugins] schema-probe invalid config: <root>: must not have additional properties: "oldDir"
+      | [reload] config reload failed: PluginRuntimeApplicationError: Plugin operation failed during prepare: plugin load failed: schema-probe: invalid config: <root>: must not have additional properties: "oldDir"
+      | Caused by: PluginLoadFailureError: plugin load failed: schema-probe: invalid config: <root>: must not have additional properties: "oldDir"
+      | Refusing to start the gateway because the final config read became invalid. Retry startup after fixing the config.
+VERDICT {"case":"moved","valid":false,"updated":true,"ready":false,"settings":{"mode":"fast","oldDir":"${HOME}/probe"},"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T040854-moved

@@ -1,0 +1,52 @@
+== moved: 2026.12.11 36573062b585 -> 2026.12.12 881d47281b52
+   start-up maintenance idle after 5093 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+   record before update: config_machine_state spec=ocfix-schema-probe integrity=yes approval=yes keys=16
+== openclaw update: exit 0 after 86 s; output (last lines):
+      | Update run: ce6f67c0-0c00-4305-9bcd-c36a86b38761
+      | activating: activating
+      | activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","oldDir":"${HOME}/probe"}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-ad9d4c1cffe1637a) | entry {"enabled":true,"config":{"mode":"fast","dir":"${HOME}/probe"}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-a17ac3aba329-2026-12-16T01-36-48.341Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-a17ac3aba329-2026-12-16T01-36-48.341Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-a17ac3aba329-2026-12-16T01-36-48.341Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-a17ac3aba329-2026-12-16T01-36-48.341Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ fd8bf9e9-3c14-4d9b-b8af-5d7bf5738323 · version 2026.12.12 · build 2026.12.12-a17ac3aba329-2026-12-  │
+      | │                │ 16T01-36-48.341Z · in use                                                                           │
+      | │ Update         │ npm · up to date · npm latest 2026.12.12 · deps unknown                                             │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T02:49:06.708Z, historical):
+      | ⚠️ OpenClaw updated to 2026.12.12.
+      | Failed step: plugins.
+      | Next: Run `openclaw plugins reload schema-probe` to retry activation.
+      | 
+      | Warning: Plugin convergence is owed: GatewayClientRequestError: Config invalid; run `openclaw doctor --fix` before managing plugins. Run `openclaw plugins reload schema-probe` to retry activation. Retried by the next `openclaw update`; run `openclaw update repair` to retry it now.
+== openclaw config validate: exit 0
+
+== Gateway log lines about the plugin since the update:
+      | 2026-12-15T20:50:25.843-06:00 [plugins] schema-probe 1.0.0 registered
+      | 2026-12-15T20:50:25.843-06:00 [gateway] startup trace: plugins.gateway-load.plugin.schema-probe configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=410.1 modulePreparationMs=360.1 loadFailedCount=0.0 registerMs=1.3 loadAndRegisterMs=411.5 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+      | 2026-12-15T20:50:25.855-06:00 [gateway] http server listening (18 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, llama-cpp, memory-core, ollama, openai, schema-probe, skill-workshop, talk-voice, xai; 5.4s)
+      | 2026-12-15T20:50:36.769-06:00 [reload] config reload skipped (invalid config): plugins.entries.schema-probe.config: invalid config: must not have additional properties: "dir"
+== later edit of agents.defaults.timeoutSeconds, Gateway log:
+      | 2026-12-15T20:51:12.982-06:00 [reload] config reload skipped (invalid config): plugins.entries.schema-probe.config: invalid config: must not have additional properties: "dir"
+   [after service restart: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-ad9d4c1cffe1637a) | entry {"enabled":true,"config":{"mode":"fast","dir":"${HOME}/probe"}}
+      | [reload] config reload skipped (invalid config): plugins.entries.schema-probe.config: invalid config: must not have additional properties: "dir"
+VERDICT {"case":"moved","valid":true,"updated":true,"ready":true,"settings":{"mode":"fast","dir":"${HOME}/probe"},"enabled":true}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T024725-moved

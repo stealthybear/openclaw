@@ -1,0 +1,76 @@
+== throws: 2026.12.11 36573062b585 -> 2026.12.12 29207ef84ba6
+   start-up maintenance idle after 4063 ms
+   plugins install exit 0
+   v1 registered in the Gateway log: true
+   [before update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+   record before update: config_machine_state spec=ocfix-schema-probe integrity=yes approval=yes keys=16
+== openclaw update: exit 0 after 75 s; output (last lines):
+      | Update run: 1af13c27-f2eb-4acd-8412-84926663bb9a
+      | activating: activating
+      | finished: restarting
+      | ✅ OpenClaw updated to 2026.12.12.
+      | For details, open Settings → Updates in the OpenClaw app or run `openclaw update status` in your terminal.
+   [right after update] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+   [after background plugin maintenance] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-f201846983a1adc9) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+== openclaw update status: exit 0
+      | OpenClaw update status
+      | 
+      | ┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+      | │ Item           │ Value                                                                                               │
+      | ├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+      | │ Install        │ npm                                                                                                 │
+      | │ Channel        │ stable (default)                                                                                    │
+      | │ CLI            │ 2026.12.12 · build 2026.12.12-82b7de824e4e-2026-12-16T03-28-23.002Z · npm                           │
+      | │ Active release │ 2026.12.12 · build 2026.12.12-82b7de824e4e-2026-12-16T03-28-23.002Z · resident launcher (selected)  │
+      | │ Gateway        │ 2026.12.12 · build 2026.12.12-82b7de824e4e-2026-12-16T03-28-23.002Z (observed running)              │
+      | │ Release trial  │ 2026.12.12 · build 2026.12.12-82b7de824e4e-2026-12-16T03-28-23.002Z · committed (historical         │
+      | │                │ outcome)                                                                                            │
+      | │ Active release │ 45320393-c0d6-43e5-9403-06e5a13f84fc · version 2026.12.12 · build 2026.12.12-82b7de824e4e-2026-12-  │
+      | │                │ 16T03-28-23.002Z · in use                                                                           │
+      | │ Update         │ npm · up to date · npm latest 2026.12.12 · deps unknown                                             │
+      | └────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+      | 
+      | Last recorded update (2026-12-16T04:16:25.615Z, historical):
+      | ⚠️ OpenClaw updated to 2026.12.12.
+      | Failed step: plugins.
+      | Next: Run `openclaw plugins reload schema-probe` to retry activation.
+      | 
+      | Warning: Plugin convergence is owed: GatewayClientRequestError: Config invalid; run `openclaw doctor --fix` before managing plugins. Run `openclaw plugins reload schema-probe` to retry activation. Retried by the next `openclaw update`; run `openclaw update repair` to retry it now.
+== openclaw config validate: exit 1
+      | - plugins.entries.schema-probe.config: invalid config: must not have additional properties: "extra"
+      | Run `openclaw --profile ubench-ps-throws-255202 doctor --fix` to repair, or fix the keys above manually.
+== Gateway log lines about the plugin since the update:
+      | 2026-12-15T22:17:34.465-06:00 [plugins] schema-probe 1.0.0 registered
+      | 2026-12-15T22:17:34.466-06:00 [gateway] startup trace: plugins.gateway-load.plugin.schema-probe configValidationMs=0.0 artifactPreparationMs=0.2 loadMs=336.4 modulePreparationMs=286.6 loadFailedCount=0.0 registerMs=1.7 loadAndRegisterMs=338.2 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+      | 2026-12-15T22:17:34.479-06:00 [gateway] http server listening (18 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, llama-cpp, memory-core, ollama, openai, schema-probe, skill-workshop, talk-voice, xai; 4.1s)
+== openclaw plugins reload schema-probe (the printed advice): exit 1
+      | OpenClaw config is invalid
+      | - plugins.entries.schema-probe.config: invalid config: must not have additional properties: "extra"
+      | - plugins.entries.schema-probe.config.extra: schema-probe setting is retired. Run "openclaw doctor --fix".
+      | Run "openclaw --profile ubench-ps-throws-255202 doctor --fix" to repair the config, then retry.
+   [after the printed advice] /readyz 200 | unit ActiveState=active SubState=running NRestarts=1 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-f201846983a1adc9) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+== openclaw config validate: exit 1
+   [after service restart: NOT READY after 120 s (no answer)] /readyz no answer | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-f201846983a1adc9) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+      | - plugins.entries.schema-probe.config: invalid config: must not have additional properties: "extra"
+      | - plugins.entries.schema-probe.config.extra: schema-probe setting is retired. Run "openclaw doctor --fix".
+      | Run "openclaw --profile ubench-ps-throws-255202 doctor --fix" to repair the config, then retry.
+== openclaw doctor --fix --yes: exit 1
+      | WARNING: Gateway maintenance drain deadline reached: resident shutdown budget unknown; latest root-request=unknown, cron-run=unknown; stopping with admitted work. In-flight work may be interrupted. The resident build cannot distinguish migrations/backups from ordinary work in this observation. Current lifecycle observation unavailable (Gateway not reachable at ws://127.0.0.1:19970 (ECONNREFUSED).
+      | Stopped the managed Gateway for Doctor repair.
+      | Doctor stopped it because its repairs write state that the running Gateway also writes, and restores it after repairs settle. If forcibly terminated: Keep the Gateway stopped until Doctor (PID 284482) and its repair children have exited. Resolve any storage or cleanup failure, then run `openclaw --profile ubench-ps-throws-255202 doctor --fix` to finish and verify repairs. After repair succeeds, run `openclaw --profil
+      | Doctor: state database repair
+      | Doctor: Plugin runtime links
+      | Doctor: plugin metadata completion
+      | Config last-known-good recovery skipped: candidate is not valid current config: plugins.entries.schema-probe.config: invalid config: must not have additional properties: "extra" (doctor-invalid-config)
+      | Doctor: retired state repair
+      | Doctor: plugin plan import
+      | Doctor: plugin plan
+      | Doctor: plugin convergence import
+      | Doctor: plugin convergence
+   [after doctor --fix and a start: no answer] /readyz no answer | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-f201846983a1adc9) | entry {"enabled":true,"config":{"mode":"fast","extra":true}}
+== setting removed by hand; openclaw config validate: exit 0
+   [after correcting the setting and a start: ready] /readyz 200 | unit ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 | plugin on disk: 1.0.0 (npm/projects/ocfix-schema-probe), 2.0.0 (npm/projects/ocfix-schema-probe__openclaw-generation__g-f201846983a1adc9) | entry {"enabled":true,"config":{"mode":"fast"}}
+== saved /home/openclaw/projects/openclaw-fixes/.cache/pr/plugin-settings-after-update/runs/20261216T041444-throws
+== added after the run, from its saved `openclaw update status --json` (lastRun.steps[].detail):
+      | Failed to update the settings of plugin "schema-probe" for its new version: Plugin "schema-probe" config repair failed: schema-probe migration refused. Its config was preserved; run `openclaw doctor --fix` after repairing the plugin.. Run `openclaw config validate` and correct the settings it lists before the next Gateway restart.
+      | GatewayClientRequestError: Config invalid; run `openclaw doctor --fix` before managing plugins.
