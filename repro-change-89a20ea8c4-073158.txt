@@ -1,0 +1,18 @@
+installed: openclaw 2026.12.13 (published); update target: the build under test, commit 89a20ea8c46ffb2f05c2f915fac0417b9f1f7806
+$ openclaw update --yes --tag file:<build under test>   (Gateway killed during prepare:install)
+-- after the next Gateway start: update run failed (interrupted)
+   releases/.staging-e5614a02-fef9-4bb1-b581-da0d2e740b4e  641M
+$ openclaw update --yes --tag file:<build under test>   (again)
+-- retry succeeded, the build under test serves; leftover is minutes old: kept
+   releases/.leases  0
+   releases/.staging-e5614a02-fef9-4bb1-b581-da0d2e740b4e  641M
+   releases/.trial
+   releases/6e0661bb-4be2-489f-ad00-4a5282a7b10f  719M
+added by hand: Git worktree releases/.staging-19aaea5b-c4d4-4017-b5a1-91fa8a606279/openclaw (2 days old) and an interrupted deletion releases/.collecting-.staging-445bd46c-d5aa-45f9-a692-34a1679b42e3-deadbeef
+-- leftover dated 2 days ago, Gateway restarted: removed
+   releases/.leases  0
+   releases/.trial
+   releases/6e0661bb-4be2-489f-ad00-4a5282a7b10f  719M
+Gateway healthy on 2026.12.98
+Git worktree registrations left: 0
+RESULT: PASS - leftovers are kept under 24 h and removed by the first Gateway start after that

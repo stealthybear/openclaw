@@ -1,0 +1,22 @@
+installed: openclaw 2026.12.13 (published); update target: the build under test, commit e41bdd63d2fa499fbe9e5fc84b6914802a6bcc47
+$ openclaw update --yes --tag file:<build under test>   (Gateway killed during prepare:install)
+-- after the next Gateway start: update run failed (interrupted)
+   releases/.staging-c9fab811-bada-40b7-9ba2-80940248e557  641M
+$ openclaw update --yes --tag file:<build under test>   (again)
+-- retry succeeded, the build under test serves; leftover is minutes old: kept
+   releases/.leases  0
+   releases/.staging-c9fab811-bada-40b7-9ba2-80940248e557  641M
+   releases/.trial
+   releases/97ce3064-4383-486a-82cf-a808928ac676  719M
+added by hand: Git worktree releases/.staging-0242a44d-e48c-46aa-94c9-be1f2ae81900/openclaw (2 days old) and an interrupted deletion releases/.collecting-.staging-483ef6dd-8026-4bcc-a2cc-8e41cd08aa7c-deadbeef
+-- leftover dated 2 days ago, Gateway restarted: STILL THERE
+   releases/.collecting-.staging-483ef6dd-8026-4bcc-a2cc-8e41cd08aa7c-deadbeef  4.0K
+   releases/.leases  0
+   releases/.staging-0242a44d-e48c-46aa-94c9-be1f2ae81900  4.0K
+   releases/.staging-c9fab811-bada-40b7-9ba2-80940248e557  641M
+   releases/.trial
+   releases/97ce3064-4383-486a-82cf-a808928ac676  719M
+   log: 2026-12-16T07:34:30.018-06:00 [update-run] Could not remove release <state>/git-install/releases/.collecting-.staging-483ef6dd-8026-4bcc-a2cc-8e41cd08aa7c-deadbeef: Unrecognized interrupted release collection directory.
+Gateway healthy on 2026.12.98
+Git worktree registrations left: 2
+RESULT: FAIL - leftovers still on disk (4.0K, 4.0K, 641M), 2 Git registrations
