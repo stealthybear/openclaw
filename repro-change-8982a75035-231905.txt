@@ -1,0 +1,10 @@
+== installing sibling plugin openclaw-acpx-2026.12.16.tgz
+== installing sibling plugin openclaw-discord-2026.12.16.tgz
+thread_create=2 bot_messages=6
+  -> channel=300000000000000003 content='Working\n\n🧠 _Built-in file reading tools are disabled, restricting access strictly to the external se'
+  -> channel=300000000000000003 content='LOOPBACK_PROGRESS_MSG'
+  -> channel=300000000000000003 content='BG_STARTED'
+  -> channel=300000000000000003 content='EXEC_COMPLETION_REPLY'
+  -> channel=300000000000000005 content='Working\n\n🧠 _Initial assumption points toward utilizing built-in platform capabilities for execution,'
+  -> channel=300000000000000005 content='Approval required. OpenClaw couldn’t deliver the approval request automatically.\nReply with: /approv'
+RESULT: PASS implicit message + bg exec completion -> 300000000000000003 (p1_msgs=0) and exec approval -> 300000000000000005 (p2_msgs=0)

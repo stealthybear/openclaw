@@ -1,0 +1,83 @@
+Microsoft Teams channel-thread turns, before (cb225c566a95) and after (8982a75035e).
+Real msteams plugin, Gateway and embedded runner, built from source and run by `openclaw qa` against the
+repo's own loopback Bot Framework server. The model is the mock provider, which issues the tool call shown.
+Not real: the Teams tenant, and Graph's answers (the request URLs are what OpenClaw sent).
+Test-only edits in both scratch copies: request logging, the mock model's scripted tool calls, a valid team ID.
+Left out: each turn's automatic Graph lookups of its own thread, the same before and after.
+The tl-same 'before' log holds two runs of that case, so its two lines appear twice.
+A path with ;messageid=<root> is a reply inside the channel thread; without it, a new top-level post.
+
+== approve: exec {"command": "touch /tmp/qa-approve-proof"}   (exec ask: always)
+  before:
+    POST /qa/v3/conversations  (open a direct message; the stub refuses it)
+    POST /qa/v3/conversations  (open a direct message; the stub refuses it)
+    POST /qa/v3/conversations/19:approve@thread.tacv2;messageid=<root>/activities  Approval required. OpenClaw couldn’t deliver the approval request automatically. Reply with: /approve e6df85ba allow-once|deny If the short 
+  after:
+    POST /qa/v3/conversations/19:approve@thread.tacv2;messageid=<root>/activities  [card: Exec Approval Required]
+
+== style-default: message {"action": "send", "message": "IMPLICIT-THREAD"}
+  before:
+    POST /qa/v3/conversations/19:style-default@thread.tacv2;messageid=<root>/activities  IMPLICIT-THREAD
+    POST /qa/v3/conversations/19:style-default@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+  after:
+    POST /qa/v3/conversations/19:style-default@thread.tacv2;messageid=<root>/activities  IMPLICIT-THREAD
+    POST /qa/v3/conversations/19:style-default@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+
+== bg-exec: exec {"command": "sleep 3; echo BG-OK", "background": true}
+  before:
+    POST /qa/v3/conversations/19:bg-exec@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=exec ran=true
+    POST /qa/v3/conversations/19:bg-exec@thread.tacv2;messageid=<root>/activities  QA-BG-COMPLETION-REPLY
+  after:
+    POST /qa/v3/conversations/19:bg-exec@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=exec ran=true
+    POST /qa/v3/conversations/19:bg-exec@thread.tacv2;messageid=<root>/activities  QA-BG-COMPLETION-REPLY
+
+== graph-read: message {"action": "read", "messageId": "1700000000001"}
+  before:
+    POST /qa/v3/conversations/19:graph-read@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    GET https://graph.microsoft.com/v1.0/teams/00000000-0000-4000-8000-000000000001/channels/19%3Agraph-read%40thread.tacv2/messages/1700000000001  
+  after:
+    POST /qa/v3/conversations/19:graph-read@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    GET https://graph.microsoft.com/v1.0/teams/00000000-0000-4000-8000-000000000001/channels/19%3Agraph-read%40thread.tacv2/messages/1700000000001  
+
+== style-aad: message {"action": "send", "message": "IMPLICIT-style-aad"}   (channel replyStyle: top-level, team keyed by group ID)
+  before:
+    POST /qa/v3/conversations/19:style-aad@thread.tacv2;messageid=<root>/activities  IMPLICIT-style-aad
+    POST /qa/v3/conversations/19:style-aad@thread.tacv2/activities  QA-TURN-DONE tool=message ran=true
+  after:
+    POST /qa/v3/conversations/19:style-aad@thread.tacv2;messageid=<root>/activities  IMPLICIT-style-aad
+    POST /qa/v3/conversations/19:style-aad@thread.tacv2/activities  QA-TURN-DONE tool=message ran=true
+
+== progress: message {"action": "send", "message": "PROGRESS-UPDATE", "final": false}
+  before:
+    POST /qa/v3/conversations/19:progress@thread.tacv2;messageid=<root>/activities  PROGRESS-UPDATE
+    POST /qa/v3/conversations/19:progress@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+  after:
+    POST /qa/v3/conversations/19:progress@thread.tacv2;messageid=<root>/activities  PROGRESS-UPDATE
+    POST /qa/v3/conversations/19:progress@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+
+== tl-same: message {"action": "send", "message": "QA-TURN-DONE tool=message ran=true", "final": false}   (channel replyStyle: top-level; the final answer has the same text)
+  before:
+    POST /qa/v3/conversations/19:tl-same@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    POST /qa/v3/conversations/19:tl-same@thread.tacv2/activities  QA-TURN-DONE tool=message ran=true
+    POST /qa/v3/conversations/19:tl-same@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    POST /qa/v3/conversations/19:tl-same@thread.tacv2/activities  QA-TURN-DONE tool=message ran=true
+  after:
+    POST /qa/v3/conversations/19:tl-same@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    POST /qa/v3/conversations/19:tl-same@thread.tacv2/activities  QA-TURN-DONE tool=message ran=true
+
+== thread-same: message {"action": "send", "message": "QA-TURN-DONE tool=message ran=true", "final": false}   (default thread replies; the final answer has the same text)
+  before:
+    POST /qa/v3/conversations/19:thread-same@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    POST /qa/v3/conversations/19:thread-same@thread.tacv2;messageid=<root>/activities  No answer was returned. Ask again if you still need one.
+  after:
+    POST /qa/v3/conversations/19:thread-same@thread.tacv2;messageid=<root>/activities  QA-TURN-DONE tool=message ran=true
+    POST /qa/v3/conversations/19:thread-same@thread.tacv2;messageid=<root>/activities  No answer was returned. Ask again if you still need one.
+
+== dedupe-same: upstream scenario msteams-thread-message-tool-final-dedupe, same-thread case
+  before:
+    POST /qa/v3/conversations/19:dedupe-same@thread.tacv2;messageid=<root>/activities  QA-MSTEAMS-SAME-OK
+    POST /qa/v3/conversations/19:dedupe-same@thread.tacv2;messageid=<root>/activities  No answer was returned. Ask again if you still need one.
+  after:
+    POST /qa/v3/conversations/19:dedupe-same@thread.tacv2;messageid=<root>/activities  QA-MSTEAMS-SAME-OK
+    POST /qa/v3/conversations/19:dedupe-same@thread.tacv2;messageid=<root>/activities  No answer was returned. Ask again if you still need one.
+
