@@ -1,0 +1,211 @@
+Set 2, rule written after set 1 and before set 2
+Why: set 1 met its decode-count rule in 10/10 pairs but missed its worker-CPU rule (7/10 pairs, 8 needed). Host load was 6 to 22 during set 1 because the wait for a calm host timed out.
+Same builds, flow, fixture, warmup and RPC counts as set 1. 20 serial interleaved pairs, then one node --cpu-prof pass per build.
+Start: only after the 1-minute host load stayed below 6 in four checks 30 s apart; otherwise no run.
+Win: registry JSON.parse calls per RPC are 642 on base and 4 on candidate in every run, and warm SQLite worker CPU is lower in at least 15 of 20 pairs.
+Regression: cold wall, warm median, warm p95, process CPU or peak RSS is worse by more than 5% (median of paired deltas) and worse in at least 15 of 20 pairs; or any of them is 20% or more worse.
+Reporting: set 1 and set 2 are both published in full, whatever set 2 shows. No run is dropped and there is no set 3.
+Set 2 started: 2027-01-01T05:28:08Z, 1-minute host load 5.68
+
+=== Sandbox Workspace Selection Gateway Benchmark ===
+Host: linux/x64 Node v26.15.1 (24 CPUs)
+RPC: sessions.files.get over loopback-websocket
+Fixture: 512 containers + 128 browsers + 2 malformed rows | selected: synthetic-browser-0, synthetic-runtime-0
+Schedule: 20 serial interleaved pairs (bccbbccbbccbbccbbccbbccbbccbbccbbccbbccb) | cold=1, warmup=10, warm=100 RPCs/run
+Base build:      commit=4c7353af7746 entry=58ae4e2e1a82
+Candidate build: commit=16209914c859 entry=3eab936fc2ab
+
+Aggregate across 20 interleaved runs (median [min..max], IQR):
+- Cold RPC wall (ms):            base 135.766 [114.247..885.097] (IQR 24.05) -> cand 133.256 [112.066..174.238] (IQR 19.243) (-1.8%)
+- Cold worker CPU (ms):          base 60.289 -> cand 60.041 (-0.4%)
+- Cold registry JSON.parse/RPC:  base 642 -> cand 4 (-99.4%)
+- Warm RPC median (ms):          base 38.797 [31.193..46.689] (IQR 2.749) -> cand 36.455 [31.567..40.581] (IQR 3.101) (-6.0%)
+- Warm RPC p95 (ms):             base 47.66 [36.388..116.561] (IQR 6.156) -> cand 44.635 [37.578..58.318] (IQR 6.637) (-6.3%)
+- Warm process CPU (us/RPC):     base 33400.6 [29303.7..43430.8] -> cand 31991.1 [26908..36465.5] (-4.2%)
+- Warm SQLite worker CPU (us/RPC): base 11289.45 [9062.3..15208.9] -> cand 10087.85 [8089.1..13837.5] (-10.6%)
+- Warm main-thread CPU (us/RPC): base 17967.55 -> cand 17392.9 (-3.2%)
+- Warm registry JSON.parse/RPC:  base 642 -> cand 4 (-99.4%)
+- Warm total worker JSON.parse:  base 642.045 -> cand 4.04 (-99.4%)
+- Peak RSS (MiB):                base 1374.4 -> cand 1351.8 (-1.6%)
+- End heapUsed (MiB):            base 234.45 -> cand 236.7 (+1.0%)
+- Warm heap delta (MiB):         base 9.15 -> cand 7.9
+
+Per-run trace (order, pair, side, load1m before->after, cold ms, warm med/p95 ms, proc/worker CPU us/RPC, parses/RPC, maxRSS MiB):
+  #1 pair=1 base      load=6.29->9.12 cold=156.375ms warm=39.344/48.589ms cpu=37230.5/13262.2us parses=642 rss=1444.8MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #2 pair=1 candidate load=9.22->9.78 cold=125.813ms warm=35.68/44.927ms cpu=36465.5/12610us parses=4 rss=1361.6MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #3 pair=2 candidate load=11.15->12.37 cold=139.408ms warm=40.581/49.333ms cpu=34051.8/9833.5us parses=4 rss=1297.8MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #4 pair=2 base      load=13.12->12.85 cold=162.377ms warm=38.906/48.337ms cpu=31908.1/9841.1us parses=642 rss=1358.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #5 pair=3 base      load=11.26->10.44 cold=132.85ms warm=37.866/45.43ms cpu=31295/9823.2us parses=642 rss=1361.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #6 pair=3 candidate load=12.32->10.54 cold=112.066ms warm=33.262/38.393ms cpu=31553.2/12481.9us parses=4 rss=1383.8MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #7 pair=4 candidate load=10.64->9.61 cold=142.352ms warm=36.466/45.454ms cpu=34409.6/11859.1us parses=4 rss=1370MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #8 pair=4 base      load=8.58->8.96 cold=144.691ms warm=39.755/50.137ms cpu=34325.4/12137.3us parses=642 rss=1362.9MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #9 pair=5 base      load=9.25->9.15 cold=123.779ms warm=35.36/43.435ms cpu=29303.7/9062.3us parses=642 rss=1384.8MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #10 pair=5 candidate load=8.18->9.6 cold=126.267ms warm=33.257/37.578ms cpu=26908/9350.5us parses=4 rss=1352.5MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #11 pair=6 candidate load=8.37->7.67 cold=127.784ms warm=35.808/43.449ms cpu=29937.6/8619.7us parses=4 rss=1338.3MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #12 pair=6 base      load=7.8->7.19 cold=138.893ms warm=39.433/46.986ms cpu=36768.5/13423.6us parses=642 rss=1378MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #13 pair=7 base      load=7.96->8.3 cold=138.765ms warm=37.006/42.85ms cpu=31132.8/9580.1us parses=642 rss=1370.8MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #14 pair=7 candidate load=7.42->7.27 cold=155.023ms warm=38.527/44.342ms cpu=32015/10991us parses=4 rss=1347.6MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #15 pair=8 candidate load=7->7.33 cold=127.624ms warm=37.193/46.282ms cpu=31324.5/10962us parses=4 rss=1350.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #16 pair=8 base      load=8.6->9.46 cold=138.682ms warm=38.672/45.458ms cpu=31773.8/9579.8us parses=642 rss=1422.4MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #17 pair=9 base      load=9.32->9.63 cold=162.051ms warm=40.875/49.006ms cpu=34264.9/10503.7us parses=642 rss=1361.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #18 pair=9 candidate load=10.89->10.29 cold=127.457ms warm=35.489/42.176ms cpu=31784.6/8469.6us parses=4 rss=1343.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #19 pair=10 candidate load=9.32->8.64 cold=132.468ms warm=35.95/41.484ms cpu=30760.8/10342.2us parses=4 rss=1354.2MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #20 pair=10 base      load=8.63->8.25 cold=116.034ms warm=35.529/41.408ms cpu=32201.8/10904.1us parses=642 rss=1368.4MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #21 pair=11 base      load=8.51->9.14 cold=119.907ms warm=37.187/42.182ms cpu=32519.7/11499.2us parses=642 rss=1367.5MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #22 pair=11 candidate load=9.12->9.36 cold=139.886ms warm=38.59/51.113ms cpu=33088.2/11546.9us parses=4 rss=1353.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #23 pair=12 candidate load=9.1->8.75 cold=113.639ms warm=31.567/37.704ms cpu=33886.1/13837.5us parses=4 rss=1384.4MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #24 pair=12 base      load=8.19->8.48 cold=114.247ms warm=31.193/36.388ms cpu=30969.4/11352.9us parses=642 rss=1413.3MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #25 pair=13 base      load=7.41->6.44 cold=120.641ms warm=33.549/39.43ms cpu=36931.7/15208.9us parses=642 rss=1404.5MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #26 pair=13 candidate load=6.53->7.88 cold=146.168ms warm=38.736/48.121ms cpu=31646/9229.4us parses=4 rss=1351.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #27 pair=14 candidate load=8.76->8.24 cold=126.925ms warm=34.025/40.314ms cpu=29588.2/8089.1us parses=4 rss=1361.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #28 pair=14 base      load=7.35->10.85 cold=885.097ms warm=46.689/116.561ms cpu=37274.4/11226us parses=642 rss=1398.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #29 pair=15 base      load=9.97->10.15 cold=119.583ms warm=41.338/51.424ms cpu=43430.8/14552.8us parses=642 rss=1453.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #30 pair=15 candidate load=10.67->11.26 cold=134.044ms warm=37.526/49.258ms cpu=31967.2/8944.5us parses=4 rss=1352.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #31 pair=16 candidate load=10.24->10.05 cold=149.622ms warm=40.182/51.746ms cpu=34684.2/9785.2us parses=4 rss=1340.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #32 pair=16 base      load=11.3->11.42 cold=167.911ms warm=40.347/48.335ms cpu=33667.4/10354.9us parses=642 rss=1256.9MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #33 pair=17 base      load=11.76->14.67 cold=127.878ms warm=42.467/56.444ms cpu=37136.8/12918.3us parses=642 rss=1364.7MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #34 pair=17 candidate load=13.12->12.24 cold=146.509ms warm=36.252/43.661ms cpu=35336.2/12197.7us parses=4 rss=1380.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #35 pair=18 candidate load=11.22->10.99 cold=150.149ms warm=40.294/58.318ms cpu=34262/9736.6us parses=4 rss=1348.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #36 pair=18 base      load=10.71->9.91 cold=141.99ms warm=38.689/44.168ms cpu=32282.8/11701.4us parses=642 rss=1382.4MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #37 pair=19 base      load=10.66->11.92 cold=122.081ms warm=38.417/48.75ms cpu=36948.7/13189us parses=642 rss=1425.3MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #38 pair=19 candidate load=10.27->10.73 cold=174.238ms warm=38.716/45.4ms cpu=32971.9/9339.3us parses=4 rss=1322.1MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #39 pair=20 candidate load=9.4->8.97 cold=130.182ms warm=36.444/42.585ms cpu=31487.7/10438us parses=4 rss=1345.2MiB ids=synthetic-browser-0+synthetic-runtime-0
+  #40 pair=20 base      load=8.43->7.75 cold=126.684ms warm=39.476/51.178ms cpu=33133.8/9983.8us parses=642 rss=1366.6MiB ids=synthetic-browser-0+synthetic-runtime-0
+
+Per-thread node --cpu-prof pass (uninstrumented, 200 warm RPCs/arm):
+  [base] load=8.84->8.74 cold=157.34ms warm=37.59/45.851ms
+    thread=main (CPU.20261231.235259.1385354.0.001.cpuprofile) active=9002.316ms samples=19222 callStatement=14.816ms (0.16%) JSON.parse=104.565ms (1.16%) registry.kernel=3.18ms (0.04%)
+      - compileSourceTextModule [utils]: 885.021ms (9.83%)
+      - realpath [(native)]: 673.671ms (7.48%)
+      - (garbage collector) [(native)]: 372.899ms (4.14%)
+      - internalModuleStat [(native)]: 165.998ms (1.84%)
+      - (anonymous) [node:fs]: 156.461ms (1.74%)
+    thread=sqlite-worker (CPU.20261231.235303.1385354.8.009.cpuprofile) active=1393.31ms samples=15260 callStatement=14.205ms (1.02%) JSON.parse=33.006ms (2.37%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 219.718ms (15.77%)
+      - (garbage collector) [(native)]: 119.407ms (8.57%)
+      - flushCompileCache [(native)]: 119.385ms (8.57%)
+      - ModuleWrap [(native)]: 105.631ms (7.58%)
+      - parse [(native)]: 33.006ms (2.37%)
+    thread=sqlite-worker (CPU.20261231.235302.1385354.7.008.cpuprofile) active=1215.361ms samples=15413 callStatement=280.188ms (23.05%) JSON.parse=13.973ms (1.15%) registry.kernel=111.405ms (9.17%)
+      - callStatement [shared-worker-host-pool-state-Jf1YjGbL.mjs]: 280.188ms (23.05%)
+      - parseRegistryEntryJson [shared-worker-host-registry.kernel-CbvGM3O-.mjs]: 101.918ms (8.39%)
+      - exchangeDatabaseAdmissions [shared-worker-host-pool-state-Jf1YjGbL.mjs]: 65.254ms (5.37%)
+      - compileSourceTextModule [utils]: 63.433ms (5.22%)
+      - (garbage collector) [(native)]: 56.275ms (4.63%)
+    thread=sqlite-worker (CPU.20261231.235306.1385354.13.014.cpuprofile) active=790.493ms samples=11924 callStatement=1.065ms (0.13%) JSON.parse=15.935ms (2.02%) registry.kernel=0ms (0%)
+      - realpath [(native)]: 58.447ms (7.39%)
+      - compileSourceTextModule [utils]: 55.1ms (6.97%)
+      - ModuleWrap [(native)]: 35.677ms (4.51%)
+      - (garbage collector) [(native)]: 32.834ms (4.15%)
+      - memoryUsage [(native)]: 20.291ms (2.57%)
+    thread=sqlite-worker (CPU.20261231.235305.1385354.11.012.cpuprofile) active=688.497ms samples=13089 callStatement=85.987ms (12.49%) JSON.parse=4.237ms (0.62%) registry.kernel=34.058ms (4.95%)
+      - callStatement [shared-worker-host-pool-state-Jf1YjGbL.mjs]: 85.987ms (12.49%)
+      - compileSourceTextModule [utils]: 34.026ms (4.94%)
+      - (garbage collector) [(native)]: 32.913ms (4.78%)
+      - parseRegistryEntryJson [shared-worker-host-registry.kernel-CbvGM3O-.mjs]: 30.871ms (4.48%)
+      - internalModuleStat [(native)]: 18.773ms (2.73%)
+    thread=sqlite-worker (CPU.20261231.235308.1385354.17.018.cpuprofile) active=592.687ms samples=10554 callStatement=10.627ms (1.79%) JSON.parse=4.269ms (0.72%) registry.kernel=0ms (0%)
+      - (garbage collector) [(native)]: 30.736ms (5.19%)
+      - compileSourceTextModule [utils]: 28.491ms (4.81%)
+      - ModuleWrap [(native)]: 23.398ms (3.95%)
+      - realpath [(native)]: 14.843ms (2.5%)
+      - internalModuleStat [(native)]: 13.852ms (2.34%)
+    thread=sqlite-worker (CPU.20261231.235307.1385354.14.015.cpuprofile) active=583.619ms samples=11113 callStatement=13.695ms (2.35%) JSON.parse=13.581ms (2.33%) registry.kernel=0ms (0%)
+      - (garbage collector) [(native)]: 69.328ms (11.88%)
+      - compileSourceTextModule [utils]: 38.763ms (6.64%)
+      - ModuleWrap [(native)]: 31.648ms (5.42%)
+      - internalModuleStat [(native)]: 24.533ms (4.2%)
+      - callStatement [sqlite-database-admission-C4C--b7d.mjs]: 13.695ms (2.35%)
+    thread=sqlite-worker (CPU.20261231.235302.1385354.5.006.cpuprofile) active=493.791ms samples=492 callStatement=15.074ms (3.05%) JSON.parse=9.567ms (1.94%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 73.129ms (14.81%)
+      - ModuleWrap [(native)]: 40.087ms (8.12%)
+      - flushCompileCache [(native)]: 30.836ms (6.24%)
+      - (garbage collector) [(native)]: 21.274ms (4.31%)
+      - callStatement [sqlite-database-admission-C4C--b7d.mjs]: 15.074ms (3.05%)
+    thread=sqlite-worker (CPU.20261231.235300.1385354.2.003.cpuprofile) active=307.737ms samples=1595 callStatement=2.179ms (0.71%) JSON.parse=1.056ms (0.34%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 78.932ms (25.65%)
+      - ModuleWrap [(native)]: 25.555ms (8.3%)
+      - flushCompileCache [(native)]: 12.79ms (4.16%)
+      - (garbage collector) [(native)]: 10.659ms (3.46%)
+      - compileForInternalLoader [realm]: 8.514ms (2.77%)
+    thread=sqlite-worker (CPU.20261231.235302.1385354.6.007.cpuprofile) active=223.508ms samples=15637 callStatement=2.132ms (0.95%) JSON.parse=5.313ms (2.38%) registry.kernel=0ms (0%)
+      - (anonymous) [sqlite-database-admission-C4C--b7d.mjs]: 27.052ms (12.1%)
+      - (garbage collector) [(native)]: 8.663ms (3.88%)
+      - ModuleWrap [(native)]: 8.527ms (3.82%)
+      - compileSourceTextModule [utils]: 7.427ms (3.32%)
+      - pathToFileURL [(native)]: 6.371ms (2.85%)
+    thread=sqlite-worker (CPU.20261231.235303.1385354.10.011.cpuprofile) active=136.214ms samples=14643 callStatement=6.506ms (4.78%) JSON.parse=0ms (0%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 25.54ms (18.75%)
+      - (anonymous) [openclaw-state-lease-heartbeat.worker.js]: 12.785ms (9.39%)
+      - (anonymous) [openclaw-state-lease-heartbeat.worker-node-version-DYuP3sQi.mjs]: 7.777ms (5.71%)
+      - callStatement [openclaw-state-lease-heartbeat.worker-node-version-DYuP3sQi.mjs]: 6.506ms (4.78%)
+      - (garbage collector) [(native)]: 4.25ms (3.12%)
+    other-workers=12 combinedActive=1830.083ms combinedJsonParse=30.697ms
+  [candidate] load=9.12->11.1 cold=155.692ms warm=39.297/49.897ms
+    thread=main (CPU.20261231.235340.1389993.0.001.cpuprofile) active=9160.45ms samples=19508 callStatement=14.699ms (0.16%) JSON.parse=92.462ms (1.01%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 919.284ms (10.04%)
+      - realpath [(native)]: 644.09ms (7.03%)
+      - (garbage collector) [(native)]: 391.694ms (4.28%)
+      - internalModuleStat [(native)]: 151.447ms (1.65%)
+      - normalizeString [node:path]: 150.738ms (1.65%)
+    thread=sqlite-worker (CPU.20261231.235344.1389993.8.009.cpuprofile) active=1881.794ms samples=15361 callStatement=26.069ms (1.39%) JSON.parse=18.078ms (0.96%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 210.03ms (11.16%)
+      - requestSqliteWorkerOperationAdmission [sqlite-worker-operation-scope-BpB3uNOD.mjs]: 121.295ms (6.45%)
+      - flushCompileCache [(native)]: 103.589ms (5.5%)
+      - (garbage collector) [(native)]: 94.826ms (5.04%)
+      - ModuleWrap [(native)]: 78.125ms (4.15%)
+    thread=sqlite-worker (CPU.20261231.235344.1389993.7.008.cpuprofile) active=1000.068ms samples=15526 callStatement=182.169ms (18.22%) JSON.parse=22.264ms (2.23%) registry.kernel=16.851ms (1.68%)
+      - callStatement [shared-worker-host-pool-state-Jf1YjGbL.mjs]: 182.169ms (18.22%)
+      - compileSourceTextModule [utils]: 70.969ms (7.1%)
+      - (garbage collector) [(native)]: 55.484ms (5.55%)
+      - ModuleWrap [(native)]: 33.692ms (3.37%)
+      - parse [(native)]: 22.264ms (2.23%)
+    thread=sqlite-worker (CPU.20261231.235348.1389993.14.015.cpuprofile) active=855.735ms samples=11094 callStatement=37.453ms (4.38%) JSON.parse=8.522ms (1%) registry.kernel=0ms (0%)
+      - (anonymous) [sqlite-database-admission-C4C--b7d.mjs]: 248.38ms (29.03%)
+      - (garbage collector) [(native)]: 59.757ms (6.98%)
+      - compileSourceTextModule [utils]: 58.352ms (6.82%)
+      - callStatement [sqlite-database-admission-C4C--b7d.mjs]: 37.453ms (4.38%)
+      - internalModuleStat [(native)]: 26.02ms (3.04%)
+    thread=sqlite-worker (CPU.20261231.235346.1389993.11.012.cpuprofile) active=710.003ms samples=13177 callStatement=62.505ms (8.8%) JSON.parse=8.51ms (1.2%) registry.kernel=17.988ms (2.53%)
+      - callStatement [shared-worker-host-pool-state-Jf1YjGbL.mjs]: 62.505ms (8.8%)
+      - (garbage collector) [(native)]: 33.035ms (4.65%)
+      - compileSourceTextModule [utils]: 29.673ms (4.18%)
+      - ModuleWrap [(native)]: 19.146ms (2.7%)
+      - exchangeDatabaseAdmissions [shared-worker-host-pool-state-Jf1YjGbL.mjs]: 16.603ms (2.34%)
+    thread=sqlite-worker (CPU.20261231.235349.1389993.17.018.cpuprofile) active=628.416ms samples=10734 callStatement=5.317ms (0.85%) JSON.parse=11.669ms (1.86%) registry.kernel=0ms (0%)
+      - (garbage collector) [(native)]: 48.38ms (7.7%)
+      - compileSourceTextModule [utils]: 28.98ms (4.61%)
+      - ModuleWrap [(native)]: 24.132ms (3.84%)
+      - internalModuleStat [(native)]: 18.111ms (2.88%)
+      - memoryUsage [(native)]: 18.106ms (2.88%)
+    thread=sqlite-worker (CPU.20261231.235343.1389993.5.006.cpuprofile) active=499.042ms samples=500 callStatement=15.086ms (3.02%) JSON.parse=7.417ms (1.49%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 83.004ms (16.63%)
+      - ModuleWrap [(native)]: 36.187ms (7.25%)
+      - flushCompileCache [(native)]: 31.752ms (6.36%)
+      - (garbage collector) [(native)]: 18.868ms (3.78%)
+      - callStatement [sqlite-database-admission-C4C--b7d.mjs]: 15.086ms (3.02%)
+    thread=sqlite-worker (CPU.20261231.235341.1389993.2.003.cpuprofile) active=340.497ms samples=1678 callStatement=2.124ms (0.62%) JSON.parse=3.206ms (0.94%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 87.162ms (25.6%)
+      - flushCompileCache [(native)]: 25.595ms (7.52%)
+      - ModuleWrap [(native)]: 24.633ms (7.23%)
+      - (garbage collector) [(native)]: 14.179ms (4.16%)
+      - compileForInternalLoader [realm]: 12.748ms (3.74%)
+    thread=sqlite-worker (CPU.20261231.235344.1389993.6.007.cpuprofile) active=221.205ms samples=15718 callStatement=1.058ms (0.48%) JSON.parse=3.032ms (1.37%) registry.kernel=0ms (0%)
+      - (anonymous) [sqlite-database-admission-C4C--b7d.mjs]: 28.427ms (12.85%)
+      - compileSourceTextModule [utils]: 12.741ms (5.76%)
+      - #getOrCreateModuleJobAfterResolve [loader]: 10.281ms (4.65%)
+      - ModuleWrap [(native)]: 9.043ms (4.09%)
+      - getPackageType [(native)]: 8.514ms (3.85%)
+    thread=sqlite-worker (CPU.20261231.235349.1389993.18.019.cpuprofile) active=219.198ms samples=10756 callStatement=1.064ms (0.49%) JSON.parse=1.385ms (0.63%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 28.32ms (12.92%)
+      - (garbage collector) [(native)]: 17.906ms (8.17%)
+      - compileForInternalLoader [realm]: 6.36ms (2.9%)
+      - resolveSync [loader]: 6.348ms (2.9%)
+      - ModuleWrap [(native)]: 6.32ms (2.88%)
+    thread=sqlite-worker (CPU.20261231.235345.1389993.10.011.cpuprofile) active=150.81ms samples=14662 callStatement=16.959ms (11.25%) JSON.parse=1.059ms (0.7%) registry.kernel=0ms (0%)
+      - compileSourceTextModule [utils]: 30.829ms (20.44%)
+      - callStatement [openclaw-state-lease-heartbeat.worker-node-version-DYuP3sQi.mjs]: 16.959ms (11.25%)
+      - (anonymous) [openclaw-state-lease-heartbeat.worker-node-version-DYuP3sQi.mjs]: 16.33ms (10.83%)
+      - (anonymous) [openclaw-state-lease-heartbeat.worker.js]: 7.561ms (5.01%)
+      - compileForInternalLoader [realm]: 6.381ms (4.23%)
+    other-workers=13 combinedActive=2387.592ms combinedJsonParse=38.571ms
