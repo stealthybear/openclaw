@@ -1,0 +1,47 @@
+Upgrade compatibility proof for PR #225834 (head 9c937258763)
+Date (UTC): 2026-12-17T12:57:26Z
+
+=== CHECK A: v2026.12.14 -> 9c937258763 (saved job + transcript + restart retry) ===
+Note: v2026.12.14 predates restartRetryConsumed (git grep restartRetryConsumed v2026.12.14 is empty).
+healthy after 22s (unit ocfix-gw-cron-upg-14)
+before version: OpenClaw 2026.12.14 (2b74bd8)
+created existing recurring job on 2026.12.14: 7fb262f8-ac59-44f4-8f04-3bc3441701a4
+2026.12.14 completed run sessionId=287d2c9d-8e73-433a-ad16-e49092efa1a6 ok_count=1 transcript_events=9
+swapping cron-upg-14 to 9c937258763...
+healthy after 15s (unit ocfix-gw-cron-upg-14)
+after version: OpenClaw 2026.12.14 (9c93725)
+after upgrade read job: upg14-existing True ok
+after upgrade read run sessionId=287d2c9d-8e73-433a-ad16-e49092efa1a6 (matches before=yes)
+7fb262f8-ac59-44f4-8f04-3bc3441701a4|upg14-existing|{"nextRunAtMs":1797515909485,"forcePreservedNextRunAtMs":1797515909485,"lastRunAtMs":1797512310637,"lastRunStatus":"ok","lastStatus":"ok","lastDurationMs":2255,"lastDelivered":false,"lastDeliveryStatus":"not-requested","lastFailureNotificationDeliveryStatus":"not-requested","consecutiveErrors":0,"consecutiveSkipped":0}
+after upgrade transcript_events for 287d2c9d-8e73-433a-ad16-e49092efa1a6: 9 (matches before=yes)
+after upgrade run sessionKey=agent:main:cron:7fb262f8-ac59-44f4-8f04-3bc3441701a4:run:287d2c9d-8e73-433a-ad16-e49092efa1a6
+chat.history via upgraded gateway (run key): messages= 0 has_OK_FROM_12_14= False
+chat.history via upgraded gateway (job key): messages= 2 has_OK_FROM_12_14= True
+after upgrade transcript_events check: rows=9 has_OK_FROM_12_14=True
+restarting upgraded cron-upg-14 mid-turn...
+healthy after 10s (unit ocfix-gw-cron-upg-14)
+upg14 restart job runs: 2 sids: ['8929ef09-58fc-45a3-af45-6b1148aa617b', '8929ef09-58fc-45a3-af45-6b1148aa617b'] unique: 1
+  run[0]: status=ok sessionId=8929ef09-58fc-45a3-af45-6b1148aa617b error=
+  run[1]: status=error sessionId=8929ef09-58fc-45a3-af45-6b1148aa617b error=agent run aborted for restart | OPENCLAW_RESTART_ABORT
+upg14 model_calls: 2 second_has_history: True
+
+
+=== CHECK B: v2026.12.15-beta.3 legacy restartRetryConsumed:true -> 9c937258763 ===
+Note: origin/main (a5312af85a0, 2026-12-17) is newer than v2026.12.15-beta.3 (549595ba6d2, 2026-12-16) and carries restartRetryConsumed, but main's package.json still reports 2026.12.14. Starting 9c937258763 against the v2026.12.15-beta.3 profile therefore sets OPENCLAW_ALLOW_OLDER_BINARY_DESTRUCTIVE_ACTIONS=1 without altering config or SQLite state.
+healthy after 15s (unit ocfix-gw-cron-upg-b3)
+before version: OpenClaw 2026.12.15-beta.3 (549595b)
+stopping 2026.12.15-beta.3 mid-turn (graceful shutdown)...
+legacy sqlite state_json before upgrade:
+92910020-27eb-4ebc-8c00-ebc119d489f4|{"nextRunAtMs":1797512823540,"lastRunAtMs":1797512816927,"lastRunStatus":"error","lastStatus":"error","lastDurationMs":4613,"lastError":"cron: job interrupted by gateway restart","lastDiagnostics":{"summary":"agent run aborted for restart | OPENCLAW_RESTART_ABORT","entries":[{"ts":1797512821539,"source":"cron-setup","severity":"error","message":"agent run aborted for restart | OPENCLAW_RESTART_ABORT"}]},"lastDiagnosticSummary":"agent run aborted for restart | OPENCLAW_RESTART_ABORT","lastDeliveryStatus":"not-requested","lastFailureNotificationDeliveryStatus":"not-requested","consecutiveSkipped":0,"startupCatchupAtMs":1797512823540,"restartRetryConsumed":true}
+swapping cron-upg-b3 to 9c937258763...
+healthy after 9s (unit ocfix-gw-cron-upg-b3, allow-older-binary=1)
+after version: OpenClaw 2026.12.14 (9c93725)
+waiting up to 240s for pending legacy-true retry to start on 9c937258763 (allows post-restart admission deferral)...
+retry started after 124s (model_calls_after_upgrade=1); restarting gateway a SECOND time mid-turn to prove retry cap = 1...
+healthy after 10s (unit ocfix-gw-cron-upg-b3, allow-older-binary=1)
+sqlite state_json after second restart:
+92910020-27eb-4ebc-8c00-ebc119d489f4|0|{"lastRunAtMs":1797512954548,"lastRunStatus":"error","lastStatus":"error","lastDurationMs":5009,"lastError":"cron: job interrupted by gateway restart","lastDiagnostics":{"summary":"agent run aborted for restart | OPENCLAW_RESTART_ABORT","entries":[{"ts":1797512959556,"source":"cron-setup","severity":"error","message":"agent run aborted for restart | OPENCLAW_RESTART_ABORT"}]},"lastDiagnosticSummary":"agent run aborted for restart | OPENCLAW_RESTART_ABORT","lastDeliveryStatus":"not-requested","lastFailureNotificationDeliveryStatus":"not-requested","consecutiveSkipped":0,"oneShotEnded":true}
+upgb3 runs_count: 2 sids: ['a1718985-8d56-4a83-af04-704e5c2be6ff', '6628c6e5-7142-4f2c-89d6-7b3e672b4a87'] unique: 2
+  run[0]: status=error sessionId=a1718985-8d56-4a83-af04-704e5c2be6ff error=agent run aborted for restart | OPENCLAW_RESTART_ABORT
+  run[1]: status=error sessionId=6628c6e5-7142-4f2c-89d6-7b3e672b4a87 error=agent run aborted for restart | OPENCLAW_RESTART_ABORT
+model_calls_before_upgrade=1 model_calls_after_upgrade=1
