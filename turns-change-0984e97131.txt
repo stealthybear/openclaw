@@ -1,0 +1,43 @@
+Fixed build 0984e97131, real Claude CLI turns, 2026-12-22 10:32
+== first turn, size never touched
+  ok  reply: 'ok'
+  ok  model argument: 'claude-opus-5-5'
+  ok  started with: '--session-id'
+  ok  CLAUDE_CODE_DISABLE_1M_CONTEXT and CLAUDE_CODE_AUTO_COMPACT_WINDOW: [None, '1000000']
+  ok  Gateway row: ['1m', 1000000]
+      /status says Context: 14k/1.0m (1%)
+  ok  /status size: '1.0m'
+== chose 200K in the menu, then one turn
+  ok  reply: 'PELICAN'
+  ok  model argument: 'claude-opus-5-5'
+  ok  started with: '--resume'
+  ok  CLAUDE_CODE_DISABLE_1M_CONTEXT and CLAUDE_CODE_AUTO_COMPACT_WINDOW: ['1', '200000']
+  ok  same Claude chat as the first turn: True
+  ok  Gateway row: ['200k', 200000]
+      /status says Context: 15k/200k (8%)
+  ok  /status size: '200k'
+  ok  menu after the turn: '200K'
+== chose 1M in the menu, then one turn
+  ok  reply: 'PELICAN'
+  ok  model argument: 'claude-opus-5-5[1m]'
+  ok  started with: '--resume'
+  ok  CLAUDE_CODE_DISABLE_1M_CONTEXT and CLAUDE_CODE_AUTO_COMPACT_WINDOW: [None, '1000000']
+  ok  same Claude chat as the first turn: True
+  ok  Gateway row: ['1m', 1000000]
+      /status says Context: 16k/1.0m (2%)
+  ok  /status size: '1.0m'
+  ok  menu after the turn: '1M'
+RESULT: PASS
+== fork of a saved chat set to claude-opus-5-5 200k
+  ok  chat holds more than 200,000 tokens: True
+     parent tokens: 225202 - child: {'forkedFromParent': True, 'model': 'claude-opus-5-5'}
+  ok  fork kept the parent's conversation: True
+  ok  copied messages: 4
+RESULT: PASS
+== chat run by an outside coding agent (ACP)
+  ok  the outside agent answered: True
+     chat: agent:main:acp:<id> - runtime {'id': 'acpx', 'cloudPlacementSupported': False, 'devicePlacementSupported': False, 'source': 'session-key'} - model claude-opus-5-6
+  ok  Gateway row: sizes offered, size: [None, None]
+     menu: Anthropic | Account: Auto | Claude Opus 5.6 | Default | 200k active · 1M max | Opus 5.5 | 1M | Fable 5.2 | 1M | Sonnet 5.5 | 1M | Haiku 5.5 | 1M | All models (9)
+  ok  size switches in the open menu: 0
+RESULT: PASS

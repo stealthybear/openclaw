@@ -1,0 +1,122 @@
+healthy after 12s (unit ocfix-gw-ui-picker-cap)
+== configured and reported budgets
+Model                                      Input      Ctx         Local Auth  Tags
+anthropic/claude-opus-5-6                  text+image 200k/1000k  no    yes   default,configured
+anthropic/claude-opus-5-5                  text+image 1000k       no    yes   configured,alias:opus
+anthropic/claude-sonnet-5-6                text+image 200k/1000k  no    yes   configured
+== what the Gateway reports for a saved chat on an uncapped model
+  BAD set to 200k: choices, size, budget = [[], null, 1000000]
+  BAD set to 200k: /status says Context: 0/1.0m (0%)
+  BAD set to 1m: choices, size, budget = [[], null, 1000000]
+  ok  set to 1m: /status says Context: 0/1.0m (0%)
+== Chrome: new chat, 1280 px
+  BAD new chat: selected, capped: '1M' (want '200k active · 1M max')
+  ok  not selected, uncapped: '1M'
+  screen reader name: Context window: 1M
+  ok  label clear of the model name: True
+  ok  model name not cut: True
+  ok  choices: ['200K', '1M']
+  ok  new chat: capped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  BAD new chat: capped, after choosing 1M: '1M' (want '200k active · 1M max')
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== Chrome: new chat, 390 px
+  BAD new chat: selected, capped: '1M' (want '200k active · 1M max')
+  ok  not selected, uncapped: '1M'
+  screen reader name: Context window: 1M
+  ok  label clear of the model name: True
+  ok  model name not cut: True
+  ok  choices: ['200K', '1M']
+  ok  new chat: capped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  BAD new chat: capped, after choosing 1M: '1M' (want '200k active · 1M max')
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== Chrome: saved chat, 1280 px
+  ok  saved chat: selected, capped: '200k active · 1M max'
+  ok  not selected, uncapped: '1M'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: capped, after choosing 200K: '200k active · 1M max' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: capped, after choosing 1M: '200k active · 1M max'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: uncapped, after choosing 200K: '1M' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== Chrome: saved chat, 390 px
+  ok  saved chat: selected, capped: '200k active · 1M max'
+  ok  not selected, uncapped: '1M'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: capped, after choosing 200K: '200k active · 1M max' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: capped, after choosing 1M: '200k active · 1M max'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: uncapped, after choosing 200K: '1M' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== WebKit: new chat, 1280 px
+  BAD new chat: selected, capped: '1M' (want '200k active · 1M max')
+  ok  not selected, uncapped: '1M'
+  screen reader name: Context window: 1M
+  ok  label clear of the model name: True
+  ok  model name not cut: True
+  ok  choices: ['200K', '1M']
+  ok  new chat: capped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  BAD new chat: capped, after choosing 1M: '1M' (want '200k active · 1M max')
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== WebKit: new chat, 390 px
+  BAD new chat: selected, capped: '1M' (want '200k active · 1M max')
+  ok  not selected, uncapped: '1M'
+  screen reader name: Context window: 1M
+  ok  label clear of the model name: True
+  ok  model name not cut: True
+  ok  choices: ['200K', '1M']
+  ok  new chat: capped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  BAD new chat: capped, after choosing 1M: '1M' (want '200k active · 1M max')
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 200K: '200K'
+  ok  choices: ['200K', '1M']
+  ok  new chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== WebKit: saved chat, 1280 px
+  ok  saved chat: selected, capped: '200k active · 1M max'
+  ok  not selected, uncapped: '1M'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: capped, after choosing 200K: '200k active · 1M max' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: capped, after choosing 1M: '200k active · 1M max'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: uncapped, after choosing 200K: '1M' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+== WebKit: saved chat, 390 px
+  ok  saved chat: selected, capped: '200k active · 1M max'
+  ok  not selected, uncapped: '1M'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: capped, after choosing 200K: '200k active · 1M max' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: capped, after choosing 1M: '200k active · 1M max'
+  BAD size switch: 'missing' (want 'shown')
+  BAD saved chat: uncapped, after choosing 200K: '1M' (want '200K')
+  BAD size switch: 'missing' (want 'shown')
+  ok  saved chat: uncapped, after choosing 1M: '1M'
+  ok  not selected, capped: '200k active · 1M max'
+menu: new chat: selected, capped; new chat: capped, after choosing 1M; size switch; saved chat: capped, after choosing 200K; saved chat: uncapped, after choosing 200K
+RESULT: FAIL - the menu misreports the context size
+ocfix: repro.sh exited non-zero (rc=1)

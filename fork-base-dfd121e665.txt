@@ -1,0 +1,7 @@
+Unfixed build dfd121e665, 2026-12-22 10:35
+== fork of a saved chat set to claude-opus-5-5 200k (stored)
+  ok  chat holds more than 200,000 tokens: True
+     parent tokens: 225202 - child: {'forkedFromParent': True, 'model': 'claude-opus-5-5'}
+  ok  fork kept the parent's conversation: True
+  ok  copied messages: 4
+RESULT: PASS

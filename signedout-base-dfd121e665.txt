@@ -1,0 +1,13 @@
+Unfixed build dfd121e665, Claude signed out, 2026-12-22 10:41
+== Chrome, new chat
+  Opus 5.6, limited: text 'Claude Opus 5.6 | Default | 1M'; switch '1M'; greyed out true; selected true; screen reader 'Claude Opus 5.6. Claude CLI · native. Sign-in needed'
+  Sonnet 5.6, limited: text 'Claude Sonnet 5.6'; switch None; greyed out true; selected false; screen reader 'Claude Sonnet 5.6. Claude CLI · native. Sign-in needed'
+== Chrome, saved chat
+  Opus 5.6, limited: text 'Claude Opus 5.6 | Default'; switch None; greyed out true; selected true; screen reader 'Claude Opus 5.6. Claude CLI · native. Sign-in needed'
+  Sonnet 5.6, limited: text 'Claude Sonnet 5.6'; switch None; greyed out true; selected false; screen reader 'Claude Sonnet 5.6. Claude CLI · native. Sign-in needed'
+== WebKit, new chat
+  Opus 5.6, limited: text 'Claude Opus 5.6 | Default |  | 1M'; switch '1M'; greyed out true; selected true; screen reader 'Claude Opus 5.6. Claude CLI · native. Sign-in needed'
+  Sonnet 5.6, limited: text 'Claude Sonnet 5.6'; switch None; greyed out true; selected false; screen reader 'Claude Sonnet 5.6. Claude CLI · native. Sign-in needed'
+== WebKit, saved chat
+  Opus 5.6, limited: text 'Claude Opus 5.6 | Default'; switch None; greyed out true; selected true; screen reader 'Claude Opus 5.6. Claude CLI · native. Sign-in needed'
+  Sonnet 5.6, limited: text 'Claude Sonnet 5.6'; switch None; greyed out true; selected false; screen reader 'Claude Sonnet 5.6. Claude CLI · native. Sign-in needed'
