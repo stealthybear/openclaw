@@ -1,0 +1,15 @@
+Released 2026.12.24-beta.3, real Claude (Claude Haiku in Claude Code), Discord plugin on a local stand-in server
+   bot: STARTED
+   bot: REPORT language=English
+   bot: REPORT language=German
+the person who asked, in a channel: reports posted, in order: ['English', 'German']
+   bot: STARTED
+   bot: REPORT language=English
+   bot: REPORT language=German
+the colleague, in a channel: reports posted, in order: ['English', 'German']
+   bot: STARTED
+   bot: REPORT language=English
+   bot: REPORT language=German
+the person who asked, in a thread the bot opened: reports posted, in order: ['English', 'German']
+gateway log: steering rejected; applying follow-up policy reason=independent-request disposition=followup-policy channel=discord
+RESULT: FAIL {'asker': False, 'colleague': True, 'thread': False}

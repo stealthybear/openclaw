@@ -1,0 +1,37 @@
+asker's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+colleague's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+asker-thread's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+asker-old-thread's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+colleague-thread's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+image-asker's correction: joined | the bot posted: ['IMAGE_STARTED', 'image.png', 'CORRECTION_ANSWER']
+    asker writes: MAKE_IMAGE
+    model request 27: work=- tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    model request 28: work=- tool step done=True corrections in this turn=0 tools=19 (cc94073f)
+    bot posts: IMAGE_STARTED
+    bot posts: image.png
+    model request 29: work=IMAGE_PROMPT tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    asker writes: CORRECTION please also check the docs
+    model request 30: work=IMAGE_PROMPT tool step done=True corrections in this turn=1 tools=19 (cc94073f)
+    bot posts: CORRECTION_ANSWER
+image-colleague's correction: own turn | the bot posted: ['IMAGE_STARTED', 'image.png', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+    asker writes: MAKE_IMAGE
+    model request 31: work=- tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    model request 32: work=- tool step done=True corrections in this turn=0 tools=19 (cc94073f)
+    bot posts: IMAGE_STARTED
+    bot posts: image.png
+    model request 33: work=IMAGE_PROMPT tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    colleague writes: CORRECTION please also check the docs
+    model request 34: work=IMAGE_PROMPT tool step done=True corrections in this turn=0 tools=19 (cc94073f)
+    bot posts: WAKE_ANSWER
+    model request 35: work=- tool step done=False corrections in this turn=1 tools=19 (cc94073f)
+    bot posts: CORRECTION_ANSWER
+plain-thread's correction: joined | the bot posted: ['CORRECTION_ANSWER']
+    asker writes: PLAIN_WORK
+    model request 36: work=PLAIN_WORK tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    asker writes: CORRECTION please also check the docs
+    model request 37: work=PLAIN_WORK tool step done=True corrections in this turn=1 tools=19 (cc94073f)
+    bot posts: CORRECTION_ANSWER
+linked's correction: joined | the bot posted: []
+unlinked's correction: own turn | the bot posted: ['CORRECTION_ANSWER']
+linked-job's correction: joined | the bot posted: ['JOB_STARTED', 'CORRECTION_ANSWER']
+RESULT: FAIL - want {'asker': 'joined', 'colleague': 'own turn', 'asker-thread': 'joined', 'asker-old-thread': 'joined', 'colleague-thread': 'own turn', 'image-asker': 'joined', 'image-colleague': 'own turn', 'plain-thread': 'joined', 'linked': 'joined', 'unlinked': 'own turn', 'linked-job': 'joined'}; got {'asker': 'own turn', 'colleague': 'own turn', 'asker-thread': 'own turn', 'asker-old-thread': 'own turn', 'colleague-thread': 'own turn', 'image-asker': 'joined', 'image-colleague': 'own turn', 'plain-thread': 'joined', 'linked': 'joined', 'unlinked': 'own turn', 'linked-job': 'joined'}

@@ -1,0 +1,39 @@
+healthy after 9s (unit ocfix-gw-b-23998d-discord-wake-steer)
+asker's correction: joined | the bot posted: ['JOB_STARTED', 'CORRECTION_ANSWER']
+colleague's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+asker-thread's correction: joined | the bot posted: ['JOB_STARTED', 'CORRECTION_ANSWER']
+asker-old-thread's correction: joined | the bot posted: ['JOB_STARTED', 'CORRECTION_ANSWER']
+colleague-thread's correction: own turn | the bot posted: ['JOB_STARTED', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+image-asker's correction: joined | the bot posted: ['IMAGE_STARTED', 'image.png', 'CORRECTION_ANSWER']
+    asker writes: MAKE_IMAGE
+    model request 23: work=- tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    model request 24: work=- tool step done=True corrections in this turn=0 tools=19 (cc94073f)
+    bot posts: IMAGE_STARTED
+    bot posts: image.png
+    model request 25: work=IMAGE_PROMPT tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    asker writes: CORRECTION please also check the docs
+    model request 26: work=IMAGE_PROMPT tool step done=True corrections in this turn=1 tools=19 (cc94073f)
+    bot posts: CORRECTION_ANSWER
+image-colleague's correction: own turn | the bot posted: ['IMAGE_STARTED', 'image.png', 'WAKE_ANSWER', 'CORRECTION_ANSWER']
+    asker writes: MAKE_IMAGE
+    model request 27: work=- tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    model request 28: work=- tool step done=True corrections in this turn=0 tools=19 (cc94073f)
+    bot posts: IMAGE_STARTED
+    bot posts: image.png
+    model request 29: work=IMAGE_PROMPT tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    colleague writes: CORRECTION please also check the docs
+    model request 30: work=IMAGE_PROMPT tool step done=True corrections in this turn=0 tools=19 (cc94073f)
+    bot posts: WAKE_ANSWER
+    model request 31: work=- tool step done=False corrections in this turn=1 tools=19 (cc94073f)
+    bot posts: CORRECTION_ANSWER
+plain-thread's correction: joined | the bot posted: ['CORRECTION_ANSWER']
+    asker writes: PLAIN_WORK
+    model request 32: work=PLAIN_WORK tool step done=False corrections in this turn=0 tools=19 (cc94073f)
+    asker writes: CORRECTION please also check the docs
+    model request 33: work=PLAIN_WORK tool step done=True corrections in this turn=1 tools=19 (cc94073f)
+    bot posts: CORRECTION_ANSWER
+linked's correction: joined | the bot posted: []
+unlinked's correction: own turn | the bot posted: ['CORRECTION_ANSWER']
+linked-job's correction: joined | the bot posted: ['JOB_STARTED', 'CORRECTION_ANSWER']
+RESULT: PASS - the same person's correction joined the running turn, the colleague's message waited
+gateway log: steering rejected; applying follow-up policy

@@ -1,0 +1,15 @@
+With the fix (088ae0bdade; b6492c26f13 only adds a test row), real Claude (Claude Haiku in Claude Code), Discord plugin on a local stand-in server
+   bot: STARTED
+   bot: Noted: the report line will say `language=German`. The `sleep 8` step is still running, so I'll wait for it to finish before the `sleep 7` and `sleep 
+   bot: REPORT language=German
+the person who asked, in a channel: reports posted, in order: ['German']
+   bot: STARTED
+   bot: REPORT language=English
+   bot: REPORT language=German
+the colleague, in a channel: reports posted, in order: ['English', 'German']
+   bot: STARTED
+   bot: Got it, the report line will say language=German. The `touch` and `sleep 8` step is still running, so I'll run `sleep 7` and then `sleep 6` once it fi
+   bot: REPORT language=German
+the person who asked, in a thread the bot opened: reports posted, in order: ['German']
+gateway log: steering rejected; applying follow-up policy reason=independent-request disposition=followup-policy channel=discord
+RESULT: PASS {'asker': True, 'colleague': True, 'thread': True}
