@@ -1,0 +1,10 @@
+saved by Codex: {"itemId": "call_ccbc0b36f25a406dadc392f9ddb0593c", "questions": [{"title": "Which cuisine should I order for lunch?", "options": ["Thai", "Italian"]}]}
+send mode: steer; the waiting question is still open: False
+case result: FAIL - the answer to the first question closed the waiting one
+saved by Codex: {"itemId": "call_9983bd43f5f74f22b5fde8b7ebf5764b", "questions": [{"title": "Which cuisine should we order for lunch: Thai or Italian?", "options": ["Thai", "Italian"]}]}
+send mode: no-mode; the waiting question is still open: False
+case result: FAIL - the answer to the first question closed the waiting one
+saved by Codex: {"itemId": "call_1f573957dcdb47e58154fac74c428f7c", "questions": [{"title": "Which cuisine should we order for lunch?", "options": ["Thai", "Italian"]}]}
+send mode: two-part; the waiting question is still open: False
+case result: FAIL - the answer to the first question closed the waiting one
+RESULT: FAIL - with real Codex, the answer to one question closed the other, in all three cases

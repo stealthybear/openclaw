@@ -1,0 +1,14 @@
+saved by Codex: {"itemId": "call_b2637ee00c7742938152e65704dc506d", "questions": [{"title": "Which cuisine should we order for lunch?", "options": ["Thai", "Italian"]}]}
+send mode: steer; the waiting question is still open: True
+Codex has all answers: [{"type": "text", "text": "LUNCH=Thai PORT=8080"}]
+case result: PASS - the waiting question stayed open and Codex got both answers
+saved by Codex: {"itemId": "call_a66e185bed5f4fd59a25b65f43a70d5f", "questions": [{"title": "Which cuisine should we order for lunch?", "options": ["Thai", "Italian"]}]}
+send mode: no-mode; the waiting question is still open: True
+Codex has all answers: [{"type": "text", "text": "LUNCH=Thai PORT=8080"}]
+case result: PASS - the waiting question stayed open and Codex got both answers
+saved by Codex: {"itemId": "call_05d9aba504f34f798ee7323b967ce264", "questions": [{"title": "Which cuisine should we order for lunch?", "options": ["Thai", "Italian"]}]}
+send mode: two-part; the waiting question is still open: True
+waiting question parts: 2
+Codex has all answers: [{"type": "text", "text": "LUNCH=Thai PORT=8080 REGION=EU"}]
+case result: PASS - the waiting question stayed open and Codex got both answers
+RESULT: PASS - with real Codex, the waiting question stays open and Codex gets every answer, in all three cases

@@ -1,0 +1,6 @@
+one waiting question: still open after answering the other question: True
+one waiting question: a plain typed answer still settles it: True
+one waiting question, no send mode (iPhone and Mac default): still open after answering the other question: True
+one waiting question, no send mode (iPhone and Mac default): a plain typed answer still settles it: True
+two-part waiting question: still open after answering the other question: True
+RESULT: PASS - a waiting question stays open until it is answered itself
