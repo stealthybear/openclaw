@@ -1,0 +1,23 @@
+The shipped service worker before (main at 7aa075bb24e) and after (7b30978043), served by a small test server.
+Each line: install it, close the browser, open a chat address 3 times, closing in between; the page requests that reached the server.
+
+before chrome   HeadlessChrome/159.0.0.0 login proxy     worker activating, has addRoutes: True, reopenings: ['/chat/ + session-entry', '/chat/ + session-entry', '/chat/ + session-entry']
+before chrome   HeadlessChrome/159.0.0.0 token/password  worker activating, has addRoutes: True, reopenings: ['/chat/', '/chat/', '/chat/']
+before firefox  Firefox/162.0      login proxy     worker activating, has addRoutes: False, reopenings: ['session-entry', 'session-entry', 'session-entry']
+before firefox  Firefox/162.0      token/password  worker activating, has addRoutes: False, reopenings: ['/chat/', '/chat/', '/chat/']
+before webkit   Version/27.2       login proxy     worker activating, has addRoutes: False, reopenings: ['/chat/ + session-entry', '/chat/ + session-entry', '/chat/ + session-entry']
+before webkit   Version/27.2       token/password  worker activating, has addRoutes: False, reopenings: ['/chat/ + /chat/', '/chat/ + /chat/', '/chat/ + /chat/']
+after  chrome   HeadlessChrome/159.0.0.0 login proxy     worker activating, has addRoutes: True, reopenings: ['session-entry', 'session-entry', 'session-entry']
+after  chrome   HeadlessChrome/159.0.0.0 token/password  worker activating, has addRoutes: True, reopenings: ['/chat/', '/chat/', '/chat/']
+after  firefox  Firefox/162.0      login proxy     worker activating, has addRoutes: False, reopenings: ['session-entry', 'session-entry', 'session-entry']
+after  firefox  Firefox/162.0      token/password  worker activating, has addRoutes: False, reopenings: ['/chat/', '/chat/', '/chat/']
+after  webkit   Version/27.2       login proxy     worker activating, has addRoutes: False, reopenings: ['/chat/ + session-entry', '/chat/ + session-entry', '/chat/ + session-entry']
+after  webkit   Version/27.2       token/password  worker activating, has addRoutes: False, reopenings: ['/chat/ + /chat/', '/chat/ + /chat/', '/chat/ + /chat/']
+
+Chrome with the login-proxy worker: normal, an address the shortcut skips, and an expired proxy sign-in (session-entry answers 401).
+before chrome, login proxy, normal: ['/chat/ + session-entry -> shows the app page', '/chat/ + session-entry -> shows the app page', '/chat/ + session-entry -> shows the app page']
+before chrome, login proxy, address outside the shortcut: ['/chat/ -> shows the public page', '/chat/ -> shows the public page', '/chat/ -> shows the public page']
+before chrome, login proxy, proxy sign-in expired: ['/chat/ + session-entry -> shows the public page', '/chat/ + session-entry -> shows the public page', '/chat/ + session-entry -> shows the public page']
+after  chrome, login proxy, normal: ['session-entry -> shows the app page', 'session-entry -> shows the app page', 'session-entry -> shows the app page']
+after  chrome, login proxy, address outside the shortcut: ['/chat/ -> shows the public page', '/chat/ -> shows the public page', '/chat/ -> shows the public page']
+after  chrome, login proxy, proxy sign-in expired: ['/chat/ + session-entry -> shows the public page', '/chat/ + session-entry -> shows the public page', '/chat/ + session-entry -> shows the public page']

@@ -1,0 +1,12 @@
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-193813
+open_after_update: chat on screen after 2276 ms, 2156645 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 815 ms, 338350 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 689 ms, 319206 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+ocfix: repro.sh exited non-zero (rc=1)

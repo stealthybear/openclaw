@@ -1,0 +1,154 @@
+== repro base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-193813
+open_after_update: chat on screen after 2276 ms, 2156645 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 815 ms, 338350 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 689 ms, 319206 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== repro fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-194043
+open_after_update: chat on screen after 2233 ms, 2156196 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 726 ms, 178137 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 633 ms, 159051 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
+== good-wan 1 chd-base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-194312
+open_after_update: chat on screen after 2641 ms, 2157705 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 809 ms, 338183 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 715 ms, 319229 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== good-wan 1 crdp-fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-194536
+open_after_update: chat on screen after 2691 ms, 2157634 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 762 ms, 178150 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 637 ms, 159061 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
+== good-wan 2 chd-base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-194800
+open_after_update: chat on screen after 2709 ms, 2157735 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 867 ms, 338197 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 686 ms, 319234 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== good-wan 2 crdp-fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-195025
+open_after_update: chat on screen after 2729 ms, 2157635 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 750 ms, 178123 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 671 ms, 159049 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
+== good-wan 3 chd-base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-195252
+open_after_update: chat on screen after 2489 ms, 2198770 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 914 ms, 338202 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 771 ms, 319237 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== good-wan 3 crdp-fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-195515
+open_after_update: chat on screen after 2360 ms, 2156570 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 756 ms, 178163 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 645 ms, 159028 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
+== flaky-3g 1 chd-base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-195742
+open_after_update: chat on screen after 12236 ms, 2158169 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 2010 ms, 338567 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 1842 ms, 319568 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== flaky-3g 1 crdp-fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-200019
+open_after_update: chat on screen after 12278 ms, 2158094 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 1483 ms, 178545 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 1367 ms, 159366 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
+== flaky-3g 2 chd-base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-200258
+open_after_update: chat on screen after 12284 ms, 2158203 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 2117 ms, 338537 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 1861 ms, 320010 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== flaky-3g 2 crdp-fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-200537
+open_after_update: chat on screen after 12156 ms, 2158220 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 1774 ms, 178351 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 1234 ms, 159421 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
+== flaky-3g 3 chd-base
+package pkg-openclaw-2026.12.23-9ae1ab284c6b, recording chd-base-200814
+open_after_update: chat on screen after 12204 ms, 2158189 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 1737 ms, 338568 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 1234 ms, 319981 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: FAIL - bytes of the unused public page per reopening: [159509, 159509]
+== flaky-3g 3 crdp-fix
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-201050
+open_after_update: chat on screen after 12269 ms, 2158053 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 1436 ms, 178499 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 1351 ms, 159378 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]

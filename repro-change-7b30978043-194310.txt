@@ -1,0 +1,9 @@
+package pkg-openclaw-2026.12.23-a7fae06760f8, recording crdp-fix-194043
+open_after_update: chat on screen after 2233 ms, 2156196 bytes in all
+   404 /chat/main/bencha  159509 bytes, not compressed
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_again: chat on screen after 726 ms, 178137 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+open_third: chat on screen after 633 ms, 159051 bytes in all
+   200 /__openclaw__/session-entry  17750 bytes, br
+RESULT: PASS - bytes of the unused public page per reopening: [0, 0]
