@@ -1,0 +1,30 @@
+== sideq-fix (sideq-fix running 2026.12.14 port 19889 /home/openclaw/.cache/openclaw-fixes/pkgs/advisor-live-side-question/4ca1e0667c/openclaw-2026.12.14.tgz), session agent:main:sideq-203116, mode=live
+status: ok
+OK
+-- generated token
+TOK=SIDEQ_47ac57c5
+-- side-q-probe.log (live)
+{"at":"2026-12-18T02:31:25.722Z","kind":"fork_start","sessionKey":"agent:main:sideq-203116","tool":"exec","delayMs":1000}
+{"at":"2026-12-18T02:31:26.639Z","kind":"fork_ok","sessionKey":"agent:main:sideq-203116","text":"SIDEQ_47ac57c5","hasUsage":false}
+{"at":"2026-12-18T02:31:35.022Z","kind":"lifecycle_end","sessionKey":"agent:main:sideq-203116","phase":"end"}
+-- gateway fork/dispatch log lines (live)
+
+
+== sideq-fix (sideq-fix running 2026.12.14 port 19889 /home/openclaw/.cache/openclaw-fixes/pkgs/advisor-live-side-question/4ca1e0667c/openclaw-2026.12.14.tgz), session agent:main:sideq-decline-203150, mode=decline
+-- patching session model mid-turn to force live side_question decline
+Gateway call: sessions.patch
+{
+  "ok": true,
+  "path": "/home/openclaw/.openclaw-ocfix-sideq-fix/agents/main/agent/openclaw-agent.sqlite",
+  "key": "agent:main:sideq-decline-203150",
+status: ok
+OK
+-- generated token (decline)
+TOK=SIDEQ_2190a28e
+-- side-q-probe.log (decline)
+{"at":"2026-12-18T02:32:02.283Z","kind":"fork_start","sessionKey":"agent:main:sideq-decline-203150","tool":"exec","delayMs":2000}
+{"at":"2026-12-18T02:32:04.598Z","kind":"fork_ok","sessionKey":"agent:main:sideq-decline-203150","text":"NONE","hasUsage":true}
+{"at":"2026-12-18T02:32:10.432Z","kind":"lifecycle_end","sessionKey":"agent:main:sideq-decline-203150","phase":"end"}
+-- gateway fork/dispatch log lines (decline)
+2026-12-17T20:32:02.367-06:00 [agents/embedded-cli-dispatch] dispatching embedded run through CLI backend: runId=side-fork-dc47a00a-1f1c-4540-bbb1-db525d24396a provider=claude-cli model=claude-opus-5-5 nativeFork=false
+RESULT: PASS - live saw runtime-generated SIDEQ_47ac57c5 (usage omitted, no fallback) AND declined live fell back cleanly to forkSessionLatestTurn (hasUsage=True, nativeFork=false, ended=True, stray=0): 'NONE'
