@@ -1,0 +1,21 @@
+
+== one Gateway profile and one browser profile, v2026.12.21 -> fix 243d6e92a5
+ release: running 2026.12.21
+  on disk, saved by the release, dates moved back: small-01 (0 d, format 20), small-02 (31 d, format 20), small-03 (0 d, format 20), small-04 (29 d, format 20), small-05 (0 d, format 20)
+ updated: running 2026.12.19
+  on disk, after the first page load: small-01 (0 d, format 20), small-03 (0 d, format 20), small-04 (29 d, format 20), small-05 (0 d, format 21)
+  saved by the release, network cut: open small-01: no text after 5 s | ['get small-05', 'delete small-05', 'get small-05', 'put small-05', 'delete small-02', 'put small-05', 'get small-01', 'delete small-01', 'get small-01', 'get small-01']
+  saved by the release, network cut: open small-02: no text after 5 s | ['get small-02', 'get small-02', 'get small-02']
+  saved by the release, network cut: open small-04: no text after 5 s | ['get small-04', 'delete small-04', 'get small-04', 'get small-04']
+  on disk, saved after the update, dates moved back: small-01 (0 d, format 21), small-02 (31 d, format 21), small-03 (31 d, format 21), small-04 (29 d, format 21), small-05 (0 d, format 21)
+  network cut: open small-03 (31 days): text after 157.9 ms | ['get small-03']
+  on disk, after loading the page again and saving small-05: small-01 (0 d, format 21), small-03 (0 d, format 21), small-04 (29 d, format 21), small-05 (0 d, format 21)
+  network cut: open small-02: no text after 5 s | ['get small-05', 'put small-05', 'get small-02', 'get small-02', 'get small-02']
+  network cut: open small-04: text after 123.3 ms | ['get small-04']
+  network cut: open small-01: text after 140.4 ms | ['get small-01']
+  on disk, saved after the update, dates moved back (second time): small-01 (0 d, format 21), small-02 (31 d, format 21), small-03 (31 d, format 21), small-04 (29 d, format 21), small-05 (0 d, format 21)
+  network cut: open small-03 (31 days): text after 146.8 ms | ['get small-03']
+  on disk, after loading the page again and saving small-05: small-01 (0 d, format 21), small-03 (0 d, format 21), small-04 (29 d, format 21), small-05 (0 d, format 21)
+  network cut: open small-02: no text after 5 s | ['get small-05', 'put small-05', 'get small-02', 'get small-02', 'get small-02']
+  network cut: open small-04: text after 130.5 ms | ['get small-04']
+  network cut: open small-01: text after 148.1 ms | ['get small-01']

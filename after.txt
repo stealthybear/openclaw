@@ -1,0 +1,3 @@
+opened 21 chats; the browser holds 23 saved chats, 1.12 MB
+network cut; chat 3: {'chat': 'small-03', 'ms': 142.4, 'saved': True} | chat 1: {'chat': 'small-01', 'ms': 139.2, 'saved': True}
+RESULT: PASS - the chat read 20 chats ago showed its saved text in 139.2 ms

@@ -1,0 +1,3 @@
+opened 21 chats; the browser holds 20 saved chats, 0.61 MB
+network cut; chat 3: {'chat': 'small-03', 'ms': 246.8, 'saved': True} | chat 1: no text after 5 s
+RESULT: FAIL - the chat read 20 chats ago showed no text, its saved copy is gone
