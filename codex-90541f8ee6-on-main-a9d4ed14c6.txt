@@ -1,0 +1,16 @@
+OpenClaw source build: PR commit 90541f8ee659cb71c506a3c5ff3d7645533c12bd merged into main a9d4ed14c6040ece11d4e6906436b05f49f5d696
+One owner, one Gateway, the real Codex app-server with a real model, real Control UI page; the task is four commands. The last lines are the turn requests and answers between OpenClaw and the Codex app-server, shortened.
+
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 38 s after sending, no reload
+   page: in one line: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-codex-2776881 BANANA-codex-2776881 0546fb4f a12e904e dca452aa 529bab21 (You added the requested BANANA token.)"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got the same: True; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and the sender got it
+   to codex +  0.0s turn/start: turn ... text "[the task, shortened]"
+   from codex +  0.0s turn/started: turn ...fbc447
+   to codex +  8.3s turn/steer: turn ...fbc447 text "...PERSON-codex-2776881: also add the word BANANA-codex-2776881 to that line."
+   from codex +  8.3s answer to turn/steer: turn ...fbc447
+   from codex + 45.6s turn/completed: turn ...fbc447 status completed

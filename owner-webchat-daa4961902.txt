@@ -1,0 +1,13 @@
+OpenClaw source build at commit daa496190282812cca482414b8801871215c5553
+One owner, one Gateway, Telegram connected (stubbed API), scripted model, real Control UI page. The asking chat is agent:main:main, which already holds a Telegram direct chat with the same owner; the task is three 10-second commands in another web chat.
+
+-- in web chat, in the chat that also gets his Telegram messages, the owner asks for something; its agent hands another web chat a 30 s task and waits (sessions_send)
+-- the owner corrects it in that web chat while the task runs
+   page: Queued shown once sent: no
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 10.9s: task, after its tool call; owner's message in context: yes
+   DM model call + 21.2s: task, after its tool call; owner's message in context: yes
+   DM model call + 31.6s: task, after its tool call; owner's message in context: yes
+   joined the running task: True; own turn: 0; Telegram replies: 0; sender got the result: True
+   web chat shows the message: True; answers after it: 1
+RESULT: PASS - the owner's message joined the task; one answer in web chat, and the asking chat got the result

@@ -1,0 +1,11 @@
+web pages ready after another 8s
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown once sent: no
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 12.5s: task, after its tool call; owner's message in context: no
+   DM model call + 24.2s: task, after its tool call; owner's message in context: yes
+   DM model call + 34.7s: task, after its tool call; owner's message in context: yes
+   joined the running task: True; own turn: 0; Telegram replies: 0; sender got the result: True
+   web chat shows the message: True; answers after it: 1
+RESULT: PASS - the message joined the task, one answer in web chat, none on Telegram, result at the sender

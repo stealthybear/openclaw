@@ -1,0 +1,13 @@
+healthy after 39s (unit ocfix-gw-peer-web)
+   the Telegram chat: "key": "agent:main:telegram:default:direct:1001"
+-- another session gives the Telegram chat a 30 s task whose answer is posted there (message, run: true)
+   relay: SENT-STUB
+-- the owner writes in the DM while that task runs
+   page: Queued shown once sent: yes
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 30.7s: task, after its tool call; owner's message in context: no
+   DM model call + 31.5s: separate turn for the owner; owner's message in context: yes
+   Telegram reply + 30.9s: 
+   joined the running task: False; own turn: 1; Telegram replies: 1; sender got the result: False
+   the task's answer on Telegram: 1; answers in web chat after the message: 1
+RESULT: PASS - the message waited for its own turn; only the task's answer went to Telegram

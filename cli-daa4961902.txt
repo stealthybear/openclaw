@@ -1,0 +1,14 @@
+OpenClaw source build at commit daa496190282812cca482414b8801871215c5553
+One owner, one Gateway, scripted model, real Control UI page; the sending agent was started with the agent command; the task is three 10-second commands.
+
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown once sent: yes
+   relay: SENT-STUB
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 12.5s: task, after its tool call; owner's message in context: no
+   DM model call + 24.0s: task, after its tool call; owner's message in context: no
+   DM model call + 34.5s: task, after its tool call; owner's message in context: no
+   DM model call + 35.6s: separate turn for the owner; owner's message in context: yes
+   joined the running task: False; own turn: 1; Telegram replies: 0; sender got the result: True
+RESULT: PASS - the message waited for its own turn and got its own reply

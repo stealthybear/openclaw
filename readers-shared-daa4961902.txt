@@ -1,0 +1,25 @@
+OpenClaw source build at commit daa496190282812cca482414b8801871215c5553
+Two people signed in to one Gateway (trusted-proxy sign-in, neither is an admin), scripted model, real Control UI page.
+The chat named "Alice's own chat" is where the task runs; the task is three 10-second commands.
+
+-- Alice's own chat is shared; the team chat is open to both
+-- in the team chat Alice asks the agent, which hands her own chat a 30 s task (sessions_send) and waits for the result
+-- Alice types a correction in her own chat while that task runs
+   Alice opens Alice's own chat: yes; in Alice's list: yes
+   Alice opens the team chat: yes; in Alice's list: yes
+   Bob opens Alice's own chat: yes; in Bob's list: yes
+   Bob opens the team chat: yes; in Bob's list: yes
+   Alice's own chat shows:
+     assistant Task from the team chat: TASK-N
+     user      PERSON-N: use the second file instead.
+     assistant PEERDONE-N WITH-ALICES-CORRECTION
+   (next one read as Bob)
+   the team chat shows:
+     user      Pass this on.
+     assistant Result for the team: PEERDONE-N WITH-ALICES-CORRECTION
+   the task ran 32 s; Alice's message was sent 7 s after it began
+   Alice's message joined the running task: True; answers to her in her chat: 1; the team chat got the task's result: True; it contains the answer to her correction: True
+   later, in the team chat, Bob lets the agent open Alice's own chat (sessions_history): her correction: True; the answer to it: True
+   later, in the team chat, Alice lets the agent open Alice's own chat (sessions_history): her correction: True; the answer to it: True
+   and Bob lets the agent send to it (sessions_send): allowed
+RESULT: PASS - Bob can open both chats, so her message joined and one reply answered both

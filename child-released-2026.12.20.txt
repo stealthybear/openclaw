@@ -1,0 +1,19 @@
+## code: 2026.12.20, sender's own subagent, sessions_send with timeoutSeconds 0
+-- a chat starts a subagent, which finishes and stays
+   the subagent's chat: agent:relay:dashboard:<id>; its first result reached the parent: yes
+-- the parent gives its subagent a 30 s task and does not wait (sessions_send, timeoutSeconds 0)
+   relay: SENT-STUB
+-- a person writes in the subagent's web chat while that task runs
+   page: Queued shown once sent: yes
+   subagent model call +  0.0s: task start; owner's message in context: no
+   subagent model call + 12.8s: task, after its tool call; owner's message in context: no
+   subagent model call + 23.6s: task, after its tool call; owner's message in context: no
+   subagent model call + 34.0s: task, after its tool call; owner's message in context: no
+   subagent model call + 34.6s: separate turn for the owner; owner's message in context: yes
+   joined the running task: False; own turn: 1; Telegram replies: 0; sender got the result: True
+   parent: sessions_send has returned with "status":"accepted", "targetDisposition":"queued", "delivery":{"status":"pending"}
+   parent 36 s later gets a completion from its subagent: PEERDONE-child-2628038 WITH-THE-PERSONS-CHANGE
+   parent 36 s later gets a completion from its subagent: PEERDONE-child-2628038 WITH-THE-PERSONS-CHANGE
+   parent 36 s later gets a completion from its subagent: PEERDONE-child-2628038 WITH-THE-PERSONS-CHANGE
+   answers to the person in the subagent's chat: 1
+RESULT: PASS - the message stayed out of the task and got its own turn and answer

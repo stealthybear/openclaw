@@ -1,0 +1,10 @@
+healthy after 12s (unit ocfix-gw-peer-web)
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   page: Queued shown 4 s after sending: no
+   relay: SENT-STUB
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 30.6s: task, after its tool call; owner's message in context: yes
+   joined the running task: True; own turn: 0; Telegram replies: 0; sender got the result: False
+   web chat shows after the message: ⚠️ The AI service couldn't accept this request. Try a new conversation with /new, or choose another model in the OpenClaw app.
+RESULT: PASS - the message joined, and web chat shows that the task failed

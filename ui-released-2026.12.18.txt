@@ -1,0 +1,9 @@
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   relay: SENT-STUB
+   page: Queued shown from 1 s to 38 s after sending
+   page: task result and the person's word on screen 40 s after sending, no reload
+   page: in one line: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-1298775 e85b146f 826212b2 5ac25f86 9c814765 BANANA-ui-1298775"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 2; sender got the same: False; Telegram replies: 0
+RESULT: FAIL - see the lines above

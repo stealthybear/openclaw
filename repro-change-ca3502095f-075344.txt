@@ -1,0 +1,9 @@
+healthy after 13s (unit ocfix-gw-peer-web)
+-- another session hands the DM's agent a 30 s task (sessions_send)
+-- the owner writes in the DM while that task runs
+   relay: SENT-STUB
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 30.4s: task, after its tool call; owner's message in context: no
+   DM model call + 31.1s: separate turn for the owner; owner's message in context: yes
+   joined the running task: False; own turn: 1; Telegram replies: 0; sender got the result: True
+RESULT: PASS - the message waited for its own turn and got its own reply
