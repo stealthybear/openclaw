@@ -1,0 +1,230 @@
+#222515, Mac before/after, 2026-12-15 CST. Throwaway macOS 27.2 virtual machine; real OpenClaw.app builds, locally signed; clicks on the app's own menu switch and Retry button.
+Before: unfixed main 261fee4608. After: 8972a29f50 (the fix; same app source as the final commit eae7ba5e3f).
+State: Gateway service on Homebrew Node through the release launcher. The stale record was made by one Pause and Resume in the unfixed app, not by hand.
+The release slot was moved with "openclaw update publish-app" (the command the app runs for its own service; started by hand here, because the app leaves a Homebrew Node service alone) and a Gateway restart; the launcher committed it.
+Results:
+1. Unfixed: at launch the app records gatewayUpdateIncomplete and shows "Gateway update needs help"; Retry returns to the same message. Gateway healthy all along.
+2. Fixed, same record: the pending update finishes at launch ("ready"), receipt cleared, LaunchAgent and config checksums unchanged, same Gateway process.
+3. Control, fixed: paused, slot changed by hand, Resume: still refused with the same error, nothing started.
+4. Fixed, Retry button: service then reinstalled from the CLI with that refused record still stored; Retry finishes, receipt cleared, checksums and Gateway process unchanged.
+
+##### 1-pause-resume
+  menu switch 'OpenClaw active' was 1, clicking it
+--- [03:55:24] 15 s after Pause
+  app 261fee4608, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: NOT INSTALLED
+  paused: True
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid  not healthy 
+  menu switch 'OpenClaw active' was 0, clicking it
+--- [03:56:07] after Resume, Gateway healthy
+  app 261fee4608, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid 4076 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+
+##### 2-swap-fixed
+/dev/disk3s5    41Gi    14Gi   3.7Gi    80%    479k   39M    1%   /System/Volumes/Data
+=== app swap to fixed.zip
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  signature valid, commit 8972a29f50
+--- [03:58:26] 100 s after opening it
+  app 8972a29f50, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid 4076 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  same Gateway process as before
+  app windows: 
+/dev/disk3s5    41Gi    15Gi   3.2Gi    83%    480k   33M    1%   /System/Volumes/Data
+
+##### 3-publish
+/Applications/OpenClaw.app/Contents/Resources/runtime:
+bin
+bun-manifest.json
+lib
+
+/Applications/OpenClaw.app/Contents/Resources/runtime/bin:
+bun
+=== publish the newer app build's release with the app's own command
+{"runId":"dc229dbc-d167-48f4-9f40-1d4cddc9068c","target":"releases/2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z/openclaw","previous":"~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw","buildId":"2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z","version":"2026.12.12","v":2,"phase":"pending","createdAt":0,"attempts":0,"config":"~/.openclaw/openclaw.json
+Restarted LaunchAgent: gui/501/ai.openclaw.gateway
+  trial: committed 2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z succeeded
+--- [03:59:45] after the Gateway update
+  app 8972a29f50, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z
+2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z
+  gateway status: rpc ok True | config audit {'ok': True, 'issues': []}
+
+##### 4-before
+=== app swap to fix.zip
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  signature valid, commit 261fee4608
+--- [04:01:10] 60 s after opening it
+  app 261fee4608, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"recordedAt":819086411.637212,"toVersion":"2026.12.12","notificationAttempts":0,"fromVersion":"2026.12.12","notificationInFlight":false,"runtimeBuildID":"2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z","setupRecovery":false,"gatewayUpdateIncomplete":true,"coreUpdate":"complete"}
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  same Gateway process as before
+  app windows: OpenClaw updated
+window: OpenClaw updated
+AXStaticText|Gateway update needs help|511 301
+AXStaticText|The Gateway runtime migration could not finish.|512 343
+AXStaticText|The Gateway runtime or entrypoint changed before dispatch; retry.|487 390
+
+
+##### 5-before-retry
+=== Retry, click 1
+  1 s after Retry: Gateway update needs help/The Gateway runtime migration could not finish./The Gateway runtime or entrypoint changed before dispatch; retry./
+=== Retry, click 2
+  1 s after Retry: Gateway update needs help/The Gateway runtime migration could not finish./The Gateway runtime or entrypoint changed before dispatch; retry./
+--- [04:02:49] after two Retry clicks, unfixed app
+  app 261fee4608, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"toVersion":"2026.12.12","recordedAt":819086411.637212,"notificationInFlight":false,"coreUpdate":"complete","gatewayUpdateIncomplete":true,"notificationAttempts":0,"runtimeBuildID":"2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z","fromVersion":"2026.12.12","setupRecovery":false}
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+
+##### 6-after
+=== app swap to fixed.zip
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  signature valid, commit 8972a29f50
+--- [04:04:15] 60 s after opening it
+  app 8972a29f50, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  same Gateway process as before
+  app windows: OpenClaw updated
+window: OpenClaw updated
+AXStaticText|Welcome back|512 301
+AXStaticText|OpenClaw 2026.12.12 and its Gateway are ready.|512 343
+
+
+##### 7-before-again
+=== app swap to fix.zip
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  signature valid, commit 261fee4608
+--- [04:05:43] 45 s after opening it
+  app 261fee4608, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"setupRecovery":false,"toVersion":"2026.12.12","runtimeBuildID":"2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z","fromVersion":"2026.12.12","recordedAt":819086700.279591,"notificationAttempts":0,"notificationInFlight":false,"gatewayUpdateIncomplete":true,"coreUpdate":"complete"}
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  same Gateway process as before
+  app windows: OpenClaw updated
+=== Retry, click 1 at 04:05:48
+=== Retry, click 2 at 04:05:52
+window: OpenClaw updated
+AXStaticText|Gateway update needs help|511 301
+AXStaticText|The Gateway runtime migration could not finish.|512 343
+AXStaticText|The Gateway runtime or entrypoint changed before dispatch; retry.|487 390
+
+--- [04:05:58] after two more Retry clicks, unfixed app
+  app 261fee4608, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"coreUpdate":"complete","runtimeBuildID":"2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z","toVersion":"2026.12.12","gatewayUpdateIncomplete":true,"notificationInFlight":false,"recordedAt":819086700.279591,"fromVersion":"2026.12.12","setupRecovery":false,"notificationAttempts":0}
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+
+
+##### 8-control
+=== app swap to fixed.zip
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  signature valid, commit 8972a29f50
+--- [04:07:34] 60 s after opening it
+  app 8972a29f50, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"hadRuntimePin":false,"usesGeneratedEnvironment":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","~/.openclaw/git-install/releases/2026.12.12-261fee4608a0-2026-12-16T02-37-32.000Z/openclaw/openclaw.mjs"],"sourcePrefix":["/opt/homebrew/bin/node","~/.openclaw/git-install/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid 4835 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+  checksums LaunchAgent, config: 0419c2c6755e e7e5310c54d0 
+  same Gateway process as before
+  app windows: OpenClaw updated
+window: OpenClaw updated
+AXStaticText|Welcome back|512 301
+AXStaticText|OpenClaw 2026.12.12 and its Gateway are ready.|512 343
+
+=== control: Pause in the fixed app
+  menu switch 'OpenClaw active' was 1, clicking it
+--- [04:07:56] paused
+  app 8972a29f50, slot -> 8972a29f5052-2026-12-16T02-54-39.000Z
+  service: NOT INSTALLED
+  paused: True
+  gatewayNodeResumeCommand: {"usesGeneratedEnvironment":true,"sourcePrefix":["/opt/homebrew/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/openclaw/openclaw.mjs"],"hadRuntimePin":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/releases/2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid  not healthy 
+=== while paused and the app closed, the slot is pointed at the other release by hand
+--- [04:08:11] app reopened, still paused
+  app 8972a29f50, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: NOT INSTALLED
+  paused: True
+  gatewayNodeResumeCommand: {"usesGeneratedEnvironment":true,"sourcePrefix":["/opt/homebrew/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/openclaw/openclaw.mjs"],"hadRuntimePin":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/releases/2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"fromVersion":"2026.12.12","notificationInFlight":false,"coreUpdate":"complete","recordedAt":819086886.860714,"toVersion":"2026.12.12","setupRecovery":true,"gatewayUpdateIncomplete":true,"notificationAttempts":0}
+  Gateway: pid  not healthy 
+=== Resume
+  menu switch 'OpenClaw active' was 0, clicking it
+--- [04:08:47] 30 s after Resume
+  app 8972a29f50, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: NOT INSTALLED
+  paused: False
+  gatewayNodeResumeCommand: {"usesGeneratedEnvironment":true,"sourcePrefix":["/opt/homebrew/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/openclaw/openclaw.mjs"],"hadRuntimePin":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/releases/2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"fromVersion":"2026.12.12","notificationInFlight":false,"coreUpdate":"complete","recordedAt":819086886.860714,"toVersion":"2026.12.12","setupRecovery":true,"gatewayUpdateIncomplete":true,"notificationAttempts":0}
+  Gateway: pid  not healthy 
+window: OpenClaw updated
+AXStaticText|Gateway update needs help|511 301
+AXStaticText|Gateway verification failed.|512 343
+AXStaticText|The Gateway runtime or entrypoint changed before dispatch; retry.|487 390
+
+OpenClaw Sleeping/local/The Gateway runtime or entrypoint changed before dispatch; retry./Cannot reach gateway at localhost:18789; check that the gateway is running./
+
+##### 9-retry-fixed
+=== service reinstalled from the CLI; failure window still open in the fixed app
+Installed LaunchAgent: ~/Library/LaunchAgents/ai.openclaw.gateway.plist
+Gateway service installed. Runtime readiness has not been checked; startup may still be in progress. Run openclaw gateway start to wait until it is ready.
+--- [04:09:24] before Retry
+  app 8972a29f50, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"usesGeneratedEnvironment":true,"sourcePrefix":["/opt/homebrew/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/openclaw/openclaw.mjs"],"hadRuntimePin":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/releases/2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: {"fromVersion":"2026.12.12","notificationInFlight":false,"coreUpdate":"complete","recordedAt":819086886.860714,"toVersion":"2026.12.12","setupRecovery":true,"gatewayUpdateIncomplete":true,"notificationAttempts":0}
+  Gateway: pid 6498 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+window: OpenClaw updated
+AXStaticText|Gateway update needs help|511 301
+AXStaticText|Gateway verification failed.|512 343
+AXStaticText|The Gateway runtime or entrypoint changed before dispatch; retry.|487 390
+
+=== Retry in the fixed app
+--- [04:09:57] 30 s after Retry
+  app 8972a29f50, slot -> 261fee4608a0-2026-12-16T02-37-32.000Z
+  service: /opt/homebrew/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw-launcher.mjs gateway --port 18789
+  paused: False
+  gatewayNodeResumeCommand: {"usesGeneratedEnvironment":true,"sourcePrefix":["/opt/homebrew/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/openclaw/openclaw.mjs"],"hadRuntimePin":true,"prefix":["/opt/homebrew/Cellar/node@24/24.23.0/bin/node","--max-old-space-size=4096","~/.openclaw/git-install/releases/2026.12.12-8972a29f5052-2026-12-16T02-54-39.000Z/openclaw/openclaw.mjs"]}
+  openclaw.postAppUpdateReceipt: None
+  Gateway: pid 6498 healthy /opt/homebrew/Cellar/node@24/24.23.0/bin/node --max-old-space-size=4096 ~/.openclaw/git-install/openclaw/dist/index.js g
+window: OpenClaw updated
+AXStaticText|Finishing your OpenClaw update|511 301
+AXStaticText|OpenClaw 2026.12.12 and its Gateway are ready.|512 343
+
+  checksums LaunchAgent, config before: 0419c2c6755e e7e5310c54d0  after: 0419c2c6755e e7e5310c54d0 
