@@ -1,0 +1,6 @@
+healthy after 50s (unit ocfix-gw-r-7bcd23-discord-adopted-turn)
+-- turn adopted and model request in-flight: {"ready":true,"readyCount":1,"modelRequests":1,"modelInFlight":true,"modelAborted":false,"modelResponded":0}
+-- plugins disable repro-cmd finished (rc=0): {"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":false,"modelAborted":true,"modelResponded":0}
+-- after reconnect wait (reconnected=1): {"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":false,"modelAborted":true,"modelResponded":0}
+-- final status: {"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":false,"modelAborted":true,"modelResponded":0}, delivered=0
+RESULT: FAIL - Discord channel restart aborted the already-adopted in-flight turn ({"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":false,"modelAborted":true,"modelResponded":0})

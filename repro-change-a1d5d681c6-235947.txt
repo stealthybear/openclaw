@@ -1,0 +1,9 @@
+healthy after 9s (unit ocfix-gw-b-7bcd23-discord-adopted-turn)
+-- turn adopted and model request in-flight: {"ready":true,"readyCount":1,"modelRequests":1,"modelInFlight":true,"modelAborted":false,"modelResponded":0}
+-- pre-adoption second message injected while turn 1 is in-flight: {"ready":true,"readyCount":1,"modelRequests":1,"modelInFlight":true,"modelAborted":false,"modelResponded":0}
+-- plugins disable repro-cmd finished (rc=0): {"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":true,"modelAborted":false,"modelResponded":0}
+-- after reconnect wait (reconnected=1): {"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":true,"modelAborted":false,"modelResponded":0}
+-- after turn 1 release: {"ready":true,"readyCount":2,"modelRequests":1,"modelInFlight":false,"modelAborted":false,"modelResponded":1}, delivered1=1
+-- after pre-adoption replay: {"ready":true,"readyCount":2,"modelRequests":2,"modelInFlight":false,"modelAborted":false,"modelResponded":2}, replayed=1, delivered2=1, count2=1
+-- after plain account disable (rc=0, in_flight3=1): {"ready":true,"readyCount":2,"modelRequests":3,"modelInFlight":false,"modelAborted":false,"modelResponded":3}, delivered3=0
+RESULT: PASS - adopted turn survived reload restart (ADOPTED_SURVIVED_1), pre-adoption queued message replayed once after READY 2 (ADOPTED_SURVIVED_2), and plain account disable refused post-disable delivery (delivered3=0)
