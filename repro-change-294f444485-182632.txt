@@ -1,0 +1,111 @@
+healthy after 12s (unit ocfix-gw-steer-lean-live)
+  2.1s saved ['START-MARK'] live []
+  4.2s saved ['START-MARK', 'NOTE-ONE'] live []
+ 16.5s saved ['START-MARK', 'NOTE-ONE'] live ['NOTE-TWO']
+ 17.6s message sent
+ 19.7s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 38.4s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE'] live []
+ 54.8s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE'] live []
+after the turn: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+RESULT: PASS - during and after the turn, earlier replies are above the message, nothing shown twice
+=== MODE: tool ===
+already running
+  2.1s saved ['START-MARK'] live []
+  8.2s saved ['START-MARK'] live ['NOTE-ONE']
+  9.3s message sent
+ 11.4s saved ['START-MARK', 'NOTE-ONE', 'STEER-MARK'] live []
+ 25.7s saved ['START-MARK', 'NOTE-ONE', 'STEER-MARK', 'ALL-DONE'] live []
+after the turn: ['START-MARK', 'NOTE-ONE', 'STEER-MARK', 'ALL-DONE']
+RESULT: PASS - during and after the turn, earlier replies are above the message, nothing shown twice
+=== MODE: answer ===
+already running
+  2.1s saved ['START-MARK'] live ['NOTE-ONE']
+  3.1s message sent
+  9.3s saved ['START-MARK', 'NOTE-ONE', 'STEER-MARK', 'ALL-DONE'] live []
+after the turn: ['START-MARK', 'NOTE-ONE', 'STEER-MARK', 'ALL-DONE']
+RESULT: PASS - during and after the turn, earlier replies are above the message, nothing shown twice
+=== MODE: stop ===
+already running
+  2.0s saved ['START-MARK', 'NOTE-ONE'] live []
+ 16.0s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO'] live []
+ 17.0s message sent
+ 19.0s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 57.0s stopped
+after the turn: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+RESULT: PASS - during and after the turn, earlier replies are above the message, nothing shown twice
+=== MODE: nolog ===
+already running
+this chat: agent:main:steer-order-13a2443f
+  2.0s saved ['START-MARK'] live ['NOTE-ONE']
+  4.0s saved ['START-MARK', 'NOTE-ONE'] live []
+ 16.0s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO'] live []
+ 17.0s message sent
+ 19.0s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 36.9s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE'] live []
+ 53.0s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE'] live []
+after the turn, with Claude's log: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+Claude's log moved away
+page 1 from the newest: ['NOTE-THREE', 'ALL-DONE']
+page 2 from the newest: ['STEER-MARK']
+page 3 from the newest: ['NOTE-ONE', 'NOTE-TWO']
+page 4 from the newest: ['START-MARK']
+page 5 from the newest: []
+one large page: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+after the turn: ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+RESULT: PASS - during and after the turn, earlier replies are above the message, nothing shown twice
+=== CONTROL UI BROWSER CHECK (5 consecutive runs: run 1 first-turn no-warmup, runs 2-5 warmed-up) ===
+--- browser run 1/5 (agent:main:steer-web-1-947b95, warmup=False) ---
+    3.3s dom ['START-MARK']
+    4.3s dom ['START-MARK', 'NOTE-ONE']
+    9.8s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO']
+   12.4s steer sent
+   12.9s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+   18.9s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE']
+   23.5s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  settled dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  reload dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  row[0] id=5bbf6b78-17a4-44ec-b2f4-adb97a451214 externalId=5bc0d839-3b9f-4048-8989-f2fb511f249e role=user text="START-MARK: do these steps in order, in one turn, writing no other text (Tag web-1-947b95). 1) Write exactly the line 'N"
+  row[1] id=42a38d1b-5d2b-4d49-ad26-e34b0d5e8e14 externalId=42a38d1b-5d2b-4d49-ad26-e34b0d5e8e14 role=assistant text=''
+  row[2] id=81054448-da58-4085-beb0-9b70d2bd906a externalId=81054448-da58-4085-beb0-9b70d2bd906a role=assistant text=''
+  row[3] id=c7516088-088d-45d2-9aa9-54287a4e68e9 externalId=c7516088-088d-45d2-9aa9-54287a4e68e9 role=assistant text=''
+  row[4] id=ec0dad5e-9332-4bdd-896b-5aa0e1bc3b26 externalId=ec0dad5e-9332-4bdd-896b-5aa0e1bc3b26 role=assistant text=''
+  row[5] id=0547e581-d84e-4d5e-bbd1-5ac4118700dc externalId=a58267f2-405d-4d4d-b5b1-bab08884947e role=assistant text='NOTE-ONE checking.'
+  row[6] id=f8a690e8-dbed-4eb3-9f99-273238032d83 externalId=f8a690e8-dbed-4eb3-9f99-273238032d83 role=assistant text=''
+  row[7] id=d0fcea70-cd79-4730-b430-0474aebc6578 externalId=8283a869-f4fa-4eeb-b1b2-4215fe2971bd role=assistant text='NOTE-TWO checking.'
+  row[8] id=a49d6501-1869-47c3-8e2e-14bc1a32acd6 externalId=a49d6501-1869-47c3-8e2e-14bc1a32acd6 role=assistant text=''
+  row[9] id=f2dfbeba-4da5-494d-a6c7-2516e6ee46c1 externalId=21773fe1-d0e2-426a-94b7-deb3380399b1 role=user text='STEER-MARK: carry on with the steps exactly as written.'
+  row[10] id=b3c8fcfd-963b-4e73-85ba-7e2617ee1d48 externalId=b3c8fcfd-963b-4e73-85ba-7e2617ee1d48 role=assistant text=''
+  row[11] id=2120ebc5-268f-4728-bf0c-238c3a21a1d5 externalId=2120ebc5-268f-4728-bf0c-238c3a21a1d5 role=assistant text=''
+  row[12] id=1290c0c9-4593-4721-b013-7b951a6b548c externalId=1290c0c9-4593-4721-b013-7b951a6b548c role=assistant text=''
+  row[13] id=669a7a48-95c2-4a06-87ce-a4c53d52252a externalId=669a7a48-95c2-4a06-87ce-a4c53d52252a role=assistant text=''
+  row[14] id=dd0b2647-c152-4245-b81a-d1017a24270b externalId=a265b3c9-21ca-4dd1-83b9-9ad46669eb48 role=assistant text='NOTE-THREE checking.'
+  row[15] id=62018c5b-377a-4a03-9aab-85d191d237aa externalId=62018c5b-377a-4a03-9aab-85d191d237aa role=assistant text=''
+  row[16] id=26735970-feee-4395-b16d-23448c85b23e externalId=f0c68786-9aa5-4c19-afae-ccc4e6f91671 role=assistant text='ALL-DONE'
+  claude logs matched (web-1-947b95): 1
+  claude-log uuid=a58267f2-405d-4d4d-b5b1-bab08884947e text='NOTE-ONE checking.'
+  claude-log uuid=8283a869-f4fa-4eeb-b1b2-4215fe2971bd text='NOTE-TWO checking.'
+  claude-log uuid=a265b3c9-21ca-4dd1-83b9-9ad46669eb48 text='NOTE-THREE checking.'
+  claude-log uuid=f0c68786-9aa5-4c19-afae-ccc4e6f91671 text='ALL-DONE'
+--- browser run 2/5 (agent:main:steer-web-2-dac008, warmup=True) ---
+Traceback (most recent call last):
+  File "/home/openclaw/projects/openclaw-fixes/.cache/pr/steer-order-lean/repro-web.py", line 87, in <module>
+    wait_idle(key)
+    ~~~~~~~~~^^^^^
+  File "/home/openclaw/projects/openclaw-fixes/.cache/pr/steer-order-lean/repro-web.py", line 31, in wait_idle
+    h = gw_call("chat.history", {"sessionKey": key, "limit": 50})
+  File "/home/openclaw/projects/openclaw-fixes/.cache/pr/steer-order-lean/repro-web.py", line 14, in gw_call
+    out = subprocess.check_output(
+        [oc, "gw", "oc", label, "--", "gateway", "call", method, "--json",
+         "--timeout", "30000", "--params", json.dumps(params)],
+        text=True, stderr=subprocess.DEVNULL,
+    )
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/openclaw/projects/openclaw-fixes/bin/ocfix', 'gw', 'oc', 'steer-lean-live', '--', 'gateway', 'call', 'chat.history', '--json', '--timeout', '30000', '--params', '{"sessionKey": "agent:main:steer-web-2-dac008", "limit": 50}']' returned non-zero exit status 1.
+ocfix: repro.sh exited non-zero (rc=1)

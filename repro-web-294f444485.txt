@@ -1,0 +1,145 @@
+=== CONTROL UI BROWSER CHECK (5 consecutive runs: run 1 first-turn no-warmup, runs 2-5 warmed-up) ===
+--- browser run 1/5 (agent:main:steer-web-1-1967f1, warmup=False) ---
+    4.2s dom ['START-MARK']
+    9.8s dom ['START-MARK', 'NOTE-ONE']
+   15.8s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO']
+   18.6s steer sent
+   19.1s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+   27.2s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE']
+   32.2s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'ALL-DONE']
+  settled dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  reload dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  row[0] id=5f6d5e67-b966-4138-8b44-fdd4d68636bb externalId=e2198fb6-89f1-49dc-a5ff-2604d435f71b role=user text="START-MARK: do these steps in order, in one turn, writing no other text (Tag web-1-1967f1). 1) Write exactly the line 'N"
+  row[1] id=417a106f-8c7b-4e00-b28c-f1374880e366 externalId=417a106f-8c7b-4e00-b28c-f1374880e366 role=assistant text=''
+  row[2] id=bc028e50-a624-4c34-a71f-7470f37b526a externalId=bc028e50-a624-4c34-a71f-7470f37b526a role=assistant text=''
+  row[3] id=3169f0e9-f36b-4035-89d4-ecbdc6c1a5ed externalId=3169f0e9-f36b-4035-89d4-ecbdc6c1a5ed role=assistant text=''
+  row[4] id=b4228bea-9cab-49fc-ac8c-ebf5a7c54bb8 externalId=b4228bea-9cab-49fc-ac8c-ebf5a7c54bb8 role=assistant text=''
+  row[5] id=a817947d-67a7-44a7-8bb0-d83276e98404 externalId=e1a4fc81-770e-4a27-ac61-f08edfc1c5f9 role=assistant text='NOTE-ONE checking.'
+  row[6] id=a21476c2-3f24-4cda-848e-cfdd7563b8f5 externalId=a21476c2-3f24-4cda-848e-cfdd7563b8f5 role=assistant text=''
+  row[7] id=82082cdb-93ec-4ac1-8d17-0d1c466731f7 externalId=5fa6073e-6879-4e15-b49f-451b128b9ea3 role=assistant text='NOTE-TWO checking.'
+  row[8] id=ff93e2ad-5f87-48b1-a80a-f316387e3778 externalId=ff93e2ad-5f87-48b1-a80a-f316387e3778 role=assistant text=''
+  row[9] id=2c112663-3f14-48b7-9b93-99fd4db4ebe3 externalId=fd5b5dcc-745b-4e53-a367-bb4f46036320 role=user text='STEER-MARK: carry on with the steps exactly as written.'
+  row[10] id=7b2df84e-4bbb-4cee-a643-606299f0be93 externalId=7b2df84e-4bbb-4cee-a643-606299f0be93 role=assistant text=''
+  row[11] id=38b0ca36-85fa-41f4-a9ff-fa36c748c0aa externalId=d6eeaf4d-24cd-42e1-8b37-8749880f76f0 role=assistant text='NOTE-ONE and NOTE-TWO are written. The 5-second sleep finished. The 8-second sleep is still running in the background (s'
+  row[12] id=839162e6-75a0-496a-8bc6-e77b353e9a9f externalId=839162e6-75a0-496a-8bc6-e77b353e9a9f role=assistant text=''
+  row[13] id=9f975fda-97f0-4784-8cff-ddae05f9f22d externalId=fea4f29d-8ce4-49dd-af3f-43882c228d1c role=assistant text='NOTE-THREE checking.'
+  row[14] id=f5de58ee-9d2b-4e6c-96e4-4e3ba117554a externalId=f5de58ee-9d2b-4e6c-96e4-4e3ba117554a role=assistant text=''
+  row[15] id=a674c6ae-bc9c-4f56-b76f-381417b1dafd externalId=c690d3d4-106f-4622-87cc-902848390774 role=assistant text='ALL-DONE'
+  claude logs matched (web-1-1967f1): 1
+  claude-log uuid=e1a4fc81-770e-4a27-ac61-f08edfc1c5f9 text='NOTE-ONE checking.'
+  claude-log uuid=5fa6073e-6879-4e15-b49f-451b128b9ea3 text='NOTE-TWO checking.'
+  claude-log uuid=d6eeaf4d-24cd-42e1-8b37-8749880f76f0 text='NOTE-ONE and NOTE-TWO are written. The 5-second sleep finished. The 8-second sleep is still running in the background (s'
+  claude-log uuid=fea4f29d-8ce4-49dd-af3f-43882c228d1c text='NOTE-THREE checking.'
+  claude-log uuid=c690d3d4-106f-4622-87cc-902848390774 text='ALL-DONE'
+--- browser run 2/5 (agent:main:steer-web-2-42d891, warmup=True) ---
+    1.2s dom ['START-MARK']
+    3.7s dom ['START-MARK', 'NOTE-ONE']
+    9.3s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO']
+   11.9s steer sent
+   12.4s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+   20.4s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE']
+   25.4s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  settled dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  reload dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  row[0] id=b8928b4b-201b-47ac-b503-b786032dda9f externalId=0580d59a-8e34-400c-a9b1-32afe7e7f0fb role=user text='Reply with just the word READY.'
+  row[1] id=df28a7eb-41db-414f-a473-00f443b65270 externalId=df28a7eb-41db-414f-a473-00f443b65270 role=assistant text=''
+  row[2] id=7f55537a-2f53-4692-b149-14bbaeed5f67 externalId=24ae7332-706f-49ce-9e94-65788d940dab role=assistant text='READY'
+  row[3] id=a9af4e71-3a8a-4495-b012-041eadc53683 externalId=e2cf8dea-24db-4f6a-90a7-ace62dae7ef4 role=user text="START-MARK: do these steps in order, in one turn, writing no other text (Tag web-2-42d891). 1) Write exactly the line 'N"
+  row[4] id=366785a7-1289-4ea9-a45d-ea44883719de externalId=366785a7-1289-4ea9-a45d-ea44883719de role=assistant text=''
+  row[5] id=d2791f25-9314-4d4e-b374-5dfa54cc4f1f externalId=d2791f25-9314-4d4e-b374-5dfa54cc4f1f role=assistant text=''
+  row[6] id=5e242c72-bc5b-42b6-b3bf-220805dc913c externalId=5e242c72-bc5b-42b6-b3bf-220805dc913c role=assistant text=''
+  row[7] id=6b4bce05-b925-434c-891e-1500305f8ff0 externalId=e962c7ba-56e6-4cbc-a99b-70276c18bf84 role=assistant text='NOTE-ONE checking.'
+  row[8] id=c0257374-7fe2-47e3-ba43-e7cb9dc5aee6 externalId=c0257374-7fe2-47e3-ba43-e7cb9dc5aee6 role=assistant text=''
+  row[9] id=db41186e-b399-4050-8930-38ea34d78792 externalId=555d2f64-a49a-4228-8d88-ead5cd172c54 role=assistant text='NOTE-TWO checking.'
+  row[10] id=275ef461-e156-4748-bd87-181e1604ba98 externalId=275ef461-e156-4748-bd87-181e1604ba98 role=assistant text=''
+  row[11] id=3bb04b73-5c2a-4a16-bc67-7d670f5406e9 externalId=a861d1b6-1c72-4b22-ac09-378972f1d2af role=user text='STEER-MARK: carry on with the steps exactly as written.'
+  row[12] id=161a06ec-0edf-4175-b1d7-b3f535bf7220 externalId=161a06ec-0edf-4175-b1d7-b3f535bf7220 role=assistant text=''
+  row[13] id=1129c8ef-cbc0-4e37-9c4a-592446b57dbb externalId=e423ea51-7b45-422d-9f1c-1cd36394d910 role=assistant text="NOTE-ONE and NOTE-TWO are done, and the sleep 8 for step 2 is still running in the background (session dawn-daisy). I'll"
+  row[14] id=4dbfba83-c941-43c4-a23d-98a0954fa545 externalId=4dbfba83-c941-43c4-a23d-98a0954fa545 role=assistant text=''
+  row[15] id=e4069cbd-6268-4d5f-b7dc-e8bd54cbb643 externalId=5dde549c-3a4c-49f7-b005-265a47c98ccd role=assistant text='NOTE-THREE checking.'
+  row[16] id=90e37797-84ef-4537-ac08-3fddff6ee0ee externalId=90e37797-84ef-4537-ac08-3fddff6ee0ee role=assistant text=''
+  row[17] id=f2d9d5db-470c-4b97-992d-5ed84526756e externalId=789e467b-058c-493c-97f9-5190d1cb7cbf role=assistant text='ALL-DONE'
+--- browser run 3/5 (agent:main:steer-web-3-54941e, warmup=True) ---
+    1.1s dom ['START-MARK']
+    3.6s dom ['START-MARK', 'NOTE-ONE']
+    9.2s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO']
+   11.7s steer sent
+   12.2s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+   20.8s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE']
+   25.3s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  settled dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  reload dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  row[0] id=ea53950d-7eff-4200-ae7a-120efa8ce906 externalId=fdfb4c97-2b9e-44de-b6d6-813c99827ba2 role=user text='Reply with just the word READY.'
+  row[1] id=8828b353-fee1-4556-8d05-5293aedbd2df externalId=8828b353-fee1-4556-8d05-5293aedbd2df role=assistant text=''
+  row[2] id=c9451026-5d52-43a4-82c1-370cb6e10f09 externalId=28951e1f-4990-4af9-90cc-56447df909b7 role=assistant text='READY'
+  row[3] id=5fcd11ce-ccb2-4403-a03d-7c3d733ef42d externalId=ad393571-578e-4e62-8375-09d38552816c role=user text="START-MARK: do these steps in order, in one turn, writing no other text (Tag web-3-54941e). 1) Write exactly the line 'N"
+  row[4] id=54599c04-3ece-4f78-9253-db546a964530 externalId=54599c04-3ece-4f78-9253-db546a964530 role=assistant text=''
+  row[5] id=cbae8fec-4c6c-47ae-aea1-9b6960737ba9 externalId=cbae8fec-4c6c-47ae-aea1-9b6960737ba9 role=assistant text=''
+  row[6] id=65cd06a0-7226-4028-93b2-02cd14fbfbf8 externalId=65cd06a0-7226-4028-93b2-02cd14fbfbf8 role=assistant text=''
+  row[7] id=2358b752-2621-4b40-b5b4-a6ddd096604a externalId=4b86f9ce-0304-4655-8016-2de441738a44 role=assistant text='NOTE-ONE checking.'
+  row[8] id=adb9dccd-84ae-472f-90b2-4eb760ebd33a externalId=adb9dccd-84ae-472f-90b2-4eb760ebd33a role=assistant text=''
+  row[9] id=589ec590-4698-4cf5-985e-39ee662da770 externalId=45d0ee9a-2352-448d-8351-138d9eb9ce38 role=assistant text='NOTE-TWO checking.'
+  row[10] id=642e136c-461e-4d34-a360-700dbb400a32 externalId=642e136c-461e-4d34-a360-700dbb400a32 role=assistant text=''
+  row[11] id=ece5ea2c-3911-4ae7-8f46-e8c64c3b78e3 externalId=647c7545-4bde-406a-b43b-1e611854ad1b role=user text='STEER-MARK: carry on with the steps exactly as written.'
+  row[12] id=6556e0ff-b364-4ead-af3a-cd65f8454142 externalId=6556e0ff-b364-4ead-af3a-cd65f8454142 role=assistant text=''
+  row[13] id=922f3724-6f17-45f4-9cff-68de255cad56 externalId=4418ce9b-dd04-476b-880f-463fe032386a role=assistant text="Step 2's `sleep 8` is still running in the background, so I'm waiting for it to exit before writing NOTE-THREE and runni"
+  row[14] id=c4ce3fdd-8652-4fe6-9044-0167b7ef3597 externalId=c4ce3fdd-8652-4fe6-9044-0167b7ef3597 role=assistant text=''
+  row[15] id=2303f4c6-bd96-4fa5-88ee-aa5395e211ae externalId=87ed65e1-705c-45c1-b411-de304995f529 role=assistant text='NOTE-THREE checking.'
+  row[16] id=b096144d-06d1-4189-b518-baab7f3b9a4d externalId=b096144d-06d1-4189-b518-baab7f3b9a4d role=assistant text=''
+  row[17] id=94325061-e2a3-4066-b1a7-2fd99f741515 externalId=cf9cc259-c40a-41bd-b2d8-4b1bfee113c3 role=assistant text='ALL-DONE'
+--- browser run 4/5 (agent:main:steer-web-4-2ec282, warmup=True) ---
+    1.1s dom ['START-MARK']
+    2.6s dom ['START-MARK', 'NOTE-ONE']
+    8.7s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO']
+   11.2s steer sent
+   11.7s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+   19.8s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE']
+   24.4s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'ALL-DONE']
+  settled dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  reload dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  row[0] id=2f9ab772-554d-4feb-8420-0b3261bb91ae externalId=fbd72100-b107-4d39-bbb1-cc30c3faf163 role=user text='Reply with just the word READY.'
+  row[1] id=d7863289-d17f-4b0c-9ab6-46551fe6d577 externalId=d7863289-d17f-4b0c-9ab6-46551fe6d577 role=assistant text=''
+  row[2] id=233d175a-b143-4b36-b23b-0a4b86732f75 externalId=2a2fc130-bd5d-4801-8a5f-a1208a046a13 role=assistant text='READY'
+  row[3] id=cda788ec-6e16-4475-bd00-6141cb3af0a8 externalId=0a65f882-186d-4cbe-9e1a-8c55b43d6445 role=user text="START-MARK: do these steps in order, in one turn, writing no other text (Tag web-4-2ec282). 1) Write exactly the line 'N"
+  row[4] id=c17a7fd1-acf7-4cb2-a1f3-106ebb9e664c externalId=c17a7fd1-acf7-4cb2-a1f3-106ebb9e664c role=assistant text=''
+  row[5] id=0976c92e-4c13-4019-bfb9-b8614c293581 externalId=0976c92e-4c13-4019-bfb9-b8614c293581 role=assistant text=''
+  row[6] id=5fd8fe14-1ac8-4da2-9a63-525689c6dff2 externalId=b3e43962-c0b7-4bc7-a51d-8919ccd65d87 role=assistant text='NOTE-ONE checking.'
+  row[7] id=e31d3387-2c2d-4cb0-abf6-5504fc374526 externalId=e31d3387-2c2d-4cb0-abf6-5504fc374526 role=assistant text=''
+  row[8] id=cf569f16-a166-4800-8c36-91d82f2b2315 externalId=4c8b16e4-7b3d-4841-9334-91fec56c6c67 role=assistant text='NOTE-TWO checking.'
+  row[9] id=c063f447-0242-44cd-8c3a-cee40248877b externalId=c063f447-0242-44cd-8c3a-cee40248877b role=assistant text=''
+  row[10] id=7a2a560a-78bd-4a7a-85d3-7b9f316d64d1 externalId=72c62324-e185-4868-bb40-d80c208b9064 role=user text='STEER-MARK: carry on with the steps exactly as written.'
+  row[11] id=a3e08d38-fd12-4e91-854d-937100765f19 externalId=a3e08d38-fd12-4e91-854d-937100765f19 role=assistant text=''
+  row[12] id=998d95e9-81ee-495d-a414-925c3665f3e0 externalId=f27addf1-f5c1-47e7-a3a1-be1056761916 role=assistant text="Step 2 is still running. I've started `sleep 8` and it hasn't finished yet, so I'm holding here rather than starting ste"
+  row[13] id=dd6f460d-0842-433f-9518-7ec5eb09bcfb externalId=dd6f460d-0842-433f-9518-7ec5eb09bcfb role=assistant text=''
+  row[14] id=bf853db6-b679-494c-baf6-9a4e28185dd9 externalId=e55806f5-58e4-4a49-b9fd-004c517c4011 role=assistant text='NOTE-THREE checking.'
+  row[15] id=8b746984-31c8-43b0-afa2-a36898c96aa7 externalId=8b746984-31c8-43b0-afa2-a36898c96aa7 role=assistant text=''
+  row[16] id=5f9eee29-aa7e-4fb4-88f5-d52d2530f71d externalId=e2a10037-3314-4eed-a553-329918698a04 role=assistant text='ALL-DONE'
+--- browser run 5/5 (agent:main:steer-web-5-d5e420, warmup=True) ---
+    1.1s dom ['START-MARK']
+    2.1s dom ['START-MARK', 'NOTE-ONE']
+    8.7s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO']
+   11.3s steer sent
+   11.8s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK']
+   17.4s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE']
+   22.4s dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'ALL-DONE']
+  settled dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  reload dom ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE', 'ALL-DONE']
+  row[0] id=f1cad004-f5b5-450a-858e-e21bfed466ac externalId=b7144bee-8f80-43fa-8382-b6be339fd89c role=user text='Reply with just the word READY.'
+  row[1] id=75286224-c593-4588-ac3b-0746ad25e317 externalId=75286224-c593-4588-ac3b-0746ad25e317 role=assistant text=''
+  row[2] id=3e8eb73d-29b0-4080-a4ad-4692bc892cb7 externalId=59fda425-88ee-4bf3-acf5-1b7d80334eb9 role=assistant text='READY'
+  row[3] id=4cdbf4c4-d88e-448b-9524-bd7dbf7e71fd externalId=b53c2a73-736d-4bf3-a110-3efd39fbcb4d role=user text="START-MARK: do these steps in order, in one turn, writing no other text (Tag web-5-d5e420). 1) Write exactly the line 'N"
+  row[4] id=09f2c0bd-e56b-4f8f-a933-1c1fab8772e3 externalId=09f2c0bd-e56b-4f8f-a933-1c1fab8772e3 role=assistant text=''
+  row[5] id=ac779ae6-7ee1-4680-9a6e-64dc72c2dcea externalId=f7f379b4-809a-465e-90e7-445746c26e59 role=assistant text='NOTE-ONE checking.'
+  row[6] id=68e276c9-b5e1-4e21-b1dd-4ec6208e9cce externalId=68e276c9-b5e1-4e21-b1dd-4ec6208e9cce role=assistant text=''
+  row[7] id=0fefdc4e-8f7f-4527-a996-31adb5c0a7fd externalId=0fefdc4e-8f7f-4527-a996-31adb5c0a7fd role=assistant text=''
+  row[8] id=6cbf778a-c6cb-4b77-825b-8f4e71d49580 externalId=69ef972d-e6e5-49bc-8676-dc27c6e56c90 role=assistant text='NOTE-TWO checking.'
+  row[9] id=a6c6c6dc-2af4-4eb7-8704-e2826fee1ebc externalId=a6c6c6dc-2af4-4eb7-8704-e2826fee1ebc role=assistant text=''
+  row[10] id=41fe12da-8ad6-4bd8-844c-3d84e9876dc2 externalId=a8b15569-f86c-478c-9c74-7198c0476a83 role=user text='STEER-MARK: carry on with the steps exactly as written.'
+  row[11] id=afc52a50-5c2b-4b4d-94bd-0f81045b7669 externalId=afc52a50-5c2b-4b4d-94bd-0f81045b7669 role=assistant text=''
+  row[12] id=5785c9d9-a10d-418c-8df9-d285f57240d8 externalId=120676a5-6f80-488b-a77e-53e00741e24f role=assistant text="Carrying on: the 8-second sleep is still running, so I'll wait on that existing session rather than start it again."
+  row[13] id=19f07146-c70b-4250-a45d-850526b35342 externalId=19f07146-c70b-4250-a45d-850526b35342 role=assistant text=''
+  row[14] id=d979afac-ddd3-4079-a432-87dceaca5c99 externalId=d979afac-ddd3-4079-a432-87dceaca5c99 role=assistant text=''
+  row[15] id=f2a25046-592b-4a32-8733-5f2c18e5e2c8 externalId=a8d6c13a-6638-4db1-ae44-c77a5f44daa6 role=assistant text='NOTE-THREE checking.'
+  row[16] id=a26cbc68-1e01-40df-9978-5eba9a1dfdb4 externalId=a26cbc68-1e01-40df-9978-5eba9a1dfdb4 role=assistant text=''
+  row[17] id=fa8d98e3-7bbc-4171-aa1f-581cd2fe4610 externalId=df59bff4-c9f6-4cd5-a011-961cd3a6d464 role=assistant text='ALL-DONE'
+WEB RESULT: PASS - 5/5 consecutive Control UI runs (including first-turn no-warmup) show zero live duplicates and exact order before and after reload
