@@ -1,0 +1,15 @@
+session: agent:main:parallel-tools-f216f73c
+user      text or thinking
+assistant text or thinking
+assistant text or thinking
+assistant call ToolSearch result in the same row: yes  outcome: completed
+assistant text or thinking
+assistant call exec       result in the same row: NO   outcome: no outcome
+assistant call exec       result in the same row: NO   outcome: no outcome
+assistant call read       result in the same row: NO   outcome: no outcome
+user      result only, readable by its own id: yes
+user      result only, readable by its own id: yes
+user      result only, readable by its own id: yes
+assistant text or thinking
+rows hash: 8265ab9d89082fb0
+RESULT: FAIL - 4 calls, 3 without an outcome; 3 result rows, 0 not readable by id
