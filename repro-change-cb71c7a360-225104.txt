@@ -1,0 +1,17 @@
+== slow stub listening on 127.0.0.1:38677
+healthy after 10s (unit ocfix-gw-b-32ee88-lane-wait-diagnostic)
+== [1/2] starting turn 1 (agent:main:repro-hold-2476438) to hold main lane for 10s
+== [1/2] turn 1 holds main lane; starting turn 2 (agent:main:repro-wait-2476438) to queue behind it
+== [1/2] main-lane still_holding=1 count_after_finish=1
+raw_json_main: {"0": "{\"subsystem\":\"diagnostic\"}", "1": {"modelFallbackCandidate": true, "runId": "ad9a9466-493b-4b3e-b98d-c2cb68f891c3", "sessionKey": "agent:main:repro-wait-2476438", "taskKind": "turn"}, "2": "lane wait pending: lane=main waitedMs=2000 queueDepth=1 queueAhead=0 active=1/1 blockedBy=lane", "message": "lane wait pending: lane=main waitedMs=2000 queueDepth=1 queueAhead=0 active=1/1 blockedBy=lane", "session_id": "agent:main:repro-wait-2476438", "spanId": "69360e77ff78cbda", "time": "2026-12-17T04:50:46.516+00:00", "traceFlags": "01", "traceId": "68a4ae7a7751c35ab7218cedc6892875"}
+== turn 1 output:
+status: ok
+ok-main1
+== turn 2 output:
+status: ok
+ok-main2
+== [2/2] starting 15 concurrent cron-nested turns to fill cron-hooks non-reserved slots (budget=16, hook reservation=1)
+== [2/2] 15 cron-nested holds active; starting 16th cron-nested turn to hit sibling-reservation
+== [2/2] cron-nested still_holding=1 count_after_finish=1
+raw_json_cron: {"0": "{\"subsystem\":\"diagnostic\"}", "1": {"modelFallbackCandidate": true, "runId": "repro-cron-wait-2476438", "sessionKey": "agent:main:repro-cron-wait-2476438", "taskKind": "turn"}, "2": "lane wait pending: lane=cron-nested waitedMs=2000 queueDepth=1 queueAhead=0 active=15/16 group=cron-hooks groupActive=15 groupBudget=16 blockedBy=sibling-reservation", "message": "lane wait pending: lane=cron-nested waitedMs=2000 queueDepth=1 queueAhead=0 active=15/16 group=cron-hooks groupActive=15 groupBudget=16 blockedBy=sibling-reservation", "session_id": "agent:main:repro-cron-wait-2476438", "spanId": "2b2ad9c09a847d34", "time": "2026-12-17T04:51:02.064+00:00", "traceFlags": "01", "traceId": "a1cbffe8247fbc186076d0d3ab9fbde6"}
+RESULT: PASS - verified main-lane raw JSON correlation (count=1) and cron-hooks sibling-reservation (count=1)

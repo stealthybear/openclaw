@@ -1,0 +1,13 @@
+== slow stub listening on 127.0.0.1:46333
+healthy after 67s (unit ocfix-gw-r-32ee88-lane-wait-diagnostic)
+== starting turn 1 (agent:main:repro-hold-1460361) to hold main lane for 8s
+== turn 1 holds main lane; starting turn 2 (agent:main:repro-wait-1460361) to queue behind it
+== checking gateway log while turn 1 still holding=1
+pre-dequeue pending match: <none>
+== turn 1 output:
+status: ok
+ok-1
+== turn 2 output:
+status: ok
+ok-2
+RESULT: FAIL - no pre-dequeue lane wait pending diagnostic emitted while turn 2 waited (still_holding=1)
