@@ -1,0 +1,10 @@
+healthy after 15s (unit ocfix-gw-steer-base)
+  2.4s saved ['START-MARK', 'NOTE-ONE'] live []
+ 16.1s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO'] live []
+ 17.3s message sent
+ 19.6s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK'] live []
+ 37.5s saved ['START-MARK', 'NOTE-ONE', 'NOTE-TWO', 'STEER-MARK', 'NOTE-THREE'] live []
+ 52.8s saved ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE'] live []  <- written before the message, shown below it: NOTE-ONE, NOTE-TWO
+after the turn: ['START-MARK', 'STEER-MARK', 'NOTE-ONE', 'NOTE-TWO', 'NOTE-THREE', 'ALL-DONE']
+while the turn ran: written before the message, shown below it: NOTE-ONE, NOTE-TWO
+RESULT: FAIL - written before the message, shown below it: NOTE-ONE, NOTE-TWO

@@ -1,0 +1,133 @@
+=== EDGE 1: Rapid consecutive steers (A then B) ===
+  [native-receipt-trace:rapid]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "rapid", "uuid": "67f5f106-b237-41e5-8d46-47b92395a8b6"}
+    {"event": "user_steer", "mode": "rapid", "index": 1, "uuid": "7235eb49-18da-4eb1-a86f-24739188e9f6", "text": "STEER-A"}
+    {"event": "user_steer", "mode": "rapid", "index": 2, "uuid": "16dc9d96-30c4-4e1d-a733-36639dd05329", "text": "STEER-B"}
+    {"event": "lifecycle", "state": "started", "steer": 1, "uuid": "7235eb49-18da-4eb1-a86f-24739188e9f6"}
+    {"event": "assistant_emitted", "marker": "NOTE-TWO"}
+    {"event": "lifecycle", "state": "started", "steer": 2, "uuid": "16dc9d96-30c4-4e1d-a733-36639dd05329"}
+    row[0] role=user text='CASE-RAPID start'
+    row[1] role=assistant text='NOTE-ONE'
+    row[2] role=user text='STEER-A'
+    row[3] role=assistant text='NOTE-TWO'
+    row[4] role=user text='STEER-B'
+    row[5] role=assistant text='NOTE-THREE'
+EDGE 1 RESULT: PASS
+
+=== EDGE 2: Completion-only receipt after reply text (no started) ===
+  [native-receipt-trace:completion]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "completion", "uuid": "830307c7-b7ef-4bb1-9e71-190121c1c416"}
+    {"event": "user_steer", "mode": "completion", "index": 1, "uuid": "572ba09b-cefa-4e4c-9d9e-41edb51962fe", "text": "STEER-COMPLETION"}
+    {"event": "lifecycle", "state": "completed_without_started", "uuid": "572ba09b-cefa-4e4c-9d9e-41edb51962fe"}
+    row[0] role=user text='CASE-COMPLETION start'
+    row[1] role=assistant text='BEFORE-STEER'
+    row[2] role=user text='STEER-COMPLETION'
+    row[3] role=assistant text='POST-STEER-ANSWER'
+EDGE 2 RESULT: PASS
+
+=== EDGE 3: Stop immediately after started acceptance with earlier output queued ===
+  [native-receipt-trace:stop]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "stop", "uuid": "40e26e4a-2477-4d37-a8dd-28db9725bd5a"}
+    {"event": "user_steer", "mode": "stop", "index": 1, "uuid": "a279fffc-8c47-4b1a-a920-0246954bdef3", "text": "STEER-STOP"}
+    {"event": "lifecycle", "state": "started_with_queued_output", "uuid": "a279fffc-8c47-4b1a-a920-0246954bdef3"}
+    {"event": "init", "session_id": "sess-edge-proof"}
+    row[0] role=user text='CASE-STOP start'
+    row[1] role=assistant text='QUEUED-BEFORE-STOP'
+    row[2] role=user text='STEER-STOP'
+EDGE 3 RESULT: PASS
+
+=== EDGE 4A: Control UI partial live reply settled (unsettled narration stays visible) ===
+  before steer DOM has NOTE-ONE: True UNSETTLED-NARRATION: True
+  mid-steer DOM (after NOTE-ONE flushed, before finalization) has NOTE-ONE: True STEER-PARTIAL: True UNSETTLED-NARRATION still visible: True
+  [native-receipt-trace:ui-partial]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "ui-partial", "uuid": "d2196b9e-8b71-4ea8-a4f9-ce2bdceea08c"}
+    {"event": "user_steer", "mode": "ui-partial", "index": 1, "uuid": "c45f1c87-fd89-4b24-be3b-8129ed40dbaa", "text": "STEER-PARTIAL"}
+    {"event": "lifecycle", "state": "started_partial", "uuid": "c45f1c87-fd89-4b24-be3b-8129ed40dbaa"}
+    row[0] role=user text='CASE-UI-PARTIAL start'
+    row[1] role=assistant text='NOTE-ONE'
+    row[2] role=user text='STEER-PARTIAL'
+    row[3] role=assistant text='UNSETTLED-NARRATION'
+EDGE 4A RESULT: PASS
+
+=== EDGE 4B: Control UI overlapping terminal result preserving 4-space indentation ===
+  [native-receipt-trace:ui-overlap]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "ui-overlap", "uuid": "6b25ebbb-552b-4dd0-b215-90041b7b7a24"}
+    {"event": "user_steer", "mode": "ui-overlap", "index": 1, "uuid": "eb9e7f49-cd67-48d4-950e-d2f0e5eccfa3", "text": "STEER-OVERLAP"}
+    {"event": "lifecycle", "state": "started_overlap", "uuid": "eb9e7f49-cd67-48d4-950e-d2f0e5eccfa3"}
+    row[0] role=user text='CASE-UI-OVERLAP start'
+    row[1] role=assistant text='Example:'
+    row[2] role=user text='STEER-OVERLAP'
+    row[3] role=assistant text='    const x = 1;\n    return x;'
+  settled <code>/<pre> blocks: ['const x = 1;\nreturn x;\n', 'const x = 1;\nreturn x;\n']
+  reloaded <code>/<pre> blocks: ['const x = 1;\nreturn x;\n', 'const x = 1;\nreturn x;\n']
+EDGE 4B RESULT: PASS
+
+=== EDGE 5: Control UI shared commentary/live-answer opening (no prefix clipping) ===
+  mid-steer DOM has full 'Checking the result': True STEER-PREFIX: True
+  [native-receipt-trace:ui-shared-prefix]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "ui-shared-prefix", "uuid": "0252c018-6a2c-49c9-9303-3890eb0aa4b5"}
+    {"event": "user_steer", "mode": "ui-shared-prefix", "index": 1, "uuid": "192369a5-32b2-4385-a487-fa76635ad609", "text": "STEER-PREFIX"}
+    {"event": "lifecycle", "state": "started_shared_prefix", "uuid": "192369a5-32b2-4385-a487-fa76635ad609"}
+    row[0] role=user text='CASE-UI-SHARED-PREFIX start'
+    row[1] role=assistant text='Checking'
+    row[2] role=user text='STEER-PREFIX'
+    row[3] role=assistant text='Checking the result'
+EDGE 5 RESULT: PASS
+
+=== EDGE 6: Distinct result-only final answer after flushed checkpoint ===
+  [native-receipt-trace:result-only]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "result-only", "uuid": "4e2de08d-862d-44f4-b6b0-dd9e0623832d"}
+    {"event": "user_steer", "mode": "result-only", "index": 1, "uuid": "985bed73-fb02-49f1-8a0f-dda83b8357b9", "text": "STEER-RESULT-ONLY"}
+    {"event": "lifecycle", "state": "started_result_only", "uuid": "985bed73-fb02-49f1-8a0f-dda83b8357b9"}
+    row[0] role=user text='CASE-RESULT-ONLY start'
+    row[1] role=assistant text='Checking.'
+    row[2] role=user text='STEER-RESULT-ONLY'
+    row[3] role=assistant text='Done.'
+EDGE 6 RESULT: PASS
+
+=== EDGE 7: Control UI unsaved narration before a later saved native reply ===
+  mid-steer DOM keeps unsaved 'Reading the file.': True STEER-UNSAVED-BEFORE: True
+  [native-receipt-trace:ui-unsaved-before]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "ui-unsaved-before", "uuid": "8c5f8c31-5248-4502-a40c-6e8c26fb8810"}
+    {"event": "user_steer", "mode": "ui-unsaved-before", "index": 1, "uuid": "ceae1677-18bb-4d69-b39a-b99f961eddb2", "text": "STEER-UNSAVED-BEFORE"}
+    {"event": "lifecycle", "state": "started_unsaved_before", "uuid": "ceae1677-18bb-4d69-b39a-b99f961eddb2"}
+    row[0] role=user text='CASE-UI-UNSAVED-BEFORE start'
+    row[1] role=assistant text='Found it.'
+    row[2] role=user text='STEER-UNSAVED-BEFORE'
+    row[3] role=assistant text='After steer.'
+EDGE 7 RESULT: PASS
+
+=== EDGE 8: Streamed result-only final with pre-tool narration recovery after flushed checkpoint ===
+  [native-receipt-trace:result-narrate]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "result-narrate", "uuid": "1e537150-054d-4700-9494-eccdf3f92fe1"}
+    {"event": "user_steer", "mode": "result-narrate", "index": 1, "uuid": "bb93816b-24c6-47d3-bb86-be2c98182ecc", "text": "STEER-RESULT-NARRATE"}
+    {"event": "lifecycle", "state": "started_result_narrate", "uuid": "bb93816b-24c6-47d3-bb86-be2c98182ecc"}
+    row[0] role=user text='CASE-RESULT-NARRATE start'
+    row[1] role=assistant text='Checking.'
+    row[2] role=user text='STEER-RESULT-NARRATE'
+    row[3] role=assistant text='Reading the file.'
+    row[4] role=assistant text='Done.'
+EDGE 8 RESULT: PASS
+
+=== EDGE 9: Repeated result-only final text ('Done.') across a new response boundary ===
+  [native-receipt-trace:repeat-done]
+    {"event": "init", "session_id": "sess-edge-proof"}
+    {"event": "user_root", "mode": "repeat-done", "uuid": "dbe42e26-c58d-479c-b74a-e6a095953a37"}
+    {"event": "user_steer", "mode": "repeat-done", "index": 1, "uuid": "d44eec39-1e23-4fa7-ad9a-41ae704b7ccd", "text": "STEER-REPEAT-DONE"}
+    {"event": "lifecycle", "state": "started_repeat_done", "uuid": "d44eec39-1e23-4fa7-ad9a-41ae704b7ccd"}
+    row[0] role=user text='CASE-REPEAT-DONE start'
+    row[1] role=assistant text='Done.'
+    row[2] role=user text='STEER-REPEAT-DONE'
+    row[3] role=assistant text='Done.'
+EDGE 9 RESULT: PASS
+
+ALL EDGE PROOFS: PASS
