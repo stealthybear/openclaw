@@ -1,0 +1,15 @@
+Docker lane update-restart-auth on commit c8a7da11d847f29338dac2148da952ebcc667a32: the two updates it ran,
+from the lane's own update records (versions, outcome and steps copied; nothing else).
+
+1. Published release updates to this commit's package (its updater is the published one)
+   2026.12.12 -> 2026.12.11   status=succeeded phase=finished
+   after restart: runningVersion=2026.12.11 versionMatch=True
+   requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, service-definition=completed, activating=completed, notice:activating=skipped, restarting=completed
+
+2. This commit's package updates itself to a newer fixture package (its updater is this commit's)
+   2026.12.11 -> 2026.12.12-first-hop.0   status=succeeded phase=finished
+   after restart: runningVersion=2026.12.12-first-hop.0 versionMatch=True
+   requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=completed, notice:activating=skipped, restarting=completed
+
+lane summary: status=passed updateOutcome=success updateRestartSource=candidate-to-future installedVersion=2026.12.12-first-hop.0
+fixture for update 2: candidate-same-schema-self-update-fixture, 2026.12.11 -> 2026.12.12-first-hop.0

@@ -1,0 +1,58 @@
+build under test: 4833d2ea31155f88e7901326fc2dc92e831c5cb8 (tree HEAD 4833d2ea31155f88e7901326fc2dc92e831c5cb8)
+archive: openclaw.tgz sha256 5536098860487b98, ships package/.openclaw-lifecycle-pending: 1
+container: node v26.13.1, npm 11.20.0
+outer project <outer>, workspaces ['state/git-install/releases/.*/*'], before the update:
+  package-lock.json sha256 b7822865ca7f3619
+  node_modules sha256 44b90587da6548aa, packages: 1 (is-number)
+  hooks run: none
+$ openclaw update --channel stable --yes --no-restart --json
+tartedAtMs": 1797329295395,
+      "endedAtMs": 1797329318090
+    },
+    {
+      "step": "validating",
+      "status": "failed",
+      "startedAtMs": 1797329318113,
+      "endedAtMs": 1797329318221,
+      "failureFacts": [
+        {
+          "check": "update",
+          "code": "update-failed"
+        }
+      ]
+    },
+    {
+      "step": "outcome",
+      "status": "failed",
+      "detail": "LE_NOT_FOUND]: Cannot find package '@openclaw/fs-safe' imported from $OPENCLAW_STATE_DIR/git-install/releases/.staging-b79004db-f3bc-49e9-b3a8-1862e10697ff/openclaw/dist/errno-DUBt6SQQ.mjs\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:343:9)\n    at packageResolve (node:internal/modules/esm/resolve:751:25)\n    at moduleResolve (node:internal/modules/esm/resolve:840:18)\n    at defaultResolve (node:internal/modules/esm/resolve:973:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n    at #resolve (node:internal/modules/esm/loader:690:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v26.13.1"
+    }
+  ],
+  "verification": {},
+  "repair": [],
+  "confirmedAtMs": null,
+  "finishedAtMs": 1797329318221,
+  "downtimeMs": null
+}
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: $OPENCLAW_STATE_DIR/tmp/openclaw-1000
+loopback registry requests:
+      2 GET /openclaw
+      1 GET /@openclaw/fs-safe
+      1 GET /@openclaw/fs-safe-darwin-arm64
+      1 GET /@openclaw/fs-safe-darwin-x64
+      1 GET /@openclaw/fs-safe-freebsd-arm64
+      1 GET /@openclaw/fs-safe-freebsd-x64
+      1 GET /@openclaw/fs-safe-linux-arm64-gnu
+      1 GET /@openclaw/fs-safe-linux-arm64-musl
+npm's unpack calls and openclaw's install scripts, in order:
+  UNPACK ~/.cache/openclaw-fixes/devhome/.npm/_cacache/tmp/gTZy5Q
+  UNPACK $OPENCLAW_STATE_DIR/git-install/releases/.staging-b79004db-f3bc-49e9-b3a8-1862e10697ff/npm-prefix/node_modules/openclaw
+  SCRIPT preinstall exit=0
+  SCRIPT postinstall exit=0
+  SCRIPT postinstall exit=0
+outer project after the update:
+  package-lock.json sha256 a72798184cb77806
+  node_modules sha256 c6e804fd54c727a2, packages: 2 (is-number npm-prefix)
+  hooks run: postinstall prepare
+  exit 1, status=failed phase=finished reason=release-check-failed target={"kind": "package", "version": "2026.12.11"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=failed, outcome=failed
+RESULT: FAIL - npm unpacked the release archive 2 times; update exit 1; install scripts NOT shown to run; outer project CHANGED

@@ -1,0 +1,23 @@
+build under test: 46fbdf08708821dd9400436513c9dd670741b630 (tree HEAD 46fbdf08708821dd9400436513c9dd670741b630)
+archive: openclaw.tgz sha256 5536098860487b98, ships package/.openclaw-lifecycle-pending: 1
+$ openclaw update --channel stable --yes --no-restart --json
+loopback registry requests:
+      2 GET /openclaw
+      1 GET /@openclaw/fs-safe
+      1 GET /@openclaw/fs-safe-darwin-arm64
+      1 GET /@openclaw/fs-safe-darwin-x64
+      1 GET /@openclaw/fs-safe-freebsd-arm64
+      1 GET /@openclaw/fs-safe-freebsd-x64
+      1 GET /@openclaw/fs-safe-linux-arm64-gnu
+      1 GET /@openclaw/fs-safe-linux-arm64-musl
+npm's unpack calls and openclaw's install scripts, in order:
+  UNPACK ~/.cache/openclaw-fixes/devhome/.npm/_cacache/tmp/l9s6wC
+  UNPACK ~/.cache/openclaw-fixes/devhome/.npm/_cacache/tmp/7I17cz
+  UNPACK $OPENCLAW_STATE_DIR/git-install/releases/.staging-e26e3b98-333e-4ec0-bda8-1500cc6589c5/npm-prefix/lib/node_modules/openclaw
+  SCRIPT preinstall exit=0
+  SCRIPT postinstall exit=0
+  SCRIPT postinstall exit=0
+  exit 0, status=running phase=activating reason=None target={"kind": "package", "version": "2026.12.11"}
+  steps: requested=completed, staging=completed, prepare:pack=completed, prepare:install=completed, validating=completed, candidate-release-check=completed, activating=in_progress
+  staged release $OPENCLAW_STATE_DIR/git-install/releases/e26e3b98-333e-4ec0-bda8-1500cc6589c5/openclaw: version 2026.12.11, lifecycle-pending removed by postinstall
+RESULT: FAIL - npm unpacked the release archive 3 times; update exit 0; install scripts ran
