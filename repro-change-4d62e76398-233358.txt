@@ -1,0 +1,5 @@
+healthy after 12s (unit ocfix-gw-b-f5b997-acpx-noreply-failed-)
+== repro: ACP final:false react + failed tool + intentional NO_REPLY
+--- messages ---
+setMessageReaction: [{"type":"emoji","emoji":"👍"}]
+RESULT: PASS - reaction delivered and intentional NO_REPLY stayed silent
