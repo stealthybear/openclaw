@@ -1,0 +1,10 @@
+env: systemd 259 (259.9-0ubuntu0.1) | Linux 7.0.0-48-generic x86_64
+initial: MainPID=3818889 readyz=200 cgroup=0::/user.slice/user-1000.slice/user@1000.service/app.slice/openclaw-gateway-ocfix-repro-222156.service/gateway
+safe-restart: PID 3818889->3821762 exit_to_start=21ms scheduled_restart_sec=0 readyz=200
+Dec 17 03:34:39.878178 openclaw-pc systemd[1916]: Stopping openclaw-gateway-ocfix-repro-222156.service - OpenClaw Gateway (systemd-restart-handoff repro)...
+Dec 17 03:34:40.135358 openclaw-pc systemd[1916]: Stopped openclaw-gateway-ocfix-repro-222156.service - OpenClaw Gateway (systemd-restart-handoff repro).
+Dec 17 03:34:40.137382 openclaw-pc systemd[1916]: Started openclaw-gateway-ocfix-repro-222156.service - OpenClaw Gateway (systemd-restart-handoff repro).
+Dec 17 03:34:49.296812 openclaw-pc node[3821762]: 2026-12-17T03:34:49.296-06:00 [gateway] startup trace: plugins.gateway-load.plugin.acpx configValidationMs=6.9 artifactPreparationMs=0.9 loadMs=128.7 modulePreparationMs=80.4 loadFailedCount=0.0 registerMs=10.3 loadAndRegisterMs=139.6 registerFailedCount=0.0 workersStarted=1 workerScripts=fs-safe-copy.worker.js:1
+crash-kill9: PID 3821762->3824820 new_pid_ms=5170 readyz=200
+explicit-stop: ActiveState=inactive MainPID=0
+RESULT: PASS exit_to_start=21ms scheduled=0 crash_ms=5170 stop=inactive
