@@ -1,0 +1,29 @@
+OpenClaw source build at commit 7c45767ef41
+Two people signed in to one Gateway (trusted-proxy sign-in, neither is an admin), scripted model, real Control UI page.
+The chat named "Alice's own chat" is where the task runs; the task is three 10-second commands.
+
+-- Alice's own chat is shared; the team chat is open to both
+-- in the team chat Alice asks the agent, which hands her own chat a 30 s task (sessions_send) and does not wait
+-- Alice types a correction in her own chat while that task runs
+-- the agent has read her correction and its answer is still pending: Alice gives the team chat a public link
+   Alice opens Alice's own chat: yes; in Alice's list: yes
+   Alice opens the team chat: yes; in Alice's list: yes
+   Bob opens Alice's own chat: yes; in Bob's list: yes
+   Bob opens the team chat: yes; in Bob's list: yes
+   Alice's own chat shows:
+     assistant Task from the team chat: TASK-N
+     user      PERSON-N: use the second file instead.
+     assistant PEERDONE-N WITH-ALICES-CORRECTION
+   (next one read as Bob)
+   the team chat shows:
+     user      Pass this on.
+     assistant Passed on.
+   the task made its last model call after 31 s; Alice's message was sent 6 s after it began
+   Alice's message joined the running task: True; answers to her in her chat: 1; the team chat got the task's result: False; it contains the answer to her correction: False
+   later, in the team chat, Bob lets the agent open Alice's own chat (sessions_history): her correction: True; the answer to it: True
+   later, in the team chat, Alice lets the agent open Alice's own chat (sessions_history): her correction: True; the answer to it: True
+   and Bob lets the agent send to it (sessions_send): allowed
+   the sending agent got any text of the answer or the correction: False
+   the team chat's public page, opened without signing in (HTTP 200): shows the team chat's reply: True; has any text of the answer or the correction: False
+   the link was made 1 s after the agent read the correction and 19 s before the task's last model call
+RESULT: PASS - Alice's message joined and she got the answer in her chat; nothing from it reached the team chat

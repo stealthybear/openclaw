@@ -1,0 +1,17 @@
+OpenClaw package built from commit 7c45767ef41. One Gateway, the real Codex app-server with a real model, real Control UI page; the task is four commands. The last lines are the turn requests and answers between OpenClaw and the Codex app-server, shortened.
+
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 37 s after sending, no reload
+   page: in one line: True
+   notices of finished background commands in the Gateway's store: 2
+   the message was given to the running task: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-codex-2169860 d0bb59c9 708384b7 2ecb8b6e 3705f2e7 BANANA-codex-2169860"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got any of it: False; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and nothing went to the sender
+   to codex +  0.0s turn/start: turn ... text "[OpenClaw conversation info: sender={"id":"gateway-owner"}]
+   from codex +  0.0s turn/started: turn ...fef35f
+   to codex +  6.4s turn/steer: turn ...fef35f text "...PERSON-codex-2169860: also add the word BANANA-codex-2169860 to that line."
+   from codex +  6.4s answer to turn/steer: turn ...fef35f
+   from codex + 42.3s turn/completed: turn ...fef35f status completed

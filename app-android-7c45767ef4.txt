@@ -1,0 +1,13 @@
+OpenClaw source build at commit 7c45767ef41, scripted model, real Gateway. The message comes from a scripted client signed in with the Android app's id and mode.
+
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   openclaw-android sent "PERSON-web-2016145: also check the second fi" (no mode): started
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 10.4s: task, after its tool call; owner's message in context: no
+   DM model call + 20.5s: task, after its tool call; owner's message in context: no
+   DM model call + 30.7s: task, after its tool call; owner's message in context: no
+   DM model call + 31.1s: separate turn for the owner; owner's message in context: yes
+   joined the running task: False; own turn: 1; Telegram replies: 0; sender got the result: False
+   web chat shows the message: True; answers after it: 1
+RESULT: PASS - the message from the app got its own turn and its own answer

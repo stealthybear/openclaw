@@ -1,0 +1,35 @@
+OpenClaw package built from commit 7c45767ef41. One Gateway, the real Claude CLI with a real model (Haiku), real Control UI page; the task is four commands. Three runs.
+
+## run 1
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 35 s after sending, no reload
+   page: in one line: True
+   notices of finished background commands in the Gateway's store: 1
+   the message was given to the running task: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-2133120 3d7531cb 71d500ac fac99fe7 46ca89ac BANANA-ui-2133120"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got any of it: False; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and nothing went to the sender
+## run 2
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 35 s after sending, no reload
+   page: in one line: True
+   notices of finished background commands in the Gateway's store: 1
+   the message was given to the running task: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-2140360 24051c5f 6d776fe0 7cd8285a ce4e4b0a BANANA-ui-2140360"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got any of it: False; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and nothing went to the sender
+## run 3
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 35 s after sending, no reload
+   page: in one line: True
+   notices of finished background commands in the Gateway's store: 1
+   the message was given to the running task: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-2147876 734aa55a 6cc36156 1c651435 94b5ac0c BANANA-ui-2147876"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got any of it: False; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and nothing went to the sender

@@ -1,0 +1,10 @@
+OpenClaw source build at commit 7c45767ef41, scripted model, real Gateway. Real Control UI page; the model starts to fail right after the person's message joins.
+
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   page: Queued shown once sent: no
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 30.4s: task, after its tool call; owner's message in context: yes
+   joined the running task: True; own turn: 0; Telegram replies: 0; sender got the result: False
+   web chat shows after the message: ⚠️ The AI service couldn't accept this request. Try a new conversation with /new, or choose another model in the OpenClaw app.
+RESULT: PASS - the message joined, and web chat shows that the task failed

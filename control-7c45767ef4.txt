@@ -1,0 +1,7 @@
+OpenClaw source build at commit 7c45767ef41, scripted model, real Gateway. Nobody writes during the task.
+
+-- another session hands the DM's agent a 30 s task (sessions_send) and waits for the result
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 30.4s: task, after its tool call; owner's message in context: no
+   joined the running task: False; own turn: 0; Telegram replies: 0; sender got the result: True
+RESULT: PASS - the DM stayed silent and the sender got its result

@@ -1,0 +1,18 @@
+OpenClaw source build at commit 7c45767ef41, scripted model, real Gateway. The real `openclaw tui` in a terminal, in a chat with a Telegram route; stubbed Telegram API.
+
+-- the owner's Telegram chat: one message and its answer
+   answered on Telegram: yes
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   openclaw tui --session agent:main:telegram:default:direct:1001 --deliver --message "PERSON-web-1993804: also check the second file."
+   terminal shows: PERSON-web-1993804: also check the second file.
+   terminal shows: PEERDONE-web-1993804
+   DM model call +  0.0s: task start; owner's message in context: no
+   DM model call + 10.4s: task, after its tool call; owner's message in context: no
+   DM model call + 20.6s: task, after its tool call; owner's message in context: no
+   DM model call + 30.8s: task, after its tool call; owner's message in context: no
+   DM model call + 31.2s: separate turn for the owner; owner's message in context: yes
+   Telegram reply + 31.3s: 
+   joined the running task: False; own turn: 1; Telegram replies: 1; sender got the result: False
+   web chat shows the message: True; answers after it: 1
+RESULT: PASS - the terminal chat's message got its own turn; answers on Telegram: 1

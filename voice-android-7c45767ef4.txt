@@ -1,0 +1,24 @@
+OpenClaw source build at commit 7c45767ef41. Scripted model, real Gateway, the repository's Android app (debug build) on an emulator. The app starts in the foreground with its saved
+microphone preference on and connects by itself. Its own voice test hook then sends the words through its microphone mode (MicCaptureManager)
+as text, with the speaker off. The sender does not wait.
+
+app connect: {"ok":true,"mode":"connect","connected":true}
+   app warm-up: {"ok":true,"normal":{"mode":"normal","status":"Mic off","userText":"WARM-voice-2093991 hello","assistantText":"ANSWER-voice-2093991"},"realtime":null}
+   the voice mode's chat: agent:main:node-3f7dfc9043dd
+   saved preference before the start: <boolean name="voice.micEnabled" value="true" />
+   saved microphone preference after the restart: name="voice.micEnabled" value="false" 
+-- another session hands the agent a 24 s task (sessions_send)
+   relay: SENT-STUB
+-- the owner speaks to the Android app while that task runs
+   the app got: {"ok":true,"normal":{"mode":"normal","status":"Mic off","userText":"PERSON-voice-2093991 also check the second file.","assistantText":""},"realtime":null}
+   model call +  0.0s: task start; owner's message in context: no
+   model call + 24.7s: task, after its tool call; owner's message in context: no
+   model call + 25.2s: separate turn for the owner; owner's message in context: yes
+   joined the running task: False; own turn: 1; answers after the message: 1, from its own run: True
+   run ids in the chat history: the spoken message None; its answer ['83133b7e-e751-4b77-a0e6-874b9fd05b0b']; the task's answer ['2f156450-a0ed-4306-80ac-fa68276c2dc1']
+   the app's request ended 26.3s after the task started; answer text the app got: ''
+RESULT: PASS - the spoken message waited for its own turn and has one answer from its own run
+
+Gateway log lines with the run id of that answer (83133b7e-e751-4b77-a0e6-874b9fd05b0b):
+   2026-12-27T09:01:16.232-06:00 [ws] ⇄ res ✓ chat.send 31ms runId=83133b7e-e751-4b77-a0e6-874b9fd05b0b bytes=146 id=cdeeeadd…604d
+   2026-12-27T09:01:16.316-06:00 [diagnostic] steering rejected; applying follow-up policy reason=runtime_rejected error="Error: pending user input was not accepted" disposition=followup-policy channel=webchat sessionKey=agent:main:node-3f7dfc9043dd runId=83133b7e-e751-4b77-a0e6-874b9fd05b0b activeRunId=2f156450-a0ed-4306-80ac-fa68

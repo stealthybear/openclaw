@@ -1,0 +1,10 @@
+-- another session hands the DM's agent a 30 s task (sessions_send) and does not wait
+-- the owner writes in the DM while that task runs
+   page: Queued shown never after sending
+   page: task result and the person's word on screen 35 s after sending, no reload
+   page: in one line: True
+   notices of finished background commands in the Gateway's store: 1
+   the message was given to the running task: True
+   web chat answer: [{"type": "text", "text": "PEERDONE-ui-2147876 734aa55a 6cc36156 1c651435 94b5ac0c BANANA-ui-2147876"}]
+   answers with the task's four results and the person's change: 1; replies from another turn: 0; sender got any of it: False; Telegram replies: 0
+RESULT: PASS - a real model answered the task and the person in one reply, and nothing went to the sender
