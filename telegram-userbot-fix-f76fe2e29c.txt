@@ -1,0 +1,175 @@
+# Real Telegram Test Server Userbot Proof (telegram-e2e-userbot)
+
+Build: packed tarball from commit 5608c27341 (production code byte-identical to HEAD f76fe2e29c; only a test-file curly-brace lint fix separates them)
+Harness: upstream telegram-e2e-userbot (commit a1ced09cd7fc), --dm --create-dm-topic --backend mock --timeout-ms 120000
+Transport: real Telegram Test DC TDLib userbot + real Telegram Test Bot API + real built OpenClaw Gateway
+Gateway tool_authority_mismatch count: 0
+
+## Readiness & Test DM Topic Lifecycle (redacted)
+{
+  "readiness": {
+    "phase": "tdlib-status",
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1002,
+    "stdoutBytes": 241,
+    "stderrBytes": 0,
+    "signals": []
+  },
+  "testDmTopic": {
+    "setup": {
+      "chatId": "<bot-id>",
+      "forumTopicId": 164,
+      "ok": true,
+      "status": "ready",
+      "threadedMode": {
+        "after": true,
+        "before": false
+      },
+      "topicTitle": "OpenClaw QA DM 6aba244eb010"
+    },
+    "cleanup": {
+      "chatId": "<bot-id>",
+      "forumTopicId": 164,
+      "ok": true,
+      "status": "restored",
+      "threadedMode": {
+        "after": false,
+        "before": true
+      },
+      "topicTitle": "OpenClaw QA DM 6aba244eb010"
+    }
+  },
+  "recordingComplete": true,
+  "gatewayActions": [
+    {
+      "type": "patchConfig",
+      "elapsedMs": 44,
+      "durationMs": 10462,
+      "status": "completed"
+    },
+    {
+      "type": "patchConfig",
+      "elapsedMs": 21651,
+      "durationMs": 11035,
+      "status": "completed"
+    }
+  ]
+}
+
+## Scenario (owner turn -> patchConfig commands.ownerAllowFrom=['999999999'] -> non-owner turn)
+{
+  "actions": [
+    {
+      "type": "patchConfig",
+      "atMs": 0,
+      "patch": {
+        "messages": {
+          "queue": {
+            "mode": "steer",
+            "allowCollaborativeSteering": true
+          }
+        },
+        "tools": {
+          "profile": "full",
+          "exec": {
+            "security": "full",
+            "ask": "off"
+          }
+        }
+      }
+    },
+    {
+      "type": "send",
+      "text": "START_BG_OWNER",
+      "awaitReply": {
+        "text": "WAKE_BUSY_OWNER"
+      }
+    },
+    {
+      "type": "send",
+      "text": "STEER_TOKEN:OWNER_OK",
+      "awaitReply": {
+        "text": "WAKE_STEERED_OWNER:OWNER_OK"
+      }
+    },
+    {
+      "type": "patchConfig",
+      "atMs": 0,
+      "patch": {
+        "commands": {
+          "ownerAllowFrom": [
+            "999999999"
+          ]
+        }
+      }
+    },
+    {
+      "type": "send",
+      "text": "START_BG_NONOWNER",
+      "awaitReply": {
+        "text": "WAKE_BUSY_NONOWNER"
+      }
+    },
+    {
+      "type": "send",
+      "text": "STEER_TOKEN:NONOWNER_OK",
+      "awaitReply": {
+        "text": "WAKE_STEERED_NONOWNER:NONOWNER_OK"
+      }
+    }
+  ]
+}
+
+## Redacted Telegram Timeline (events.ndjson: actions & messages)
+ 10730ms  action   send        completed  sut=None   topic=164  sender=-  text="START_BG_OWNER"
+ 10730ms  message  -           -          sut=False  topic=164  sender=<tester-id>  text="START_BG_OWNER"
+ 17307ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="BG_STARTED_OWNER"
+ 20365ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="WAKE_BUSY_OWNER"
+ 20365ms  action   awaitReply  completed  sut=None   topic=164  sender=-  text="WAKE_BUSY_OWNER"
+ 20437ms  action   send        completed  sut=None   topic=164  sender=-  text="STEER_TOKEN:OWNER_OK"
+ 20437ms  message  -           -          sut=False  topic=164  sender=<tester-id>  text="STEER_TOKEN:OWNER_OK"
+ 21603ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="WAKE_STEERED_OWNER:OWNER_OK"
+ 21603ms  action   awaitReply  completed  sut=None   topic=164  sender=-  text="WAKE_STEERED_OWNER:OWNER_OK"
+ 32756ms  action   send        completed  sut=None   topic=164  sender=-  text="START_BG_NONOWNER"
+ 32756ms  message  -           -          sut=False  topic=164  sender=<tester-id>  text="START_BG_NONOWNER"
+ 38801ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="BG_STARTED_NONOWNER"
+ 41905ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="WAKE_BUSY_NONOWNER"
+ 41905ms  action   awaitReply  completed  sut=None   topic=164  sender=-  text="WAKE_BUSY_NONOWNER"
+ 41977ms  action   send        completed  sut=None   topic=164  sender=-  text="STEER_TOKEN:NONOWNER_OK"
+ 41977ms  message  -           -          sut=False  topic=164  sender=<tester-id>  text="STEER_TOKEN:NONOWNER_OK"
+ 43107ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="WAKE_STEERED_NONOWNER:NONOWNER_OK"
+ 43107ms  action   awaitReply  completed  sut=None   topic=164  sender=-  text="WAKE_STEERED_NONOWNER:NONOWNER_OK"
+ 51933ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="WAKE_BUSY_NONOWNER"
+ 60750ms  message  -           -          sut=True   topic=164  sender=<bot-id>  text="WAKE_NO_STEER_NONOWNER"
+
+## Model Requests (mock-openai-requests.ndjson)
+{"ts":"2026-12-12T09:12:20.276Z","path":"/v1/responses","action":"start_bg_OWNER","inputLen":3}
+{"ts":"2026-12-12T09:12:20.745Z","path":"/v1/responses","action":"bg_started_OWNER","inputLen":5}
+{"ts":"2026-12-12T09:12:21.251Z","path":"/v1/responses","action":"start_bg_OWNER","inputLen":2}
+{"ts":"2026-12-12T09:12:21.664Z","path":"/v1/responses","action":"start_bg_OWNER","inputLen":2}
+{"ts":"2026-12-12T09:12:21.780Z","path":"/v1/embeddings","action":"fallback","inputLen":2}
+{"ts":"2026-12-12T09:12:24.154Z","path":"/v1/responses","action":"wake_busy_OWNER","inputLen":9}
+{"ts":"2026-12-12T09:12:25.012Z","path":"/v1/responses","action":"wake_fg_OWNER","inputLen":11}
+{"ts":"2026-12-12T09:12:25.502Z","path":"/v1/responses","action":"wake_steered_OWNER","inputLen":15}
+{"ts":"2026-12-12T09:12:41.704Z","path":"/v1/responses","action":"start_bg_NONOWNER","inputLen":19}
+{"ts":"2026-12-12T09:12:42.290Z","path":"/v1/responses","action":"bg_started_NONOWNER","inputLen":21}
+{"ts":"2026-12-12T09:12:42.607Z","path":"/v1/responses","action":"start_bg_NONOWNER","inputLen":2}
+{"ts":"2026-12-12T09:12:43.220Z","path":"/v1/embeddings","action":"fallback","inputLen":2}
+{"ts":"2026-12-12T09:12:45.779Z","path":"/v1/responses","action":"wake_busy_NONOWNER","inputLen":25}
+{"ts":"2026-12-12T09:12:46.263Z","path":"/v1/responses","action":"wake_fg_NONOWNER","inputLen":27}
+{"ts":"2026-12-12T09:12:46.927Z","path":"/v1/responses","action":"wake_steered_NONOWNER","inputLen":31}
+{"ts":"2026-12-12T09:12:55.842Z","path":"/v1/responses","action":"wake_busy_NONOWNER","inputLen":34}
+{"ts":"2026-12-12T09:12:56.304Z","path":"/v1/responses","action":"wake_fg_NONOWNER","inputLen":36}
+{"ts":"2026-12-12T09:13:04.527Z","path":"/v1/responses","action":"wake_no_steer_NONOWNER","inputLen":38}
+{"ts":"2026-12-12T09:13:35.065Z","path":"/v1/embeddings","action":"fallback","inputLen":2}
+
+## Gateway Steering Injection Diagnostics (gateway.log)
+2026-12-12T03:12:25.411-06:00  {"phase": "injection-predecessor", "status": "waiting", "pendingInputs": 0, "diagnosticEpoch": "f8bdcdcee907de01", "omittedObservations": 0, "sessionScopeHash": "20319469a40950fe9c12177779c861faf349c8965d2568e11eb231afcfe33385", "sourceIdHash": "a196d821d31ff1c507c3d3d23d84b2e891add60b3f3af3fa765c0a2d42356239"}
+2026-12-12T03:12:25.411-06:00  {"phase": "injection-predecessor", "status": "settled", "diagnosticEpoch": "f8bdcdcee907de01", "omittedObservations": 0, "sessionScopeHash": "20319469a40950fe9c12177779c861faf349c8965d2568e11eb231afcfe33385", "sourceIdHash": "a196d821d31ff1c507c3d3d23d84b2e891add60b3f3af3fa765c0a2d42356239"}
+2026-12-12T03:12:25.411-06:00  {"phase": "injection-outcome", "status": "waiting", "diagnosticEpoch": "f8bdcdcee907de01", "omittedObservations": 0, "sessionScopeHash": "20319469a40950fe9c12177779c861faf349c8965d2568e11eb231afcfe33385", "sourceIdHash": "a196d821d31ff1c507c3d3d23d84b2e891add60b3f3af3fa765c0a2d42356239"}
+2026-12-12T03:12:25.473-06:00  {"phase": "injection-outcome", "status": "settled", "diagnosticEpoch": "f8bdcdcee907de01", "omittedObservations": 0, "sessionScopeHash": "20319469a40950fe9c12177779c861faf349c8965d2568e11eb231afcfe33385", "sourceIdHash": "a196d821d31ff1c507c3d3d23d84b2e891add60b3f3af3fa765c0a2d42356239", "reason": "consumed"}
+2026-12-12T03:12:46.753-06:00  {"phase": "injection-predecessor", "status": "waiting", "pendingInputs": 0, "diagnosticEpoch": "5569159ff5cd05de", "omittedObservations": 0, "sessionScopeHash": "e4458f5988ec1638d9edb0b8408745b9eb37260f44dafcb1d297c05ddb6da60f", "sourceIdHash": "a31d6eba91794a6adf0f2a2d145c21e81d857e7b0b6cab5a6a280cca9a15df49"}
+2026-12-12T03:12:46.754-06:00  {"phase": "injection-predecessor", "status": "settled", "diagnosticEpoch": "5569159ff5cd05de", "omittedObservations": 0, "sessionScopeHash": "e4458f5988ec1638d9edb0b8408745b9eb37260f44dafcb1d297c05ddb6da60f", "sourceIdHash": "a31d6eba91794a6adf0f2a2d145c21e81d857e7b0b6cab5a6a280cca9a15df49"}
+2026-12-12T03:12:46.754-06:00  {"phase": "injection-outcome", "status": "waiting", "diagnosticEpoch": "5569159ff5cd05de", "omittedObservations": 0, "sessionScopeHash": "e4458f5988ec1638d9edb0b8408745b9eb37260f44dafcb1d297c05ddb6da60f", "sourceIdHash": "a31d6eba91794a6adf0f2a2d145c21e81d857e7b0b6cab5a6a280cca9a15df49"}
+2026-12-12T03:12:46.878-06:00  {"phase": "injection-outcome", "status": "settled", "diagnosticEpoch": "5569159ff5cd05de", "omittedObservations": 0, "sessionScopeHash": "e4458f5988ec1638d9edb0b8408745b9eb37260f44dafcb1d297c05ddb6da60f", "sourceIdHash": "a31d6eba91794a6adf0f2a2d145c21e81d857e7b0b6cab5a6a280cca9a15df49", "reason": "consumed"}
