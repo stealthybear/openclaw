@@ -1,0 +1,9 @@
+# Real agy acp 1.6.1 exchange, gemini-4-neon-medium, account out of Gemini weekly quota, 2026-12-18 20:1x CST. Session id and temp path replaced.
+out {"jsonrpc": "2.0", "id": 2, "method": "session/new", "params": {"cwd": "/tmp/agy-trace", "mcpServers": []}}
+in {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"SESSION_ID","update":{"sessionUpdate":"usage_update","used":0,"size":1048576}}}
+out {"jsonrpc": "2.0", "id": 3, "method": "session/set_model", "params": {"sessionId": "SESSION_ID", "modelId": "gemini-4-neon-medium"}}
+in {"jsonrpc":"2.0","result":{},"id":3}
+out {"jsonrpc": "2.0", "id": 4, "method": "session/prompt", "params": {"sessionId": "SESSION_ID", "prompt": [{"type": "text", "text": "Reply with exactly: TRACE_OK"}]}}
+in {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"SESSION_ID","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"\n⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 98h36m33s.\n"},"messageId":"step-1"}}}
+in {"jsonrpc":"2.0","result":{"stopReason":"end_turn"},"id":4}
+in {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"SESSION_ID","update":{"sessionUpdate":"session_info_update","title":"System Instruction Override Test"}}}
