@@ -1,0 +1,27 @@
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-b-9f2773-clear-pending-trial-/tmp/openclaw-1000
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-b-9f2773-clear-pending-trial-/tmp/openclaw-1000
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-b-9f2773-clear-pending-trial-/tmp/openclaw-1000
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-b-9f2773-clear-pending-trial-/tmp/openclaw-1000
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-b-9f2773-clear-pending-trial-/tmp/openclaw-1000
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-b-9f2773-clear-pending-trial-/tmp/openclaw-1000
+{
+  "before_pending_trial": {
+    "v": 2,
+    "runId": "2665e545-5f8c-4ff4-8511-39b510c5713b",
+    "phase": "pending",
+    "target": "releases/staged-beta/openclaw",
+    "previous": "../../projects/openclaw-fixes/work/clear-pending-trial-on-current",
+    "version": "2026.12.99-beta.1",
+    "createdAt": 1797242604032,
+    "attempts": 0
+  },
+  "update_status": "skipped",
+  "update_reason": "already-current",
+  "after_trial_file_exists": "no",
+  "after_pending_trial": null,
+  "superseded_run_status": "failed",
+  "superseded_run_reason": "interrupted",
+  "superseded_run_phase": "finished"
+}
+
+RESULT: PASS pending trial cleared and superseded run marked interrupted
