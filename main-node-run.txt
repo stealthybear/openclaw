@@ -1,0 +1,12 @@
+== openclaw node run --host 127.0.0.1 --port 9 with plugins.entries.memory-core.hooks.allowPromptInjection
+exit 1
+OpenClaw config is invalid
+File: /home/openclaw/.openclaw-ocfix-r-a54b6b-mac-node-retired-set/openclaw.json
+Problem:
+  - openclaw.json:52 — plugins.entries.memory-core.hooks: Unrecognized key: "allowPromptInjection"
+Legacy config keys detected:
+  - plugins.entries: plugins.entries.<id>.hooks.allowPromptInjection was renamed to allowPromptModification. Run "openclaw doctor --fix" to preserve the existing grant.
+
+Inspect: openclaw --profile ocfix-r-a54b6b-mac-node-retired-set config validate
+Run "openclaw --profile ocfix-r-a54b6b-mac-node-retired-set doctor --fix" to repair the config, then retry.
+RESULT: FAIL - openclaw node run --host 127.0.0.1 --port 9 refuses the config and exits 1

@@ -1,0 +1,58 @@
+Gateway: OpenClaw 2026.12.12 (ce7b3e6), isolated, loopback only
+
+== 1. the published release makes the node profile and pairs it
+node CLI: OpenClaw 2026.12.12 (7ee53db)
+Gateway lists: connected paired node-id-sha256 d7d645a37523e2c1 commands 12 desktop.stream,fs.listDir,mcp.tools.call.v1,ollama.chat,ollama.models,system.execApprovals.get,system.execApprovals.set,system.notify,system.run,system.run.prepare,system.which,terminal.upload
+Gateway lists: connected paired node-id-sha256 d7d645a37523e2c1 commands 12 desktop.stream,fs.listDir,mcp.tools.call.v1,ollama.chat,ollama.models,system.execApprovals.get,system.execApprovals.set,system.notify,system.run,system.run.prepare,system.which,terminal.upload
+saved credentials:
+  client_credential_migration: 1 row(s), sha256 c8c6b851a5a90233
+  device_auth_tokens: 1 row(s), sha256 57f7d6d2d3750adb without its last-saved time
+  device_identities: 1 row(s), sha256 8347afb6efaf8c0e
+release alone, pairing vs plain reconnect: credentials same, last-saved time moved
+node advertises 21 commands
+
+== 2. two retired settings are added to that file by hand
+config sha256 c6af62afe38747d4; backups from step 1 removed, so any backup below is new
+release node run: exit 1
+OpenClaw config is invalid
+File: <node profile>/openclaw.json
+Problem:
+  - openclaw.json:51 — agents.defaults: Unrecognized key: "contextTokens"
+  - openclaw.json:36 — plugins.entries.memory-core.hooks: Unrecognized key: "allowPromptInjection"
+Legacy config keys detected:
+  - plugins.entries: plugins.entries.<id>.hooks.allowPromptInjection was renamed to allowPromptModification. Run "openclaw doctor --fix" to preserve the existing grant.
+  - : Context budgets use models.providers.<provider>.models[].contextTokens; run "openclaw doctor --fix" to migrate retired provider and agent keys.
+
+== 3. first start on this PR
+node CLI: OpenClaw 2026.12.12 (ce7b3e6)
+Gateway lists: connected paired node-id-sha256 d7d645a37523e2c1 commands 12 desktop.stream,fs.listDir,mcp.tools.call.v1,ollama.chat,ollama.models,system.execApprovals.get,system.execApprovals.set,system.notify,system.run,system.run.prepare,system.which,terminal.upload
+stderr:
+  Config migration warning: agents.defaults.contextTokens cannot be represented per model; use models.providers.<provider>.models[].contextTokens instead.
+  Migrated config: Removed agents.defaults.contextTokens.; Renamed plugins.entries.memory-core.hooks.allowPromptInjection to allowPromptModification; preserved the existing grant.
+  node host gateway connected: ws://127.0.0.1:19890
+stdout:
+  [node-host] advertised commands: desktop.stream, dir.fetch, dir.list, file.create, file.fetch, file.stat, file.write, fs.listDir, google.oauth.loopback, mcp.tools.call.v1, ollama.chat, ollama.models, system.execApprovals.get, system.execApprovals.set, system.notify, system.run, system.run.prepare, system.which, terminal.upload, workspace.memory, workspace.skills
+config sha256 c6af62afe38747d4 -> a5bc99d124234495
+backups: openclaw.json.bak c6af62afe38747d4
+saved credentials:
+  client_credential_migration: 1 row(s), sha256 c8c6b851a5a90233
+  device_auth_tokens: 1 row(s), sha256 57f7d6d2d3750adb without its last-saved time
+  device_identities: 1 row(s), sha256 8347afb6efaf8c0e
+changed: agents.defaults: "(absent)" -> {}
+changed: agents.defaults.contextTokens: 32000 -> "(absent)"
+changed: agents.entries.main: "(absent)" -> {}
+changed: plugins.entries.memory-core.hooks.allowPromptInjection: false -> "(absent)"
+changed: plugins.entries.memory-core.hooks.allowPromptModification: "(absent)" -> false
+kept: gateway.mode, gateway.remote.url, nodeHost.browserProxy.enabled, logging.level, messages.responsePrefix
+
+== 4. second start on this PR
+Gateway lists: connected paired node-id-sha256 d7d645a37523e2c1 commands 12 desktop.stream,fs.listDir,mcp.tools.call.v1,ollama.chat,ollama.models,system.execApprovals.get,system.execApprovals.set,system.notify,system.run,system.run.prepare,system.which,terminal.upload
+stderr:
+  node host gateway connected: ws://127.0.0.1:19890
+config sha256 a5bc99d124234495, file rewritten: no
+backups: openclaw.json.bak c6af62afe38747d4
+saved credentials:
+  client_credential_migration: 1 row(s), sha256 c8c6b851a5a90233
+  device_auth_tokens: 1 row(s), sha256 57f7d6d2d3750adb without its last-saved time
+  device_identities: 1 row(s), sha256 8347afb6efaf8c0e
+RESULT: PASS - a 2026.12.12 node profile with retired settings reconnects after one repair, and the next start leaves the config and its one backup alone

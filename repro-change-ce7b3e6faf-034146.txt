@@ -1,0 +1,25 @@
+== openclaw node worker (worker, key=allowPromptInjection, reseed=1)
+exit 0 after 12s
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-
+[openclaw] Error: Directory $HOME is writable by group or others and has no sticky bit. Have its owner run chmod go-w "$HOME" for a private directory or chmod +t "$HOME" for a shared temp directory. Using private state temp dir: /home/openclaw/.openclaw-ocfix-
+Config migration warning: agents.defaults.contextTokens cannot be represented per model; use models.providers.<provider>.models[].contextTokens instead.
+Migrated config: Removed agents.defaults.contextTokens.; Renamed plugins.entries.memory-core.hooks.allowPromptInjection to allowPromptModification; preserved the existing grant.; agents.defaults.models["anthropic/*"]: added the claude-cli runtime so Claude mod
+stdout json types: ready
+file after start: hooks {"allowPromptModification": false} changed sections ['agents', 'plugins']
+backups: 1
+== openclaw node worker (repeat, key=allowPromptModification, reseed=0)
+exit 0 after 12s
+stdout json types: ready
+file after start: hooks {"allowPromptModification": false} changed sections []
+backups: 1
+== openclaw node run --host 127.0.0.1 --port 9 (run, key=allowPromptInjection, reseed=1)
+exit 124 after 16s
+stdout json types: (none)
+file after start: hooks {"allowPromptModification": false} changed sections ['agents', 'plugins']
+backups: 1
+== openclaw node worker (control, key=allowPromptModification, reseed=1)
+exit 0 after 12s
+stdout json types: ready
+file after start: hooks {"allowPromptModification": false} changed sections []
+backups: 0
+RESULT: PASS - node worker (repair+repeat), node run (repair), and control all pass

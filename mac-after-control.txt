@@ -1,0 +1,10 @@
+=== case control, app 35fb9ec1b61
+{"gateway":{"mode":"remote","remote":{"transport":"direct","url":"ws://127.0.0.1:28789","token":"<token>"}},"plugins":{"entries":{"memory-core":{"hooks":{"allowPromptModification":false}}}}}
+--- the app itself, 60 s
+2026-12-16 07:11:35.261 I  OpenClaw[10739:e9f4] [ai.openclaw:mac-node] mac node connected to gateway
+running workers: 1
+app config checksum e1981325dfde96b8 -> e1981325dfde96b8; backups: 0
+hook settings now: {'allowPromptModification': False}
+node as the Gateway sees it:
+ connected True commands 23 ['anthropic.claude.terminal.start.v1', 'browser.proxy', 'browser.proxy.upload.v1', 'camera.list', 'camera.ptz.status', 'canvas.hide', 'canvas.navigate', 'canvas.present', 'computer.act', 'desktop.stream', 'fs.listDir', 'location.get', 'mcp.tools.call.v1', 'ollama.chat', 'ollama.models', 'screen.snapshot', 'system.execApprovals.get', 'system.execApprovals.set', 'system.notify', 'system.run', 'system.run.prepare', 'system.which', 'terminal.upload']
+ pending 0 []

@@ -1,0 +1,39 @@
+=== case retired, app ad882f5f4be
+{"gateway":{"mode":"remote","remote":{"transport":"direct","url":"ws://127.0.0.1:28789","token":"<token>"}},"plugins":{"entries":{"memory-core":{"hooks":{"allowPromptInjection":false}}}}}
+--- the app itself, 60 s
+2026-12-16 06:48:27.775 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:27.834 E  OpenClaw[5482:7aab] [ai.openclaw:mac-node] node-host worker retry 3 in 4.0s
+2026-12-16 06:48:32.300 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.300 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.301 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.304 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.304 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.304 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.304 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.304 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:32.363 E  OpenClaw[5482:7aab] [ai.openclaw:mac-node] node-host worker retry 4 in 8.0s
+2026-12-16 06:48:41.169 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.169 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.169 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.172 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.173 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.173 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.173 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.173 E  OpenClaw[5482:7ac7] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:41.232 E  OpenClaw[5482:7aab] [ai.openclaw:mac-node] node-host worker retry 5 in 10.0s
+2026-12-16 06:48:52.023 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.023 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.023 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.026 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.026 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.027 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.027 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.027 E  OpenClaw[5482:7b02] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 06:48:52.084 F  OpenClaw[5482:7aab] [ai.openclaw:mac-node] node-host worker gave up after 6 unexpected exits
+2026-12-16 06:48:52.099 I  OpenClaw[5482:7ac7] [ai.openclaw:mac-node] mac node connected to gateway
+running workers: 0
+app config checksum 18973047db395910 -> 18973047db395910; backups: 0
+hook settings now: {'allowPromptInjection': False}
+node as the Gateway sees it:
+ connected True commands 9 ['camera.list', 'camera.ptz.status', 'canvas.hide', 'canvas.navigate', 'canvas.present', 'computer.act', 'location.get', 'screen.snapshot', 'system.notify']
+ pending 0 []

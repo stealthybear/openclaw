@@ -1,0 +1,13 @@
+=== case retired, app 35fb9ec1b61
+{"gateway":{"mode":"remote","remote":{"transport":"direct","url":"ws://127.0.0.1:28789","token":"<token>"}},"plugins":{"entries":{"memory-core":{"hooks":{"allowPromptInjection":false}}}}}
+--- the app itself, 60 s
+2026-12-16 07:10:09.663 E  OpenClaw[10563:e411] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 07:10:09.679 E  OpenClaw[10563:e411] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 07:10:09.679 E  OpenClaw[10563:e411] [ai.openclaw:node-host-worker] node-host worker stderr: <private>
+2026-12-16 07:10:11.140 I  OpenClaw[10563:e412] [ai.openclaw:mac-node] mac node connected to gateway
+running workers: 1
+app config checksum 18973047db395910 -> 0d449f1dfcacce83; backups: 1
+hook settings now: {'allowPromptModification': False}
+node as the Gateway sees it:
+ connected True commands 23 ['anthropic.claude.terminal.start.v1', 'browser.proxy', 'browser.proxy.upload.v1', 'camera.list', 'camera.ptz.status', 'canvas.hide', 'canvas.navigate', 'canvas.present', 'computer.act', 'desktop.stream', 'fs.listDir', 'location.get', 'mcp.tools.call.v1', 'ollama.chat', 'ollama.models', 'screen.snapshot', 'system.execApprovals.get', 'system.execApprovals.set', 'system.notify', 'system.run', 'system.run.prepare', 'system.which', 'terminal.upload']
+ pending 0 []
