@@ -1,0 +1,7 @@
+(build log lines above the result removed)
+Android New chat           top level: yes  linked to open chat: yes  can be pinned: yes  Fast Mode kept: yes
+                           memory note saved: yes
+web /new (control)         top level: no  linked to open chat: yes  can be pinned: no  Fast Mode kept: yes
+nested on purpose (control) top level: no  linked to open chat: yes  can be pinned: no  Fast Mode kept: yes
+fork (control)             top level: no  linked to open chat: yes  can be pinned: no  Fast Mode kept: yes
+RESULT: PASS - New chat is top level, pinnable, and kept settings and memory note
