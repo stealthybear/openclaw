@@ -1,0 +1,49 @@
+== 22:10:00 boot throwaway guest ocfix-lanes (-snapshot: nothing it writes survives)
+== 22:10:11 preflight
+fence ok: <redacted LAN/tailnet probes>; registry reachable
+== 22:10:15 copy the commit in
+== 22:10:26 pnpm install
+== 22:11:30 script repro-systemd.sh (cap 1800s)
+env: commit=3bd470892c6 node=v26.15.0 pid1=systemd os=Ubuntu 26.04.1 LTS
+pack: ok in 218s (base=2026.12.14 next=2026.12.15)
+install: base 2026.12.14 installed globally in 27s (bin=/usr/local/bin/openclaw root=/usr/local/lib/node_modules/openclaw)
+Created symlink '/etc/systemd/system/multi-user.target.wants/openclaw-gateway.service' → '/etc/systemd/system/openclaw-gateway.service'.
+service: openclaw-gateway.service (User=openclaw-svc) active and healthy on :18799 (ver=2026.12.14)
+OK   recovery-after-abort  rc=0  ver=2026.12.15  elapsed=54s (timeout=100s)
+  cli: Package 2026.12.15 installed. State convergence belongs to openclaw-svc's service boot. openclaw-gateway.service serves a started Gateway on port 18799. Check: systemctl status openclaw-gateway.service; journalctl -u openclaw-gateway.service
+OK   rollback-after-stall  rc=1  restored=2026.12.14  stalled_probes=22  elapsed=115s (timeout=87s)
+  cli: openclaw 2026.12.15 did not start: openclaw-gateway.service did not start a Gateway within 1 minutes. Restored openclaw 2026.12.14; openclaw-gateway.service serves a started Gateway on port 18799 again. State the new version already migrated stays migrated. Check: systemctl status openclaw-gateway.service; journalctl -u openclaw-gateway.service
+--- hook trace (recovery) ---
+2026-12-18T04:16:39.235Z ver=2026.12.15 mode=abort-once attempt=1 action=write-headers-then-destroy
+2026-12-18T04:16:39.291Z ver=2026.12.15 mode=abort-once attempt=2 action=passthrough
+2026-12-18T04:16:40.320Z ver=2026.12.15 mode=abort-once attempt=3 action=passthrough
+--- hook trace (rollback) ---
+2026-12-18T04:17:56.863Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=1 action=write-headers-then-stall
+2026-12-18T04:17:58.871Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=2 action=write-headers-then-stall
+2026-12-18T04:18:01.894Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=3 action=write-headers-then-stall
+2026-12-18T04:18:03.896Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=4 action=write-headers-then-stall
+2026-12-18T04:18:06.920Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=5 action=write-headers-then-stall
+2026-12-18T04:18:08.922Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=6 action=write-headers-then-stall
+2026-12-18T04:18:11.950Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=7 action=write-headers-then-stall
+2026-12-18T04:18:13.952Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=8 action=write-headers-then-stall
+2026-12-18T04:18:16.977Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=9 action=write-headers-then-stall
+2026-12-18T04:18:18.979Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=10 action=write-headers-then-stall
+2026-12-18T04:18:22.006Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=11 action=write-headers-then-stall
+2026-12-18T04:18:24.009Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=12 action=write-headers-then-stall
+2026-12-18T04:18:27.033Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=13 action=write-headers-then-stall
+2026-12-18T04:18:29.035Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=14 action=write-headers-then-stall
+2026-12-18T04:18:32.060Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=15 action=write-headers-then-stall
+2026-12-18T04:18:34.062Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=16 action=write-headers-then-stall
+2026-12-18T04:18:37.085Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=17 action=write-headers-then-stall
+2026-12-18T04:18:39.087Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=18 action=write-headers-then-stall
+2026-12-18T04:18:42.111Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=19 action=write-headers-then-stall
+2026-12-18T04:18:44.112Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=20 action=write-headers-then-stall
+2026-12-18T04:18:47.136Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=21 action=write-headers-then-stall
+2026-12-18T04:18:49.139Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=22 action=write-headers-then-stall
+2026-12-18T04:19:14.150Z ver=2026.12.14 mode=stall-version:2026.12.15 attempt=23 action=passthrough-after-restore
+2026-12-18T04:19:14.171Z ver=2026.12.14 mode=stall-version:2026.12.15 attempt=24 action=passthrough-after-restore
+2026-12-18T04:19:15.194Z ver=2026.12.14 mode=stall-version:2026.12.15 attempt=25 action=passthrough-after-restore
+2026-12-18T04:19:15.196Z ver=2026.12.14 mode=stall-version:2026.12.15 attempt=26 action=passthrough-after-restore
+2026-12-18T04:19:16.282Z ver=2026.12.14 mode=stall-version:2026.12.15 attempt=27 action=passthrough-after-restore
+RESULT: PASS - root openclaw update recovered after post-header /startupz abort and rolled back cleanly after post-header /startupz stall
+== 22:19:16 fetch logs and small artifacts (5 MB cap each)

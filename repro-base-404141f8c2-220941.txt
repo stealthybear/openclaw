@@ -1,0 +1,33 @@
+== 22:01:48 boot throwaway guest ocfix-lanes (-snapshot: nothing it writes survives)
+== 22:01:59 preflight
+fence ok: <redacted LAN/tailnet probes>; registry reachable
+== 22:02:02 copy the commit in
+== 22:02:12 pnpm install
+== 22:03:23 script repro-systemd.sh (cap 1800s)
+env: commit=404141f8c21 node=v26.15.0 pid1=systemd os=Ubuntu 26.04.1 LTS
+pack: ok in 227s (base=2026.12.14 next=2026.12.15)
+install: base 2026.12.14 installed globally in 26s (bin=/usr/local/bin/openclaw root=/usr/local/lib/node_modules/openclaw)
+Created symlink '/etc/systemd/system/multi-user.target.wants/openclaw-gateway.service' → '/etc/systemd/system/openclaw-gateway.service'.
+service: openclaw-gateway.service (User=openclaw-svc) active and healthy on :18799 (ver=2026.12.14)
+FAIL recovery-after-abort  rc=13 ver=2026.12.15 elapsed=40s
+--- recovery.log tail ---
+Warning: Detected unsettled top-level await at file:///usr/local/lib/node_modules/openclaw/openclaw.mjs:643
+  await runLauncher();
+  ^
+
+
+
+FAIL rollback-after-stall  rc=13 ver=2026.12.15 stalled_probes=1 elapsed=38s
+--- rollback.log tail ---
+Warning: Detected unsettled top-level await at file:///usr/local/lib/node_modules/openclaw/openclaw.mjs:643
+  await runLauncher();
+  ^
+
+
+
+--- hook trace (recovery) ---
+2026-12-18T04:08:34.129Z ver=2026.12.15 mode=abort-once attempt=1 action=write-headers-then-destroy
+--- hook trace (rollback) ---
+2026-12-18T04:09:37.114Z ver=2026.12.15 mode=stall-version:2026.12.15 attempt=1 action=write-headers-then-stall
+RESULT: FAIL - 2/2 root systemd update scenarios failed
+== 22:09:39 fetch logs and small artifacts (5 MB cap each)
