@@ -1,0 +1,27 @@
+== build under test: tag v2026.12.12 plus this PR's change to post-core-plugin-convergence.ts (version 2026.12.12)
+== stable tarball sha1 031d86a731fa15914cf118f1a55e20aa4fe35f5a (npm dist.shasum 031d86a731fa15914cf118f1a55e20aa4fe35f5a)
+== stable: openclaw-2026.12.12.tgz -> build under test: 3387926943/openclaw-2026.12.12.tgz
+test gateway 'ucip-st-fix': OpenClaw 2026.12.12, profile ocfix-ucip-st-fix, port 19890, dir /home/openclaw/.openclaw-ocfix-ucip-st-fix
+healthy after 13s (unit ocfix-gw-ucip-st-fix)
+stopped
+   stored by stable, plugin switched on: team-reports entry = {"enabled": true} | plugins.allow = null
+   team-reports package: not installed
+test gateway 'ucip-st-fix': now OpenClaw 2026.12.12 (/home/openclaw/.cache/openclaw-fixes/pkgs/update-converge-invalid-plugin-config/3387926943/openclaw-2026.12.12.tgz)
+healthy after 26s (unit ocfix-gw-ucip-st-fix)
+   after first start of the build: team-reports entry = {"enabled": false} | plugins.allow = null
+   team-reports package: installed
+   other settings unchanged: True 
+   disable notices in the Gateway log: 1
+   Gateway log:
+2026-12-15T09:33:45.038-06:00 [update-run] Installed plugin "team-reports" without enabling it because it requires configuration first. Configure it, then run `openclaw plugins enable team-reports`.
+healthy after 14s (unit ocfix-gw-ucip-st-fix)
+   after a plain restart: unit active; config refusals: 0
+   following the notice: example settings written to plugins.entries.team-reports.config, then
+   $ openclaw plugins enable team-reports
+   exit 0
+   Enabled plugin "team-reports".
+   after enabling: team-reports entry = {"enabled": true, "config": {"github": {"token": "example-not-a-token", "orgs": ["example"], "apiBaseUrl": "https://127.0.0.1:9"}}} | plugins.allow = null
+   team-reports package: installed
+healthy after 14s (unit ocfix-gw-ucip-st-fix)
+   after a restart with it enabled: unit active; config refusals: 0
+removed /home/openclaw/.openclaw-ocfix-ucip-st-fix

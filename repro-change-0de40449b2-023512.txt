@@ -1,0 +1,51 @@
+== source package (build under test): /home/openclaw/.cache/openclaw-fixes/pkgs/update-converge-invalid-plugin-config/0de40449b2/openclaw-2026.12.10.tgz
+== sha256: b91d82ba57501fc6
+== bug: build under test -> /home/openclaw/projects/openclaw-fixes/.cache/pr/update-converge-invalid-plugin-config/target/openclaw-2026.12.11.tgz, config enables team-reports without settings
+   bench rc=1 pid=1328230
+   Gateway journal (880 lines of our unit): 11 refusal line(s) for team-reports config: - plugins.entries.team-reports.config.github: invalid config: must have required property 'github'
+   Gateway log tells the user: None
+   update ok=False served=2026.12.11 cliStatus=None probeDowntimeMs=261456
+   checks={"cliExit0": false, "settled": true, "runSucceeded": false, "trialCommitted": false, "servesTarget": true, "probeValid": true, "recovered": false}
+   detail: 
+   when the update started (2026-12-15T08:21:48.989Z): entry = {"enabled": true}, installed = True
+   config after update: plugins.entries.team-reports = {"enabled": true}
+   team-reports installed at: npm/projects/openclaw-team-reports-433a734751/node_modules/@openclaw/team-reports
+VERDICT {"ok": false, "entry": {"enabled": true}, "installed": true, "before": {"enabled": true}, "installedBefore": true}
+== control: build under test -> /home/openclaw/projects/openclaw-fixes/.cache/pr/update-converge-invalid-plugin-config/target/openclaw-2026.12.11.tgz, minimal config (no team-reports)
+   bench rc=0 pid=1368679
+   Gateway journal (483 lines of our unit): 0 refusal line(s) for team-reports config
+   Gateway log tells the user: None
+   update ok=True served=2026.12.11 cliStatus=succeeded probeDowntimeMs=20236
+   checks={"cliExit0": true, "settled": true, "runSucceeded": true, "trialCommitted": true, "servesTarget": true, "probeValid": true, "recovered": true}
+   when the update started (2026-12-15T08:29:57.895Z): entry = null, installed = False
+   config after update: plugins.entries.team-reports = null
+   team-reports installed at: nowhere
+VERDICT {"ok": true, "entry": null, "installed": false, "before": null, "installedBefore": false}
+== repair: openclaw update repair installs team-reports itself (the Gateway never ran)
+== build under test: 0de40449b2/openclaw-2026.12.10.tgz
+test gateway 'ucip-base-rp': OpenClaw 2026.12.10, profile ocfix-ucip-base-rp, port 19889, dir /home/openclaw/.openclaw-ocfix-ucip-base-rp
+before:
+   team-reports entry = {"enabled": true}
+   not installed
+$ openclaw update repair
+Updating plugins...
+Installed missing configured plugin "codex" from @openclaw/codex@2026.12.10.
+Installed missing configured plugin "team-reports" from @openclaw/team-reports@2026.12.10.
+Plugin updates: 2 updated, 0 unchanged.
+   ...
+└  Doctor complete.
+Update finalization completed with warnings.
+   exit 0
+   plugin step tells the user: 0
+   Doctor quarantined it: 2
+after:
+   team-reports entry = {"enabled": false}
+   installed
+$ openclaw config validate
+Config valid: ~/.openclaw-ocfix-ucip-base-rp/openclaw.json
+Gateway start after the repair:
+healthy after 48s (unit ocfix-gw-ucip-base-rp)
+   unit active
+removed /home/openclaw/.openclaw-ocfix-ucip-base-rp
+== saved: /home/openclaw/projects/openclaw-fixes/.cache/pr/update-converge-invalid-plugin-config/runs/20261215T022046-ucip-base
+RESULT: FAIL - bug=fail control=pass repair=fail (see /home/openclaw/projects/openclaw-fixes/.cache/pr/update-converge-invalid-plugin-config/runs/20261215T022046-ucip-base)

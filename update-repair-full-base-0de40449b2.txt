@@ -1,0 +1,630 @@
+[update finalize] finalize:preflight: in_progress
+[update finalize] finalize:preflight: completed
+[update finalize] finalize:targetConfigValidation: in_progress
+[update finalize] finalize:targetConfigValidation: completed
+[update finalize] finalize:configSnapshot: in_progress
+[update finalize] finalize:configSnapshot: completed
+[update finalize] finalize:doctor: in_progress
+Doctor: Update schema admission
+Doctor: startup
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: schema admission
+Doctor: state database repair
+Doctor: database migrations
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+Doctor: config flow
+Doctor: state schema
+Doctor: Config repairs
+Doctor: contributions
+Doctor: contributions (10s elapsed)
+Doctor: external config
+Doctor: maintenance ready
+Doctor: sqlite reclamation
+Doctor: maintenance finish
+Doctor: maintenance release
+[update finalize] pre-plugin doctor: completed
+[update finalize] diagnostic:pre-plugin doctor: completed: Doctor sections: startup 0.0 s, retained-runtimes 0.1 s, maintenance.preserve-original-state 0.3 s, maintenance.begin 0.8 s, schema-admission 0.0 s, state-database-repair 0.0 s, database-migrations 0.1 s, heartbeat-migration-backups 0.7 s, state-schema 0.0 s, config-flow 5.0 s, legacy-cron.crontab 0.0 s, legacy-cron.store 0.1 s, legacy-cron.execution-context 0.0 s, contributions 13.3 s, external-config 0.0 s, maintenance-ready 0.2 s, sqlite-reclamation 0.6 s, maintenance.finish 0.0 s, maintenance.release 0.0 s; slowest contributions: write-config-migrations 3.0 s, auth-profile-migration 1.8 s, memory-search 1.7 s, session-transcripts 1.6 s, structured-health-repairs 0.7 s
+[update finalize] 2 plugins will converge after the parent releases install records.
+[update finalize] warning:finalize:doctor:2: completed: core/doctor/codex-session-routes: Plugin "codex" is unavailable: The configured Codex plugin was not found. Install it with openclaw plugins install @openclaw/codex. Run `openclaw doctor --fix`.
+Doctor: Update schema admission
+Doctor: startup
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: schema admission
+Doctor: state database repair
+Doctor: database migrations
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+Doctor: config flow
+Doctor: state write admission
+Doctor: stale update runs
+Doctor: state migrations import
+Doctor: state dir migrations
+Doctor: legacy config migration
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: state schema
+Doctor: retired state repair
+Doctor: session entry state
+Doctor: plugin plan import
+Doctor: plugin plan
+Doctor: plugin payload verification import
+Doctor: plugin payload verification
+[state-migrations] Plugin "codex" data/settings upgrade is unfinished: Package convergence must wait until the updating parent releases its install records. Your existing data and settings have been kept. Let the current update or repair finish. If this warning remains afterward, run "openclaw update repair", then "openclaw doctor --fix" to retry the upgrade. pluginId=codex reason="Package convergence must wait until the updating parent releases its install records." action="openclaw update repair" status=pending
+[state-migrations] Plugin "team-reports" data/settings upgrade is unfinished: Package convergence must wait until the updating parent releases its install records. Your existing data and settings have been kept. Let the current update or repair finish. If this warning remains afterward, run "openclaw update repair", then "openclaw doctor --fix" to retry the upgrade. pluginId=team-reports reason="Package convergence must wait until the updating parent releases its install records." action="openclaw update repair" status=pending
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: cron repair import
+Doctor: cron repair
+Doctor: cron policy scan
+Doctor: legacy state migrations
+Doctor: retired a2ui widgets
+Doctor: relative session store
+Doctor: automatic config repair
+Doctor: heartbeat retirement
+Config warnings: plugins.entries.codex: Plugin "codex" settings cannot be checked until its data/settings upgrade finishes. Your existing settings have been kept. Run "openclaw update status" for repair details.; plugins.entries.team-reports: Plugin "team-reports" settings cannot be checked until its data/settings upgrade finishes. Your existing settings have been kept. Run "openclaw update status" for repair details.
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: Config repairs
+Doctor: contributions
+Doctor: Write config migrations
+Doctor: Agent database admission
+Doctor: core/doctor/agent-database-admission: check
+Doctor: Native helpers and child pipes
+Doctor: core/doctor/appcontainer-spawn: check
+Doctor: core/doctor/native-status: check
+Doctor: Auth profile migration
+Doctor: Auth profiles
+Doctor: Gateway auth
+Doctor: Node hosting preconditions
+Doctor: core/doctor/node-hosting-preconditions: check
+Doctor: Plugin health inspection and repair
+Doctor: openai/daybreak-alias-retirement: check
+Doctor: skill-workshop/tool-policy: check
+Doctor: Legacy state
+Doctor: core/doctor/removed-workspaces-state: check
+Doctor: core/doctor/session-archive-read-cache: check
+Doctor: Chat history
+Doctor: Agent memory schema
+Doctor: Legacy plugin manifests
+Doctor: Configured plugin repair
+Doctor: Plugin registry
+Doctor: Legacy plugin captures
+Doctor: Updater runtimes
+Doctor: Stale runtime build
+Doctor: core/doctor/stale-runtime-build: check
+Doctor: State integrity
+Doctor: Codex session routes
+Doctor: Telegram General-topic conversations
+Doctor: core/doctor/telegram-general-topic-conversations: check
+Doctor: Chat history headers
+Doctor: Chat history labels
+Doctor: Config audit
+Doctor: Legacy cron
+Doctor: contributions (10s elapsed)
+Doctor: Sandbox
+Doctor: Gateway services
+Doctor: Channel package-state capabilities
+Doctor: core/doctor/channel-package-state-capabilities: check
+Doctor: Startup channel maintenance
+Doctor: systemd linger
+Doctor: Skills
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Gateway health
+Doctor: Memory search
+Doctor: Write config
+Doctor: Final config validation
+Doctor: external config
+Doctor: maintenance ready
+Doctor: sqlite reclamation
+Doctor: maintenance finish
+Doctor: maintenance release
+[update] Doctor changed config key: agents.
+[update] Doctor changed config key: meta.
+[update] Doctor changed config key: plugins.
+[update] Doctor changed config key: wizard.
+[update] Doctor migration: Recorded webhook listener decisions; removed pins will not be recreated.
+[update] Doctor migration: claude-cli agent runtime configured, enabled automatically.
+[update finalize] finalize:doctor: completed
+[update finalize] finalize:plugins: in_progress
+[update finalize] finalize:plugins: completed
+[update finalize] finalize:targetConfigConvergence: in_progress
+Doctor: Update schema admission
+Doctor: startup
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: schema admission
+Doctor: state database repair
+Doctor: database migrations
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+Doctor: config flow
+Doctor: state schema
+Doctor: config flow (10s elapsed)
+Doctor: Config repairs
+Doctor: contributions
+Doctor: contributions (10s elapsed)
+Doctor: external config
+Doctor: maintenance ready
+Doctor: sqlite reclamation
+Doctor: maintenance finish
+Doctor: maintenance release
+[update finalize] post-plugin doctor: completed
+[update finalize] diagnostic:post-plugin doctor: completed: Doctor sections: startup 0.0 s, retained-runtimes 0.1 s, maintenance.preserve-original-state 0.3 s, maintenance.begin 0.8 s, schema-admission 0.0 s, state-database-repair 0.0 s, database-migrations 0.1 s, heartbeat-migration-backups 0.7 s, state-schema 0.0 s, config-flow 13.4 s, legacy-cron.crontab 0.0 s, legacy-cron.store 0.1 s, legacy-cron.execution-context 0.0 s, contributions 14.5 s, external-config 0.0 s, maintenance-ready 0.2 s, sqlite-reclamation 0.5 s, maintenance.finish 0.0 s, maintenance.release 0.2 s; slowest contributions: session-transcripts 4.2 s, auth-profile-migration 1.9 s, memory-search 1.3 s, plugin-registry 1.1 s, state-integrity 0.5 s
+Doctor: Update schema admission
+Doctor: startup
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: schema admission
+Doctor: state database repair
+Doctor: database migrations
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+Doctor: config flow
+Doctor: state write admission
+Doctor: stale update runs
+Doctor: state migrations import
+Doctor: state dir migrations
+Doctor: legacy config migration
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: state schema
+Doctor: retired state repair
+Doctor: session entry state
+Doctor: plugin plan import
+Doctor: plugin plan
+Doctor: plugin convergence import
+Doctor: plugin convergence
+[state-migrations] Plugin "codex" data/settings upgrade is unfinished: Package convergence must wait until the updating parent releases its install records. Your existing data and settings have been kept. Run "openclaw update repair", then "openclaw doctor --fix" to retry the upgrade. pluginId=codex reason="Package convergence must wait until the updating parent releases its install records." action="openclaw update repair" status=pending
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: cron repair import
+Doctor: cron repair
+Doctor: cron policy scan
+Doctor: legacy state migrations
+Doctor: retired a2ui widgets
+Doctor: config flow (10s elapsed)
+[state-migrations] Plugin "codex" data/settings upgrade is unfinished: The installed plugin has not confirmed that its saved data and settings are ready for this version. If Doctor cannot finish the upgrade, report this warning to the plugin maintainer. Your existing data and settings have been kept. Run "openclaw doctor --fix" to retry the upgrade. pluginId=codex reason="The installed plugin has not confirmed that its saved data and settings are ready for this version. If Doctor cannot finish the upgrade, report this warning to the plugin maintainer." action="openclaw doctor --fix" status=pending
+[state-migrations] Plugin "team-reports" version "2026.12.10": no plugin migration contract. No migration ran; existing data and settings have been kept.
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: relative session store
+Doctor: Config repairs
+Doctor: contributions
+Doctor: Write config migrations
+Doctor: Agent database admission
+Doctor: core/doctor/agent-database-admission: check
+Doctor: Native helpers and child pipes
+Doctor: core/doctor/appcontainer-spawn: check
+Doctor: core/doctor/native-status: check
+Doctor: Auth profile migration
+[plugins] Plugin "codex" data/settings upgrade is unfinished: The installed plugin has not confirmed that its saved data and settings are ready for this version. If Doctor cannot finish the upgrade, report this warning to the plugin maintainer. Your existing data and settings have been kept. Run "openclaw doctor --fix" to retry the upgrade.
+Doctor: Auth profiles
+Doctor: Gateway auth
+Doctor: Node hosting preconditions
+Doctor: core/doctor/node-hosting-preconditions: check
+Doctor: Plugin health inspection and repair
+Doctor: codex/native-profile-recovery: check
+Doctor: openai/daybreak-alias-retirement: check
+Doctor: skill-workshop/tool-policy: check
+Doctor: Legacy state
+Doctor: core/doctor/removed-workspaces-state: check
+Doctor: core/doctor/session-archive-read-cache: check
+Doctor: Chat history
+Doctor: Agent memory schema
+Doctor: Legacy plugin manifests
+Doctor: Configured plugin repair
+Doctor: Plugin registry
+Doctor: contributions (10s elapsed)
+Doctor: Legacy plugin captures
+Doctor: Updater runtimes
+Doctor: Stale runtime build
+Doctor: core/doctor/stale-runtime-build: check
+Doctor: State integrity
+Doctor: Codex session routes
+Doctor: Telegram General-topic conversations
+Doctor: core/doctor/telegram-general-topic-conversations: check
+Doctor: Chat history headers
+Doctor: Chat history labels
+Doctor: Config audit
+Doctor: Legacy cron
+Doctor: Sandbox
+Doctor: Gateway services
+Doctor: Channel package-state capabilities
+Doctor: core/doctor/channel-package-state-capabilities: check
+Doctor: Startup channel maintenance
+Doctor: systemd linger
+Doctor: Skills
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Gateway health
+Doctor: Memory search
+Doctor: Write config
+Doctor: Final config validation
+Doctor: external config
+Doctor: maintenance ready
+Doctor: sqlite reclamation
+Doctor: maintenance finish
+Doctor: maintenance release
+[update] Doctor changed config key: plugins.
+[update] Doctor changed config key: wizard.
+[update] Doctor migration: - plugins.entries: quarantined 1 invalid plugin config (team-reports)
+[update finalize] warning:finalize:doctor:0: completed: core/doctor/codex-session-routes: Plugin "codex" is unavailable: The configured Codex plugin was not found. Install it with openclaw plugins install @openclaw/codex. Run `openclaw doctor --fix`.
+[update finalize] finalize:targetConfigConvergence: completed
+[update finalize] warning:finalize:plugins:0: completed: WARNING: openclaw.json contains plaintext secret-bearing config fields.
+[update finalize] finalize:completionCache: in_progress
+[update finalize] finalize:completionCache: completed
+┌  OpenClaw doctor
+│
+◇  Doctor warnings ────────────────────────────────────────────────────────╮
+│                                                                          │
+│  - Plugin "codex" data/settings upgrade is unfinished: Package           │
+│    convergence must wait until the updating parent releases its install  │
+│    records. Your existing data and settings have been kept. Let the      │
+│    current update or repair finish. If this warning remains afterward,   │
+│    run "openclaw update repair", then "openclaw doctor --fix" to retry   │
+│    the upgrade.                                                          │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor warnings ────────────────────────────────────────────────────────╮
+│                                                                          │
+│  - Plugin "team-reports" data/settings upgrade is unfinished: Package    │
+│    convergence must wait until the updating parent releases its install  │
+│    records. Your existing data and settings have been kept. Let the      │
+│    current update or repair finish. If this warning remains afterward,   │
+│    run "openclaw update repair", then "openclaw doctor --fix" to retry   │
+│    the upgrade.                                                          │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ─────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Migrated legacy config keys in the active openclaw.json:                │
+│  - agents.defaults.models["anthropic/*"]: added the claude-cli runtime   │
+│    so Claude models not seeded at Claude CLI sign-in run through Claude  │
+│    Code instead of failing without an Anthropic API key.                 │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Update Doctor scope ────────────────────────────────────────────────────╮
+│                                                                          │
+│  Omitted during update: Node runtime, Runtime capabilities, Gateway      │
+│  config, Database engines, Claude CLI, Gmail Gog, Command owner, Legacy  │
+│  plugin dependencies, Stale plugin runtime symlinks, Retained update     │
+│  database snapshots, UI protocol freshness, Disk space, Project clones,  │
+│  Session maintenance limits, SQLite database size, Channel ingress dead  │
+│  letters, Session snapshots, Codex bwrap sandbox, Host desktop, Default  │
+│  account routing, Security, Web fetch proxy, Bundle LSP environment,     │
+│  GitHub projects, Browser, OAuth TLS, Hooks model, Saved model output    │
+│  caps, Model references, ACP agent model, Provider catalog projection,   │
+│  Local audio acceleration, Runtime tool schemas, Skill Workshop tool     │
+│  policy, Workspace status, Workspace alias, Model allowlist, Bootstrap   │
+│  size, Memory provenance, Shell completion, WhatsApp responsiveness,     │
+│  Device pairing, Gateway daemon, Workspace suggestions.                  │
+│  Run `openclaw doctor` after the update to inspect these diagnostics.    │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────────────────────────────────────╮
+│                                                                 │
+│  Recorded webhook listener decisions; removed pins will not be  │
+│  recreated.                                                     │
+│  Recorded webhook listener decisions; removed pins will not be  │
+│  recreated.                                                     │
+│  Recorded webhook listener decisions; removed pins will not be  │
+│  recreated.                                                     │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ──────────────────────────────────────────────╮
+│                                                               │
+│  claude-cli agent runtime configured, enabled automatically.  │
+│                                                               │
+├───────────────────────────────────────────────────────────────╯
+Updated config: ~/.openclaw-ocfix-ucip-base-rp/openclaw.json (original backup unavailable; check the rolling .bak history)
+Update changed config; pre-update backup: ~/.openclaw-ocfix-ucip-base-rp/openclaw.json.pre-update
+│
+◇  Plugin registry ─────────────────────────────────────────╮
+│                                                           │
+│  Plugin registry rebuilt: 49/80 enabled plugins indexed.  │
+│                                                           │
+├───────────────────────────────────────────────────────────╯
+│
+◇  State integrity ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  - OAuth dir not present (~/.openclaw-ocfix-ucip-base-rp/credentials).  │
+│    Skipping create because no WhatsApp/pairing channel config is        │
+│    active.                                                              │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Backups ───────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  No successful backup is recorded.                                      │
+│  Create one now with openclaw --profile ocfix-ucip-base-rp backup       │
+│  create.                                                                │
+│  Schedule versioned backups with openclaw --profile ocfix-ucip-base-rp  │
+│  backup enable --repository <dir>.                                      │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Skills ────────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  28 allowed skills are not usable in this environment (missing          │
+│  binaries, env vars, or config).                                        │
+│  - 1password, blogwatcher, blucli, camsnap, coding-agent, eightctl,     │
+│    gemini, gifgrep, gog, goplaces, himalaya, mcporter, model-usage,     │
+│    nano-pdf, obsidian, openai-whisper, openai-whisper-api, openhue,     │
+│    oracle, ordercli, sag, sherpa-onnx-tts, songsee, sonoscli,           │
+│    spotify-player, summarize, trello, xurl                              │
+│  Missing local binaries may exist on paired nodes; these skills remain  │
+│  enabled.                                                               │
+│  Disable unused skills: openclaw --profile ocfix-ucip-base-rp doctor    │
+│  --fix                                                                  │
+│  Inspect details: openclaw --profile ocfix-ucip-base-rp skills check    │
+│  --agent <id> or openclaw --profile ocfix-ucip-base-rp skills info      │
+│  <name> --agent <id>                                                    │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Gateway ─────────────────────────────────────────────╮
+│                                                       │
+│  Gateway health will be checked after Doctor repair.  │
+│                                                       │
+├───────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Remember across conversations is effectively enabled for agent "main",  │
+│  but the Active Memory plugin is disabled. Set                           │
+│  plugins.entries.active-memory.enabled=true, or set                      │
+│  memory.search.rememberAcrossConversations to false.                     │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────╮
+│                                              │
+│  Dreaming: enabled (cadence 0 3 * * *).      │
+│  Last recorded dreaming run: none recorded.  │
+│  Next scheduled run: cron disabled.          │
+│                                              │
+├──────────────────────────────────────────────╯
+Fix now:
+- Plugin "codex" is unavailable: The configured Codex plugin was not found. Install it with openclaw plugins install @openclaw/codex. Run `openclaw doctor --fix`.
+  Docs: https://docs.openclaw.ai/cli/doctor/running#understanding-findings
+│
+└  Doctor complete.
+
+Updating plugins...
+Installed missing configured plugin "codex" from @openclaw/codex@2026.12.10.
+Installed missing configured plugin "team-reports" from @openclaw/team-reports@2026.12.10.
+Plugin updates: 2 updated, 0 unchanged.
+┌  OpenClaw doctor
+│
+◇  Update history ────────────────────────────────────────────────────────╮
+│                                                                         │
+│  Recorded warnings from update 234facf1-8c3b-4224-8a15-45337ae12483 (a  │
+│  later repair may have resolved them):                                  │
+│  Plugin "codex" data/settings upgrade is unfinished: Package            │
+│  convergence must wait until the updating parent releases its install   │
+│  records. Your existing data and settings have been kept. Let the       │
+│  current update or repair finish. If this warning remains afterward,    │
+│  run "openclaw update repair", then "openclaw doctor --fix" to retry    │
+│  the upgrade.                                                           │
+│  Plugin "team-reports" data/settings upgrade is unfinished: Package     │
+│  convergence must wait until the updating parent releases its install   │
+│  records. Your existing data and settings have been kept. Let the       │
+│  current update or repair finish. If this warning remains afterward,    │
+│  run "openclaw update repair", then "openclaw doctor --fix" to retry    │
+│  the upgrade.                                                           │
+│  core/doctor/codex-session-routes: Plugin "codex" is unavailable: The   │
+│  configured Codex plugin was not found. Install it with openclaw        │
+│  plugins install @openclaw/codex. Run `openclaw doctor --fix`.          │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+[state-migrations] Deferred state migration settled for plugin "team-reports".
+│
+◇  Doctor warnings ────────────────────────────────────────────────────╮
+│                                                                      │
+│  - Plugin "team-reports" version "2026.12.10": no plugin migration   │
+│    contract. No migration ran; existing data and settings have been  │
+│    kept.                                                             │
+│                                                                      │
+├──────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor warnings ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  - Plugin "codex" data/settings upgrade is unfinished: The installed    │
+│    plugin has not confirmed that its saved data and settings are ready  │
+│    for this version. If Doctor cannot finish the upgrade, report this   │
+│    warning to the plugin maintainer. Your existing data and settings    │
+│    have been kept. Run "openclaw doctor --fix" to retry the upgrade.    │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Update Doctor scope ────────────────────────────────────────────────────╮
+│                                                                          │
+│  Omitted during update: Node runtime, Runtime capabilities, Gateway      │
+│  config, Database engines, Claude CLI, Gmail Gog, Command owner, Legacy  │
+│  plugin dependencies, Stale plugin runtime symlinks, Retained update     │
+│  database snapshots, UI protocol freshness, Disk space, Project clones,  │
+│  Session maintenance limits, SQLite database size, Channel ingress dead  │
+│  letters, Session snapshots, Codex bwrap sandbox, Host desktop, Default  │
+│  account routing, Security, Web fetch proxy, Bundle LSP environment,     │
+│  GitHub projects, Browser, OAuth TLS, Hooks model, Saved model output    │
+│  caps, Model references, ACP agent model, Provider catalog projection,   │
+│  Local audio acceleration, Runtime tool schemas, Skill Workshop tool     │
+│  policy, Workspace status, Workspace alias, Model allowlist, Bootstrap   │
+│  size, Memory provenance, Shell completion, WhatsApp responsiveness,     │
+│  Device pairing, Gateway daemon, Workspace suggestions.                  │
+│  Run `openclaw doctor` after the update to inspect these diagnostics.    │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────────────────────────────────────────────╮
+│                                                                         │
+│  - plugins.entries: quarantined 1 invalid plugin config (team-reports)  │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+Updated config: ~/.openclaw-ocfix-ucip-base-rp/openclaw.json (original backup unavailable; check the rolling .bak history)
+Update changed config; pre-update backup: ~/.openclaw-ocfix-ucip-base-rp/openclaw.json.pre-update
+[state-migrations] Deferred state migration completed for plugin "codex".
+│
+◇  Plugin registry ───────────────────────────────────────────╮
+│                                                             │
+│  Plugin registry refreshed: 50/82 enabled plugins indexed.  │
+│                                                             │
+├─────────────────────────────────────────────────────────────╯
+│
+◇  State integrity ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  - OAuth dir not present (~/.openclaw-ocfix-ucip-base-rp/credentials).  │
+│    Skipping create because no WhatsApp/pairing channel config is        │
+│    active.                                                              │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Backups ───────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  No successful backup is recorded.                                      │
+│  Create one now with openclaw --profile ocfix-ucip-base-rp backup       │
+│  create.                                                                │
+│  Schedule versioned backups with openclaw --profile ocfix-ucip-base-rp  │
+│  backup enable --repository <dir>.                                      │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Skills ────────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  28 allowed skills are not usable in this environment (missing          │
+│  binaries, env vars, or config).                                        │
+│  - 1password, blogwatcher, blucli, camsnap, coding-agent, eightctl,     │
+│    gemini, gifgrep, gog, goplaces, himalaya, mcporter, model-usage,     │
+│    nano-pdf, obsidian, openai-whisper, openai-whisper-api, openhue,     │
+│    oracle, ordercli, sag, sherpa-onnx-tts, songsee, sonoscli,           │
+│    spotify-player, summarize, trello, xurl                              │
+│  Missing local binaries may exist on paired nodes; these skills remain  │
+│  enabled.                                                               │
+│  Disable unused skills: openclaw --profile ocfix-ucip-base-rp doctor    │
+│  --fix                                                                  │
+│  Inspect details: openclaw --profile ocfix-ucip-base-rp skills check    │
+│  --agent <id> or openclaw --profile ocfix-ucip-base-rp skills info      │
+│  <name> --agent <id>                                                    │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Gateway ─────────────────────────────────────────────╮
+│                                                       │
+│  Gateway health will be checked after Doctor repair.  │
+│                                                       │
+├───────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Remember across conversations is effectively enabled for agent "main",  │
+│  but the Active Memory plugin is disabled. Set                           │
+│  plugins.entries.active-memory.enabled=true, or set                      │
+│  memory.search.rememberAcrossConversations to false.                     │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────╮
+│                                              │
+│  Dreaming: enabled (cadence 0 3 * * *).      │
+│  Last recorded dreaming run: none recorded.  │
+│  Next scheduled run: cron disabled.          │
+│                                              │
+├──────────────────────────────────────────────╯
+│
+└  Doctor complete.
+Update finalization completed with warnings.

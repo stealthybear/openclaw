@@ -1,0 +1,26 @@
+== build under test: published 2026.12.12, unchanged
+== stable tarball sha1 031d86a731fa15914cf118f1a55e20aa4fe35f5a (npm dist.shasum 031d86a731fa15914cf118f1a55e20aa4fe35f5a)
+== stable: openclaw-2026.12.12.tgz -> build under test: ucip-npm11.pM6m/openclaw-2026.12.12.tgz
+test gateway 'ucip-st-fix': OpenClaw 2026.12.12, profile ocfix-ucip-st-fix, port 19889, dir /home/openclaw/.openclaw-ocfix-ucip-st-fix
+healthy after 11s (unit ocfix-gw-ucip-st-fix)
+stopped
+   stored by stable, plugin switched on: team-reports entry = {"enabled": true} | plugins.allow = ["anthropic", "codex", "openai"]
+   team-reports package: not installed
+test gateway 'ucip-st-fix': now OpenClaw 2026.12.12 (/tmp/npm/openclaw-2026.12.12.tgz)
+healthy after 15s (unit ocfix-gw-ucip-st-fix)
+   after first start of the build: team-reports entry = {"enabled": true} | plugins.allow = ["anthropic", "codex", "openai"]
+   team-reports package: installed
+   other settings unchanged: True 
+   disable notices in the Gateway log: 0
+   Gateway log:
+healthy after 14s (unit ocfix-gw-ucip-st-fix)
+   after a plain restart: unit active; config refusals: 2
+   following the notice: example settings written to plugins.entries.team-reports.config, then
+   $ openclaw plugins enable team-reports
+   exit 1
+   [openclaw] Reason: plugin "team-reports" could not be enabled (blocked by allowlist)
+   after enabling: team-reports entry = {"enabled": true, "config": {"github": {"token": "example-not-a-token", "orgs": ["example"], "apiBaseUrl": "https://127.0.0.1:9"}}} | plugins.allow = ["anthropic", "codex", "openai"]
+   team-reports package: installed
+healthy after 14s (unit ocfix-gw-ucip-st-fix)
+   after a restart with it enabled: unit active; config refusals: 0
+removed /home/openclaw/.openclaw-ocfix-ucip-st-fix

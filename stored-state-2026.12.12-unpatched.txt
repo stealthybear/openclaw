@@ -1,0 +1,17 @@
+== control: published 2026.12.12 (npm latest) kept, no fix
+== stable tarball sha1 031d86a731fa15914cf118f1a55e20aa4fe35f5a (npm dist.shasum 031d86a731fa15914cf118f1a55e20aa4fe35f5a)
+== stable: openclaw-2026.12.12.tgz -> build under test: ucip-npm11.pM6m/openclaw-2026.12.12.tgz
+test gateway 'ucip-st-base': OpenClaw 2026.12.12, profile ocfix-ucip-st-base, port 19890, dir /home/openclaw/.openclaw-ocfix-ucip-st-base
+healthy after 21s (unit ocfix-gw-ucip-st-base)
+stopped
+   stored by stable, plugin switched on: team-reports entry = {"enabled": true}
+test gateway 'ucip-st-base': now OpenClaw 2026.12.12 (/tmp/npm/openclaw-2026.12.12.tgz)
+healthy after 22s (unit ocfix-gw-ucip-st-base)
+   after first start of the build: team-reports entry = {"enabled": true}
+   other settings unchanged: True 
+   Gateway log:
+2026-12-15T03:40:10.055-06:00 [ws] ⇄ res ✗ plugins.reload 12608ms errorCode=UNAVAILABLE errorMessage=Error: Plugin runtime application requires a valid persisted config.
+2026-12-15T03:40:10.066-06:00 [update-run] GatewayClientRequestError: Error: Plugin runtime application requires a valid persisted config.
+more: ocfix gw log ucip-st-base
+   after a plain restart: unit inactive; config refusals: 1
+removed /home/openclaw/.openclaw-ocfix-ucip-st-base

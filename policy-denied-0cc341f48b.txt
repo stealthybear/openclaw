@@ -1,0 +1,20 @@
+== build: 0cc341f48b/openclaw-2026.12.10.tgz, policy: deny
+test gateway 'ucip-ib': OpenClaw 2026.12.10, profile ocfix-ucip-ib, port 19889, dir /home/openclaw/.openclaw-ocfix-ucip-ib
+before:
+   team-reports entry = {"enabled": true} | allow = null | deny = ["team-reports"]
+   not installed
+$ openclaw update repair
+   exit 0
+99:Config warnings: plugins.entries.codex: Plugin "codex" settings cannot be checked until its data/settings upgrade finishes. Your existing settings have been kept. Run "openclaw update status" for repair details.; plugins.entries.team-reports: plugin not installed: team-reports — install the offic
+   disable notice printed: 0
+after:
+   team-reports entry = {"enabled": true} | allow = null | deny = ["team-reports"]
+   not installed
+$ openclaw config validate
+2 warning(s):
+  ! plugins.entries.team-reports: plugin not installed: team-reports — install the official external plugin with: openclaw plugins install npm:@openclaw/team-reports
+  ! plugins.deny: plugin not found: team-reports (stale config entry ignored; remove it from plugins config)
+Gateway start:
+healthy after 17s (unit ocfix-gw-ucip-ib)
+   unit active
+removed /home/openclaw/.openclaw-ocfix-ucip-ib
