@@ -1,0 +1,7 @@
+OWN: sent 1x, saved in the job's chat 0x (want 1x, 1x)
+OTHER: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+PLAIN: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+CLI: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+HANDED: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+MOVED: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+RESULT: FAIL - OWN=1x/0x; OTHER=1x/0x; PLAIN=1x/0x; CLI=1x/0x; HANDED=1x/0x; MOVED=1x/0x

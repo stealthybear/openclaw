@@ -1,0 +1,8 @@
+== OpenClaw version: OpenClaw 2026.12.21 (c06d33f)
+seeded sessionKey=agent:main:main:thread:<tester-id>:954 hasThread=yes
+TG_SAME: saved_in_chat_history=1
+TG_DIFF: saved_in_chat_history=0
+session topic: 954
+TG_SAME: arrived 1x in topic [954], saved 1x (want 1x, 1x) ok
+TG_DIFF: arrived 1x in topic [959], saved 0x (want 1x, 0x) ok
+RESULT: PASS

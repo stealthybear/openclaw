@@ -1,0 +1,8 @@
+OpenClaw 2026.12.21 (c06d33f)
+CHANNEL_OWN: arrived 1x, saved in the job's chat 1x (want 1x, 1x) ok
+CHANNEL_TO_THREAD: arrived 1x, saved in the job's chat 0x (want 1x, 0x) ok
+THREAD_OWN: arrived 1x, saved in the job's chat 1x (want 1x, 1x) ok
+THREAD_OWN_BY_THREADID: arrived 1x, saved in the job's chat 1x (want 1x, 1x) ok
+CHANNEL_CLI: arrived 1x, saved in the job's chat 0x (want 1x, 0x) ok
+THREAD_TO_CHANNEL: arrived 1x, saved in the job's chat 0x (want 1x, 0x) ok
+RESULT: PASS

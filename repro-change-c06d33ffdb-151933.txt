@@ -1,0 +1,11 @@
+healthy after 10s (unit ocfix-gw-toolnew234406)
+[agent/embedded] Codex app-server spawn broker unavailable; using the stdio worker.
+healthy after 12s (unit ocfix-gw-toolnew234406)
+healthy after 12s (unit ocfix-gw-toolnew234406)
+OWN: sent 1x, saved in the job's chat 1x (want 1x, 1x)
+OTHER: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+PLAIN: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+CLI: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+HANDED: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+MOVED: sent 1x, saved in the job's chat 0x (want 1x, 0x)
+RESULT: PASS - OWN=1x/1x; OTHER=1x/0x; PLAIN=1x/0x; CLI=1x/0x; HANDED=1x/0x; MOVED=1x/0x
