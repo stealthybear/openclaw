@@ -1,0 +1,11 @@
+-- seeding Telegram route on agent:main:main via inbound tg-stub message
+-- after seed turn: telegram sendMessage=1, model requests=1
+-- triggering agent --deliver turn (proxy will hold 200 OK for 2.5s after Telegram receives sendMessage)
+-- sending graceful gateway stop (SIGTERM) while sendMessage 200 OK is in flight
+-- before restart (for agent --deliver turn): telegram sendMessage=1, model requests=1
+-- stored session after stop: status=None abortedLastRun=None lastRunId=None pendingFinalDelivery.sourceRunId=None deliveries.state=[]
+-- restarting stubs + gateway to observe startup restart-resume behavior
+-- after restart (before any new user message): telegram sendMessage=1, model requests=1
+2026-12-16T21:11:41.515-06:00 [restart-resume] startup restart resume outcome: {"agentId":"main","sessionKey":"agent:main:main","outcome":"resumed"}
+2026-12-16T21:11:41.533-06:00 [restart-resume] startup restart resume: [{"agentId":"main","resumed":1,"parked":0,"skipped":0,"reasons":{}}]
+RESULT: FAIL - startup regenerated already-delivered turn (after_sends=1, after_models=1)
