@@ -1,0 +1,76 @@
+== restricted: tools.deny ["nodes"] (contained Antigravity turn using OpenClaw MCP)
+config: tools.deny=["nodes"] model=acp-antigravity/gemini-4-neon agy=1.5.29
+healthy after 23s (unit ocfix-gw-agyproj-fix)
+-- chat output --
+after 20s:
+sendChatAction: 
+sendChatAction: 
+sendChatAction: 
+sendMessage: <b>Working</b>
+📖 <b>Read</b>
+sendChatAction: 
+editMessageText: <b>Working</b>
+🛠️ <b>Exec</b> <i>running</i>
+sendChatAction: 
+editMessageText: <b>Working</b>
+📖 <b>Read</b>
+sendChatAction: 
+sendMessage: Linux PROJ-002725-OK
+session_key=agent:main:main
+-- sessions_history(view='exec') --
+{
+  "sessionKey": "agent:main:main",
+  "view": "exec",
+  "messages": [
+    {
+      "toolCallId": "call_4471924143535443826",
+      "messageId": "26ddc7ad-a0f9-43dc-ad6a-2b5fd50f5be8",
+      "timestamp": 1797056914643,
+      "command": "uname -a",
+      "resultMessageId": "b7bd0460-8b6a-41cc-8708-8d74b19f3736"
+    }
+  ],
+  "truncated": false,
+  "droppedMessages": false,
+  "contentTruncated": false,
+  "contentRedacted": false,
+  "bytes": 394,
+  "totalMessages": 11,
+  "hasMore": false
+}
+-- sessions_history(view='files') --
+{
+  "sessionKey": "agent:main:main",
+  "view": "files",
+  "messages": [
+    {
+      "toolCallId": "call_7200347310244823795",
+      "messageId": "4536e3ef-880c-4873-b338-b37aa5a8672d",
+      "timestamp": 1797056908042,
+      "resultMessageId": "9060fb6b-9145-4cb6-9aca-36bc15b0deaf"
+    },
+    {
+      "toolCallId": "call_7200347310244825126",
+      "messageId": "8821171f-c0a7-431d-bcea-4f6e6b5694f4",
+      "timestamp": 1797056908075,
+      "resultMessageId": "ed1a86c1-b492-4851-8a53-72035a2d619a"
+    },
+    {
+      "toolCallId": "call_4471924143535443665",
+      "messageId": "4794983b-f8c8-418c-84d0-9424fe61a9ff",
+      "timestamp": 1797056915209,
+      "operation": "read",
+      "path": "/tmp/agy-proj-marker-002725.txt",
+      "status": "returned",
+      "resultMessageId": "0257a56c-1708-41dc-a99f-c58aa5b98d70"
+    }
+  ],
+  "truncated": true,
+  "droppedMessages": false,
+  "contentTruncated": true,
+  "contentRedacted": false,
+  "bytes": 804,
+  "totalMessages": 11,
+  "hasMore": false
+}
+RESULT: PASS - view=exec has uname -a (with result) and view=files has read /tmp/agy-proj-marker-002725.txt (returned, with result)
