@@ -1,0 +1,45 @@
+diff --git a/apps/android/app/src/main/java/ai/openclaw/app/AndroidScreenshotFixture.kt b/apps/android/app/src/main/java/ai/openclaw/app/AndroidScreenshotFixture.kt
+index af9cc4ab4b7..561287374b1 100644
+--- a/apps/android/app/src/main/java/ai/openclaw/app/AndroidScreenshotFixture.kt
++++ b/apps/android/app/src/main/java/ai/openclaw/app/AndroidScreenshotFixture.kt
+@@ -816,11 +816,17 @@ internal object AndroidScreenshotFixture {
+       put("sessionId", JsonPrimitive("screenshot-session"))
+       put("thinkingLevel", JsonPrimitive("low"))
+       putJsonArray("messages") {
+-        repeat(24) { index ->
++        repeat(200) { index ->
+           add(
+             chatMessage(
+-              role = "assistant",
+-              content = "Earlier discussion ${index + 1}: keep the release note concise and describe the user-visible change.",
++              role = if (index % 2 == 0) "user" else "assistant",
++              content =
++                if (index % 2 == 0) {
++                  "Turn ${index + 1}: Check the Android chat scroll and typing latency on long sessions and summarize what still needs work."
++                } else {
++                  "Earlier discussion ${index + 1}: keep the release note concise and describe the user-visible change.\n\n" +
++                    "- Verified message list item ${index + 1}\n- Checked markdown and code rendering:\n\n```kotlin\nval turn = ${index + 1}\n```"
++                },
+               timestamp = 1_783_550_000_000 + index * 10_000L,
+             ),
+           )
+diff --git a/apps/android/app/src/main/java/ai/openclaw/app/ui/chat/ChatScreen.kt b/apps/android/app/src/main/java/ai/openclaw/app/ui/chat/ChatScreen.kt
+index cafde73acfc..d809e6eacb4 100644
+--- a/apps/android/app/src/main/java/ai/openclaw/app/ui/chat/ChatScreen.kt
++++ b/apps/android/app/src/main/java/ai/openclaw/app/ui/chat/ChatScreen.kt
+@@ -364,6 +364,7 @@ internal fun ChatScreen(
+   tabletopPanes: TabletopPaneBounds? = null,
+   features: List<DisplayFeature> = emptyList(),
+ ) {
++  android.util.Log.i("ChatTypingBench", "ChatScreen.compose")
+   val messages by viewModel.chatMessages.collectAsState()
+   val sideAnswers by viewModel.chatSideAnswers.collectAsState()
+   val messageReactions by viewModel.chatMessageReactions.collectAsState()
+@@ -3372,6 +3373,7 @@ private fun ChatComposer(
+     remember(value, commands) {
+       matchingSlashCommands(input = value, commands = commands)
+     }
++  android.util.Log.i("ChatTypingBench", "ChatComposer.compose")
+   val dictationActive = dictationState.isActive
+   val hasContent = value.trim().isNotEmpty() || attachments.isNotEmpty()
+   // Offline sends queue durably too (text, images, and voice notes), so the gate is identical
