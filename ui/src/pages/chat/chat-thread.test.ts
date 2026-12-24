@@ -484,7 +484,7 @@ describe("collapseCompletedTurnWork", () => {
     expect(messageRecord(requireGroup(items[3])).content).toBe("All done.");
   });
 
-  it("folds OpenAI work across a background wait only after the resumed answer", () => {
+  it("folds work across a background wait only after the resumed answer", () => {
     const start = openAIMessage("Building the preview.", 2_000, {
       phase: "commentary",
       __openclaw: { runId: "build", recordTimestampMs: 2_500 },
@@ -518,7 +518,6 @@ describe("collapseCompletedTurnWork", () => {
       waiting,
       [...waiting, check],
       [...waiting, check, { ...answer, stopReason: "aborted" }],
-      [...waiting, check, { ...answer, provider: "anthropic", model: "claude-opus-4-6" }],
     ]) {
       expect(collapsedItems({ messages: history }).some((item) => item.kind === "work-group")).toBe(
         false,
@@ -527,7 +526,12 @@ describe("collapseCompletedTurnWork", () => {
     expect(collapsedItems({ messages }, true).some((item) => item.kind === "work-group")).toBe(
       false,
     );
-    for (const history of [messages, [waiting[0], start, check, answer]]) {
+    const claudeAnswer = { ...answer, provider: "anthropic", model: "claude-opus-4-6" };
+    for (const history of [
+      messages,
+      [...waiting, check, claudeAnswer],
+      [waiting[0], start, check, answer],
+    ]) {
       const completed = collapsedItems({ messages: history });
       const summaries = completed.filter((item) => item.kind === "work-group");
       expect(summaries).toMatchObject([{ replyRunId: "build", durationMs: 6_000 }]);
@@ -536,7 +540,9 @@ describe("collapseCompletedTurnWork", () => {
         openclawHandoff: expect.objectContaining({ resumedAt: 5_000 }),
       });
       expect(messagesIn(groupsIn(completed))).toEqual(
-        history === messages ? [waiting[0], acknowledgment, answer] : [waiting[0], answer],
+        history.length > 4
+          ? [waiting[0], acknowledgment, history.at(-1)]
+          : [waiting[0], history.at(-1)],
       );
     }
   });

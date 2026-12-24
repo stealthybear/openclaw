@@ -1,9 +1,5 @@
-import { parseProviderModelRef } from "@openclaw/model-catalog-core/model-catalog-refs";
 import { asNullableRecord as asRecord } from "@openclaw/normalization-core/record-coerce";
 import { normalizeLowercaseStringOrEmpty } from "@openclaw/normalization-core/string-coerce";
-import { isTranscriptArtifactProvider } from "../../../../packages/agent-core/src/harness/session/transcript-model.js";
-import { isLegacyCodexProviderId } from "../../../../src/config/legacy-codex-provider.js";
-import { messageSubagentCompletions } from "../../../../src/shared/subagent-completion.js";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import type { ChatItem, MessageGroup } from "../../lib/chat/chat-types.ts";
 import { userTurnRunId } from "../../lib/chat/history-message-identity.ts";
@@ -13,7 +9,11 @@ import {
   resolveMessageRole,
 } from "../../lib/chat/message-normalizer.ts";
 import { hasVisiblePreparedActivity } from "../../lib/chat/tool-call-grouping.ts";
-import { extractToolCardsCached, isToolCardError } from "../../lib/chat/tool-cards.ts";
+import {
+  extractToolCardsCached,
+  isRoutineWidgetReceipt,
+  isToolCardError,
+} from "../../lib/chat/tool-cards.ts";
 import {
   assistantGroupCanOwnActiveRunStatus,
   assistantMessageCanOwnTurnActions,
@@ -23,8 +23,7 @@ import {
   isProviderVoiceTranscript,
   resolveAssistantReplyPhase,
 } from "./chat-assistant-reply.ts";
-import { isHandoffBoundaryItem, readHandoffDisplay } from "./chat-sessions-yield.ts";
-import { isKeyedAssistantStreamFallbackMessage } from "./chat-thread-run-identity.ts";
+import { isHandoffBoundaryItem } from "./chat-sessions-yield.ts";
 import {
   assistantGroupIsIndependentBoundary,
   chatItemStartsUserTurn,
@@ -158,6 +157,11 @@ function groupHasFailedResult(group: MessageGroup): boolean {
   );
 }
 
+function groupHoldsOnlyWidgetReceipts(group: MessageGroup): boolean {
+  const cards = group.messages.flatMap(({ message }) => extractToolCardsCached(message));
+  return cards.length > 0 && cards.every(isRoutineWidgetReceipt);
+}
+
 function groupHasVisibleReplyContent(group: MessageGroup, includeText: boolean): boolean {
   if (group.role.toLowerCase() === "tool") {
     return group.messages.some(({ message }) =>
@@ -176,61 +180,6 @@ function isFinalReplyGroup(item: TurnRenderItem): item is MessageGroup {
     assistantGroupCanOwnActiveRunStatus(item) &&
     assistantMessageKind(item.messages[0]?.message, item.visibleContent) !== "commentary"
   );
-}
-
-function isRecordedOpenAIModel(record: Record<string, unknown>): boolean {
-  const model = normalizeLowercaseStringOrEmpty(record.model);
-  const provider = normalizeLowercaseStringOrEmpty(record.provider);
-  if (!provider || !model) {
-    return false;
-  }
-  const served = normalizeLowercaseStringOrEmpty(record.responseModel);
-  const direct = provider === "openai" || isLegacyCodexProviderId(provider);
-  const upstream = (id: string) =>
-    parseProviderModelRef(
-      !direct && id.startsWith(`${provider}/`) ? id.slice(provider.length + 1) : id,
-    );
-  const requested = upstream(model);
-  const actual = upstream(served);
-  if (actual) {
-    return actual.provider === "openai";
-  }
-  if (direct) {
-    return !requested || requested.provider === "openai";
-  }
-  return (
-    requested?.provider === "openai" &&
-    (!served ||
-      served === requested.model ||
-      served.replace(/-\d{4}-\d{2}-\d{2}$/, "") === requested.model)
-  );
-}
-
-function isOpenAIWorkSegment(turn: TurnRenderItem[], start: number, end: number): boolean {
-  let foundAuthor = false;
-  for (let index = start; index <= end; index++) {
-    const item = turn[index]!;
-    if (item.kind !== "group") {
-      continue;
-    }
-    for (const { message } of item.messages) {
-      const record = asRecord(message);
-      if (
-        record?.role !== "assistant" ||
-        isTranscriptArtifactProvider(record.provider) ||
-        isKeyedAssistantStreamFallbackMessage(record) ||
-        readHandoffDisplay(record) ||
-        messageSubagentCompletions(record).length > 0
-      ) {
-        continue;
-      }
-      if (!isRecordedOpenAIModel(record)) {
-        return false;
-      }
-      foundAuthor = true;
-    }
-  }
-  return foundAuthor;
 }
 
 function turnUserMessages(turn: TurnRenderItem[]): unknown[] {
@@ -391,10 +340,8 @@ export function collapseCompletedTurnWork(
     if (
       lastHandoff >= 0 &&
       (lastHandoff >= finalReplyIndex ||
-        !terminalReply.messages.some(
-          ({ message }) =>
-            assistantMessageCanOwnTurnActions(message, true) &&
-            isRecordedOpenAIModel(asRecord(message) ?? {}),
+        !terminalReply.messages.some(({ message }) =>
+          assistantMessageCanOwnTurnActions(message, true),
         ))
     ) {
       const trailing = turn.slice(finalReplyIndex + 1);
@@ -436,10 +383,6 @@ export function collapseCompletedTurnWork(
       }
       segmentEnd += 1;
     }
-    if (!isOpenAIWorkSegment(turn, segmentStart, segmentEnd)) {
-      result.push(...turn);
-      continue;
-    }
     const earlierRunReplies = new Set<MessageGroup>();
     if (terminalReply.runId !== undefined) {
       const answeredRuns = new Set([terminalReply.runId]);
@@ -480,7 +423,7 @@ export function collapseCompletedTurnWork(
         answers.push(item);
       }
     }
-    if (groups.length === 0) {
+    if (groups.every(groupHoldsOnlyWidgetReceipts)) {
       result.push(...turn);
       continue;
     }

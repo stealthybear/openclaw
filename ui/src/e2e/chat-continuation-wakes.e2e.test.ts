@@ -15,7 +15,7 @@ import { recordedToolCall } from "./recorded-tool.test-support.ts";
 
 const suite = createControlUiE2eSuite({ name: "Chat continuation wakes" });
 
-const sessionKey = "agent:main:dashboard:docs-upgrade";
+const sessionKey = "agent:main:docs-upgrade";
 const FIRST = "Upgrade the docs build and check the preview deploy.";
 const SECOND = "Thanks. Can you open the PR?";
 const ANSWER = "The preview deploy is green and every page builds.";

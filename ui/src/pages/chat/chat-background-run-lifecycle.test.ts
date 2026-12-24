@@ -293,7 +293,7 @@ describe("self-woken continuation projection", () => {
     });
 
   it("continues the answered block below a Resumed rule per wake, until the next prompt", () => {
-    const sessionKey = "agent:main:dashboard:continuation";
+    const sessionKey = "agent:main:continuation";
     const messages = [
       ...answeredTurn(),
       wake("exec", 3, "late"),
@@ -318,10 +318,16 @@ describe("self-woken continuation projection", () => {
       ),
     ).toEqual([undefined, "exec", "subagent", undefined]);
     expect(second!.runId).toBe("next");
+    const [folded] = historyFrames("agent:main:dashboard:continuation", messages);
+    expect(folded!.parts.map((part) => [part.kind, chatItemGroups(part)[0]?.runId])).toEqual([
+      ["work-group", "late"],
+      ["group", "ask"],
+      ["group", "settle"],
+    ]);
   });
 
   it("keeps the Resumed rule when tool calls hide the row that carries it", () => {
-    const sessionKey = "agent:main:dashboard:continuation-hidden-tools";
+    const sessionKey = "agent:main:continuation-hidden-tools";
     const messages = [
       ...answeredTurn(),
       wake("exec", 3, "late"),
@@ -439,7 +445,7 @@ describe("self-woken continuation projection", () => {
       row("reported", 4, "announce", { content: "W found the cause.", stopReason: "stop" }),
     ];
     for (const visible of [messages.slice(0, 3), messages]) {
-      const sessionKey = `agent:main:dashboard:late-receipt-${visible.length}`;
+      const sessionKey = `agent:main:late-receipt-${visible.length}`;
       expect(
         historyFrames(sessionKey, visible).map((frame) => [
           frame.runId,

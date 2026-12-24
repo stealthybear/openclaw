@@ -679,6 +679,10 @@ suite.define(() => {
         await composer.fill("Keep my follow-up draft");
         const work = pane.locator(".chat-activity-group__summary").first();
         await work.click();
+        const closed = pane.locator('.chat-activity-group__summary[aria-expanded="false"]');
+        while ((await closed.count()) > 0) {
+          await closed.first().click();
+        }
         for (const finding of findings) {
           await pane.getByText(finding, { exact: false }).last().waitFor();
         }

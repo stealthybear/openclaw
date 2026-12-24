@@ -235,7 +235,7 @@ suite.define(() => {
     await page.locator('[data-provider-id="openai"]').waitFor({ state: "visible" });
   });
 
-  it("keeps historical work with its author when switching routed models", async () => {
+  it("keeps historical work folded when switching routed models", async () => {
     const page = await newChatPage(suite);
     const key = "agent:main:dashboard:routed-history";
     const claude = modelInfo("anthropic/claude-sonnet", "Claude", "clawrouter");
@@ -302,10 +302,12 @@ suite.define(() => {
     const thread = page.locator(".chat-pane-cache__pane--active .chat-thread");
     const worked = thread.getByRole("button", { name: /^Worked/ });
     const expectHistory = async () => {
-      await thread.getByText("Finding from Claude.", { exact: true }).waitFor();
-      await thread.getByText("Answer from GPT.", { exact: true }).waitFor();
-      expect(await worked.count()).toBe(1);
-      expect(await thread.getByText("Finding from GPT.", { exact: true }).isVisible()).toBe(false);
+      for (const { name } of [claude, gpt]) {
+        await thread.getByText(`Answer from ${name}.`, { exact: true }).waitFor();
+        const finding = thread.getByText(`Finding from ${name}.`, { exact: true });
+        expect(await finding.isVisible()).toBe(false);
+      }
+      expect(await worked.count()).toBe(2);
     };
     await expectHistory();
     const selected = `clawrouter/${gpt.id}`;
@@ -314,8 +316,10 @@ suite.define(() => {
     await expectPatch(gateway, { key, model: selected });
     await expect.poll(() => selectedModel(pickerFor(page))).toBe(selected);
     await expectHistory();
-    await worked.click();
-    await thread.getByText("Finding from GPT.", { exact: true }).waitFor();
+    for (const [index, { name }] of [claude, gpt].entries()) {
+      await worked.nth(index).click();
+      await thread.getByText(`Finding from ${name}.`, { exact: true }).waitFor();
+    }
   });
 
   it("applies provider-specific reasoning after the selected model is saved", async () => {

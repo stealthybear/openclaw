@@ -10,7 +10,6 @@ import {
   messagesOf,
   nativeMessage,
   openAIMessage,
-  openAIModel,
   pending,
   queued,
   signedText as signed,
@@ -83,56 +82,28 @@ function expectHistory(messages: unknown[], shown: number[], folded: number[]) {
 }
 beforeEach(() => resetChatThreadState());
 
-it("folds only recorded OpenAI work as consecutive turns and the selected model change", () => {
-  const claude = { provider: "clawrouter", model: "anthropic/claude-opus-5-5" };
-  const gpt = { provider: "clawrouter", model: "openai/gpt-5.5" };
-  const imported = { provider: "openai", model: "native-history" };
-  const claudeImported = { provider: "claude-cli", model: "native-history" };
-  const turns = [
-    { progress: claude, response: claude, fold: false },
-    { progress: gpt, response: { ...gpt, responseModel: "gpt-5.5" }, fold: true },
-    { progress: gpt, response: { ...gpt, responseModel: "gpt-5.5-2026-08-01" }, fold: true },
-    { progress: gpt, response: { ...gpt, responseModel: "other-2026-08-01" }, fold: false },
-    { progress: gpt, response: { ...gpt, responseModel: claude.model }, fold: false },
-    { progress: gpt, response: { ...gpt, responseModel: "unidentified-upstream" }, fold: false },
-    { progress: gpt, response: { ...claude, responseModel: gpt.model }, fold: true },
-    { progress: claude, response: openAIModel, fold: false },
-    { progress: imported, response: imported, fold: true },
-    { progress: claudeImported, response: claudeImported, fold: false },
-    { progress: {}, response: {}, fold: false },
-  ].map(({ progress, response, fold }, i) => {
-    const start = 1_000 * (i + 1);
-    const prompt = message("user", `Check file ${i}`, start);
-    const update = message("assistant", `Inspecting file ${i}`, start + 1, {
-      ...progress,
-      phase: "commentary",
-    });
-    const read = tool(`read-${i}`, start + 2);
-    const answer = message("assistant", `Verified file ${i}`, start + 3, {
-      ...response,
-      api: "openai-responses",
-      phase: "final_answer",
-    });
-    const history = [prompt, update, read, answer];
-    return {
-      history,
-      visible: fold ? [prompt, answer] : [prompt, update, answer],
-      activity: fold ? [] : [read],
-      work: fold ? [update, read] : [],
-    };
-  });
-  const groups = cachedGroups(turns.flatMap((turn) => turn.history));
-  for (const selected of [openAIModel, claude]) {
-    const session = { key: sessionKey, modelProvider: selected.provider, model: selected.model };
-    const items = coalesceActivityRuns(
-      collapseCompletedTurnWork(groups, { sessionKey, runWorking: false, session }),
-    );
-    expect(
-      items.flatMap((item) => (item.kind === "work-group" ? [messagesOf(item.groups)] : [])),
-    ).toEqual(turns.map((turn) => turn.work).filter((entries) => entries.length));
-    expect(visible(items)).toEqual(turns.flatMap((turn) => turn.visible));
-    expect(work(items, "activity-run")).toEqual(turns.flatMap((turn) => turn.activity));
-  }
+it.each([
+  ["OpenAI", { provider: "openai", model: "gpt-5.5" }],
+  ["Claude CLI", { provider: "claude-cli", model: "claude-opus-5-5" }],
+  ["routed Claude", { provider: "clawrouter", model: "anthropic/claude-opus-5-5" }],
+  ["an ACP agent", { provider: "acp-antigravity", model: "gemini-4-neon" }],
+  ["an unidentified model", {}],
+  ["a mirrored delivery", { provider: "openclaw", model: "delivery-mirror" }],
+])("folds labeled notes and tools from %s and keeps unlabeled text visible", (_name, author) => {
+  const reply = (text: string, timestamp: number, extra: object = {}) =>
+    message("assistant", text, timestamp, { ...author, ...extra });
+  expectHistory(
+    [
+      message("user", "Check the retry settings", 1),
+      reply("Reading the config.", 2, { phase: "commentary" }),
+      tool("read-config", 3),
+      reply("Only temporary errors are retried.", 4, { stopReason: "toolUse" }),
+      tool("read-limit", 5),
+      reply("The limit is three.", 6, { stopReason: "stop" }),
+    ],
+    [0, 3, 5],
+    [1, 2, 4],
+  );
 });
 
 it("keeps provider speech separate from answer ownership and completed-work rollups", () => {

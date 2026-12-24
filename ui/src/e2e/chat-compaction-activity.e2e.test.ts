@@ -17,24 +17,24 @@ const session = {
   contextTokens: 32000,
   totalTokens: 6000,
 } as const;
-const sessionUrl = () => controlUiSessionUrl(suite.server.baseUrl, sessionKey);
+const sessionUrl = (key = sessionKey) => controlUiSessionUrl(suite.server.baseUrl, key);
 
 suite.define(() => {
   it.each([
     {
-      openAI: false,
+      chat: "agent:main:compaction",
       timed: false,
       label: "Read and changed files, ran commands, compacted context",
     },
-    { openAI: true, timed: false, label: "Worked" },
-    { openAI: true, timed: true, label: "Worked for 13s" },
+    { chat: sessionKey, timed: false, label: "Worked" },
+    { chat: sessionKey, timed: true, label: "Worked for 13s" },
   ])(
     "keeps distinct, ordered compactions under $label before and after reload",
-    ({ openAI, timed, label }) =>
+    ({ chat, timed, label }) =>
       suite.withPage({ viewport, colorScheme: "light" }, async ({ page }) => {
         const now = Date.now();
         const runId = "verification-run";
-        const provider = openAI ? { provider: "openai", model: "gpt-4.1-mini" } : {};
+        const folds = chat === sessionKey;
         const calls = [
           { id: "read", name: "read", arguments: { path: "notes.md" } },
           {
@@ -48,7 +48,6 @@ suite.define(() => {
           { role: "user", content: "Check the release notes." },
           {
             role: "assistant",
-            ...provider,
             stopReason: "toolUse",
             content: calls.map((call) => ({ type: "toolCall", ...call })),
           },
@@ -64,7 +63,7 @@ suite.define(() => {
             role: "system",
             __openclaw: { kind: "compaction", itemId, tokensBefore: 80000, tokensAfter: 20000 },
           })),
-          { role: "assistant", ...provider, content: final, stopReason: "stop" },
+          { role: "assistant", content: final, stopReason: "stop" },
         ];
         messages.forEach((message, index) =>
           Object.assign(message, {
@@ -79,15 +78,15 @@ suite.define(() => {
           }),
         );
         await installMockGateway(page, {
-          sessionKey,
-          sessions: [{ ...session, updatedAt: now }],
+          sessionKey: chat,
+          sessions: [{ ...session, key: chat, updatedAt: now }],
           methodResponses: { "chat.history": prepareChatHistoryFixture(messages) },
         });
-        await page.goto(sessionUrl());
+        await page.goto(sessionUrl(chat));
         const thread = page.locator(".chat-thread");
         const reply = thread.getByText(final, { exact: true });
         const summary = thread.locator(
-          openAI ? ".chat-work-group > button" : ".chat-activity-group__summary",
+          folds ? ".chat-work-group > button" : ".chat-activity-group__summary",
         );
         const summaryLabel = summary.locator(".chat-activity-group__label");
         const rows = thread.locator(".chat-compaction-activity");
@@ -114,7 +113,7 @@ suite.define(() => {
           return keys;
         };
         const keys = await expand();
-        if (!openAI) {
+        if (!folds) {
           const positions = await thread.evaluate((element) =>
             Array.from(element.querySelectorAll(".chat-tool-row")).flatMap((row) => {
               const { top, bottom, width, height } = row.getBoundingClientRect();
