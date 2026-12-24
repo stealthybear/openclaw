@@ -15,7 +15,6 @@ import { recordedToolCall } from "./recorded-tool.test-support.ts";
 
 const suite = createControlUiE2eSuite({ name: "Chat continuation wakes" });
 
-const sessionKey = "agent:main:docs-upgrade";
 const FIRST = "Upgrade the docs build and check the preview deploy.";
 const SECOND = "Thanks. Can you open the PR?";
 const ANSWER = "The preview deploy is green and every page builds.";
@@ -160,7 +159,11 @@ function history() {
 }
 
 suite.define(() => {
-  it("keeps self-woken work in the block of the prompt that started it", async () => {
+  it.each([
+    { sessionKey: "agent:main:docs-upgrade", workRows: 0 },
+    { sessionKey: "agent:main:dashboard:docs-upgrade", workRows: 1 },
+  ])("keeps self-woken work in the block of its prompt: $sessionKey", async (chat) => {
+    const { sessionKey, workRows } = chat;
     await suite.withPage({ viewport: { width: 1280, height: 1400 } }, async ({ page }) => {
       await page.clock.setFixedTime(now + 20 * minute);
       await page.addInitScript(
@@ -208,20 +211,32 @@ suite.define(() => {
         console.log(`Screenshot: ${file}`);
       }
       expect(await thread.locator(".chat-group.assistant").count()).toBe(2);
+      const work = thread.locator(".chat-work-group > button");
+      expect(await work.count()).toBe(workRows);
+      const openWork = async () => {
+        for (let index = 0; index < workRows; index += 1) {
+          await work.nth(index).click();
+        }
+      };
+      await openWork();
       const agent = thread.locator(".chat-tool-row--subagent", { hasText: "An agent finished" });
       expect(await agent.count()).toBe(1);
-      expect(await agent.locator(".chat-tool-row__detail").textContent()).toContain("4m 39s later");
+      if (workRows === 0) {
+        expect(await agent.locator(".chat-tool-row__detail").textContent()).toContain(
+          "4m 39s later",
+        );
+      }
       expect(await thread.locator('.chat-continuation-activity[data-source="exec"]').count()).toBe(
         0,
       );
-      for (const summary of await thread
-        .locator('.chat-activity-group__summary[aria-expanded="false"]')
-        .all()) {
-        await summary.click();
+      const closed = thread.locator('.chat-activity-group__summary[aria-expanded="false"]');
+      for (let left = await closed.count(); left > 0; left -= 1) {
+        await closed.first().click();
       }
-      const commands = thread.locator(".chat-activity-group__body").filter({
+      const activityBody = thread.locator(".chat-activity-group__body").filter({
         has: page.getByText("pnpm docs:check", { exact: true }),
       });
+      const commands = workRows === 0 ? activityBody : thread;
       await expect
         .poll(async () => commands.getByText("curl -s preview/health", { exact: true }).count())
         .toBe(1);
@@ -231,9 +246,15 @@ suite.define(() => {
       );
       await thread.getByText(ANSWER, { exact: true }).waitFor();
       await page.reload();
+      await last.waitFor();
+      await openWork();
       await agent.waitFor();
       expect(await agent.count()).toBe(1);
-      expect(await agent.locator(".chat-tool-row__detail").textContent()).toContain("4m 39s later");
+      if (workRows === 0) {
+        expect(await agent.locator(".chat-tool-row__detail").textContent()).toContain(
+          "4m 39s later",
+        );
+      }
       expect(await thread.locator(".chat-group.assistant").count()).toBe(2);
     });
   });

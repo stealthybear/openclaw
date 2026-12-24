@@ -680,7 +680,8 @@ suite.define(() => {
         const work = pane.locator(".chat-activity-group__summary").first();
         await work.click();
         const closed = pane.locator('.chat-activity-group__summary[aria-expanded="false"]');
-        while ((await closed.count()) > 0) {
+        expect(await closed.count()).toBe(findings.length);
+        for (let left = findings.length; left > 0; left -= 1) {
           await closed.first().click();
         }
         for (const finding of findings) {
