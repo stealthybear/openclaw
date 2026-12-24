@@ -527,10 +527,10 @@ describe("collapseCompletedTurnWork", () => {
       false,
     );
     const claudeAnswer = { ...answer, provider: "anthropic", model: "claude-opus-4-6" };
-    for (const history of [
-      messages,
-      [...waiting, check, claudeAnswer],
-      [waiting[0], start, check, answer],
+    for (const { history, acknowledged } of [
+      { history: messages, acknowledged: true },
+      { history: [...waiting, check, claudeAnswer], acknowledged: true },
+      { history: [waiting[0], start, check, answer], acknowledged: false },
     ]) {
       const completed = collapsedItems({ messages: history });
       const summaries = completed.filter((item) => item.kind === "work-group");
@@ -540,9 +540,7 @@ describe("collapseCompletedTurnWork", () => {
         openclawHandoff: expect.objectContaining({ resumedAt: 5_000 }),
       });
       expect(messagesIn(groupsIn(completed))).toEqual(
-        history.length > 4
-          ? [waiting[0], acknowledgment, history.at(-1)]
-          : [waiting[0], history.at(-1)],
+        acknowledged ? [waiting[0], acknowledgment, history.at(-1)] : [waiting[0], history.at(-1)],
       );
     }
   });

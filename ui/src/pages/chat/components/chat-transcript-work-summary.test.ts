@@ -289,9 +289,10 @@ async function renderTallTranscript(name: string, messages: unknown[], workRows 
   transcript.update();
   await waitForSolid(() => {
     expect(container.querySelector(".chat-group.assistant")).not.toBeNull();
-    expect(
-      container.querySelectorAll('.chat-work-group > button[aria-expanded="false"]'),
-    ).toHaveLength(workRows);
+    const rows = [...container.querySelectorAll(".chat-work-group > button")];
+    expect(rows.map((row) => row.getAttribute("aria-expanded"))).toEqual(
+      Array.from({ length: workRows }, () => "false"),
+    );
   });
   return container;
 }
@@ -333,6 +334,40 @@ it.each([
     rows,
   );
   expect(container.textContent).toContain("The build passed.");
+});
+
+it.each([
+  { name: "beside another tool call", meta: run("capture"), note: false, rows: 0 },
+  { name: "after a progress note", meta: run("capture"), note: true, rows: 1 },
+  { name: "in history without run ids", meta: {}, note: true, rows: 1 },
+])("keeps a permission request visible $name", async ({ name, meta, note, rows }) => {
+  const permissionMissing = {
+    nodeId: "example-mac",
+    command: "screen.capture",
+    capabilities: ["screenRecording"],
+    state: "denied",
+  };
+  const container = await renderTallTranscript(
+    `permission-${name}`,
+    [
+      { role: "user", content: "Capture the screen", timestamp: 1_000 },
+      toolResult("read", "read", "ok", 2_000, meta),
+      ...(note
+        ? [openAIMessage("Capturing the screen.", 2_200, { ...meta, phase: "commentary" })]
+        : []),
+      toolResult("capture", "nodes", "Permission is missing.", 2_500, {
+        ...meta,
+        isError: true,
+        details: { permissionMissing },
+      }),
+      openAIMessage("Please grant access.", 3_000, meta),
+    ],
+    rows,
+  );
+  await waitForSolid(() =>
+    expect(container.querySelectorAll(".chat-permission-card")).toHaveLength(1),
+  );
+  expect(container.textContent?.includes("Capturing the screen.")).toBe(false);
 });
 
 it("shows every run's reply below completed work when completions arrive without user input", async () => {

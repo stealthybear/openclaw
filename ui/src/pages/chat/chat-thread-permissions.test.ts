@@ -1,17 +1,9 @@
 /* @vitest-environment jsdom */
 import { expect, it, onTestFinished } from "vitest";
 import { extractToolCardsCached } from "../../lib/chat/tool-cards.ts";
-import { chatItemGroups } from "./chat-agent-run-grouping.ts";
-import {
-  messagesOf,
-  nativeMessage,
-  openAIMessage,
-  text,
-  toolResult,
-} from "./chat-thread-fixtures.test-support.ts";
+import { nativeMessage, text, toolResult } from "./chat-thread-fixtures.test-support.ts";
 import { groupMessages } from "./chat-thread-grouping.ts";
 import { buildItems } from "./chat-thread.test-support.ts";
-import { coalesceStreamRuns, collapseCompletedTurnWork } from "./chat-turn-presentation.ts";
 import { createMessageGroupHarness } from "./components/chat-message-native.test-support.tsx";
 import { settleToolBridges } from "./components/chat-tool-render.test-support.ts";
 import { agentEvent, createHost } from "./tool-stream.test-helpers.ts";
@@ -70,24 +62,6 @@ it.each(["prepare_pr", "publish"])(
     expect(cards[0]?.details).toEqual({ permissionMissing });
   },
 );
-
-it("keeps a permission request outside the work row", () => {
-  const sessionKey = "agent:main:dashboard:permission";
-  const read = toolResult("read-notes", "read", "ok", 2_000);
-  const note = openAIMessage("Capturing the screen.", 3_000, { phase: "commentary" });
-  const request = permissionResult(4_000);
-  const answer = openAIMessage("Please grant access.", 5_000, { stopReason: "stop" });
-  const items = collapseCompletedTurnWork(
-    coalesceStreamRuns(buildItems({ sessionKey, messages: [read, note, request, answer] })),
-    { sessionKey, runWorking: false },
-  );
-  expect(items.map((item) => messagesOf(chatItemGroups(item)))).toEqual([
-    [read, note],
-    [request],
-    [answer],
-  ]);
-  expect(items[0]?.kind).toBe("work-group");
-});
 
 it("projects a scoped permission event and replaces it with its persisted tool result", () => {
   const host = createHost({ chatRunId: "run" });
