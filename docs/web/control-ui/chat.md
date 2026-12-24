@@ -214,8 +214,8 @@ inputs, outputs, and errors.
 A tool shows **Running**, then its outcome. **Outcome unknown** means OpenClaw could not
 confirm the result, so check before you repeat the action.
 
-In a dashboard chat, the work folds into one **Worked for…** line above the answer after a reply.
-Text that the model did not label as a progress note stays visible.
+In a dashboard chat, finished work folds into one **Worked for…** line above the answer. Text that
+the model did not label as a progress note stays visible, and so does a tool that needs your action.
 
 #### Inline command trail
 

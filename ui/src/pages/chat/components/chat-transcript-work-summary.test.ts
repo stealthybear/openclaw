@@ -261,7 +261,7 @@ it.each([false, true])(
   },
 );
 
-async function renderTallTranscript(name: string, messages: unknown[]) {
+async function renderTallTranscript(name: string, messages: unknown[], workRows = 1) {
   transcriptDomState.measuredRowHeight = 20;
   transcriptDomState.detachedRowHeight = 20;
   vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(2_000);
@@ -287,15 +287,54 @@ async function renderTallTranscript(name: string, messages: unknown[]) {
     observer.emit(800, 2_000);
   }
   transcript.update();
-  await waitForSolid(() =>
+  await waitForSolid(() => {
+    expect(container.querySelector(".chat-group.assistant")).not.toBeNull();
     expect(
-      container.querySelector(".chat-work-group > button")?.getAttribute("aria-expanded"),
-    ).toBe("false"),
-  );
+      container.querySelectorAll('.chat-work-group > button[aria-expanded="false"]'),
+    ).toHaveLength(workRows);
+  });
   return container;
 }
 
 const run = (runId: string) => ({ __openclaw: { runId } });
+
+const hiddenTool = (name: string, timestamp: number) =>
+  toolResult(name, name, "ok", timestamp, {
+    ...run("quiet"),
+    activity: [
+      {
+        itemId: name,
+        toolCallId: name,
+        name,
+        kind: "tool",
+        phase: "end",
+        status: "completed",
+        title: name,
+        hideFromChannelProgress: true,
+      },
+    ],
+  });
+
+it.each([
+  { name: "only hidden tool calls", other: [], rows: 0 },
+  {
+    name: "a visible tool call too",
+    other: [toolResult("read", "read", "ok", 2_500, run("quiet"))],
+    rows: 1,
+  },
+])("draws $rows work rows for $name", async ({ other, rows }) => {
+  const container = await renderTallTranscript(
+    `quiet-work-${rows}`,
+    [
+      { role: "user", content: "Check the build", timestamp: 1_000 },
+      hiddenTool("progress_card", 2_000),
+      ...other,
+      openAIMessage("The build passed.", 3_000, run("quiet")),
+    ],
+    rows,
+  );
+  expect(container.textContent).toContain("The build passed.");
+});
 
 it("shows every run's reply below completed work when completions arrive without user input", async () => {
   const container = await renderTallTranscript("work-runs", [

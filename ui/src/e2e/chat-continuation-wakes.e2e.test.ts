@@ -205,7 +205,7 @@ suite.define(() => {
         });
         const file = path.join(
           createControlUiE2eArtifactDir("continuation-wakes", artifacts),
-          "continuation-wakes.png",
+          `continuation-wakes-${workRows}.png`,
         );
         await writeFile(file, frame.png);
         console.log(`Screenshot: ${file}`);
@@ -229,21 +229,20 @@ suite.define(() => {
       expect(await thread.locator('.chat-continuation-activity[data-source="exec"]').count()).toBe(
         0,
       );
-      const closed = thread.locator('.chat-activity-group__summary[aria-expanded="false"]');
-      for (let left = await closed.count(); left > 0; left -= 1) {
-        await closed.first().click();
-      }
-      const activityBody = thread.locator(".chat-activity-group__body").filter({
-        has: page.getByText("pnpm docs:check", { exact: true }),
-      });
-      const commands = workRows === 0 ? activityBody : thread;
-      await expect
-        .poll(async () => commands.getByText("curl -s preview/health", { exact: true }).count())
-        .toBe(1);
-      const expandedLog = (await commands.textContent()) ?? "";
-      expect(expandedLog.indexOf("pnpm docs:check")).toBeLessThan(
-        expandedLog.indexOf("curl -s preview/health"),
-      );
+      const expectCommandsInFirstBlock = async () => {
+        const closed = thread.locator('.chat-activity-group__summary[aria-expanded="false"]');
+        for (let left = await closed.count(); left > 0; left -= 1) {
+          await closed.first().click();
+        }
+        const block = thread.locator(".chat-group.assistant").first();
+        const commands = ["pnpm docs:check", "curl -s preview/health"];
+        for (const command of commands) {
+          await expect.poll(async () => block.getByText(command, { exact: true }).count()).toBe(1);
+        }
+        const log = (await block.textContent()) ?? "";
+        expect(log.indexOf(commands[0]!)).toBeLessThan(log.indexOf(commands[1]!));
+      };
+      await expectCommandsInFirstBlock();
       await thread.getByText(ANSWER, { exact: true }).waitFor();
       await page.reload();
       await last.waitFor();
@@ -256,6 +255,7 @@ suite.define(() => {
         );
       }
       expect(await thread.locator(".chat-group.assistant").count()).toBe(2);
+      await expectCommandsInFirstBlock();
     });
   });
 });

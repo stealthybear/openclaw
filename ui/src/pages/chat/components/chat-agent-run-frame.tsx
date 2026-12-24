@@ -31,6 +31,8 @@ import {
   readProjectedContinuation,
   type ProjectedContinuationSource,
 } from "../chat-turn-boundary.ts";
+import { isActivityMessageGroup } from "../chat-turn-presentation.ts";
+import { collectRenderableActivityGroup } from "./chat-activity-projection.ts";
 import { ChatContinuationActivity } from "./chat-handoff-sessions.tsx";
 import { ChatLazyBoundary } from "./chat-lazy-boundary.tsx";
 import { McpConnectCards } from "./chat-mcp-connect-card.tsx";
@@ -388,7 +390,14 @@ function RunFrame(props: FrameProps) {
         };
         const workPart = () => {
           const value = part();
-          return value.kind === "work-group" ? value : undefined;
+          return value.kind === "work-group" &&
+            value.groups.some(
+              (group) =>
+                !isActivityMessageGroup(group) ||
+                collectRenderableActivityGroup([group], groupOptions(group)),
+            )
+            ? value
+            : undefined;
         };
         const activityPart = () => {
           const value = part();

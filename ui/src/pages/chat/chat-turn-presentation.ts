@@ -9,11 +9,7 @@ import {
   resolveMessageRole,
 } from "../../lib/chat/message-normalizer.ts";
 import { hasVisiblePreparedActivity } from "../../lib/chat/tool-call-grouping.ts";
-import {
-  extractToolCardsCached,
-  isRoutineWidgetReceipt,
-  isToolCardError,
-} from "../../lib/chat/tool-cards.ts";
+import { extractToolCardsCached, isToolCardError } from "../../lib/chat/tool-cards.ts";
 import {
   assistantGroupCanOwnActiveRunStatus,
   assistantMessageCanOwnTurnActions,
@@ -23,7 +19,7 @@ import {
   isProviderVoiceTranscript,
   resolveAssistantReplyPhase,
 } from "./chat-assistant-reply.ts";
-import { isHandoffBoundaryItem } from "./chat-sessions-yield.ts";
+import { isHandoffBoundaryItem, toolCardNeedsUserAction } from "./chat-sessions-yield.ts";
 import {
   assistantGroupIsIndependentBoundary,
   chatItemStartsUserTurn,
@@ -136,7 +132,11 @@ function isCollapsibleWorkGroup(item: TurnRenderItem): item is MessageGroup {
     (item.compaction && !item.runId) ||
     item.isStreaming ||
     groupHasVisibleReplyContent(item, false) ||
-    item.messages.some(({ message }) => isProviderVoiceTranscript(message))
+    item.messages.some(
+      ({ message }) =>
+        isProviderVoiceTranscript(message) ||
+        extractToolCardsCached(message).some(toolCardNeedsUserAction),
+    )
   ) {
     return false;
   }
@@ -155,11 +155,6 @@ function groupHasFailedResult(group: MessageGroup): boolean {
   return group.messages.some(({ message }) =>
     extractToolCardsCached(message).some(isToolCardError),
   );
-}
-
-function groupHoldsOnlyWidgetReceipts(group: MessageGroup): boolean {
-  const cards = group.messages.flatMap(({ message }) => extractToolCardsCached(message));
-  return cards.length > 0 && cards.every(isRoutineWidgetReceipt);
 }
 
 function groupHasVisibleReplyContent(group: MessageGroup, includeText: boolean): boolean {
@@ -423,7 +418,7 @@ export function collapseCompletedTurnWork(
         answers.push(item);
       }
     }
-    if (groups.every(groupHoldsOnlyWidgetReceipts)) {
+    if (groups.length === 0) {
       result.push(...turn);
       continue;
     }

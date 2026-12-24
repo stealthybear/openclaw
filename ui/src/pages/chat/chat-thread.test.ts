@@ -484,24 +484,30 @@ describe("collapseCompletedTurnWork", () => {
     expect(messageRecord(requireGroup(items[3])).content).toBe("All done.");
   });
 
-  it.each([
-    { name: "only a widget", work: [], rows: 0 },
-    { name: "a widget and other work", work: [toolResult("read-data", 2_000)], rows: 1 },
-  ])("gives $name $rows work rows and keeps the widget visible", ({ work, rows }) => {
-    const items = collapsedItems({
-      messages: [
-        nativeUser("show", "Show the chart", 1_000),
-        ...work,
-        resultMessage("chart", "show_widget", canvasToolOutput("cv_chart", "Chart", 240), 3_000),
-        openAIMessage("The chart is ready.", 4_000, { stopReason: "stop" }),
-      ],
+  it("keeps a permission request outside the work row", () => {
+    const permissionMissing = {
+      nodeId: "example-mac",
+      nodeName: "Example Mac",
+      command: "screen.capture",
+      capabilities: ["screenRecording"],
+      state: "denied",
+    };
+    const request = resultMessage("capture", "nodes", "Permission is missing.", 4_000, {
+      isError: true,
+      details: { permissionMissing },
     });
-    expect(items.filter((item) => item.kind === "work-group")).toHaveLength(rows);
-    expect(
-      messagesIn(groupsIn(items)).some((message) =>
-        normalizeMessage(message).content.some((block) => block.type === "canvas"),
-      ),
-    ).toBe(true);
+    const messages = [
+      nativeUser("capture", "Capture the screen", 1_000),
+      toolResult("read-notes", 2_000),
+      openAIMessage("Capturing the screen.", 3_000, { phase: "commentary" }),
+      request,
+      openAIMessage("Please grant access.", 5_000, { stopReason: "stop" }),
+    ];
+    const items = collapsedItems({ messages });
+
+    expectKinds(items, ["group", "work-group", "group", "group"]);
+    expect(messagesIn(requireWorkGroup(items[1]).groups)).toEqual(messages.slice(1, 3));
+    expect(messagesIn(groupsIn(items))).toContainEqual(request);
   });
 
   it("folds work across a background wait only after the resumed answer", () => {
