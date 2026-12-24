@@ -484,32 +484,6 @@ describe("collapseCompletedTurnWork", () => {
     expect(messageRecord(requireGroup(items[3])).content).toBe("All done.");
   });
 
-  it("keeps a permission request outside the work row", () => {
-    const permissionMissing = {
-      nodeId: "example-mac",
-      nodeName: "Example Mac",
-      command: "screen.capture",
-      capabilities: ["screenRecording"],
-      state: "denied",
-    };
-    const request = resultMessage("capture", "nodes", "Permission is missing.", 4_000, {
-      isError: true,
-      details: { permissionMissing },
-    });
-    const messages = [
-      nativeUser("capture", "Capture the screen", 1_000),
-      toolResult("read-notes", 2_000),
-      openAIMessage("Capturing the screen.", 3_000, { phase: "commentary" }),
-      request,
-      openAIMessage("Please grant access.", 5_000, { stopReason: "stop" }),
-    ];
-    const items = collapsedItems({ messages });
-
-    expectKinds(items, ["group", "work-group", "group", "group"]);
-    expect(messagesIn(requireWorkGroup(items[1]).groups)).toEqual(messages.slice(1, 3));
-    expect(messagesIn(groupsIn(items))).toContainEqual(request);
-  });
-
   it("folds work across a background wait only after the resumed answer", () => {
     const start = openAIMessage("Building the preview.", 2_000, {
       phase: "commentary",

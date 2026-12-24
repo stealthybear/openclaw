@@ -298,22 +298,21 @@ async function renderTallTranscript(name: string, messages: unknown[], workRows 
 
 const run = (runId: string) => ({ __openclaw: { runId } });
 
-const hiddenTool = (name: string, timestamp: number) =>
-  toolResult(name, name, "ok", timestamp, {
-    ...run("quiet"),
-    activity: [
-      {
-        itemId: name,
-        toolCallId: name,
-        name,
-        kind: "tool",
-        phase: "end",
-        status: "completed",
-        title: name,
-        hideFromChannelProgress: true,
-      },
-    ],
-  });
+const hiddenTool = toolResult("card", "progress_card", "ok", 2_000, {
+  ...run("quiet"),
+  activity: [
+    {
+      itemId: "card",
+      toolCallId: "card",
+      name: "progress_card",
+      kind: "tool",
+      phase: "end",
+      status: "completed",
+      title: "Progress",
+      hideFromChannelProgress: true,
+    },
+  ],
+});
 
 it.each([
   { name: "only hidden tool calls", other: [], rows: 0 },
@@ -327,7 +326,7 @@ it.each([
     `quiet-work-${rows}`,
     [
       { role: "user", content: "Check the build", timestamp: 1_000 },
-      hiddenTool("progress_card", 2_000),
+      hiddenTool,
       ...other,
       openAIMessage("The build passed.", 3_000, run("quiet")),
     ],
