@@ -798,8 +798,6 @@ class ChatControllerCommandControlsTest {
 
       controller.refreshSessions()
       advanceUntilIdle()
-      controller.switchSession("main")
-      advanceUntilIdle()
       assertEquals(1, requests.count { it.first == "sessions.patch" })
 
       // The failed acknowledgement unlatched; the next unread snapshot retries.
@@ -901,6 +899,54 @@ class ChatControllerCommandControlsTest {
       )
       advanceUntilIdle()
       assertEquals(2, requests.count { it.first == "sessions.patch" })
+    }
+
+  @Test
+  fun answersCountAsReadOnlyOnceTheChatIsOnTheScreen() =
+    runTest {
+      val (controller, requests) =
+        chatControllerTestSetup {
+          gatewayAdvertisesCapability = { it == SESSION_UNREAD_ACK_CAPABILITY }
+          respond("sessions.create", """{"ok":true,"key":"agent:main:dashboard:new"}""")
+        }
+
+      fun change(
+        key: String,
+        state: String,
+      ) {
+        controller.handleGatewayEvent("sessions.changed", """{"sessionKey":"$key","session":{"key":"$key","agentId":"main",$state}}""")
+        advanceUntilIdle()
+      }
+
+      fun readMarks(key: String) = requests.count { it.first == "sessions.patch" && it.second.orEmpty().contains("\"key\":\"$key\"") }
+
+      controller.switchSession("main")
+      advanceUntilIdle()
+      controller.setConversationVisible(false)
+      change("main", "\"unread\":true")
+      assertEquals(0, readMarks("main"))
+
+      controller.setConversationVisible(true)
+      advanceUntilIdle()
+      assertEquals(1, readMarks("main"))
+
+      change("main", "\"unread\":false")
+      change("main", "\"unread\":true,\"markedUnreadAt\":100")
+      controller.setConversationVisible(false)
+      controller.setConversationVisible(true)
+      advanceUntilIdle()
+      assertEquals(1, readMarks("main"))
+
+      assertTrue(controller.startNewChatAwait())
+      change("agent:main:dashboard:new", "\"unread\":true")
+      assertEquals(1, readMarks("agent:main:dashboard:new"))
+
+      change("agent:main:dashboard:new", "\"unread\":false")
+      change("agent:main:dashboard:new", "\"unread\":true,\"markedUnreadAt\":200")
+      assertEquals(1, readMarks("agent:main:dashboard:new"))
+      controller.switchSession("agent:main:dashboard:new")
+      advanceUntilIdle()
+      assertEquals(2, readMarks("agent:main:dashboard:new"))
     }
 
   @Test

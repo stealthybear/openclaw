@@ -109,16 +109,17 @@ internal class ChatControllerTestSetup(
   }
 
   val controller: ChatController by lazy {
-    scope.createChatController(
-      cacheScope = cacheScope,
-      gatewayAdvertisesMethod = gatewayAdvertisesMethod,
-      gatewayAdvertisesCapability = gatewayAdvertisesCapability,
-      recordModelRecent = recordModelRecent,
-      requestGateway = { method, paramsJson ->
-        requests += method to paramsJson
-        handlers[method]?.invoke(paramsJson) ?: emptyChatGatewayResponse(method)
-      },
-    )
+    scope
+      .createChatController(
+        cacheScope = cacheScope,
+        gatewayAdvertisesMethod = gatewayAdvertisesMethod,
+        gatewayAdvertisesCapability = gatewayAdvertisesCapability,
+        recordModelRecent = recordModelRecent,
+        requestGateway = { method, paramsJson ->
+          requests += method to paramsJson
+          handlers[method]?.invoke(paramsJson) ?: emptyChatGatewayResponse(method)
+        },
+      ).also { it.setConversationVisible(true) }
   }
 
   operator fun component1(): ChatController = controller

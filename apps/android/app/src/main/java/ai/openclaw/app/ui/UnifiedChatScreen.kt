@@ -12,6 +12,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.window.layout.DisplayFeature
 
 @Composable
@@ -29,6 +30,11 @@ internal fun UnifiedChatShellScreen(
   val talkModeEnabled by viewModel.talkModeEnabled.collectAsState()
   val startTalk = rememberChatRealtimeTalkLauncher(viewModel)
   LaunchedEffect(viewModel) { viewModel.refreshTalkSetupReadiness() }
+  val runtimeInitialized by viewModel.runtimeInitialized.collectAsState()
+  LifecycleStartEffect(viewModel, runtimeInitialized) {
+    viewModel.setConversationVisible(true)
+    onStopOrDispose { viewModel.setConversationVisible(false) }
+  }
 
   ClawScaffold(
     contentPadding = PaddingValues(start = 0.dp, top = 8.dp, end = 0.dp, bottom = 0.dp),

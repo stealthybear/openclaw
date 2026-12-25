@@ -1105,6 +1105,10 @@ class MainViewModel internal constructor(
 
   fun setVoiceScreenActive(active: Boolean): Unit = ensureRuntime().setVoiceScreenActive(active)
 
+  internal fun setConversationVisible(visible: Boolean) {
+    runtimeRef.value?.chat?.setConversationVisible(visible)
+  }
+
   /** Routes assistant intents into chat, either as a draft or queued auto-send prompt. */
   fun handleAssistantLaunch(request: AssistantLaunchRequest) {
     _requestedHomeDestination.value = HomeDestination.Chat

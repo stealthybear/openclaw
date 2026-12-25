@@ -243,6 +243,7 @@ class ChatControllerReconnectRestoreTest {
         """{"reason":"patch","sessionKey":"$sessionKey","session":{"key":"$sessionKey","unread":true}}""",
       )
 
+      controller.setConversationVisible(true)
       controller.prepareAndSelectMainSessionKey(sessionKey)
       controller.onGatewayConnected(MainSessionBinding(sessionKey, "OpenClaw App · Pixel · device"))
       runCurrent()

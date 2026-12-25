@@ -977,6 +977,9 @@ class ChatController internal constructor(
   private var unreadActivationMarkedUnreadAt: Long? = null
   private var unreadPatchRequested = false
 
+  @Volatile
+  private var conversationVisible = false
+
   // Armed on disconnect so the next health event refetches history and re-adopts
   // any run the gateway still reports in flight (chat.history `inFlightRun`).
   private var restoreRunStateOnReconnect = false
@@ -3204,6 +3207,7 @@ class ChatController internal constructor(
   ) {
     val key = normalizeRequestedSessionKey(sessionKey)
     val owner = normalizeSessionSelectionOwner(key, ownerAgentId)
+    unreadActivationObserved = false
     prepareSessionSelection(key)
     val generation =
       synchronized(gatewayScopeApplyLock) {
@@ -3221,6 +3225,11 @@ class ChatController internal constructor(
     val agentId = ownerAgentId ?: effectiveDefaultAgentId() ?: return
     val sessionId = _sessionId.value.takeIf { key == _sessionKey.value && agentId == resolveAgentIdForSessionKey(key) }
     lastSelectedChatSessionByOwner[ChatAgentSessionSelectionOwner(currentCacheScope()?.gatewayId, agentId)] = RememberedChatSession(key, sessionId)
+  }
+
+  internal fun setConversationVisible(visible: Boolean) {
+    conversationVisible = visible
+    if (visible) prepareSessionSelection(_sessionKey.value)
   }
 
   private fun prepareSessionSelection(key: String) {
@@ -3283,6 +3292,7 @@ class ChatController internal constructor(
             adoptOwnerless = false,
           ),
         )
+        prepareSessionSelection(key)
         applyThinkingMetadata(_sessions.value.firstOrNull { it.key == key })
         _selectedModelRef.value = null
         _defaultModelRef.value = null
@@ -9238,7 +9248,7 @@ class ChatController internal constructor(
   }
 
   /**
-   * Acknowledges unread state for the visited session at most once per unread episode: the
+   * Acknowledges unread state for the session on the screen at most once per unread episode: the
    * pending flag resets when the server-confirmed read (unread=false) is observed, so a run
    * finishing while the session stays open re-acknowledges without patch loops (the gateway
    * stamps lastReadAt server-side, which makes the exchange convergent).
@@ -9263,7 +9273,7 @@ class ChatController internal constructor(
     if (markedUnreadAt != null && markedUnreadAt != unreadActivationMarkedUnreadAt) {
       return
     }
-    if (entry.unread != true || unreadPatchRequested) return
+    if (!conversationVisible || entry.unread != true || unreadPatchRequested) return
     // switchSession acknowledges before _sessionKey updates; background upserts only
     // re-acknowledge the session that is currently open.
     if (requireActive && key != _sessionKey.value) return
