@@ -9,6 +9,7 @@ import {
   type SessionIdentityMutation,
 } from "../../sessions/session-lifecycle-events.js";
 import { sessionChanges, type SessionRowChange } from "../../sessions/session-row-changes.js";
+import { readOpenClawAgentDatabaseIdentity } from "../../state/openclaw-agent-db-identity.js";
 import { runOpenClawAgentWriteTransaction as writeTransaction } from "../../state/openclaw-agent-db.js";
 import { emitUserProfilesChanged } from "../../state/user-profile-events.js";
 import { readPreparedSessionEntryChange } from "./session-accessor.sqlite-entry-cache-publication-state.js";
@@ -16,6 +17,7 @@ import { readExactSessionEntryRow } from "./session-accessor.sqlite-entry-read.j
 import { replaceSessionEntrySync } from "./session-accessor.sqlite-entry.js";
 import { loadTranscriptEventsFromDatabase } from "./session-accessor.sqlite-read.js";
 import { resolveSqliteTranscriptScope } from "./session-accessor.sqlite-scope.js";
+import { readActiveTranscriptEntryAnchor } from "./session-accessor.sqlite-transcript-admitted-read.js";
 import {
   readTranscriptContextVersionInTransaction as readVersion,
   touchTranscriptMutationInTransaction,
@@ -30,6 +32,7 @@ import {
   readFinalSessionTranscriptProjection,
   readPreparedSessionTranscriptChange,
   readStagedSessionTranscriptAuthority,
+  retainCompletedTurnTranscriptAnchor,
 } from "./session-transcript-authority.js";
 import type { SessionTranscriptAuthority } from "./session-transcript-authority.types.js";
 import { withTranscriptDatabase } from "./session-transcript-fixture.test-support.js";
@@ -426,3 +429,36 @@ it.each(["append", "replace"] as const)(
       expect(fact.value.forwardSearchAppend).toBe(firstWrite === "append" ? true : undefined);
     }),
 );
+
+it("revalidates a retained anchor only at the revision it was checked at", () =>
+  withNativeSeeded("anchor-live-validity", async ({ database, scope, manager, seed }) => {
+    const anchorId = await manager.appendMessageAsync(message("anchor", 2));
+    const anchor = readActiveTranscriptEntryAnchor({ ...scope, entryId: anchorId! });
+    const retained = retainCompletedTurnTranscriptAnchor(
+      anchor!,
+      readOpenClawAgentDatabaseIdentity(database).identity,
+    );
+    releases.push(retained.release);
+    const beforeRewind = retained.captureRevision();
+    await manager.branchAsync(seed!);
+    await manager.appendMessageAsync(message("retry", 4));
+    expect(retained.isCurrent()).toBe(false);
+    retained.acknowledgeValidated(beforeRewind);
+    expect(retained.isCurrent()).toBe(false);
+    retained.acknowledgeValidated(retained.captureRevision());
+    expect(retained.isCurrent()).toBe(true);
+    writeTransaction(
+      (current) =>
+        replaceSqliteTranscriptEventsInTransaction(current, resolveSqliteTranscriptScope(scope), [
+          {
+            type: "message",
+            id: "r",
+            parentId: null,
+            timestamp: new Date(5).toISOString(),
+            message: message("r", 5),
+          },
+        ]),
+      { agentId: scope.agentId, path: database.path },
+    );
+    expect(retained.isCurrent()).toBe(false);
+  }));

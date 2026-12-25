@@ -4,16 +4,24 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { setReplyPayloadMetadata } from "../auto-reply/reply-payload.js";
 import * as conversationRegistry from "../config/sessions/conversation-registry.js";
 import { upsertSessionEntryCore } from "../config/sessions/session-accessor.js";
+import { readActiveTranscriptEntryAnchor } from "../config/sessions/session-accessor.sqlite-transcript-admitted-read.js";
+import { rewritePreparedTranscriptMessageAtAnchor } from "../config/sessions/session-message-rewrite.js";
+import { prepareSessionSourceAuthority } from "../config/sessions/session-source-authority.js";
 import * as contextReader from "../config/sessions/session-transcript-read-worker-runtime.js";
 import type { OpenClawConfig } from "../config/types.openclaw.js";
 import { createEmptyPluginRegistry } from "../plugins/registry-empty.js";
 import { resetPluginRuntimeStateForTest, setActivePluginRegistry } from "../plugins/runtime.js";
+import { sessionChanges } from "../sessions/session-row-changes.js";
 import { closeOpenClawAgentDatabasesForTest } from "../state/openclaw-agent-db.js";
 import {
   createOpenClawTestState,
   type OpenClawTestState,
 } from "../test-utils/openclaw-test-state.js";
-import { readRunExecutionGrant } from "./admitted-run-context.js";
+import {
+  readRunExecutionGrant,
+  resolvePreparedRunAdmission,
+  runWithPreparedRunSourceScope,
+} from "./admitted-run-context.js";
 import { createTestOperatorAuthority } from "./admitted-run-context.test-support.js";
 import { modelConfig } from "./context-config.test-support.js";
 import { listSessionForkTools } from "./embedded-agent-runner/session-fork-request.js";
@@ -898,5 +906,117 @@ describe("fork history bound", () => {
     });
     expect(history.join("\n")).toContain("x".repeat(1_500_000));
     expect(history.join("\n")).toContain("y".repeat(200_000));
+  });
+});
+
+describe("concurrent source writes during fork preparation scope", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it.each([
+    ["append", true],
+    ["metadata-patch", true],
+    ["suffix-rewrite", true],
+    ["unrelated-notices", true],
+    ["reset", false],
+    ["permission-change", false],
+    ["earlier-rewrite", false],
+    ["included-rewrite", false],
+    ["leaf-rewind", false],
+    ["commit-guard", false],
+  ] as const)("handles concurrent %s during fork preparation (ok=%s)", async (kind, ok) => {
+    let completed: boolean | undefined;
+    let mutated = false;
+    await withSessionState(kind, async ({ scope, state: fixture }) => {
+      const patch = (extra: Record<string, unknown>) =>
+        upsertSessionEntryCore(scope, {
+          sessionId: scope.sessionId,
+          updatedAt: 4,
+          permissionMode: "full",
+          ...extra,
+        });
+      await patch({ updatedAt: 1 });
+      const manager = SessionManager.open(scope);
+      const add = (content: string, timestamp: number) =>
+        manager.appendMessageAsync({ role: "user", content, timestamp });
+      const firstId = expectDefined(await add("initial", 1), "first");
+      const { anchor } = await manager.appendMessageWithTranscriptAnchorAsync({
+        role: "user",
+        content: "settled",
+        timestamp: 2,
+      });
+      const laterId = expectDefined(await add("later", 3), "later");
+      const rewrite = async (entryId: string) => {
+        const target = expectDefined(readActiveTranscriptEntryAnchor({ ...scope, entryId }), "t");
+        await rewritePreparedTranscriptMessageAtAnchor(target, (m) => ({
+          ...(m as Record<string, unknown>),
+          content: `${kind}-edited`,
+        }));
+      };
+      const actions: Record<typeof kind, () => Promise<unknown>> = {
+        append: () => add("follow-up", 4),
+        "commit-guard": () => add("follow-up", 4),
+        "metadata-patch": () => patch({ label: "updated-label" }),
+        "suffix-rewrite": () => rewrite(laterId),
+        "earlier-rewrite": () => rewrite(firstId),
+        "included-rewrite": () => rewrite(laterId),
+        "unrelated-notices": async () => {
+          sessionChanges.emit({ all: true, scope: "sessions" });
+          sessionChanges.emit({ all: true, scope: { agentId: "other", topology: true } });
+          sessionChanges.emit({
+            sessionKey: scope.sessionKey,
+            scope: "transcript",
+            facts: { kind: "unchanged" },
+          });
+        },
+        reset: () => patch({ sessionId: `${scope.sessionId}-reset` }),
+        "permission-change": () => patch({ permissionMode: "read-only" }),
+        "leaf-rewind": () => manager.branchAsync(firstId).then(() => add("retry", 4)),
+      };
+      vi.spyOn(embeddedAgent, "runEmbeddedAgent").mockImplementation(async (runParams) => {
+        const preparedRunAdmission = expectDefined(runParams.preparedRunAdmission, "admission");
+        if (kind === "commit-guard") {
+          const p = await prepareSessionSourceAuthority(preparedRunAdmission.assertSourceCurrent);
+          try {
+            await actions[kind]();
+            mutated = true;
+            p.assertCurrent();
+          } finally {
+            await p.release?.();
+          }
+        } else {
+          await runWithPreparedRunSourceScope({ preparedRunAdmission }, async () => {
+            await actions[kind]();
+            mutated = true;
+            preparedRunAdmission.assertSourceCurrent?.();
+            await resolvePreparedRunAdmission({
+              runId: runParams.runId,
+              runtimeKind: "embedded",
+              preparedRunAdmission,
+            });
+          });
+        }
+        return {
+          payloads: [{ text: "ok" }],
+          meta: { durationMs: 1, agentMeta: { sessionId: "fork", ...model } },
+        };
+      });
+      completed = await runSessionFork(
+        {
+          config: {},
+          source: expectDefined(anchor, "anchor"),
+          currentContext: kind !== "suffix-rewrite",
+          prompt: "review",
+          tools: [],
+          runId: `scope-${kind}`,
+          owner: "advisor",
+          model,
+          workspaceDir: fixture.workspaceDir,
+          timeoutMs: 30_000,
+        },
+        async (outcome) => outcome.ok,
+      );
+    });
+    expect(mutated).toBe(true);
+    expect(completed).toBe(ok);
   });
 });

@@ -97,18 +97,43 @@ export function retainCompletedTurnTranscriptAnchor(
   databaseIdentity: SessionTranscriptAuthorityReceipt["source"]["identity"],
 ) {
   let through = source;
+  let current = true;
+  let revision = 0;
   const release = sessionChanges.subscribeFacts((change) => {
-    if (!("sessionKey" in change) || change.sessionKey !== source.sessionKey) {
+    const entry = prepared.get(sessionRowChangeSource(change));
+    const { identity } = readPreparedSessionEntryPublicationSource(change);
+    if (
+      !entry ||
+      !("sessionKey" in change) ||
+      change.sessionKey !== source.sessionKey ||
+      (identity !== undefined && identity !== databaseIdentity) ||
+      (!change.factsInvalidated && (!entry.publication.final || entry.fact.kind === "unchanged"))
+    ) {
       return;
     }
     const prefix = readCommittedTranscriptPrefix(change, through, databaseIdentity);
     if (prefix) {
       through = { ...source, generation: prefix.generation };
+      return;
     }
+    const committed = readFinalTranscriptAuthority(change);
+    if (
+      committed?.sessionId === source.sessionId &&
+      preservesTranscriptSearchRows(committed, through.generation)
+    ) {
+      return;
+    }
+    current = false;
+    revision += 1;
   });
   return {
     get through() {
       return through;
+    },
+    isCurrent: () => current,
+    captureRevision: () => revision,
+    acknowledgeValidated: (validatedRevision: number) => {
+      current ||= validatedRevision === revision;
     },
     release,
   };

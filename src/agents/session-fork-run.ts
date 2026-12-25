@@ -767,10 +767,19 @@ async function runSessionForkInner(
         sessionManager = bounded;
       }
     }
+    const lastReadId = params.currentContext
+      ? sessionManager[sessionManagerReadTranscriptBranch]().findLast(
+          (entry) => entry.type === "message",
+        )?.id
+      : undefined;
     let sourceEntry: SessionTranscriptAnchorEntry | undefined;
     await readSessionTranscriptAnchorsAsync(
       scoped,
-      { entryIds: [], contextAuthority: true, contextValidation: { through: source } },
+      {
+        entryIds: lastReadId ? [lastReadId] : [],
+        contextAuthority: true,
+        contextValidation: { through: source },
+      },
       abortSignal,
       (facts) => {
         assertPreparationCurrent();
@@ -778,11 +787,12 @@ async function runSessionForkInner(
         if (current?.sessionId !== source.sessionId) {
           throw new Error("Session fork source session was deleted or replaced.");
         }
-        if (facts.contextValidated) {
+        const boundary = lastReadId ? facts.anchors[0] : source;
+        if (facts.contextValidated && boundary) {
           sourceEntry = current;
           if (fileIdentityKey) {
             sourceLifetime.transcript = retainCompletedTurnTranscriptAnchor(
-              source,
+              boundary,
               fileIdentityKey.slice("file:".length),
             );
             sourceLifetime.entry = retainPreparedSessionEntryPredicate({
@@ -865,13 +875,23 @@ async function runSessionForkInner(
     }
     params.assertCallerCurrent?.();
   };
-  const assertReceiptCurrent = (token: string | undefined) => {
+  const transcriptChanged = () =>
+    new SessionTranscriptReadFenceError("Session transcript changed during context read");
+  const assertTranscriptCurrent = () => {
     assertScopeCurrent();
-    if (fileBacked && (token === undefined || readWriteToken() !== token)) {
-      throw new SessionTranscriptReadFenceError("Session transcript changed during context read");
+    if (sourceLifetime.transcript?.isCurrent() === false) {
+      throw transcriptChanged();
     }
   };
-  const prepareSource = async (): Promise<PreparedSessionSourceAuthority> => {
+  const assertReceiptCurrent = (token: string | undefined) => {
+    assertTranscriptCurrent();
+    if (fileBacked && (token === undefined || readWriteToken() !== token)) {
+      throw transcriptChanged();
+    }
+  };
+  const prepareSource = async (
+    kind: "commit" | "scope",
+  ): Promise<PreparedSessionSourceAuthority> => {
     assertScopeCurrent();
     if (!fileBacked) {
       return { assertCurrent: assertScopeCurrent, checks: [], release: () => {} };
@@ -881,14 +901,20 @@ async function runSessionForkInner(
       throw new SessionTranscriptReadFenceError("Session fork source is unavailable");
     }
     try {
-      if (validatedWriteToken === undefined || readWriteToken() !== validatedWriteToken) {
+      const { transcript } = sourceLifetime;
+      if (
+        validatedWriteToken === undefined ||
+        readWriteToken() !== validatedWriteToken ||
+        transcript?.isCurrent() === false
+      ) {
+        const revision = transcript?.captureRevision() ?? 0;
         validatedWriteToken = undefined;
         await readSessionTranscriptAnchorsAsync(
           scoped,
           {
             entryIds: [],
             contextValidation: {
-              through: sourceLifetime.transcript?.through ?? source,
+              through: transcript?.through ?? source,
               expectedAuthority: sourceEntry,
             },
           },
@@ -896,12 +922,16 @@ async function runSessionForkInner(
           (facts) => {
             if (facts.contextValidated) {
               validatedWriteToken = readWriteToken();
+              transcript?.acknowledgeValidated(revision);
             }
           },
         );
       }
       const token = validatedWriteToken;
-      const assertCurrent = () => assertReceiptCurrent(token);
+      const assertCurrent =
+        kind === "scope" && token !== undefined
+          ? assertTranscriptCurrent
+          : () => assertReceiptCurrent(token);
       assertCurrent();
       return { assertCurrent, checks: [], release };
     } catch (error) {
@@ -919,8 +949,8 @@ async function runSessionForkInner(
       },
       {
         assertScopeCurrent,
-        prepareSessionSource: prepareSource,
-        prepareSessionSourceScope: prepareSource,
+        prepareSessionSource: () => prepareSource("commit"),
+        prepareSessionSourceScope: () => prepareSource("scope"),
       },
     ),
   ]);

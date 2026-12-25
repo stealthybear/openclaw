@@ -1445,8 +1445,8 @@ deprecation period and will be removed in a later stable release; bundled
 transcript archive and model-context readers use workers. Skill Workshop
 validates source permissions, lifecycle, and the accepted anchor through the history
 worker. It reuses those facts until the Gateway's session-key or transcript write
-receipt changes. The final filesystem guard checks the retained receipt without SQL;
-a write during preparation refuses the effect.
+receipt changes, then validates them again. The final filesystem guard checks the
+retained facts without SQL; a change to history the review has read refuses the effect.
 
 Session lifecycle callbacks use the existing worker admission and post-commit
 context. Initialization rollback records its completion through the existing
@@ -3619,7 +3619,7 @@ do not add a transaction or another schema check.
 
 | Owner                     | Retained final read and preparation boundary                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skill Workshop reflection | The history worker validates session permissions, lifecycle, and the accepted transcript anchor. Unchanged session-key and transcript write receipts reuse those facts. After awaited file preparation, `fs-safe`'s synchronous `beforeWrite` checks the retained receipt without SQL, refusing changes during the effect scope.                                                                                                                                                       |
+| Skill Workshop reflection | The history worker validates session permissions, lifecycle, and the accepted transcript anchor. Unchanged session-key and transcript write receipts reuse those facts. After awaited file preparation, `fs-safe`'s synchronous `beforeWrite` checks the retained facts without SQL, refusing a change to history the review has read.                                                                                                                                                 |
 | Sandbox dispatch          | The final registry generation check consumes physical-database facts installed by registry reads and committed write receipts, without SQL on the host. Direct remote-shell commands carrying the released synchronous authority callback use the existing in-process transport so the check and native launch share one call stack; unguarded commands keep the broker. Reservation completion and retirement compare the captured generation inside the existing worker transaction. |
 | Worktree GC               | Shared-state commit admission still checks current agent-session authority across databases. One owner-state evaluation serves the final cleanup decision. Registry preparation uses host liveness only; cleanup reuses the worker census's captured target and refuses a changed session or worktree at consumption.                                                                                                                                                                  |
 | ClickClack discussions    | Synchronous visibility and mutation guards retain current binding, revocation, and session-incarnation reads. A tool decision reads its binding once. Binding-index hydration and descriptive service reads use the existing workers; the index never authorizes a stale reverse mapping.                                                                                                                                                                                              |
@@ -6351,16 +6351,17 @@ rewrite can publish its preceding generation and first changed sequence. If all
 changed rows follow the finished turn, the fork validates its anchor against the
 new generation. Transcript cursors still rotate. Reset, replacement, permission
 changes, revocation, and rewrites without proof of an unchanged prefix refuse
-stale evidence. The review caches the
-worker's authority result against existing Gateway write receipts for the session
-key and transcript. Membership changes invalidate the session-key receipt too.
-Each asynchronous effect scope refreshes changed facts; `@openclaw/fs-safe`'s
-synchronous callback checks its retained receipt immediately before mutation,
-without opening SQLite. A benign write during an effect scope or before an
-unprepared liveness check can conservatively cancel the review; a later review
-can retry. Writers outside the Gateway must use the Gateway or obtain exclusive
-ownership while it is stopped. CLI history's released synchronous execution
-guard remains a separate compatibility contract.
+stale evidence. The review caches the worker's authority result against existing
+Gateway write receipts for the session key and transcript. Membership changes
+invalidate the session-key receipt too. Each asynchronous effect scope refreshes
+changed facts, then follows committed change facts. Later appends, benign metadata
+updates, and suffix rewrites keep the scope current. Any other or unclassified
+transcript change refuses it until a later scope validates the anchor again.
+`@openclaw/fs-safe`'s synchronous callback checks those retained facts immediately
+before mutation, without opening SQLite. Commit guards still require the exact
+write receipt. Writers outside the Gateway must use the Gateway or obtain
+exclusive ownership while it is stopped. CLI history's released synchronous
+execution guard remains a separate compatibility contract.
 It must cover every supported writer before replacing live authority reads. See
 [retained final-authority guards](#retained-final-authority-guards).
 
