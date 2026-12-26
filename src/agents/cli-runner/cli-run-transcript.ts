@@ -106,7 +106,9 @@ export function collectCliNativeReplies(
       onNativeReply: (reply: CliNativeReply) => {
         const report = formatReport?.(reply.text);
         const earlier = reply.line !== undefined && replies.get(reply.externalId);
-        const retained = earlier ? { ...reply, line: earlier.line ?? 0 } : reply;
+        const retained = earlier
+          ? { ...reply, line: earlier.line ?? 0, before: earlier.before }
+          : reply;
         replies.set(reply.externalId, report ? { ...retained, text: report } : retained);
       },
       onNativeReplyRejected: (externalId: string) => replies.delete(externalId),
@@ -116,6 +118,11 @@ export function collectCliNativeReplies(
           if (reply) {
             reply.phase = phase;
           }
+        }
+      },
+      onSteeredInputRead: (recorder: CliNativeReply["before"]) => {
+        for (const reply of replies.values()) {
+          reply.before ??= recorder;
         }
       },
     },
@@ -283,6 +290,7 @@ export async function persistCliAssistantTranscript(params: {
   sourceReplyCheckpointKey?: string;
   interim?: true;
   phase?: "commentary";
+  displayAfterEntryId?: string | null;
   timestamp?: number;
   nativeReplies?: Iterable<CliNativeReply | CliPreToolText>;
   tainted?: boolean;
@@ -303,6 +311,7 @@ export async function persistCliAssistantTranscript(params: {
     expectedWriterRunId: runParams.expectedWriterRunId,
   };
   let committedCheckpointId: string | undefined;
+  let displayAfterEntryId = params.displayAfterEntryId;
   const roomEvent = runParams.currentInboundEventKind === "room_event";
   const usageOnly = roomEvent || !params.text;
   const nativeMetadata = !usageOnly &&
@@ -334,6 +343,7 @@ export async function persistCliAssistantTranscript(params: {
         !("offset" in reply) &&
         cliInterimAssistantItemId(runParams.runId, reply) === finalNativeItem
       ) {
+        displayAfterEntryId = reply.before?.getAdmissionReceipt()?.effectiveParentId;
         continue;
       }
       await persistCliAssistantTranscript({
@@ -346,6 +356,7 @@ export async function persistCliAssistantTranscript(params: {
               nativeIdentity: { cliSessionId: reply.cliSessionId, externalId: reply.externalId },
               interim: true as const,
               phase: reply.phase,
+              displayAfterEntryId: reply.before?.getAdmissionReceipt()?.effectiveParentId,
             }),
         tainted: reply.tainted,
         stopReason: params.stopReason,
@@ -434,6 +445,7 @@ export async function persistCliAssistantTranscript(params: {
           ? {
               __openclaw: {
                 ...nativeMetadata,
+                ...(displayAfterEntryId !== undefined && { displayAfterEntryId }),
                 ...(params.contextHandoff && { contextHandoff: params.contextHandoff }),
                 ...(params.tainted && { turnTainted: true }),
               },

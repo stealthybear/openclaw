@@ -38,7 +38,7 @@ const { buildAnthropicCliBackend } = await loadBundledPluginFacade<{
   buildAnthropicCliBackend: () => CliBackendPlugin;
 }>({ pluginId: "anthropic", artifactBasename: "api.js" });
 
-it.for(["opener", "other participant"] as const)(
+it.for(["opener", "other participant", "stopped once read"] as const)(
   "keeps Claude steering and ordinary tools without lending the opener's proof: %s",
   async (author, { signal }) => {
     await withOpenClawTestState({ scenario: "minimal" }, async (state) => {
@@ -190,7 +190,16 @@ it.for(["opener", "other participant"] as const)(
           skillsSnapshot: { prompt: "", skills: [] },
         });
         operation.setPhase("running");
-        running = executePreparedCliRun(prepared);
+        const seen: string[] = [];
+        running = executePreparedCliRun(prepared, undefined, {
+          onNativeReply: ({ text: reply }) => {
+            seen.push(reply);
+            if (author === "stopped once read") {
+              operation.abortByUser();
+            }
+          },
+          onSteeredInputRead: () => seen.push("read"),
+        });
         await ready.waitBefore(running, "Claude did not process the opener");
         const opening = await results("opener.json");
         mcp.expectMcpResultText(opening.factory, "direct owner", false);
@@ -221,6 +230,11 @@ it.for(["opener", "other participant"] as const)(
         expect(result).toMatchObject({ status: "accepted", targetRunId: runId });
         await running;
         expect(recorder.hasPersisted()).toBe(true);
+        if (author === "stopped once read") {
+          expect(seen).toEqual(["Opening request processed.", "read"]);
+          return;
+        }
+        expect(seen.slice(0, 3)).toEqual(["Opening request processed.", "read", "Steer read."]);
         const after = await results("steer.json");
         expect(after.ordinary.result).toMatchObject({
           isError: false,

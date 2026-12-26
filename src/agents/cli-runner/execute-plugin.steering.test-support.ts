@@ -32,7 +32,10 @@ for await (const line of createInterface({ input: process.stdin })) {
       continue;
     }
     if (text === "explicit steer") appendFileSync("document-uuid", message.uuid);
-    send({ type: "command_lifecycle", state: "started", command_uuid: message.uuid });
+    const started = { type: "command_lifecycle", state: "started", command_uuid: message.uuid };
+    const reply = (id, text) => ({ type: "assistant", uuid: id, session_id: "native-child-session", message: { id, role: "assistant", content: [{ type: "text", text }] } });
+    if (text === "participant request") process.stdout.write([reply("note", "Opening request processed."), started, reply("quick", "Steer read.")].map(value => JSON.stringify(value) + "\n").join(""));
+    else send(started);
     send({ type: "control_request", request_id: message.uuid, request: {
       subtype: "hook_callback", callback_id: "UserPromptSubmit",
       input: { hook_event_name: "UserPromptSubmit", prompt: text },

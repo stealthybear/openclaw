@@ -37,6 +37,7 @@ export function createSteeredCliMessageInjection(params: {
     submittedUserTurns?: PreparedCliRunContext["submittedUserTurns"];
   };
   onInputSubmitted?: (recorder: UserTurnTranscriptRecorder | undefined) => void;
+  onInputRead?: (recorder: UserTurnTranscriptRecorder | undefined) => void;
 }): ReplyBackendMessageInjectionV2 {
   const gate = params.context.beforeModelRequest;
   let lastInput: Promise<void> = Promise.resolve();
@@ -149,6 +150,7 @@ export function createSteeredCliMessageInjection(params: {
           },
         },
       );
+      setImmediate(() => params.onInputRead?.(recorder));
       markInputRead?.();
       await earlierInput;
       accepted = true;

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { PassThrough } from "node:stream";
+import { setImmediate as yieldToScheduler } from "node:timers/promises";
 import { CliBackendWorktreeRefusalError } from "openclaw/plugin-sdk/cli-backend";
 import type {
   CliBackendExecuteContextV2,
@@ -453,6 +454,8 @@ async function acceptMessage(session: ClaudeCliSession, message: Record<string, 
       turn.promptInputUuid = injectedUuid;
       injected.started.resolve();
       await emitHeldInterimResult(turn);
+      await yieldToScheduler();
+      await yieldToScheduler();
     } else if (
       injected &&
       injectedUuid &&
