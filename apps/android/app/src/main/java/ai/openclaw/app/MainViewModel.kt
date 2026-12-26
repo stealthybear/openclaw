@@ -6,6 +6,7 @@ import ai.openclaw.app.chat.ChatComposerOwner
 import ai.openclaw.app.chat.ChatController
 import ai.openclaw.app.chat.ChatHistoryPaging
 import ai.openclaw.app.chat.ChatMessage
+import ai.openclaw.app.chat.ChatMessageSearch
 import ai.openclaw.app.chat.ChatOutboxItem
 import ai.openclaw.app.chat.ChatPendingToolCall
 import ai.openclaw.app.chat.ChatPermissionMode
@@ -2063,6 +2064,12 @@ class MainViewModel internal constructor(
     search: String?,
     archived: Boolean,
   ): List<ChatSessionEntry>? = ensureRuntime().chat.fetchSessionList(search = search, archived = archived)
+
+  suspend fun searchChatMessages(
+    query: String,
+    archived: Boolean,
+    automations: Boolean,
+  ): ChatMessageSearch = ensureRuntime().chat.searchSessionMessages(query, archived, automations)
 
   fun abortChat(): Unit = ensureRuntime().chat.abort()
 

@@ -824,12 +824,13 @@ internal fun OpenClawSidebar(
       sessions = sessions,
       query = query,
       archived = false,
+      active = visible,
     )
   val windowWake by viewModel.sessionWindowWake.collectAsState()
   val nextWake =
     listOfNotNull(
       SessionSnooze.nextWake(sessions, sessionNowMs, windowWake),
-      SessionSnooze.nextWake(searchState.entries, sessionNowMs, windowWake),
+      SessionSnooze.nextWake(searchState.entries + searchState.messageMatches, sessionNowMs, windowWake),
     ).minByOrNull { it.localMs }
   LaunchedEffect(nextWake, personalPins, gatewayStableId, visible, lifecycle) {
     val wake = nextWake ?: return@LaunchedEffect
@@ -849,6 +850,8 @@ internal fun OpenClawSidebar(
       personalPins = personalPins,
       searchQuery = searchState.query,
     )
+  val messageMatches =
+    resolveSessionBrowserEntries(searchState.messageMatches, activeSessionKey, SessionFilter.Recent, recentFirst = true, sessionNowMs)
 
   Column(
     modifier =
@@ -948,17 +951,24 @@ internal fun OpenClawSidebar(
             .verticalScroll(scrollState),
       ) {
         if (searchState.query.isNotEmpty()) {
-          SidebarSectionTitle(nativeString("Threads"), palette)
-          if (searchResults.isEmpty()) {
+          if (searchResults.isNotEmpty() || messageMatches.isEmpty()) SidebarSectionTitle(nativeString("Threads"), palette)
+          val noMatches = searchResults.isEmpty() && messageMatches.isEmpty()
+          if (searchResults.isNotEmpty()) {
+            // Search lists each match once, without pulling in children that did not match.
+            SessionRows(searchResults, dragSource = null, nested = false)
+          }
+          val status = if (searchState.loading) nativeString("Searching threads") else nativeString("No matching threads")
+          listOfNotNull(status.takeIf { noMatches }, searchState.messagesNote).forEach { text ->
             Text(
-              text = if (searchState.loading) nativeString("Searching threads") else nativeString("No matching threads"),
+              text = text,
               style = ClawTheme.type.caption,
               color = palette.muted,
               modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
             )
-          } else {
-            // Search lists each match once, without pulling in children that did not match.
-            SessionRows(searchResults, dragSource = null, nested = false)
+          }
+          if (messageMatches.isNotEmpty()) {
+            SidebarSectionTitle(nativeString("Messages"), palette)
+            messageMatches.forEach { session -> key(session.key) { SessionMessageMatchRow(session) { onSelectSession(session) } } }
           }
         } else {
           SidebarPagesHeader(

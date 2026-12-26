@@ -3,6 +3,7 @@ package ai.openclaw.app.chat
 import ai.openclaw.app.asJsonStringOrNull
 import ai.openclaw.app.gateway.SessionObserverDigest
 import ai.openclaw.app.gateway.isInboundMediaSource
+import ai.openclaw.app.i18n.NativeText
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -439,6 +440,11 @@ internal data class ChatActiveRunPresentation(
   val outputTokens: Long? = null,
 )
 
+data class ChatMessageSearch(
+  val matches: List<ChatSessionEntry>,
+  val notice: NativeText?,
+)
+
 /**
  * Stable session selector row; [key] is the gateway session key used in chat requests.
  */
@@ -515,6 +521,7 @@ data class ChatSessionEntry(
   val hasActiveRunMetadata: Boolean = hasActiveRun != null || activeRunIds != null,
   val hasActiveRunIdsMetadata: Boolean = activeRunIds != null,
   val parentSessionKey: String? = null,
+  val messageSnippet: String? = null,
   /** The Gateway keeps this row at the top level of navigation despite its parent link. */
   val sidebarRoot: Boolean? = null,
   val worktreeId: String? = null,

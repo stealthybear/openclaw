@@ -1,5 +1,6 @@
 package ai.openclaw.app.chat
 
+import ai.openclaw.app.i18n.resolveNativeText
 import ai.openclaw.app.ui.SessionFilter
 import ai.openclaw.app.ui.resolveSessionBrowserEntries
 import ai.openclaw.app.ui.sidebarSessionPresentation
@@ -177,6 +178,69 @@ class ChatControllerSessionSearchTest {
       val searchCall = gateway.calls.last { it.method == "sessions.list" }
       assertEquals("trip", paramField(searchCall.paramsJson, "search"))
       assertEquals("200", paramField(searchCall.paramsJson, "limit"))
+    }
+
+  @Test
+  fun messageSearchSendsTheListScopeAndKeepsTheBestHitPerChat() =
+    runTest {
+      val gateway = ScriptedGateway(json)
+      gateway.respondWith(
+        "sessions.search",
+        """{"results":[
+          {"sessionKey":"agent:main:a","snippet":"first\n  hit"},
+          {"sessionKey":"agent:main:a","snippet":"second hit"}
+        ],"sessions":[{"key":"agent:main:a"}]}""",
+      )
+      val controller = newController(gateway)
+
+      suspend fun search(automations: Boolean) = controller.searchSessionMessages("trip", archived = false, automations = automations)
+
+      val match = search(automations = false).matches.single()
+      assertEquals(listOf("agent:main:a", "main", "first hit"), listOf(match.key, match.ownerAgentId, match.messageSnippet))
+      search(automations = true)
+      val listScope = """"includeGlobal":true,"includeUnknown":false,"agentId":"main","excludeSubagents":true"""
+      assertEquals(
+        listOf("""$listScope,"excludeCron":true,"excludeSystem":true""", listScope).map {
+          json.parseToJsonElement("""{"query":"trip","limit":25,"scope":{$it}}""")
+        },
+        gateway.calls.map { json.parseToJsonElement(requireNotNull(it.paramsJson)) },
+      )
+    }
+
+  @Test
+  fun messageSearchSaysWhatItsAnswerIsMissing() =
+    runTest {
+      val gateway = ScriptedGateway(json)
+      val methods = mutableSetOf("sessions.search")
+      val controller =
+        ChatController(
+          scope = this,
+          commandOutbox = createChatCommandOutbox(),
+          json = json,
+          requestGateway = gateway::request,
+          gatewayAdvertisesMethod = methods::contains,
+        )
+
+      suspend fun notice() = controller.searchSessionMessages("trip", archived = false, automations = false).notice?.resolveNativeText()
+
+      val unfinished = "Some messages could not be searched yet. Try again shortly."
+      for (
+      (gap, expected) in listOf(
+        "" to null,
+        """"archivedTranscriptsExcluded":2,""" to "Some older chats were not searched.",
+        """"truncated":true,"archivedTranscriptsExcluded":2,""" to "More matches may exist. Refine your search.",
+        """"indexing":true,"truncated":true,""" to unfinished,
+      )
+      ) {
+        gateway.respondWith("sessions.search", """{$gap"results":[],"sessions":[]}""")
+        assertEquals(expected, notice())
+      }
+      gateway.respond("sessions.search") { error("search timed out") }
+      assertEquals(unfinished, notice())
+      val calls = gateway.callCount("sessions.search")
+      methods.clear()
+      assertEquals("Update the Gateway to search messages.", notice())
+      assertEquals(calls, gateway.callCount("sessions.search"))
     }
 
   @Test
@@ -431,6 +495,7 @@ class ChatControllerSessionSearchTest {
         val response = CompletableDeferred<String>()
         val gateway = ScriptedGateway(json)
         gateway.respond("sessions.list") { response.await() }
+        gateway.respond("sessions.search") { response.await() }
         val controller =
           ChatController(
             scope = this,
@@ -442,16 +507,21 @@ class ChatControllerSessionSearchTest {
             currentGatewayCatalogRevision = { operatorEpoch },
           )
         val pending = async { controller.fetchSessionList(search = "trip", archived = true) }
+        val pendingMessages = async { controller.searchSessionMessages("trip", archived = true, automations = false) }
         runCurrent()
         assertEquals(1, gateway.callCount("sessions.list"))
+        assertEquals(1, gateway.callCount("sessions.search"))
         when (change) {
           "agent" -> defaultAgentId = "agent-b"
           "gateway" -> cacheScope = cacheScope.copy(gatewayId = "gateway-b")
           "reconnect" -> cacheScope = cacheScope.copy(connectionGeneration = 2)
           "operator hello" -> operatorEpoch++
         }
-        response.complete(sessionsListJson(sessionRowJson("agent:agent-a:old", updatedAt = 10, archived = true)))
+        response.complete(
+          """{"results":[{"sessionKey":"agent:agent-a:old","snippet":"trip"}],"sessions":[{"key":"agent:agent-a:old","updatedAt":10,"archived":true}]}""",
+        )
         assertNull(change, pending.await())
+        assertTrue(change, pendingMessages.await().matches.isEmpty())
       }
     }
 

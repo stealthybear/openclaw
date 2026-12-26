@@ -10,7 +10,7 @@ read_when:
 
 Session search finds exact words in past conversations. Agents use the
 `sessions_search` tool. You use the command palette or the Threads page in the
-Control UI.
+Control UI, or the menu search or the Threads page in the Android app.
 
 Only user and assistant text is searchable. Tool results, reasoning, and images are
 not. New messages are searchable at once.

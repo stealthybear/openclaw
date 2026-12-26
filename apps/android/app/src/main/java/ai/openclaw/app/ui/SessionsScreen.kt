@@ -2,11 +2,13 @@ package ai.openclaw.app.ui
 
 import ai.openclaw.app.MainViewModel
 import ai.openclaw.app.PersonalSessionPinAccess
+import ai.openclaw.app.chat.ChatMessageSearch
 import ai.openclaw.app.chat.ChatSessionEntry
 import ai.openclaw.app.chat.ChatSessionPatch
 import ai.openclaw.app.chat.SessionSnooze
 import ai.openclaw.app.chat.isSessionRunActive
 import ai.openclaw.app.i18n.nativeString
+import ai.openclaw.app.i18n.resolveNativeText
 import ai.openclaw.app.ui.design.ClawEmptyState
 import ai.openclaw.app.ui.design.ClawLoadingState
 import ai.openclaw.app.ui.design.ClawPlainIconButton
@@ -18,6 +20,7 @@ import ai.openclaw.app.ui.design.sessionColorNames
 import ai.openclaw.app.ui.design.sessionColorStripe
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,6 +87,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -144,6 +148,7 @@ internal fun SessionsScreen(
       sessions = sessions,
       query = searchText,
       archived = filter == SessionFilter.Archived,
+      automations = filter == SessionFilter.Automations,
     )
   val pinAccess by viewModel.personalSessionPinAccess.collectAsState()
   val personalPins = pinAccess != PersonalSessionPinAccess.Unsupported
@@ -157,9 +162,12 @@ internal fun SessionsScreen(
       personalPins = personalPins,
       searchQuery = searchState.query,
     )
+  val messageMatches =
+    resolveSessionBrowserEntries(searchState.messageMatches, chatSessionKey, filter, recentFirst, sessionStatusNowMs)
   val windowWake by viewModel.sessionWindowWake.collectAsState()
-  val nextWake = SessionSnooze.nextWake(searchState.entries, sessionStatusNowMs, windowWake)
-  val nextAttentionExpiry = listOfNotNull(nextSessionStatusExpiry(searchState.entries, sessionStatusNowMs), nextWake?.localMs).minOrNull()
+  val nextWake = SessionSnooze.nextWake(searchState.entries + searchState.messageMatches, sessionStatusNowMs, windowWake)
+  val nextAttentionExpiry =
+    listOfNotNull(nextSessionStatusExpiry(searchState.entries + searchState.messageMatches, sessionStatusNowMs), nextWake?.localMs).minOrNull()
   val storedGroups by viewModel.sessionCustomGroups.collectAsState()
   val sections =
     buildSessionTreeSections(
@@ -351,7 +359,7 @@ internal fun SessionsScreen(
         Text(text = layoutDescription, style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle)
       }
 
-      if (visibleSessions.isEmpty()) {
+      if (visibleSessions.isEmpty() && (messageMatches.isEmpty() || searchState.unavailable)) {
         item {
           Box(
             modifier = Modifier.fillParentMaxHeight(0.56f).fillMaxWidth(),
@@ -378,7 +386,7 @@ internal fun SessionsScreen(
               SessionEmptyMode.SearchNoMatches -> {
                 ClawEmptyState(
                   title = nativeString("No matching threads"),
-                  body = nativeString("Try a different search or clear the current query."),
+                  body = searchState.messagesNote ?: nativeString("Try a different search or clear the current query."),
                   action = { ClawPrimaryButton(text = nativeString("Clear Search"), onClick = { searchText = "" }) },
                 )
               }
@@ -440,6 +448,22 @@ internal fun SessionsScreen(
               onNewGroup = { groupSessionTarget = session.toActionTarget(activeGatewayStableId) },
               onDelete = { deleteSessionTarget = session.toActionTarget(activeGatewayStableId) },
             )
+          }
+        }
+        searchState.messagesNote?.let { note ->
+          item(key = "messages-note") {
+            Text(text = note, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          }
+        }
+        if (messageMatches.isNotEmpty()) {
+          item(key = "message-matches") {
+            Text(text = nativeString("Messages"), style = ClawTheme.type.label, color = ClawTheme.colors.textMuted, modifier = Modifier.padding(top = 6.dp))
+          }
+          items(messageMatches, key = { "message:${it.key}" }) { session ->
+            SessionMessageMatchRow(session) {
+              viewModel.switchChatSession(session.key, session.ownerAgentId)
+              onOpenChat()
+            }
           }
         }
       }
@@ -1075,7 +1099,32 @@ internal data class SessionBrowserSearchState(
   val loading: Boolean,
   /** No Gateway read has succeeded for this query, so an empty list is not an answer. */
   val unavailable: Boolean = false,
+  val messageMatches: List<ChatSessionEntry> = emptyList(),
+  val messagesNote: String? = null,
 )
+
+@Composable
+internal fun SessionMessageMatchRow(
+  session: ChatSessionEntry,
+  onClick: () -> Unit,
+) {
+  Column(modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp)) {
+    Text(
+      text = sessionPresentationTitle(session) { nativeString("Main thread") },
+      style = ClawTheme.type.body,
+      color = ClawTheme.colors.text,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+    )
+    Text(
+      text = session.messageSnippet.orEmpty(),
+      style = ClawTheme.type.caption,
+      color = ClawTheme.colors.textMuted,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+    )
+  }
+}
 
 @Composable
 internal fun rememberSessionBrowserSearchState(
@@ -1083,6 +1132,8 @@ internal fun rememberSessionBrowserSearchState(
   sessions: List<ChatSessionEntry>,
   query: String,
   archived: Boolean,
+  automations: Boolean = false,
+  active: Boolean = true,
 ): SessionBrowserSearchState {
   val normalizedQuery = query.trim()
   if (normalizedQuery.isEmpty() && !archived) return SessionBrowserSearchState(normalizedQuery, sessions, false)
@@ -1093,9 +1144,12 @@ internal fun rememberSessionBrowserSearchState(
   val defaultAgentId by viewModel.gatewayDefaultAgentId.collectAsState()
   // Each authenticated operator hello has its own epoch, even at the same Gateway URL.
   val requesterConnection by viewModel.gatewayCatalogRevision.collectAsState()
-  return key(gatewayId, requesterConnection, ownerAgentId ?: defaultAgentId, connected, normalizedQuery, archived) {
+  return key(gatewayId, requesterConnection, ownerAgentId ?: defaultAgentId, connected, normalizedQuery, archived, automations) {
     var searchResults by remember { mutableStateOf<List<ChatSessionEntry>?>(null) }
+    var messageSearch by remember { mutableStateOf<ChatMessageSearch?>(null) }
     var searchLoading by remember(revision) { mutableStateOf(true) }
+    val searchesMessages = connected && active && normalizedQuery.length >= 2
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(revision) {
       try {
         if (normalizedQuery.isNotEmpty() && searchResults == null) delay(250)
@@ -1104,7 +1158,24 @@ internal fun rememberSessionBrowserSearchState(
         searchLoading = false
       }
     }
-    SessionBrowserSearchState(normalizedQuery, searchResults.orEmpty(), searchLoading, unavailable = !searchLoading && searchResults == null)
+    LaunchedEffect(searchesMessages, lifecycle) {
+      if (!searchesMessages) return@LaunchedEffect
+      lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+        viewModel.sessionBrowserRevision.collect {
+          delay(250)
+          messageSearch = viewModel.searchChatMessages(normalizedQuery, archived, automations)
+        }
+      }
+    }
+    val nameMatches = searchResults.orEmpty()
+    SessionBrowserSearchState(
+      normalizedQuery,
+      nameMatches,
+      searchLoading || (searchesMessages && messageSearch == null),
+      unavailable = !searchLoading && searchResults == null,
+      messageMatches = messageSearch?.matches.orEmpty().filter { match -> nameMatches.none { it.key == match.key } },
+      messagesNote = messageSearch?.notice?.resolveNativeText(),
+    )
   }
 }
 

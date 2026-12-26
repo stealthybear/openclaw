@@ -2444,20 +2444,31 @@ class ChatController internal constructor(
     archived: Boolean,
   ): List<ChatSessionEntry>? {
     val query = search?.trim()?.takeIf { it.isNotEmpty() }
+    return fetchOwnedSessions(
+      fallback = {
+        when {
+          archived -> null
+          query == null -> sessions.value
+          else -> filterSessionEntries(sessions.value, query)
+        }
+      },
+    ) { gatewayId, ownerAgentId ->
+      val params = sessionListParams(ownerAgentId, SESSION_LIST_FETCH_LIMIT, archived, query)
+      parseSessions(requestGatewayBound(gatewayId, "sessions.list", params.toString())).sessions
+    }
+  }
+
+  private suspend fun fetchOwnedSessions(
+    fallback: () -> List<ChatSessionEntry>?,
+    request: suspend (gatewayId: String?, ownerAgentId: String) -> List<ChatSessionEntry>?,
+  ): List<ChatSessionEntry>? {
     val requestCacheScope = currentCacheScope()
     val requesterConnection = currentGatewayCatalogRevision()
     val requestSessionKey = _sessionKey.value
     val requestTracksDefaultAgent = activeSessionTracksDefaultAgent(requestSessionKey)
     val requestDefaultAgentRevision = currentDefaultAgentRevision()
 
-    fun cachedMatches(): List<ChatSessionEntry>? =
-      when {
-        archived -> null
-        query == null -> sessions.value
-        else -> filterSessionEntries(sessions.value, query)
-      }
-
-    val ownerAgentId = resolveAgentIdForSessionKey(requestSessionKey) ?: return cachedMatches()
+    val ownerAgentId = resolveAgentIdForSessionKey(requestSessionKey) ?: return fallback()
 
     fun requestOwnerIsCurrent(): Boolean {
       val currentAgentId = resolveAgentIdForSessionKey(_sessionKey.value)
@@ -2467,12 +2478,10 @@ class ChatController internal constructor(
     }
     val entries =
       runCatchingCancellable {
-        val params = sessionListParams(ownerAgentId, SESSION_LIST_FETCH_LIMIT, archived, query)
-        val sessions = parseSessions(requestGatewayBound(requestCacheScope?.gatewayId, "sessions.list", params.toString())).sessions
-        sessions.map { session ->
+        request(requestCacheScope?.gatewayId, ownerAgentId)?.map { session ->
           session.copy(ownerAgentId = ownerAgentId)
         }
-      }.getOrElse { cachedMatches() }
+      }.getOrElse { fallback() }
     return synchronized(gatewayScopeApplyLock) {
       if (entries == null || !requestOwnerIsCurrent()) {
         null
@@ -2481,6 +2490,46 @@ class ChatController internal constructor(
         projectLocalSessionTitles(entries, binding)
       }
     }
+  }
+
+  suspend fun searchSessionMessages(
+    query: String,
+    archived: Boolean,
+    automations: Boolean,
+  ): ChatMessageSearch {
+    if (gatewayAdvertisesMethod("sessions.search") == false) {
+      return ChatMessageSearch(emptyList(), nativeText("Update the Gateway to search messages."))
+    }
+    val unfinished = nativeText("Some messages could not be searched yet. Try again shortly.")
+    var notice: NativeText? = null
+    val matches =
+      fetchOwnedSessions(fallback = { null }) { gatewayId, ownerAgentId ->
+        val excluded = listOfNotNull("excludeSubagents", "excludeCron".takeUnless { automations }, "excludeSystem".takeUnless { automations })
+        val params =
+          buildJsonObject {
+            put("query", JsonPrimitive(query))
+            put("limit", JsonPrimitive(25))
+            put("scope", JsonObject(sessionListParams(ownerAgentId, limit = null, archived) + excluded.associateWith { JsonPrimitive(true) }))
+          }
+        val root = requireNotNull(requestGatewayJson(gatewayId, "sessions.search", params).asObjectOrNull())
+        val hits = root["results"].asArrayOrNull().orEmpty().mapNotNull { it.asObjectOrNull() }
+        notice =
+          when {
+            root["indexing"].asBooleanOrNull() == true -> unfinished
+            root["truncated"].asBooleanOrNull() == true -> nativeText("More matches may exist. Refine your search.")
+            (root["archivedTranscriptsExcluded"].asLongOrNull() ?: 0L) > 0L -> nativeText("Some older chats were not searched.")
+            else -> null
+          }
+        root["sessions"]
+          .asArrayOrNull()
+          .orEmpty()
+          .mapNotNull { row ->
+            val session = parseSessionEntry(row.asObjectOrNull()) ?: return@mapNotNull null
+            val bestHit = hits.firstOrNull { it.nonBlankString("sessionKey") == session.key } ?: return@mapNotNull null
+            session.copy(messageSnippet = bestHit.nonBlankString("snippet")?.replace(Regex("\\s+"), " "))
+          }
+      } ?: return ChatMessageSearch(emptyList(), unfinished)
+    return ChatMessageSearch(matches, notice)
   }
 
   /** Loads sessions for another agent without changing the visible chat owner. */
