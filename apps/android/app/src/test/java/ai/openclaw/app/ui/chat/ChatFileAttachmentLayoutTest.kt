@@ -259,7 +259,21 @@ class ChatFileAttachmentLayoutTest {
     assertTrue(sent)
     awaitText(SENT_NAME, useUnmergedTree = true)
     composeRule.onNodeWithText(unavailable).assertDoesNotExist()
-    composeRule.onNodeWithContentDescription("Share $SENT_NAME").assertIsEnabled().performClick()
+    composeRule.onNodeWithText("Ready").assertIsDisplayed()
+
+    val exports = checkNotNull(exportRoot)
+    val parked = File(app.cacheDir, "parked-exports")
+    val hadExports = exports.renameTo(parked)
+    try {
+      exports.writeText("blocks the export directory")
+      composeRule.onNodeWithContentDescription("Share $SENT_NAME").assertIsEnabled().performClick()
+      awaitText("Could not open or share the file. Try again.")
+      composeRule.onNodeWithText(DOWNLOAD_FAILURE).assertDoesNotExist()
+    } finally {
+      exports.delete()
+      if (hadExports) parked.renameTo(exports)
+    }
+    composeRule.onNodeWithText("Retry").assertIsEnabled().performClick()
     val ownCopy = shareIntent(awaitLaunch())
     checkExport(ownCopy, stream(ownCopy), "text/csv", CSV_BYTES)
     assertTrue("The sender's own copy needs no download", gateway.inboundRequests.isEmpty())

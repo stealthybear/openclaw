@@ -118,7 +118,7 @@ internal fun ChatFileAttachment(
       error = nativeString("No app can open this file. Use Share to send it to another app.")
     } catch (_: Exception) {
       error =
-        if (downloaded == null) {
+        if (downloaded == null && sentBytes == null) {
           nativeString("Could not download. Try again or reconnect. If the file was removed or expired, ask for it to be sent again.")
         } else {
           nativeString("Could not open or share the file. Try again.")
@@ -141,10 +141,11 @@ internal fun ChatFileAttachment(
       }
       Text(
         when {
-          loading -> nativeString("Downloading…")
+          loading && sentBytes == null -> nativeString("Downloading…")
           !available -> nativeString("File unavailable. Ask for it to be sent again.")
           !resolverReady -> nativeString("Reconnect to open or share this file.")
-          downloaded != null || sentBytes != null -> nativeString("Downloaded · Ready to open or share")
+          sentBytes != null -> nativeString("Ready")
+          downloaded != null -> nativeString("Downloaded · Ready to open or share")
           else -> nativeString("Download to open or share")
         },
         style = ClawTheme.type.caption,
