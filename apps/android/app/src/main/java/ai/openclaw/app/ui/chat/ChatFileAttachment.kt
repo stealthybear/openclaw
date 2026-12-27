@@ -72,18 +72,19 @@ internal fun ChatFileAttachment(
   var error by remember(source) { mutableStateOf<String?>(null) }
   val loading = requestedAction != null
   val available = source != null
+  val ready = sentBytes != null || resolverReady
 
   fun request(action: ChatFileAction) {
-    if (!resolverReady || loading || !available) return
+    if (!ready || loading || !available) return
     error = null
     retryAction = action
     requestedAction = action
   }
 
-  LaunchedEffect(source, resolverReady, requestedAction) {
+  LaunchedEffect(source, ready, requestedAction) {
     val action = requestedAction ?: return@LaunchedEffect
     try {
-      if (!resolverReady) return@LaunchedEffect
+      if (!ready) return@LaunchedEffect
       val local =
         downloaded?.takeIf { it.file.isFile } ?: run {
           val loaded =
@@ -143,7 +144,7 @@ internal fun ChatFileAttachment(
         when {
           loading && sentBytes == null -> nativeString("Downloading…")
           !available -> nativeString("File unavailable. Ask for it to be sent again.")
-          !resolverReady -> nativeString("Reconnect to open or share this file.")
+          !ready -> nativeString("Reconnect to open or share this file.")
           sentBytes != null -> nativeString("Ready")
           downloaded != null -> nativeString("Downloaded · Ready to open or share")
           else -> nativeString("Download to open or share")
@@ -154,21 +155,21 @@ internal fun ChatFileAttachment(
       error?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.danger) }
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (error != null && downloaded == null) {
-          TextButton(onClick = { request(retryAction) }, enabled = resolverReady && available && !loading) {
+          TextButton(onClick = { request(retryAction) }, enabled = ready && available && !loading) {
             Text(nativeString("Retry"))
           }
         } else {
           val openDescription = nativeString("Open \${name}", name)
           TextButton(
             onClick = { request(ChatFileAction.Open) },
-            enabled = resolverReady && available && !loading,
+            enabled = ready && available && !loading,
             modifier = Modifier.semantics { contentDescription = openDescription },
           ) { Text(nativeString("Open")) }
         }
         val shareDescription = nativeString("Share \${name}", name)
         TextButton(
           onClick = { request(ChatFileAction.Share) },
-          enabled = resolverReady && available && !loading,
+          enabled = ready && available && !loading,
           modifier = Modifier.semantics { contentDescription = shareDescription },
         ) { Text(nativeString("Share")) }
       }

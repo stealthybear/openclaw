@@ -32,11 +32,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -53,6 +55,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import okhttp3.WebSocket
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
 import okio.Buffer
@@ -246,18 +249,7 @@ class ChatFileAttachmentLayoutTest {
   @Test
   fun sentDocumentStaysUsableBeforeAndAfterHistoryReplacesIt() {
     val unavailable = "File unavailable. Ask for it to be sent again."
-    val sent =
-      runBlocking {
-        runtime.sendChatForOwnerAwaitAcceptance(
-          owner = ChatComposerOwner(gateway.endpoint.stableId, "main", FILE_CHAT),
-          message = "Here is my plan.",
-          thinking = "off",
-          attachments = listOf(OutgoingAttachment("file", "text/csv", SENT_NAME, Base64.getEncoder().encodeToString(CSV_BYTES))),
-          idempotencyKey = "sent-file",
-        )
-      }
-    assertTrue(sent)
-    awaitText(SENT_NAME, useUnmergedTree = true)
+    sendPlan()
     composeRule.onNodeWithText(unavailable).assertDoesNotExist()
     composeRule.onNodeWithText("Ready").assertIsDisplayed()
 
@@ -291,6 +283,42 @@ class ChatFileAttachmentLayoutTest {
     val opened = awaitLaunch()
     checkExport(opened, checkNotNull(opened.data), "text/csv", CSV_BYTES)
     assertEquals(listOf("media://inbound/my-plan.csv"), gateway.inboundRequests.map { it.requestUrl?.queryParameter("source") })
+  }
+
+  @Test
+  fun sentDocumentOpensWithoutTheGatewayWhileHistoryFilesAskToReconnect() {
+    sendPlan()
+    gateway.dropConnection()
+    composeRule.waitUntil(FILE_READY_TIMEOUT_MS) {
+      shadowOf(Looper.getMainLooper()).idle()
+      !model.chatHealthOk.value
+    }
+    composeRule.waitForIdle()
+
+    composeRule.onNodeWithText("Ready").assertIsDisplayed()
+    composeRule.onNodeWithContentDescription("Share $SENT_NAME").assertIsEnabled()
+    composeRule.onNodeWithContentDescription("Open $SENT_NAME").assertIsEnabled().performClick()
+    val opened = awaitLaunch()
+    checkExport(opened, checkNotNull(opened.data), "text/csv", CSV_BYTES)
+    composeRule.onAllNodesWithText("Reconnect to open or share this file.", useUnmergedTree = true).assertCountEquals(2)
+    composeRule.onNodeWithContentDescription("Open $PDF_NAME").assertIsNotEnabled()
+    composeRule.onNodeWithContentDescription("Share $CSV_NAME").assertIsNotEnabled()
+    assertTrue(gateway.inboundRequests.isEmpty() && gateway.downloads.isEmpty())
+  }
+
+  private fun sendPlan() {
+    val sent =
+      runBlocking {
+        runtime.sendChatForOwnerAwaitAcceptance(
+          owner = ChatComposerOwner(gateway.endpoint.stableId, "main", FILE_CHAT),
+          message = "Here is my plan.",
+          thinking = "off",
+          attachments = listOf(OutgoingAttachment("file", "text/csv", SENT_NAME, Base64.getEncoder().encodeToString(CSV_BYTES))),
+          idempotencyKey = "sent-file",
+        )
+      }
+    assertTrue(sent)
+    awaitText(SENT_NAME, useUnmergedTree = true)
   }
 
   private fun awaitText(
@@ -384,6 +412,8 @@ class ChatFileAttachmentLayoutTest {
 
 private class FileAttachmentGateway : AutoCloseable {
   private val heldDownload = AtomicReference<(() -> Unit)?>(null)
+  private val operatorSocket = AtomicReference<WebSocket?>(null)
+  private val offline = AtomicBoolean(false)
   val holdNext = AtomicBoolean(false)
   val failNext = AtomicBoolean(false)
   val downloads = CopyOnWriteArrayList<JsonObject>()
@@ -403,6 +433,11 @@ private class FileAttachmentGateway : AutoCloseable {
       prepareResponse = ::response,
     )
   val endpoint get() = server.endpoint
+
+  fun dropConnection() {
+    offline.set(true)
+    check(checkNotNull(operatorSocket.get()).close(1001, "offline"))
+  }
 
   fun hasHeldDownload(): Boolean = heldDownload.get() != null
 
@@ -451,10 +486,12 @@ private class FileAttachmentGateway : AutoCloseable {
       }
       return {}
     }
+    if (method == "connect" && offline.get()) return {}
     respond(
       when (method) {
         "connect" -> {
           val role = params.getValue("role").jsonPrimitive.content
+          if (role == "operator") operatorSocket.set(request.socket)
           Json.parseToJsonElement("""{"type":"hello-ok","protocol":3,"server":{"host":"file-proof","version":"proof"},"features":{"methods":["agents.list","artifacts.download","chat.history","chat.metadata","models.list","health","sessions.list"],"events":[],"capabilities":["session-scoped-model-catalog"]},"auth":{"role":"$role","scopes":${if (role == "operator") "[\"operator.read\",\"operator.write\"]" else "[]"}},"snapshot":{"sessionDefaults":{"mainSessionKey":"agent:main:main"}}}""")
         }
 
