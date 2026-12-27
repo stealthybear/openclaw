@@ -840,6 +840,30 @@ class ChatMessageContentParsingTest {
   }
 
   @Test
+  fun everyMediaFactShowsOnceUnderEitherMimeKey() {
+    val expected =
+      listOf(
+        """"KEY":"audio/mp4"""" to "audio",
+        """"kind":"audio","KEY":"audio/mp4"""" to "audio",
+        """"kind":"audio"""" to "audio",
+        """"kind":"audio","KEY":"application/ogg"""" to "file",
+        """"kind":"document","KEY":"audio/mp4"""" to "file",
+        """"KEY":"image/png"""" to "image",
+        """"KEY":"image/svg+xml"""" to "file",
+        """"KEY":"video/mp4"""" to "video",
+        """"KEY":"application/pdf"""" to "file",
+      )
+    for (key in listOf("contentType", "mimeType")) {
+      for ((fields, type) in expected) {
+        val fact = """{"url":"media://inbound/sent.bin",${fields.replace("KEY", key)}}"""
+        val message = Json.parseToJsonElement("""{"role":"user","content":"hi","__openclaw":{"media":[$fact]}}""").jsonObject
+
+        assertEquals(fact, listOf("text", type), parseChatMessageContents(message).map { it.type })
+      }
+    }
+  }
+
+  @Test
   fun bareCanonicalAudioFactIsNotDedupedAgainstTheTextPart() {
     // The text part's null MIME/filename matched the bare audio fact and dropped it.
     val message =
