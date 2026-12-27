@@ -30,6 +30,7 @@ import { matchesDeletedSessionStateKey } from "./session-deleted-state-key.js";
 import {
   boundSessionTranscriptSearchSnippet,
   compareSessionTranscriptSearchHits,
+  diversifySessionTranscriptSearchHits,
   isTranscriptSearchSubstringTerm,
   SESSION_SEARCH_COLD_FILTER_BATCH_SIZE,
   SESSION_SEARCH_MATCH_MARKERS,
@@ -242,6 +243,7 @@ function* readSessionTranscriptSearch(
       )?.count ?? 0,
     );
   }
+  const diversify = params.recentWindow === true && params.order !== "recent";
   let substringTerms: string[] = [];
   let scanTruncated = false;
   let hits: SessionTranscriptSearchResult["hits"];
@@ -609,8 +611,7 @@ function* readSessionTranscriptSearch(
           .select("mapped.id")
           .orderBy("mapped.id", "desc")
           .limit(count);
-      const recentWindow = params.recentWindow === true && !recent;
-      const scanWindowed = recentWindow && substringTerms.length > 0;
+      const scanWindowed = diversify && substringTerms.length > 0;
       const scannedIds = scanWindowed
         ? executeSqliteQuerySync(database.db, newestRows(SESSION_SEARCH_SCAN_WINDOW + 1)).rows.map(
             (row) => row.id,
@@ -626,13 +627,13 @@ function* readSessionTranscriptSearch(
         ),
       );
       const selectedHits =
-        recent || !useFts
+        recent || (!useFts && !diversify)
           ? windowedCandidates.orderBy(order).limit(limit + 1)
           : db
               .with(
                 (cte) => cte("scores").materialized(),
                 () =>
-                  windowedCandidates.$if(recentWindow, (builder) =>
+                  windowedCandidates.$if(diversify, (builder) =>
                     builder
                       .orderBy(fullText.identity(textIndex), "desc")
                       .limit(SESSION_SEARCH_SCAN_WINDOW),
@@ -641,12 +642,37 @@ function* readSessionTranscriptSearch(
               .selectFrom("scores")
               .crossJoin("session_transcript_fts")
               .where((eb) => eb(fullText.identity(textIndex), "=", eb.ref("scores.fts_rowid")))
-              .where("scores.rank", "in", (eb) =>
-                eb
-                  .selectFrom("scores")
-                  .select("rank")
-                  .orderBy("rank", ranking.order)
-                  .limit(limit + 1),
+              .where((eb) =>
+                diversify
+                  ? eb(
+                      "scores.fts_rowid",
+                      "in",
+                      eb
+                        .selectFrom("scores")
+                        .select("fts_rowid")
+                        .orderBy((o) =>
+                          o.fn
+                            .agg<number>("row_number", [])
+                            .over((w) =>
+                              w
+                                .partitionBy("session_key")
+                                .orderBy("rank", ranking.order)
+                                .orderBy("fts_rowid", "desc"),
+                            ),
+                        )
+                        .orderBy("rank", ranking.order)
+                        .orderBy("fts_rowid", "desc")
+                        .limit(limit + 1),
+                    )
+                  : eb(
+                      "scores.rank",
+                      "in",
+                      eb
+                        .selectFrom("scores")
+                        .select("rank")
+                        .orderBy("rank", ranking.order)
+                        .limit(limit + 1),
+                    ),
               )
               .select(["scores.session_key", "scores.fts_rowid", "scores.rank"])
               .orderBy("scores.rank", ranking.order)
@@ -712,7 +738,9 @@ function* readSessionTranscriptSearch(
   success = true;
   return {
     found: true,
-    hits: hits.slice(0, limit),
+    hits: diversify
+      ? diversifySessionTranscriptSearchHits(hits, limit, (hit) => hit.sessionKey)
+      : hits.slice(0, limit),
     truncated: hits.length > limit || scanTruncated,
     ...(archivedTranscriptsExcluded > 0 ? { archivedTranscriptsExcluded } : {}),
   };

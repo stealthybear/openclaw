@@ -1047,4 +1047,60 @@ describe("searchSessionTranscripts", () => {
         .toSorted(),
     ).toEqual(["session-1", "session-2"]);
   });
+
+  it("diversifies recentWindow FTS and substring matches across sessions without starving quieter chats", async () => {
+    const filler = "routine investigation context ".repeat(40);
+    await replaceTranscriptEvents(transcriptScope("quiet1", "agent:main:quiet1"), [
+      messageEvent("q1", null, {
+        role: "user",
+        timestamp: 1_000,
+        content: [{ type: "text", text: `${filler} referencing PR 232046 and 明天开会 ${filler}` }],
+      }),
+    ] as unknown as TranscriptEvent[]);
+    await replaceTranscriptEvents(transcriptScope("quiet2", "agent:main:quiet2"), [
+      messageEvent("q2", null, {
+        role: "user",
+        timestamp: 1_100,
+        content: [
+          { type: "text", text: `${filler} follow-up on PR 232046 and 明天开会 ${filler}` },
+        ],
+      }),
+    ] as unknown as TranscriptEvent[]);
+    await replaceTranscriptEvents(
+      transcriptScope("chatty", "agent:main:chatty"),
+      Array.from({ length: 8 }, (_, index) =>
+        messageEvent(`c${index}`, index === 0 ? null : `c${index - 1}`, {
+          role: "assistant",
+          timestamp: 2_000 + index * 100,
+          content: [{ type: "text", text: `Update #${index} on PR 232046 明天开会` }],
+        }),
+      ) as unknown as TranscriptEvent[],
+    );
+    await waitForSearchReconcile("232046");
+    const sessionKeys = ["agent:main:chatty", "agent:main:quiet1", "agent:main:quiet2"];
+
+    const fts = search("232046", { match: "prefix", limit: 5, sessionKeys, recentWindow: true });
+    expect(fts.hits).toHaveLength(5);
+    expect(fts.truncated).toBe(true);
+    expect(new Set(fts.hits.map((hit) => hit.sessionKey))).toEqual(new Set(sessionKeys));
+    expect(fts.hits.filter((hit) => hit.sessionKey === "agent:main:chatty")).toHaveLength(3);
+
+    const cjk = search("开会", { limit: 4, sessionKeys, recentWindow: true });
+    expect(cjk.hits).toHaveLength(4);
+    expect(cjk.truncated).toBe(true);
+    expect(new Set(cjk.hits.map((hit) => hit.sessionKey))).toEqual(new Set(sessionKeys));
+
+    const raw = search("232046", { limit: 5, sessionKeys });
+    expect(raw.hits).toHaveLength(5);
+    expect(raw.hits.every((hit) => hit.sessionKey === "agent:main:chatty")).toBe(true);
+
+    const single = search("232046", {
+      match: "prefix",
+      limit: 25,
+      sessionKeys: ["agent:main:chatty"],
+      recentWindow: true,
+    });
+    expect(single.hits).toHaveLength(8);
+    expect(single.truncated).toBe(false);
+  });
 });

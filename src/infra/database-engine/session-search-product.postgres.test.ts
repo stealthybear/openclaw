@@ -863,4 +863,26 @@ describe.skipIf(!connection)("PostgreSQL session search product flow", () => {
     ]);
     expect(children).not.toHaveProperty("truncated");
   });
+
+  it("diversifies recentWindow results across sessions for full-text and substring queries", async () => {
+    const filler = "routine investigation context ".repeat(20);
+    await append("quiet", "quiet-fts", `${filler} issue 232046 ${filler}`);
+    await append("quiet", "quiet-cjk", "关于开会的总结");
+    for (let index = 0; index < 6; index += 1) {
+      await append("chatty", `chatty-fts-${index}`, `PR 232046 update #${index}`);
+      await append("chatty", `chatty-cjk-${index}`, `开会第${index}次讨论`);
+    }
+    const fts = await search("232046", { limit: 3, recentWindow: true });
+    expect(fts.truncated).toBe(true);
+    expect(fts.hits).toHaveLength(3);
+    expect(new Set(fts.hits.map((hit) => hit.sessionKey))).toEqual(
+      new Set(["agent:main:chatty", "agent:main:quiet"]),
+    );
+    const cjk = await search("开会", { limit: 3, recentWindow: true });
+    expect(cjk.truncated).toBe(true);
+    expect(cjk.hits).toHaveLength(3);
+    expect(new Set(cjk.hits.map((hit) => hit.sessionKey))).toEqual(
+      new Set(["agent:main:chatty", "agent:main:quiet"]),
+    );
+  });
 });

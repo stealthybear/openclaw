@@ -181,3 +181,23 @@ export function compareSessionTranscriptSearchHits(
     (left.messageId ?? "").localeCompare(right.messageId ?? "")
   );
 }
+
+export function diversifySessionTranscriptSearchHits<T>(
+  hits: readonly T[],
+  limit: number,
+  keyOf: (item: T) => unknown,
+): T[] {
+  if (hits.length <= limit) {
+    return [...hits];
+  }
+  const counts = new Map<unknown, number>();
+  const ranked = hits.map((hit) => {
+    const key = keyOf(hit);
+    const pos = counts.get(key) ?? 0;
+    counts.set(key, pos + 1);
+    return { hit, pos };
+  });
+  ranked.sort((left, right) => left.pos - right.pos);
+  const kept = new Set(ranked.slice(0, limit).map(({ hit }) => hit));
+  return hits.filter((hit) => kept.has(hit));
+}

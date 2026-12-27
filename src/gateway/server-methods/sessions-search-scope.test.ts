@@ -1420,3 +1420,61 @@ test("search prepares the full scope and rechecks visibility while materializing
     });
   });
 });
+
+test("keeps matching chats from another agent store when one chat has many high-scoring hits", async () => {
+  await withSearchState(async () => {
+    const cfg: OpenClawConfig = {
+      agents: {
+        ownership: "explicit",
+        defaults: { systemAgent: { agentId: "main" } },
+        entries: { main: {}, work: {} },
+      },
+    };
+    setRuntimeConfigSnapshot(cfg);
+    const owner = ensureProfileForEmail("search-merge-diversity@example.test").id;
+    const filler = "routine investigation context ".repeat(40);
+    const mainKey = await seed("main", "chatty", owner);
+    await persistSessionTranscriptTurn(
+      { agentId: "main", sessionKey: mainKey, sessionId: "main-chatty" },
+      {
+        cwd: "/fixture",
+        updateMode: "none",
+        messages: Array.from({ length: 5 }, (_, index) => ({
+          eventId: `main-chatty-m${index}`,
+          message: { role: "assistant", content: `Status #${index} on PR 232046` },
+          now: 2_000 + index * 100,
+        })),
+      },
+    );
+    const workKey = await seed("work", "quiet", owner);
+    await persistSessionTranscriptTurn(
+      { agentId: "work", sessionKey: workKey, sessionId: "work-quiet" },
+      {
+        cwd: "/fixture",
+        updateMode: "none",
+        messages: [
+          {
+            eventId: "work-quiet-m0",
+            message: {
+              role: "assistant",
+              content: `${filler} referencing PR 232046 once ${filler}`,
+            },
+            now: 1_000,
+          },
+        ],
+      },
+    );
+
+    const response = await search(requestContext(cfg), identifiedClient(owner), {
+      query: "232046",
+      limit: 3,
+      scope: {},
+    });
+    expect(response.ok, response.error?.message).toBe(true);
+    expect(response.payload?.truncated).toBe(true);
+    expect(response.payload?.results).toHaveLength(3);
+    expect(new Set(response.payload?.results.map((hit) => hit.sessionKey))).toEqual(
+      new Set([mainKey, workKey]),
+    );
+  });
+});
