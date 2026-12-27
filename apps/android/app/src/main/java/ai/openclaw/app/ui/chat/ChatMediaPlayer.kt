@@ -705,7 +705,7 @@ private data class PreparedMediaSource(
   val tempFile: File?,
 )
 
-internal fun ChatMessageContent.isVideoAttachment(): Boolean = type == "video" || mimeType?.startsWith("video/") == true
+internal fun ChatMessageContent.isVideoAttachment(): Boolean = type == "video" || (type != "file" && mimeType?.startsWith("video/") == true)
 
 internal fun ChatMessageContent.hasPlayableMediaArtifact(): Boolean = !artifactId.isNullOrBlank()
 

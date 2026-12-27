@@ -9848,17 +9848,14 @@ internal fun parseChatMessageCost(obj: JsonObject): ChatMessageCost? {
 
 private fun historyMediaMimeType(fact: JsonObject): String? = fact["contentType"].asStringOrNull() ?: fact["mimeType"].asStringOrNull()
 
-/**
- * The one row type of an `__openclaw.media` fact, shared by its readers so that each fact shows once.
- * An explicit `kind: "audio"` is enough for a voice row; a MIME type, when present, must still be audio.
- */
 private fun historyMediaType(fact: JsonObject): String {
   val mimeType = historyMediaMimeType(fact)
+  val mimeKind = mimeType?.substringBefore('/')
   val isSvg = mimeType?.substringBefore(';')?.trim().equals("image/svg+xml", ignoreCase = true)
-  return when (val kind = fact["kind"].asStringOrNull() ?: mimeType?.substringBefore('/')) {
-    "audio" -> if (mimeType == null || mimeType.startsWith("audio/")) kind else "file"
-    "image" -> if (isSvg) "file" else kind
-    "video" -> kind
+  return when (val kind = fact["kind"].asStringOrNull() ?: mimeKind) {
+    "audio" -> if (mimeKind == null || mimeKind == kind) kind else "file"
+    "image" -> if (isSvg || mimeKind == "audio" || mimeKind == "video") "file" else kind
+    "video" -> if (mimeKind == "audio" || mimeKind == "image") "file" else kind
     else -> "file"
   }
 }

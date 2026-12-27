@@ -30,7 +30,7 @@ private const val ECHO_TRANSCRIPT_SUFFIX = "\""
 /** Keeps authored text intact and projects the default echo only for transcribed voice notes. */
 internal fun splitChatAttachmentMessage(content: List<ChatMessageContent>): ChatAttachmentMessageParts {
   val hasAttachment = content.any { it.type != "text" }
-  val voiceNotes = content.filter { it.type == "audio" || it.mimeType?.startsWith("audio/") == true }
+  val voiceNotes = content.filter { it.isAudioAttachment() }
   // Only Gateway-recorded transcription makes a `📝 "…"` line a transcript; otherwise it is a caption.
   val hasTranscribedVoiceNote = voiceNotes.any { it.transcribed }
   val transcripts = mutableListOf<String>()

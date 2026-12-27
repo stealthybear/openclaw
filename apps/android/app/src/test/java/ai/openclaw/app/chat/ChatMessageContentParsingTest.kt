@@ -3,10 +3,16 @@ package ai.openclaw.app.chat
 import ai.openclaw.app.gateway.GatewayCanvasHostRoute
 import ai.openclaw.app.gateway.GatewayTlsParams
 import ai.openclaw.app.ui.chat.completedToolDisplayName
+import ai.openclaw.app.ui.chat.isAudioAttachment
+import ai.openclaw.app.ui.chat.isDetachedChatAttachment
+import ai.openclaw.app.ui.chat.isVideoAttachment
 import ai.openclaw.app.ui.chat.readBoundedWidgetDocument
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.put
 import okio.Buffer
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -840,25 +846,43 @@ class ChatMessageContentParsingTest {
   }
 
   @Test
-  fun everyMediaFactShowsOnceUnderEitherMimeKey() {
-    val expected =
-      listOf(
-        """"KEY":"audio/mp4"""" to "audio",
-        """"kind":"audio","KEY":"audio/mp4"""" to "audio",
-        """"kind":"audio"""" to "audio",
-        """"kind":"audio","KEY":"application/ogg"""" to "file",
-        """"kind":"document","KEY":"audio/mp4"""" to "file",
-        """"KEY":"image/png"""" to "image",
-        """"KEY":"image/svg+xml"""" to "file",
-        """"KEY":"video/mp4"""" to "video",
-        """"KEY":"application/pdf"""" to "file",
+  fun everyMediaFactRendersOneRowForEachKindAndMimeType() {
+    val mimeTypes = listOf(null, "image/png", "image/svg+xml", "audio/mp4", "video/mp4", "application/octet-stream")
+    val files = List(mimeTypes.size) { "file" }
+    val rows =
+      mapOf(
+        null to listOf("file", "image", "file", "audio", "video", "file"),
+        "image" to listOf("image", "image", "file", "file", "file", "image"),
+        "audio" to listOf("audio", "file", "file", "audio", "file", "file"),
+        "video" to listOf("video", "file", "file", "file", "video", "video"),
+        "document" to files,
+        "sticker" to files,
+        "unknown" to files,
       )
     for (key in listOf("contentType", "mimeType")) {
-      for ((fields, type) in expected) {
-        val fact = """{"url":"media://inbound/sent.bin",${fields.replace("KEY", key)}}"""
-        val message = Json.parseToJsonElement("""{"role":"user","content":"hi","__openclaw":{"media":[$fact]}}""").jsonObject
-
-        assertEquals(fact, listOf("text", type), parseChatMessageContents(message).map { it.type })
+      for ((kind, expected) in rows) {
+        val rendered =
+          mimeTypes.map { mimeType ->
+            val fact =
+              buildJsonObject {
+                put("url", "media://inbound/sent.bin")
+                kind?.let { put("kind", it) }
+                mimeType?.let { put(key, it) }
+              }
+            val message =
+              buildJsonObject {
+                put("role", "user")
+                put("__openclaw", buildJsonObject { put("media", JsonArray(listOf(fact))) })
+              }
+            val part = parseChatMessageContents(message).single()
+            when {
+              part.isDetachedChatAttachment() -> part.type
+              part.isAudioAttachment() -> "audio"
+              part.isVideoAttachment() -> "video"
+              else -> "none"
+            }
+          }
+        assertEquals("$kind under $key", expected, rendered)
       }
     }
   }

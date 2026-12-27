@@ -86,14 +86,17 @@ private const val FILE_CHAT = "agent:main:file-proof"
 private const val PDF_NAME = "release-report.pdf"
 private const val CSV_NAME = "release-metrics.csv"
 private const val SENT_NAME = "my-plan.csv"
+private const val RECORDING_NAME = "interview.m4a"
 private const val FILE_READY_TIMEOUT_MS = 15_000L
 private const val DOWNLOAD_FAILURE = "Could not download. Try again or reconnect. If the file was removed or expired, ask for it to be sent again."
 private const val VIEWER_FAILURE = "No app can open this file. Use Share to send it to another app."
 private const val SENT_HISTORY_MESSAGE =
   """,{"role":"user","content":"Here is my plan.","idempotencyKey":"sent-file:user","__openclaw":{"id":"sent-file","media":[
-    {"url":"media://inbound/my-plan.csv","kind":"document","contentType":"text/csv","fileName":"$SENT_NAME"}
+    {"url":"media://inbound/my-plan.csv","kind":"document","contentType":"text/csv","fileName":"$SENT_NAME"},
+    {"url":"media://inbound/interview.m4a","kind":"document","mimeType":"audio/mp4","fileName":"$RECORDING_NAME"}
   ]}}"""
 private val CSV_BYTES = "check,status\nbuild,passed\ntests,passed\n".toByteArray()
+private val RECORDING_BYTES = "synthetic recording".toByteArray()
 
 /** Real ChatScreen actions and runtime/RPC parsing; Android launches are observed, not simulated UI. */
 @RunWith(RobolectricTestRunner::class)
@@ -282,7 +285,15 @@ class ChatFileAttachmentLayoutTest {
     composeRule.onNodeWithContentDescription("Open $SENT_NAME").assertIsEnabled().performClick()
     val opened = awaitLaunch()
     checkExport(opened, checkNotNull(opened.data), "text/csv", CSV_BYTES)
-    assertEquals(listOf("media://inbound/my-plan.csv"), gateway.inboundRequests.map { it.requestUrl?.queryParameter("source") })
+
+    composeRule.onNodeWithContentDescription("Share $RECORDING_NAME").assertIsEnabled()
+    composeRule.onNodeWithContentDescription("Open $RECORDING_NAME").assertIsEnabled().performClick()
+    val recording = awaitLaunch()
+    checkExport(recording, checkNotNull(recording.data), "audio/mp4", RECORDING_BYTES)
+    assertEquals(
+      listOf("media://inbound/my-plan.csv", "media://inbound/interview.m4a"),
+      gateway.inboundRequests.map { it.requestUrl?.queryParameter("source") },
+    )
   }
 
   @Test
@@ -425,7 +436,10 @@ private class FileAttachmentGateway : AutoCloseable {
       httpResponse = { request ->
         if (request.requestUrl?.encodedPath?.endsWith("/__openclaw__/assistant-media") == true) {
           inboundRequests += request
-          MockResponse().setHeader("Content-Type", "text/csv").setBody(Buffer().write(CSV_BYTES))
+          val recording = request.requestUrl?.queryParameter("source")?.endsWith(".m4a") == true
+          MockResponse()
+            .setHeader("Content-Type", if (recording) "audio/mp4" else "text/csv")
+            .setBody(Buffer().write(if (recording) RECORDING_BYTES else CSV_BYTES))
         } else {
           MockResponse().setResponseCode(404)
         }
