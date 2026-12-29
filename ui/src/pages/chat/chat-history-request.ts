@@ -117,6 +117,11 @@ const sharedChatHistoryRequests = new WeakMap<
   WeakMap<object, Map<string, SharedChatHistoryRequest>>
 >();
 
+const receivedPages = new WeakMap<
+  object,
+  { client: GatewayBrowserClient; target: string; digests: string[]; messages: unknown[] }
+>();
+
 type SharedChatHistoryArgs = [
   client: GatewayBrowserClient,
   requestKey: string,
@@ -242,14 +247,30 @@ export function requestSharedHistory(
       if (initial && !initial.result.ok) {
         throw new GatewayRequestError(initial.result.error);
       }
-      const response = attachHistoryActivity(
-        initial?.result.ok
-          ? (initial.result.payload as ChatHistoryResponse) // SAFETY: canonical chat.startup payload.
-          : await client.request<ChatHistoryResponse>(method, params, {
-              signal: retain ? controller.signal : signal,
-              timeoutMs: retain ? CHAT_HISTORY_RETRY_WINDOW_MS : DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
-            }),
-      );
+      const target = JSON.stringify([client.connectionGeneration, sessionKey, requestAgentId]);
+      const received = cursor === undefined ? receivedPages.get(consumerOwner) : undefined;
+      const held = received?.client === client && received.target === target ? received : undefined;
+      const requestParams = held
+        ? { ...params, knownState: { ...params.knownState, messages: held.digests } }
+        : params;
+      const answer = initial?.result.ok
+        ? (initial.result.payload as ChatHistoryResponse) // SAFETY: canonical chat.startup payload.
+        : await client.request<ChatHistoryResponse>(method, requestParams, {
+            signal: retain ? controller.signal : signal,
+            timeoutMs: retain ? CHAT_HISTORY_RETRY_WINDOW_MS : DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
+          });
+      if (!isHistoryCursor(answer) && answer.stateRevision?.messages && answer.messages) {
+        const digests = answer.stateRevision.messages;
+        const messages = answer.messages.map((row) =>
+          typeof row === "number" ? held?.messages[row] : row,
+        );
+        answer.messages = messages;
+        delete answer.stateRevision.messages;
+        for (const entry of subscribers) {
+          receivedPages.set(entry.owner, { client, target, digests, messages });
+        }
+      }
+      const response = attachHistoryActivity(answer);
       if (!(isHistoryCursor(response) && response.kind === "reset") && historyState) {
         const unchanged = (key: keyof ChatHistoryState["stateRevision"]) =>
           response.stateRevision?.[key] &&

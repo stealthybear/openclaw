@@ -72,6 +72,7 @@ import {
 } from "./chat-history-recovery.js";
 import {
   buildUnsavedHistoryRow,
+  omitKnownHistoryRows,
   prepareChatHistorySessionRead,
   readChatHistoryRequestPage,
 } from "./chat-history-session-read.js";
@@ -305,7 +306,16 @@ export async function handleChatHistoryRequest({
           client?.connect.caps,
           GATEWAY_CLIENT_CAPS.CHAT_CURSOR_COMMANDS_ON_DEMAND,
         );
+      const omitted =
+        projected.messages &&
+        deltaCursor === undefined &&
+        !offset &&
+        !messageId &&
+        resolveClaudeCliHistoryBinding(entry)
+          ? omitKnownHistoryRows(projected.messages, knownState.messages)
+          : undefined;
       const stateRevision = {
+        messages: omitted?.digests,
         commands:
           startupMetadata && !deferCommands ? startupProjection?.commandsRevision : undefined,
         pendingInputs: sha256StableValue(projected.pendingInputs).digest,
@@ -315,6 +325,7 @@ export async function handleChatHistoryRequest({
       };
       return {
         ...projected,
+        ...(omitted && { messages: omitted.messages }),
         stateRevision,
         ...(deferCommands ||
         (stateRevision.commands && knownState.commands === stateRevision.commands)

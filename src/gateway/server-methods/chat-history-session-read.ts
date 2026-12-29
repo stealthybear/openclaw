@@ -1,3 +1,4 @@
+import { sha256StableValue } from "@openclaw/normalization-core/node-crypto";
 import { isPromiseLike } from "@openclaw/normalization-core/promise-like";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import { resolveSessionStorePathCore } from "../../config/sessions/paths.js";
@@ -112,6 +113,19 @@ export async function readChatHistoryRequestPage(
         : undefined,
     },
   };
+}
+
+export function omitKnownHistoryRows(
+  page: unknown[] | SerializedJsonArray,
+  known: readonly string[] = [],
+) {
+  const rows = page instanceof SerializedJsonArray ? page.materialize() : page;
+  const digests = rows.map((row) => sha256StableValue(row).digest.slice(0, 16));
+  const held = digests.map((digest) => known.indexOf(digest));
+  const messages = held.every((index) => index === -1)
+    ? page
+    : rows.map((row, index) => (held[index] === -1 ? row : held[index]));
+  return { digests, messages };
 }
 
 export async function prepareChatHistorySessionRead({
