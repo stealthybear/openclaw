@@ -1449,6 +1449,7 @@ class NodeRuntime internal constructor(
       scope = scope,
       identityStore = identityStore,
       deviceAuthStore = deviceAuthStore,
+      isForeground = { _isForeground.value },
       onConnected = { hello ->
         recordConnectedGateway()
         _serverName.value = hello.serverName
@@ -1914,6 +1915,7 @@ class NodeRuntime internal constructor(
       scope = scope,
       identityStore = identityStore,
       deviceAuthStore = deviceAuthStore,
+      isForeground = { _isForeground.value },
       onConnected = {
         val connection = activeGatewayConnection
         recordConnectedGateway()
