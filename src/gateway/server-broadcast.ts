@@ -142,6 +142,7 @@ function frameWithSequence(
   payload: FramePayload,
   recipientProfileId?: string,
   sharedPrefix = false,
+  liveDelta = false,
 ): SerializedGatewayFrame {
   const recipient =
     recipientProfileId === undefined
@@ -149,7 +150,7 @@ function frameWithSequence(
       : `,"recipientProfileId":${JSON.stringify(recipientProfileId)}`;
   const suffix = Buffer.from(`,"seq":${seq}${base.stateVersionFragment}${recipient}}`);
   if (Buffer.isBuffer(payload)) {
-    return new SerializedGatewayFrame([base.prefix, payload, suffix], sharedPrefix);
+    return new SerializedGatewayFrame([base.prefix, payload, suffix], sharedPrefix, liveDelta);
   }
   const chunks = typeof payload === "string" ? ([Buffer.from(payload)] as const) : payload;
   return new SerializedGatewayFrame(
@@ -680,6 +681,7 @@ export function createGatewayBroadcaster(params: {
             payloadFragment,
             recipientProfileId,
             !singleRecipient,
+            useDelta,
           );
           sequenceFrames.set(nextSeq, frame);
         }

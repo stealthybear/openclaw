@@ -55,7 +55,8 @@ Clients that don't opt in receive ordinary responses.
 <a id="compression-threshold" />
 
 The Gateway offers `permessage-deflate` compression to remote clients and compresses frames
-of 1 KiB and larger. Local connections are not compressed. Size limits apply to the
+of 1 KiB and larger. It also compresses smaller live reply text updates, unless the client asks
+for `server_no_context_takeover`. Local connections are not compressed. Size limits apply to the
 uncompressed data.
 
 ### Errors

@@ -13,7 +13,6 @@ import { SerializedGatewayFrame } from "../serialized-json.js";
 import { gatewayReceiver } from "./ws-receiver.js";
 
 export const GATEWAY_PER_MESSAGE_DEFLATE = {
-  serverNoContextTakeover: true,
   clientNoContextTakeover: true,
   threshold: 1024,
 };
@@ -32,6 +31,7 @@ const DEFLATE_LEVEL = 1;
 const MIN_OUTPUT_CHUNK_BYTES = 1024;
 const MAX_OUTPUT_CHUNK_BYTES = 64 * 1024;
 const DEFLATE_PAGE_BYTES = 4096;
+const LIVE_DELTA_WINDOW_BITS = 12;
 let unwrittenDeflatePage = EMPTY;
 let deflateWorkspace: Buffer<ArrayBuffer> | undefined;
 
@@ -56,7 +56,11 @@ type NativeZlibStream = {
   on(event: "error", listener: () => void): unknown;
 };
 
-function sharedZlib(open: () => NativeZlibStream, deflating = false) {
+function sharedZlib(
+  open: () => NativeZlibStream,
+  deflating = false,
+  continuesHistory?: () => boolean,
+) {
   let stream: NativeZlibStream | undefined;
   return (input: Uint8Array, maxOutputLength: number, retained?: "segment"): Buffer[] | null => {
     if (!stream) {
@@ -78,6 +82,9 @@ function sharedZlib(open: () => NativeZlibStream, deflating = false) {
     let offset = 0;
     let pending = input.length;
     try {
+      if (continuesHistory?.() === false) {
+        stream.reset();
+      }
       do {
         const output = packed
           ? unwrittenDeflatePage.length >= chunkBytes
@@ -105,7 +112,9 @@ function sharedZlib(open: () => NativeZlibStream, deflating = false) {
         offset += pending - state[1]!;
         pending = state[1]!;
       } while (state[0] === 0);
-      stream.reset();
+      if (!continuesHistory) {
+        stream.reset();
+      }
     } catch (error) {
       stream.close();
       stream = undefined;
@@ -156,6 +165,19 @@ export function registerDeflatedSegment(bytes: Uint8Array, deflated: Uint8Array)
   windows.set(15, [ownDeflatedSegment(output)]);
 }
 
+function withoutTrailer(pieces: Buffer[]): Buffer | SerializedGatewayFrame {
+  let trailer = TRAILER.length;
+  while (trailer > 0) {
+    const last = pieces.pop()!;
+    const retained = Math.max(0, last.length - trailer);
+    trailer -= last.length - retained;
+    if (retained > 0) {
+      pieces.push(last.subarray(0, retained));
+    }
+  }
+  return pieces.length === 1 ? pieces[0]! : new SerializedGatewayFrame(pieces);
+}
+
 function isPerMessageDeflateCodec(value: unknown): value is PerMessageDeflateCodec {
   return (
     typeof value === "object" &&
@@ -192,9 +214,11 @@ export function installGatewayDeflateCodec(socket: WebSocket):
   if (
     !receiver ||
     !isPerMessageDeflateCodec(codec) ||
-    codec.params.client_no_context_takeover !== true ||
-    codec.params.server_no_context_takeover !== true
+    codec.params.client_no_context_takeover !== true
   ) {
+    if (isPerMessageDeflateCodec(codec)) {
+      codec.params.server_no_context_takeover = true;
+    }
     return undefined;
   }
   const streamDecompress = codec.decompress.bind(codec);
@@ -256,13 +280,34 @@ export function installGatewayDeflateCodec(socket: WebSocket):
   };
   const compressSmall = compressorFor(5);
   const compressLarge = compressorFor(8);
+  let historyIsCurrent = false;
+  const liveWindowBits = Math.min(windowBits, LIVE_DELTA_WINDOW_BITS);
+  const compressLiveDelta =
+    codec.params.server_no_context_takeover === true
+      ? undefined
+      : sharedZlib(
+          () =>
+            createDeflateRaw({
+              level: DEFLATE_LEVEL,
+              windowBits: liveWindowBits,
+              memLevel: 5,
+            }),
+          true,
+          () => historyIsCurrent,
+        );
   const compress = (
     frame: Buffer | SerializedGatewayFrame,
   ): Buffer | SerializedGatewayFrame | undefined => {
     const { threshold } = GATEWAY_PER_MESSAGE_DEFLATE;
     if (frame.byteLength < threshold) {
-      return undefined;
+      if (!compressLiveDelta || !(frame instanceof SerializedGatewayFrame) || !frame.liveDelta) {
+        return undefined;
+      }
+      const pieces = compressLiveDelta(frame.toBuffer(), kMaxLength);
+      historyIsCurrent = pieces !== null;
+      return pieces ? withoutTrailer(pieces) : undefined;
     }
+    historyIsCurrent = false;
     const frames =
       frame instanceof SerializedGatewayFrame
         ? getOrCreateWeakOwnerMap(deflatedFrames, frame)
@@ -316,16 +361,7 @@ export function installGatewayDeflateCodec(socket: WebSocket):
         ...compressLarge(frame instanceof SerializedGatewayFrame ? frame.toBuffer() : frame),
       );
     }
-    let trailer = TRAILER.length;
-    while (trailer > 0) {
-      const last = pieces.pop()!;
-      const retained = Math.max(0, last.length - trailer);
-      trailer -= last.length - retained;
-      if (retained > 0) {
-        pieces.push(last.subarray(0, retained));
-      }
-    }
-    const result = pieces.length === 1 ? pieces[0]! : new SerializedGatewayFrame(pieces);
+    const result = withoutTrailer(pieces);
     frames?.set(windowBits, result);
     return result;
   };

@@ -593,3 +593,100 @@ it("keeps single-call whole-frame deflate for non-shared RPC responses and singl
   });
   expect(deflates).toHaveBeenCalledTimes(1);
 });
+
+it("keeps compression history only for live text deltas, unless the client refuses it", async () => {
+  const owner = new AbortController();
+  const clients = new GatewayClientRegistry();
+  const connected = [
+    await connectTransport({}),
+    await connectTransport({ serverMaxWindowBits: 10 }),
+    await connectTransport({ serverNoContextTakeover: true }),
+  ];
+  const peers = connected.map(({ peer, codec, transport }, index) => {
+    const received: string[] = [];
+    peer.on("message", (data) => received.push(rawDataToString(data)));
+    clients.add({
+      connId: String(index),
+      socket: transport,
+      usesSharedGatewayAuth: false,
+      connect: {
+        minProtocol: 3,
+        maxProtocol: 3,
+        client: { id: "openclaw-control-ui", version: "test", platform: "web", mode: "ui" },
+        role: "operator",
+        scopes: ["operator.admin"],
+      },
+    });
+    return { received, compress: vi.spyOn(codec, "compress") };
+  });
+  const { broadcast } = createGatewayBroadcaster({ clients });
+  let content = "";
+  const publish = (deltaText: string) => {
+    const payload = { runId: "run-1", sessionKey: "agent:main:main", state: "delta", deltaText };
+    content += deltaText;
+    const projection = { key: "chat", delta: () => payload };
+    broadcast(
+      "chat",
+      { ...payload, message: content },
+      { liveText: { group: owner.signal, projection } },
+    );
+  };
+  publish("First words");
+  publish(" of a reply");
+  publish(" with é🦞");
+  broadcast("tick", { note: "small" });
+  publish(" that goes on");
+  broadcast("tick", { note: "large".repeat(1024) });
+  publish(" after a large");
+  publish(" event");
+  const distantPhrase = " zebra quartz jumps over violet";
+  publish(distantPhrase);
+  for (let index = 0; index < 10; index++) {
+    publish(` filler ${index}`);
+  }
+  publish(distantPhrase);
+  owner.abort();
+
+  const kinds = "snapshot delta delta small delta large delta delta".split(" ");
+  kinds.push(...Array<string>(12).fill("delta"));
+  for (const { received, compress } of peers) {
+    await vi.waitFor(() => expect(received).toHaveLength(kinds.length));
+    expect(received).toEqual(compress.mock.calls.map(([frame]) => frame.toString()));
+  }
+  const ratios = peers.map(({ compress }) =>
+    compress.mock.results.map(({ value }, index) =>
+      value ? value.byteLength / compress.mock.calls[index]![0].byteLength : 1,
+    ),
+  );
+  const refused = ratios.pop()!;
+  expect(refused.map((ratio) => ratio < 1)).toEqual(kinds.map((kind) => kind === "large"));
+  for (const accepted of ratios) {
+    expect(accepted.map((ratio) => ratio < 1)).toEqual(
+      kinds.map((kind) => kind === "large" || kind === "delta"),
+    );
+    for (const index of [2, 4, 7]) {
+      expect(accepted[index]).toBeLessThan(0.4);
+    }
+    expect(accepted[6]).toBeGreaterThan(0.6);
+  }
+});
+
+it("keeps no compression history when the shared codec cannot be installed", async () => {
+  const { peer, socket, request } = await connect({});
+  Object.defineProperty(Reflect.get(socket, "_receiver"), "_maxPayload", { writable: false });
+  const compression = installGatewayDeflateCodec(socket);
+  expect(compression).toBeUndefined();
+  const transport = createGatewayWebSocketTransport(socket, request.socket, compression);
+  const wireBytes = async (text: string) => {
+    const before = request.socket.bytesWritten;
+    const received = once(peer, "message");
+    await send(transport, Buffer.from(text));
+    expect(rawDataToString((await received)[0])).toBe(text);
+    return request.socket.bytesWritten - before;
+  };
+  const small = JSON.stringify({ token: "small reply" });
+  const large = JSON.stringify({ text: randomBytes(2048).toString("hex") });
+  expect(await wireBytes(small)).toBe(small.length + 2);
+  expect(await wireBytes(large)).toBe(await wireBytes(large));
+  expect(await wireBytes(small)).toBe(small.length + 2);
+});
