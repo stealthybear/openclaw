@@ -102,10 +102,13 @@ it("serves public text and images through real publication, isolation, and revoc
       for (const publicPath of paths) {
         const replies = await Promise.all(
           Array.from({ length: 20 }, async () => {
-            const response = await fetch(`${origin}${publicPath}`);
+            const response = await fetch(`${origin}${publicPath}`, {
+              headers: { "Accept-Encoding": "br" },
+            });
             return {
               status: response.status,
               etag: response.headers.get("etag"),
+              encoding: response.headers.get("content-encoding"),
               body: await response.text(),
             };
           }),
@@ -116,6 +119,12 @@ it("serves public text and images through real publication, isolation, and revoc
           true,
         );
         expect(new Set(replies.map((reply) => reply.etag)).size).toBe(1);
+        expect(new Set(replies.map((reply) => reply.encoding))).toEqual(new Set(["br"]));
+        const plain = await fetch(`${origin}${publicPath}`, {
+          headers: { "Accept-Encoding": "identity" },
+        });
+        expect(plain.headers.get("content-encoding")).toBeNull();
+        expect(await plain.text()).toBe(replies[0]?.body);
         const etag = replies[0]?.etag;
         if (!etag) {
           throw new Error("Public response omitted its validator");
@@ -173,6 +182,12 @@ it("serves public text and images through real publication, isolation, and revoc
         headers: { "If-None-Match": imageEtag },
       });
       expect(revokedImage.status).toBe(404);
+      const revokedPage = await fetch(`${origin}${paths[1]}`, {
+        headers: { "Accept-Encoding": "br" },
+      });
+      expect(revokedPage.status).toBe(404);
+      expect(revokedPage.headers.get("content-encoding")).toBe("br");
+      expect(await revokedPage.text()).toContain("Conversation unavailable");
       expect(await revokedImage.text()).toBe("This public session is unavailable.");
       for (const [publicPath, etag] of validators) {
         const revoked = await fetch(`${origin}${publicPath}`, {

@@ -615,7 +615,8 @@ describe("anonymous public session HTTP boundary", () => {
     const server = createPublicGateway();
     const first = await send(server);
     expect(first.res.statusCode).toBe(200);
-    const etag = responseHeader(first, "ETag");
+    expect(responseHeader(first, "ETag")).toMatch(/^W\/"/u);
+    const etag = responseHeader(first, "ETag")?.replace(/^W\//u, "");
     for (const validator of [etag!, `W/${etag}`, `"stale", W/${etag}`, "*"]) {
       const unchanged = await send(server, { headers: { "if-none-match": validator } });
       expect([unchanged.res.statusCode, unchanged.getBody()]).toEqual([304, ""]);

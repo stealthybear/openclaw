@@ -37,6 +37,7 @@ import {
 } from "./control-ui-session-entry-path.js";
 import { resolveControlUiSessionPath } from "./control-ui-session-path-resolve.js";
 import { resolveControlUiShareOrigin } from "./control-ui-share.js";
+import { encodeControlUiHtml } from "./control-ui-static.js";
 import { matchesHttpIfNoneMatch } from "./http-conditional.js";
 import type { GatewayAttributedIngress } from "./ingress-attribution.js";
 import { withReadySessionRows } from "./session-row-prepared-read.js";
@@ -130,8 +131,15 @@ export async function servePublicSessionRepresentation(params: {
           : {}),
       });
     },
-    consume: (representation) =>
-      withReadySessionRows(
+    consume: async (representation) => {
+      const unchanged =
+        representation !== null &&
+        matchesHttpIfNoneMatch(req.headers["if-none-match"], representation.etag);
+      const html =
+        typeof representation?.body === "string" && !unchanged
+          ? await encodeControlUiHtml(req, representation.body)
+          : undefined;
+      return withReadySessionRows(
         projection,
         () => [{ key: locator.sessionKey, agentId: locator.agentId }],
         () => {
@@ -141,23 +149,23 @@ export async function servePublicSessionRepresentation(params: {
           if (!representation.isCurrent()) {
             return false as const;
           }
-          const { body, etag } = representation;
-          if (typeof body !== "string") {
+          if (typeof representation.body !== "string") {
             return 503 as const;
           }
-          res.setHeader("ETag", etag);
-          if (matchesHttpIfNoneMatch(req.headers["if-none-match"], etag)) {
-            res.statusCode = 304;
-            res.end();
-          } else {
+          res.setHeader("ETag", `W/${representation.etag}`);
+          if (html) {
             res.statusCode = 200;
-            res.setHeader("Content-Type", "text/html; charset=utf-8");
-            res.setHeader("Content-Length", Buffer.byteLength(body));
-            res.end(body);
+            html.setHtmlHeaders(res);
+            res.end(html.body);
+          } else {
+            res.statusCode = 304;
+            res.setHeader("Vary", "Accept-Encoding");
+            res.end();
           }
           return undefined;
         },
-      ),
+      );
+    },
   });
   if (result.kind !== "ok") {
     await unavailable(
@@ -239,7 +247,7 @@ export async function serveControlUiPublicChat(params: {
     await params.serveApp(entryPath);
     return true;
   }
-  const unavailable = (status: 404 | 429 | 503 = 404, retryAfterSeconds = 1) => {
+  const unavailable = async (status: 404 | 429 | 503 = 404, retryAfterSeconds = 1) => {
     if (status !== 404) {
       res.setHeader("Retry-After", status === 429 ? retryAfterSeconds : "1");
       return end(
@@ -249,8 +257,8 @@ export async function serveControlUiPublicChat(params: {
           : "This conversation is temporarily unavailable. Please retry.",
       );
     }
-    return end(
-      404,
+    const html = await encodeControlUiHtml(
+      req,
       renderPublicSessionDocument({
         title: "Conversation unavailable",
         messages: [],
@@ -263,6 +271,10 @@ export async function serveControlUiPublicChat(params: {
         unavailable: true,
       }),
     );
+    res.statusCode = 404;
+    html.setHtmlHeaders(res);
+    res.end(html.body);
+    return true as const;
   };
   const admitted = gate.admitClient(params.ingress.rateLimit.subject.key);
   if (admitted.kind === "rate-limited") {
@@ -282,7 +294,7 @@ export async function serveControlUiPublicChat(params: {
       publicOnly: true,
     });
     if (!selected) {
-      return unavailable();
+      return await unavailable();
     }
     const query = { key: selected.key, agentId: selected.agentId };
     const queries = () => [query];
@@ -293,7 +305,7 @@ export async function serveControlUiPublicChat(params: {
         : undefined;
     });
     if (!share) {
-      return unavailable();
+      return await unavailable();
     }
     const locator = {
       agentId: selected.agentId,

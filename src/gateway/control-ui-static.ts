@@ -282,6 +282,23 @@ function cachedCompressedControlUiHtml(
   return compression;
 }
 
+export async function encodeControlUiHtml(
+  req: IncomingMessage,
+  html: string,
+): Promise<{ body: string | Buffer; setHtmlHeaders: (res: ServerResponse) => void }> {
+  const encoding = resolveControlUiHtmlEncoding(req);
+  const compressed = encoding === "br" || encoding === "gzip";
+  const body = compressed ? await cachedCompressedControlUiHtml(html, encoding) : html;
+  return {
+    body,
+    setHtmlHeaders(res) {
+      setControlUiEncodingHeaders(res, "index.html", compressed ? encoding : "identity");
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Content-Length", Buffer.byteLength(body));
+    },
+  };
+}
+
 export function respondControlUiAssetsUnavailable(res: ServerResponse, root?: ControlUiRootState) {
   const message =
     root?.kind === "preparing"
