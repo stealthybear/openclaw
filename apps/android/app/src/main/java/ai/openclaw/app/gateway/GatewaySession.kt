@@ -5,6 +5,8 @@ import ai.openclaw.app.asJsonStringOrNull
 import ai.openclaw.app.asObjectOrNull
 import ai.openclaw.app.asStringOrNull
 import ai.openclaw.app.i18n.nativeString
+import android.net.TrafficStats
+import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import kotlinx.coroutines.CancellationException
@@ -292,6 +294,22 @@ internal class GatewayRequestTooLarge : GatewayRequestDefinitiveFailure("request
 
 private const val GATEWAY_MAX_OUTGOING_FRAME_BYTES = 16L * 1024L * 1024L
 private const val FOREGROUND_PROBE_MAX_QUEUED_BYTES = 64L * 1024L
+private const val PROBE_REPLY_GRACE_MS = 1_000L
+private const val FRESH_SOCKET_TIMEOUT_MS = 1_500L
+private const val MOVING_LINE_BYTES = 16L * 1024L
+private const val FRESH_SOCKETS_PER_CHECK = 3
+
+private val REPEATABLE_REQUESTS =
+  setOf("chat.history", "chat.metadata", "health", "health.ping", "sessions.describe", "sessions.messages.subscribe", "sessions.messages.unsubscribe", "sessions.observer.visibility", "sessions.subscribe", "talk.catalog", "talk.config")
+
+private fun isRepeatable(method: String): Boolean = method in REPEATABLE_REQUESTS || method.endsWith(".list") || method.endsWith(".get")
+
+private class PendingRequest(
+  val repeatable: Boolean,
+) {
+  val result = CompletableDeferred<RpcResult>()
+}
+
 internal const val GATEWAY_FRAME_ATTACHMENT_BUDGET_BYTES = ((GATEWAY_MAX_OUTGOING_FRAME_BYTES - 256L * 1024L) * 3L) / 4L
 
 /** Request frame was sent, but no response proved whether the gateway applied it. */
@@ -356,6 +374,7 @@ class GatewaySession(
   private val customHeadersProvider: ((stableId: String) -> Map<String, String>)? = null,
   private val connectTimeoutMs: Long = GATEWAY_CONNECT_TIMEOUT_MS,
   private val webSocketFactory: ((OkHttpClient, Request, WebSocketListener) -> WebSocket)? = null,
+  private val appTrafficBytes: () -> Long = { Process.myUid().let { TrafficStats.getUidRxBytes(it) + TrafficStats.getUidTxBytes(it) } },
   private val lifecycleDispatcher: CoroutineDispatcher = Dispatchers.IO,
   private val ingressAuthorizationProvider: ((GatewayEndpoint) -> GatewayIngressAuthorization?)? = null,
 ) {
@@ -619,6 +638,10 @@ class GatewaySession(
 
   internal fun checkConnectionOnForeground() {
     currentConnection?.probeReadyConnection(onForeground = true)
+  }
+
+  internal fun replaceConnectionIfSilent() {
+    currentConnection?.replaceIfSilent()
   }
 
   private fun signalReconnect(resumeAuthPaused: Boolean) {
@@ -1130,6 +1153,7 @@ class GatewaySession(
 
     private var networkRestoreProbe: Job? = null
     private var networkRestoreProbeOnForeground = false
+    private var silenceCheck: Job? = null
 
     @Volatile
     private var connectRequestId: String? = null
@@ -1153,7 +1177,7 @@ class GatewaySession(
     private val liveTextProjection = GatewayLiveTextProjection()
 
     // RPC waiters belong to this socket generation. Closing it must not touch a replacement connection.
-    private val pending = ConcurrentHashMap<String, CompletableDeferred<RpcResult>>()
+    private val pending = ConcurrentHashMap<String, PendingRequest>()
 
     private val pendingLock = Any()
     private val messagePumpJob =
@@ -1286,7 +1310,7 @@ class GatewaySession(
     ): RpcResult {
       val id = UUID.randomUUID().toString()
       if (method == "connect") connectRequestId = id
-      val deferred = registerPending(id)
+      val deferred = registerPending(id, isRepeatable(method))
       try {
         sendJson(buildRequestFrame(id = id, method = method, params = params), withEnqueue)
         return if (timeoutMs == 0L) deferred.await() else withTimeout(timeoutMs) { deferred.await() }
@@ -1294,6 +1318,7 @@ class GatewaySession(
         if (method == GatewayMethod.Connect.rawValue) {
           throw GatewayConnectFailure(gatewayNetworkConnectError(timedOut = true))
         }
+        replaceIfSilent()
         throw GatewayRequestOutcomeUnknown("request timeout")
       } finally {
         pending.remove(id)
@@ -1509,7 +1534,7 @@ class GatewaySession(
       onError: (ErrorShape) -> Unit,
     ) {
       val id = UUID.randomUUID().toString()
-      val deferred = registerPending(id)
+      val deferred = registerPending(id, isRepeatable(method))
       try {
         sendJson(buildRequestFrame(id = id, method = method, params = params), withEnqueue)
       } catch (err: Throwable) {
@@ -1523,6 +1548,7 @@ class GatewaySession(
             try {
               withTimeout(timeoutMs) { deferred.await() }
             } catch (_: TimeoutCancellationException) {
+              replaceIfSilent()
               onError(ErrorShape("UNAVAILABLE", "request timeout"))
               return@launchDrainingWork
             } catch (err: GatewayRequestOutcomeUnknown) {
@@ -1538,16 +1564,19 @@ class GatewaySession(
       }
     }
 
-    private fun registerPending(id: String): CompletableDeferred<RpcResult> {
-      val deferred = CompletableDeferred<RpcResult>()
+    private fun registerPending(
+      id: String,
+      repeatable: Boolean,
+    ): CompletableDeferred<RpcResult> {
+      val request = PendingRequest(repeatable)
       // Registration and the close drain are one lifecycle decision; no waiter may slip between them.
       synchronized(pendingLock) {
         if (state.get() == ConnectionState.CLOSED) {
           throw GatewayRequestNotEnqueued("Gateway closed")
         }
-        pending[id] = deferred
+        pending[id] = request
       }
-      return deferred
+      return request.result
     }
 
     suspend fun sendJson(
@@ -1600,6 +1629,7 @@ class GatewaySession(
     fun probeReadyConnection(onForeground: Boolean) {
       synchronized(lifecycleLock) {
         if (!isReady()) return
+        replaceIfSilent()
         if (networkRestoreProbe?.isActive == true) {
           if (onForeground || !networkRestoreProbeOnForeground) return
           networkRestoreProbe?.cancel()
@@ -1624,10 +1654,60 @@ class GatewaySession(
       }
     }
 
+    fun replaceIfSilent() {
+      synchronized(lifecycleLock) {
+        if (!isReady() || silenceCheck?.isActive == true || "health.ping" !in advertisedMethods) return
+        val upgrade = socket?.request()?.takeIf { ingressAuthorization == null } ?: return
+        silenceCheck =
+          connectionScope.launch(lifecycleDispatcher) {
+            val ping = launch { runCatching { request("health.ping", null, timeoutMs = 15_000) } }
+            var freshSockets = 0
+            while (freshSockets < FRESH_SOCKETS_PER_CHECK) {
+              val trafficBefore = appTrafficBytes()
+              delay(PROBE_REPLY_GRACE_MS)
+              val dialedAtMs = SystemClock.elapsedRealtime()
+              if (awaitsUnrepeatable()) continue
+              freshSockets += 1
+              if (!answersFreshSocket(upgrade)) continue
+              delay(maxOf(PROBE_REPLY_GRACE_MS, 2 * (SystemClock.elapsedRealtime() - dialedAtMs)))
+              if (appTrafficBytes() - trafficBefore >= MOVING_LINE_BYTES) continue
+              synchronized(lifecycleLock) {
+                synchronized(pendingLock) {
+                  if (!awaitsUnrepeatable()) return@launch closeQuietly()
+                }
+              }
+            }
+            ping.cancel()
+          }
+      }
+    }
+
+    private fun awaitsUnrepeatable(): Boolean = pending.values.any { !it.repeatable }
+
+    private suspend fun answersFreshSocket(request: Request): Boolean {
+      val answered = CompletableDeferred<Unit>()
+      val listener =
+        object : WebSocketListener() {
+          override fun onMessage(
+            webSocket: WebSocket,
+            text: String,
+          ) {
+            answered.complete(Unit)
+          }
+        }
+      val fresh = webSocketFactory?.invoke(client, request, listener) ?: client.newWebSocket(request, listener)
+      try {
+        return withTimeoutOrNull(FRESH_SOCKET_TIMEOUT_MS) { answered.await() } != null
+      } finally {
+        fresh.cancel()
+      }
+    }
+
     private fun cancelNetworkRestoreProbe() {
       synchronized(lifecycleLock) {
         networkRestoreProbe?.cancel()
         networkRestoreProbe = null
+        silenceCheck?.cancel()
       }
     }
 
@@ -2319,7 +2399,7 @@ class GatewaySession(
             }
           ErrorShape(wireError.code, wireError.message, details, retryable = wireError.retryable == true, retryAfterMs = retryAfterMs)
         }
-      pending.remove(id)?.complete(RpcResult(response.ok, payloadJson, error))
+      pending.remove(id)?.result?.complete(RpcResult(response.ok, payloadJson, error))
     }
 
     private fun handleEvent(frame: JsonObject) {
@@ -2486,7 +2566,7 @@ class GatewaySession(
     private fun failPending() {
       val waiters =
         synchronized(pendingLock) {
-          pending.values.toList().also { pending.clear() }
+          pending.values.map { it.result }.also { pending.clear() }
         }
       for (waiter in waiters) {
         waiter.completeExceptionally(GatewayRequestOutcomeUnknown("Gateway disconnected before response"))

@@ -121,7 +121,7 @@ See [QR URL selection](/cli/qr#gateway-url-resolution) for `--url`, `--remote` a
 
 `wss://` setup defaults to full operator access; non-loopback `ws://` is limited. Check **Settings → Gateway**. Use **Limited access** or `openclaw qr --limited` to restrict access. To upgrade, scan a full-access `wss://` code.
 
-The app shows a persistent notification and reconnects on launch. **Settings → Gateway → Reconnect** retries; **Disconnect** preserves pairing. Authentication and pairing failures pause retries.
+The app shows a persistent notification and reconnects on launch and after connection loss. **Settings → Gateway → Reconnect** retries; **Disconnect** preserves pairing. Authentication and pairing failures pause retries.
 
 ### 4. Approve pairing (CLI)
 

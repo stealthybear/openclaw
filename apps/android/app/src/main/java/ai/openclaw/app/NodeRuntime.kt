@@ -630,6 +630,7 @@ data class GatewayConnectionDisplay(
   val nodeConnected: Boolean = false,
 )
 
+private const val ANSWER_CONNECTION_CHECK_MS = 5_000L
 private const val GATEWAY_STATUS_OFFLINE = "Offline"
 private const val GATEWAY_STATUS_CONNECTED = "Connected"
 private const val GATEWAY_STATUS_NODE_OFFLINE = "Connected (node offline)"
@@ -3120,6 +3121,7 @@ class NodeRuntime internal constructor(
     }
 
     if (mode == NodeRuntimeMode.Live) {
+      scope.launch { checkConnectionWhileAnswerRuns() }
       invalidateVoiceWakeWordsForGateway()
       scope.launch {
         mobileUiHandler.isConnected.collect { connected ->
@@ -3152,6 +3154,16 @@ class NodeRuntime internal constructor(
       }
     }
   }
+
+  internal suspend fun checkConnectionWhileAnswerRuns() =
+    combine(_isForeground, chat.selectedActiveRunPresentation) { visible, runs -> visible && runs.count > 0 }
+      .distinctUntilChanged()
+      .collectLatest { waiting ->
+        while (waiting) {
+          delay(ANSWER_CONNECTION_CHECK_MS)
+          operatorSession.replaceConnectionIfSilent()
+        }
+      }
 
   /** Keeps discovery available for a visible browser, including while another Gateway is connected. */
   suspend fun discoverGateways(): Nothing {

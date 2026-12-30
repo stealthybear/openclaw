@@ -21,6 +21,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -382,6 +383,55 @@ class GatewaySessionReconnectTest {
           shutdownReconnectHarness(harness, server)
         }
       }
+    }
+
+  @Test
+  fun silentSocketIsReplacedOnceAFreshOneAnswers() =
+    runBlocking {
+      val quickly = 0L..4_500L
+      val onceTheRequestTimedOut = 15_000L..19_000L
+      val cases =
+        listOf<Triple<String, LongRange, suspend CoroutineScope.(GatewaySession) -> Unit>>(
+          Triple("app reopened", quickly) { it.checkConnectionOnForeground() },
+          Triple("reads waiting", quickly) {
+            for (read in listOf("chat.history", "sessions.catalog.list")) {
+              launch(start = CoroutineStart.UNDISPATCHED) { runCatching { it.request(read, "{}") } }
+            }
+            it.replaceConnectionIfSilent()
+          },
+          Triple("message waiting", onceTheRequestTimedOut) {
+            it.replaceConnectionIfSilent()
+            it.request("chat.send", "{}")
+          },
+          Triple("only a request that times out", onceTheRequestTimedOut) { it.request("chat.history", "{}") },
+        )
+      for ((name, expected, onSilent) in cases) {
+        val closedAtMs = closeTimeOfSilentSocket(onSilent = onSilent)
+        assertTrue("$name: replaced after $closedAtMs ms", closedAtMs != null && closedAtMs in expected)
+      }
+    }
+
+  @Test
+  fun liveSocketIsKept() =
+    runBlocking {
+      assertNull("answers", closeTimeOfSilentSocket(answersPing = true) { it.checkConnectionOnForeground() })
+      val traffic = AtomicLong()
+      assertNull(
+        "a large message is still on its way",
+        closeTimeOfSilentSocket(appTrafficBytes = { traffic.addAndGet(20_000) }) { it.replaceConnectionIfSilent() },
+      )
+    }
+
+  @Test
+  fun silentSocketIsKeptWhileFreshOnesAreRefused() =
+    runBlocking {
+      val dials = AtomicInteger()
+      val refusing: (OkHttpClient, Request, WebSocketListener) -> WebSocket = { client, request, listener ->
+        val refused = dials.getAndIncrement() > 0
+        client.newWebSocket(if (refused) request.newBuilder().url("http://127.0.0.1:1").build() else request, listener)
+      }
+      assertNull(closeTimeOfSilentSocket(webSocketFactory = refusing) { it.replaceConnectionIfSilent() })
+      assertEquals(3, dials.get() - 1)
     }
 
   @Test
@@ -3267,6 +3317,7 @@ class GatewaySessionReconnectTest {
     },
     connectTimeoutMs: Long = 20_000,
     webSocketFactory: ((OkHttpClient, Request, WebSocketListener) -> WebSocket)? = null,
+    appTrafficBytes: () -> Long = { 0L },
     lifecycleDispatcher: CoroutineDispatcher = Dispatchers.IO,
     onConnectFailure: (ErrorShape, Boolean) -> Unit = { _, _ -> },
   ): ReconnectHarness {
@@ -3287,6 +3338,7 @@ class GatewaySessionReconnectTest {
         onInvoke = onInvoke,
         connectTimeoutMs = connectTimeoutMs,
         webSocketFactory = webSocketFactory,
+        appTrafficBytes = appTrafficBytes,
         lifecycleDispatcher = lifecycleDispatcher,
       )
     return ReconnectHarness(session = session, sessionJob = sessionJob)
@@ -3349,6 +3401,41 @@ class GatewaySessionReconnectTest {
     failures.firstOrNull()?.let { failure ->
       failures.drop(1).forEach(failure::addSuppressed)
       throw failure
+    }
+  }
+
+  private suspend fun closeTimeOfSilentSocket(
+    answersPing: Boolean = false,
+    webSocketFactory: ((OkHttpClient, Request, WebSocketListener) -> WebSocket)? = null,
+    appTrafficBytes: () -> Long = { 0L },
+    onSilent: suspend CoroutineScope.(GatewaySession) -> Unit,
+  ): Long? {
+    val dispatcher = ReconnectTestDispatcher()
+    val connected = AtomicInteger()
+    val server =
+      startGatewayServer(json = Json) { socket, id, method ->
+        when (method) {
+          "connect" -> socket.send(connectResponseFrame(id, methods = setOf("health.ping")))
+          "health.ping" -> if (answersPing) socket.send("""{"type":"res","id":"$id","ok":true}""")
+        }
+      }
+    val harness = createReconnectHarness(lifecycleDispatcher = dispatcher, webSocketFactory = webSocketFactory, appTrafficBytes = appTrafficBytes, onConnected = { connected.incrementAndGet() })
+    val work = CoroutineScope(dispatcher).launch(start = CoroutineStart.LAZY) { supervisorScope { runCatching { onSilent(harness.session) } } }
+    try {
+      connectSession(harness.session, server.port)
+      withTimeout(LIFECYCLE_TEST_TIMEOUT_MS) { while (connected.get() == 0) delay(5) }
+      delay(100)
+      work.start()
+      for (elapsedMs in 0L..40_000L step 100) {
+        if (connected.get() > 1) return elapsedMs
+        delay(5)
+        ShadowSystemClock.advanceBy(Duration.ofMillis(100))
+        dispatcher.advanceRegisteredTimeBy(100)
+      }
+      return null
+    } finally {
+      work.cancel()
+      shutdownReconnectHarness(harness, server)
     }
   }
 
