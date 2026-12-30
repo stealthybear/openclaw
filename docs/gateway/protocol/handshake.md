@@ -194,6 +194,7 @@ A worker signs in with a short-lived credential, and its build must match the Ga
 
 | Capability                       | Meaning                                                                                                                                                                            |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chat-history-known-messages`    | `chat.history` can leave out messages you already have. See [Chat history](/gateway/protocol/rpc-session-control#chat-history).                                                    |
 | `chat-input-custody-v1`          | Queue modes and exact input receipts. See [Chat input reconciliation](/gateway/protocol/rpc-session-control#chat-input-reconciliation).                                            |
 | `chat.send.requireIdle`          | Send only when the session is idle. See below.                                                                                                                                     |
 | `chat-send-routing-contract`     | See [Session control](/gateway/protocol/rpc-session-control).                                                                                                                      |
