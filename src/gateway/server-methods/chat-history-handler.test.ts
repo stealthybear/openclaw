@@ -547,6 +547,43 @@ it("reports only a saved silent reply at the active leaf to opted-in readers", (
     expect((await read()).sessionInfo).not.toHaveProperty("silentReplyRunId");
   }));
 
+it("names known rows on a page with a delta cursor only when asked", () =>
+  withHistoryState(async () => {
+    const scope = await seedSession("reopened", { status: "done" });
+    await appendText(scope, "Question", 1);
+    const context = await createHistoryReadContext();
+    const client = adminClient("phone");
+    const read = async (knownState: Record<string, unknown>, cursor?: string) =>
+      expectSuccess(
+        await requestHistory(
+          "chat.history",
+          { sessionKey: scope.sessionKey, knownState, ...(cursor ? { cursor } : {}) },
+          context,
+          client,
+        ),
+      );
+    const unasked = await read({});
+    expect(unasked.deltaCursor).toEqual(expect.any(String));
+    expect(asOptionalRecord(unasked.stateRevision)?.messages).toBeUndefined();
+
+    const first = await read({ messages: [] });
+    expect(first.messages).toEqual(unasked.messages);
+    const messages = asOptionalRecord(first.stateRevision)?.messages;
+    expect(messages).toEqual([expect.any(String)]);
+
+    await appendText(scope, "Answer", 2, "assistant");
+    expect(await read({ messages })).toMatchObject({
+      deltaCursor: expect.any(String),
+      messages: [0, { role: "assistant" }],
+    });
+
+    const added = await read({ messages: [] }, String(first.deltaCursor));
+    expect(added).toMatchObject({ kind: "delta", messages: [{ message: { role: "assistant" } }] });
+    const addedValues = asOptionalRecord(added.stateRevision)?.messages;
+    assert(Array.isArray(messages) && Array.isArray(addedValues));
+    expect((await read({ messages: [...messages, ...addedValues] })).messages).toEqual([0, 1]);
+  }));
+
 it.each([false, true])(
   "distinguishes a silent reply from delivery outside a one-row page (delivered: %s)",
   (delivered) =>

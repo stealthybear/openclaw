@@ -311,11 +311,17 @@ export async function handleChatHistoryRequest({
         cursor === undefined &&
         !offset &&
         !messageId &&
-        !("deltaCursor" in projected)
+        (knownState.messages || !("deltaCursor" in projected))
           ? referenceKnownHistoryRows(projected.messages, knownState.messages)
           : undefined;
+      const addedRows =
+        knownState.messages && projected.kind === "delta" && Array.isArray(projected.messages)
+          ? referenceKnownHistoryRows(
+              projected.messages.map((row) => asOptionalRecord(row)?.message),
+            )
+          : undefined;
       const stateRevision = {
-        messages: rowReferences?.digests,
+        messages: (rowReferences ?? addedRows)?.digests,
         commands:
           startupMetadata && !deferCommands ? startupProjection?.commandsRevision : undefined,
         pendingInputs: sha256StableValue(projected.pendingInputs).digest,
