@@ -1,10 +1,12 @@
-import { createHash } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { getInternalToolResultContentSource } from "../../../packages/agent-core/src/internal-hooks.js";
 import { messageToolOwnsVisibleReply } from "../../auto-reply/source-reply-delivery-mode.js";
 import type { OpenClawConfig } from "../../config/types.openclaw.js";
 import {
   activateMcpLoopbackClientGrantCapture,
   bindMcpLoopbackClientGrantAdmission,
+  transferMcpLoopbackClientGrant,
+  type McpLoopbackRequestContext,
 } from "../../gateway/mcp-grant-store.js";
 import {
   beginMcpLoopbackToolCallCapture,
@@ -127,6 +129,27 @@ export type HarnessToolLoopback = Readonly<{
   finalSourceReplySignal?: AbortSignal;
   close: () => Promise<HarnessToolLoopbackFacts>;
 }>;
+
+const connectionSecret = randomBytes(32);
+const connectionTokensInUse = new Set<string>();
+
+function deriveConnectionToken(
+  context: McpLoopbackRequestContext,
+  scope: Readonly<Record<string, unknown>>,
+): string {
+  const {
+    runId: _runId,
+    currentMessageId: _currentMessageId,
+    currentThreadTs: _currentThreadTs,
+    currentInboundAudio: _currentInboundAudio,
+    gatewayUiCommandTarget,
+    requesterOrigin: { messageThreadId: _messageThreadId, ...requesterOrigin } = {},
+    ...access
+  } = context;
+  return createHmac("sha256", connectionSecret)
+    .update(JSON.stringify([access, requesterOrigin, gatewayUiCommandTarget?.profileId, scope]))
+    .digest("hex");
+}
 
 export async function openHarnessToolLoopback(params: {
   attempt: AgentHarnessHostAttempt & Partial<Pick<RunCliAgentParams, "sessionEntry" | "storePath">>;
@@ -368,7 +391,32 @@ export async function openHarnessToolLoopback(params: {
     ) {
       throw new Error("Harness MCP grant is no longer valid for this admitted run");
     }
-    const bearer = minted.grant.token;
+    const { toolNames, targetToolNames, ...visible } = listLoopbackTools({
+      tools,
+      config,
+      context,
+      signal: params.signal,
+    });
+    const connectionToken = deriveConnectionToken(mcpGrant.context, {
+      audience: projection.grantAudience,
+      selection: params.selection,
+      ...visible,
+    });
+    let bearer = minted.grant.token;
+    if (!connectionTokensInUse.has(connectionToken)) {
+      if (
+        !transferMcpLoopbackClientGrant({
+          sourceToken: bearer,
+          targetToken: connectionToken,
+          runtimeOwnerToken: runtime.ownerToken,
+        })
+      ) {
+        throw new Error("Harness MCP grant could not move onto the agent's connection");
+      }
+      bearer = connectionToken;
+      connectionTokensInUse.add(bearer);
+      releases.push(() => connectionTokensInUse.delete(bearer));
+    }
     const contentSources = new Map(
       tools.flatMap((tool) =>
         tool.resultContentSource ? [[tool.name, tool.resultContentSource] as const] : [],
@@ -466,12 +514,6 @@ export async function openHarnessToolLoopback(params: {
       clearMcpLoopbackToolCallCapture(captureKey);
       throw new Error("Harness MCP grant is no longer valid for this Gateway runtime");
     }
-    const { toolNames, targetToolNames } = listLoopbackToolNames({
-      tools,
-      config,
-      context,
-      signal: params.signal,
-    });
     const turnCleanup = cleanup;
     const bundleMcpCleanup = loopbackBundleMcp?.takeCleanup();
     let closed: Promise<HarnessToolLoopbackFacts> | undefined;
@@ -525,7 +567,7 @@ export async function openHarnessToolLoopback(params: {
   }
 }
 
-function listLoopbackToolNames(params: {
+function listLoopbackTools(params: {
   tools: Parameters<typeof buildMcpToolSchema>[0];
   config: OpenClawConfig;
   context: ReturnType<typeof buildCliMcpGrantContext>;
@@ -534,7 +576,7 @@ function listLoopbackToolNames(params: {
   const toolSchema = buildMcpToolSchema(params.tools);
   const presentation = params.context.toolSurfacePresentation;
   if (!presentation) {
-    return { toolNames: toolSchema.map((tool) => tool.name) };
+    return { toolNames: toolSchema.map((tool) => tool.name), toolSchema };
   }
   const surface = createMcpLoopbackToolSearchSurface({
     presentation,
@@ -549,6 +591,8 @@ function listLoopbackToolNames(params: {
     return {
       toolNames: surface.toolSchema.map((tool) => tool.name),
       targetToolNames: surface.targetToolNames,
+      toolSchema: surface.toolSchema,
+      instructions: surface.instructions,
     };
   } finally {
     surface.cleanup();

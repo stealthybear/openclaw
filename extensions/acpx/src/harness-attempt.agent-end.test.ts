@@ -231,6 +231,7 @@ function makeRuntime() {
   return Object.assign(
     {
       advertisesHttpMcp: vi.fn(async () => false),
+      holdsMcpServers: vi.fn(async () => false),
       advertisesAntigravity: vi.fn(async () => false),
       advertisesSystemPromptAppend: vi.fn(async () => false),
       getCapabilities: vi.fn(async () => ({ controls: [], steer: false })),
@@ -708,6 +709,20 @@ it("reconnects a previously prompted Vibe session with this turn's tools", async
   );
   expect(runtime.ensureSession).toHaveBeenCalledTimes(2);
   expect(toolsMock.open).toHaveBeenCalledOnce();
+  expect(toolsMock.close).toHaveBeenCalledOnce();
+});
+
+it("keeps the running agent when it already holds this turn's tools", async () => {
+  const runtime = toolsRuntime();
+  vi.mocked(runtime.holdsMcpServers).mockResolvedValue(true);
+  await runToolsTurn(makeInput(), runtime);
+  const mcpServers = [expect.objectContaining({ name: "openclaw", type: "http" })];
+  expect(runtime.holdsMcpServers).toHaveBeenCalledWith(expect.objectContaining({ mcpServers }));
+  expect(runtime.close).not.toHaveBeenCalled();
+  expect(runtime.ensureSession).toHaveBeenCalledOnce();
+  expect(streamMock.consume.mock.calls[0]?.[0]).toMatchObject({
+    turn: { handle: { bridgeSession: { native: true, mcpServers } } },
+  });
   expect(toolsMock.close).toHaveBeenCalledOnce();
 });
 

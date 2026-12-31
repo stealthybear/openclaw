@@ -24,14 +24,14 @@ import {
 } from "./runtime-process.test-support.js";
 import { AcpxRuntime } from "./runtime.js";
 
-function turnLoopback() {
+function turnLoopback(token = "turn") {
   return {
     url: "http://127.0.0.1:9/mcp",
-    headers: { Authorization: "Bearer turn" },
+    headers: { Authorization: `Bearer ${token}` },
     stdio: {
       command: process.execPath,
       args: ["loopback-stdio-bridge.js"],
-      env: { OPENCLAW_MCP_TOKEN: "turn" },
+      env: { OPENCLAW_MCP_TOKEN: token },
     },
     toolNames: [],
   };
@@ -293,6 +293,44 @@ it.each([
   },
 );
 
+it("keeps the agent until its tool connection changes or it dies", async () => {
+  await withProcessRuntime("acpx-turn-tools-kept", async ({ create }) => {
+    const runtime = create({ openclawToolsMcpBridgeEnabled: true });
+    const workers = runtime["liveWorkers"];
+    const handle = await runtime.ensureSession({ ...fixtureSession("kept"), agentId: "main" });
+    const turn = async (text: string, token: string) => {
+      const { text: reply, result } = await runPrompt(runtime, {
+        handle,
+        text,
+        mode: "prompt",
+        requestId: text,
+        host: { openToolLoopback: async () => turnLoopback(token) },
+      });
+      expect(result.status).toBe("completed");
+      const { history, loadedMcpServers } = JSON.parse(reply);
+      return { history, token: loadedMcpServers[0].env[0].value, pids: [...workers.keys()] };
+    };
+    try {
+      const first = await turn("one", "a");
+      expect(first).toMatchObject({ token: "a", pids: [expect.any(Number)] });
+      expect(await turn("two", "a")).toEqual({ ...first, history: ["one", "two"] });
+
+      process.kill(first.pids[0]!, "SIGKILL");
+      await vi.waitFor(() => expect(workers.size).toBe(0));
+      const revived = await turn("three", "a");
+      expect(revived).toMatchObject({ token: "a", history: ["one", "two", "three"] });
+      expect(revived.pids).not.toEqual(first.pids);
+
+      const changed = await turn("four", "b");
+      expect(changed).toMatchObject({ token: "b", history: ["one", "two", "three", "four"] });
+      expect(changed.pids).toHaveLength(1);
+      expect(changed.pids).not.toEqual(revived.pids);
+    } finally {
+      await runtime.close({ handle, reason: "test-complete", discardPersistentState: true });
+    }
+  });
+});
+
 it("does not replace an exact Claude resume target before its first prompt", async () => {
   await withProcessRuntime(
     "acpx-turn-tools-exact",
@@ -402,7 +440,7 @@ it("keeps a chosen session mode when it reattaches turn tools", async () => {
 it("forgets a oneshot record's turn tools once it closes", async () => {
   await withProcessRuntime("acpx-turn-tools-close", async ({ create }) => {
     const runtime = create({ openclawToolsMcpBridgeEnabled: true });
-    const attachments: ReadonlySet<string> = Reflect.get(runtime, "turnToolAttachments");
+    const attachments = runtime["launchedMcpServers"];
     const handle = await runtime.ensureSession({
       ...fixtureSession("turn-tools-close", "oneshot"),
       agentId: "main",

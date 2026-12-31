@@ -1110,15 +1110,19 @@ export async function runAcpHarnessAttempt(params: {
       if (!toolsAtCreation) {
         await attachTools();
       }
-      await runtime.close({
-        handle,
-        reason: "native-tools-reattach",
-        discardPersistentState: false,
-      });
-      await abandonPreflight();
-      assertActive();
-      handle = await runtime.ensureSession(target());
-      assertActive();
+      if (await runtime.holdsMcpServers({ handle, mcpServers: mcpServers ?? [] })) {
+        Object.assign(handle, { bridgeSession: target().bridgeSession });
+      } else {
+        await runtime.close({
+          handle,
+          reason: "native-tools-reattach",
+          discardPersistentState: false,
+        });
+        await abandonPreflight();
+        assertActive();
+        handle = await runtime.ensureSession(target());
+        assertActive();
+      }
     }
     const advertisesAntigravity = await runtime.advertisesAntigravity({ handle });
     assertActive();

@@ -424,8 +424,7 @@ export class AcpxRuntime implements CompleteAcpRuntime {
   >();
   private readonly liveWorkers = new Map<number, AcpProcessStarted>();
   private readonly reapingWorkers = new Map<string, Promise<void>>();
-  /** Sessions whose live agent still holds the servers of an earlier turn's grants. */
-  private readonly turnToolAttachments = new Set<string>();
+  private readonly launchedMcpServers = new Map<string, BridgeSession["mcpServers"]>();
   private readonly exactResumeGenerations = new WeakSet<AcpxGeneration>();
 
   constructor(options: OpenClawAcpxRuntimeOptions, testOptions?: Record<string, unknown>) {
@@ -485,10 +484,12 @@ export class AcpxRuntime implements CompleteAcpRuntime {
               typeof options.mcpServers === "function"
                 ? options.mcpServers(context)
                 : (options.mcpServers ?? []);
+            const target = this.sessionScope.getStore();
+            const unlisted = target?.native ? undefined : [];
+            this.launchedMcpServers.set(context.sessionKey, target?.mcpServers ?? unlisted);
             if (isOpenClawBridgeCommand(context.agentArgv ?? context.agentCommand)) {
               return [];
             }
-            const target = this.sessionScope.getStore();
             if (target === null) {
               return [];
             }
@@ -1272,7 +1273,6 @@ export class AcpxRuntime implements CompleteAcpRuntime {
     if (!this.managedToolsMcpBridgeEnabled || !bridge || bridge.native) {
       return undefined;
     }
-    const attachment = input.handle.acpxRecordId ?? input.handle.sessionKey;
     const { capabilities, launchCommand } = await this.runWithOperationSnapshot(
       input.handle,
       async ({ record, command }) => ({
@@ -1316,16 +1316,15 @@ export class AcpxRuntime implements CompleteAcpRuntime {
             },
       );
     }
-    // Servers from an earlier turn outlive its grants; replace them even when this turn has none.
-    if (mcpServers.length === 0 && !this.turnToolAttachments.has(attachment)) {
-      return undefined;
+    const turnBridge = { agentId: bridge.agentId, sessionKey: bridge.sessionKey, mcpServers };
+    if (await this.holdsMcpServers({ handle: input.handle, mcpServers })) {
+      return mcpServers.length > 0 ? turnBridge : undefined;
     }
     input.signal?.throwIfAborted();
     const state = decodeAcpxRuntimeHandleState(input.handle.runtimeSessionName);
     if (!state) {
       return undefined;
     }
-    const turnBridge = { agentId: bridge.agentId, sessionKey: bridge.sessionKey, mcpServers };
     const persisted = readBridgeSessionOverride(input.handle);
     await this.closeSession(
       { handle: input.handle, reason: "turn-tools-reattach", discardPersistentState: false },
@@ -1344,11 +1343,6 @@ export class AcpxRuntime implements CompleteAcpRuntime {
       bridgeSession: turnBridge,
     });
     Object.assign(input.handle, { ...reattached, bridgeSession: persisted });
-    this.turnToolAttachments.delete(attachment);
-    if (mcpServers.length > 0) {
-      // A oneshot reattach can move the handle to a new record; close reads the current one.
-      this.turnToolAttachments.add(input.handle.acpxRecordId ?? input.handle.sessionKey);
-    }
     return turnBridge;
   }
 
@@ -1511,6 +1505,17 @@ export class AcpxRuntime implements CompleteAcpRuntime {
         toAcpxResourceInput(input),
       ),
     );
+  }
+
+  async holdsMcpServers(input: {
+    handle: OpenClawRuntimeHandle;
+    mcpServers: AcpxMcpServers;
+  }): Promise<boolean> {
+    const resource = resolveAcpxSessionResource(input.handle);
+    const launched = this.launchedMcpServers.has(resource)
+      ? this.launchedMcpServers.get(resource)
+      : [];
+    return isDeepStrictEqual(launched, input.mcpServers);
   }
 
   async advertisesHttpMcp(input: { handle: OpenClawRuntimeHandle }): Promise<boolean> {
@@ -1710,7 +1715,7 @@ export class AcpxRuntime implements CompleteAcpRuntime {
         } finally {
           await cleanup();
         }
-        this.turnToolAttachments.delete(input.handle.acpxRecordId ?? input.handle.sessionKey);
+        this.launchedMcpServers.delete(resolveAcpxSessionResource(input.handle));
         const recordId =
           snapshot.record?.acpxRecordId ?? input.handle.acpxRecordId ?? generation.resource;
         const currentRecord = generation.records.get(recordId);

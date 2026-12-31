@@ -103,7 +103,7 @@ vi.mock("../cli-runner/prepare-mcp.js", () => ({
     state.grantContext = options.context;
     return {
       mcpGrant: {
-        context: { sessionKey: "agent:main:main", senderIsOwner: true },
+        context: { ...options.context, sessionKey: "agent:main:main" },
         toolPolicyConfig: {},
       },
     };
@@ -140,14 +140,17 @@ vi.mock("../cli-runner/loopback-bundle-mcp.js", () => ({
     };
   },
 }));
-// mock-isolation: records the run the grant context is built for.
-vi.mock("../cli-runner/mcp-grant-context.js", () => ({
-  buildCliMcpGrantContext: (params: { run: Record<string, unknown> }) => {
-    state.contextRun = params.run;
-    const sessionKey = params.run.sessionKey === "main" ? "agent:main:main" : params.run.sessionKey;
-    return { sessionKey, runId: "run-1" };
-  },
-}));
+// mock-isolation: records the run the real grant context is built for.
+vi.mock("../cli-runner/mcp-grant-context.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../cli-runner/mcp-grant-context.js")>();
+  return {
+    ...actual,
+    buildCliMcpGrantContext: (params: Parameters<typeof actual.buildCliMcpGrantContext>[0]) => {
+      state.contextRun = params.run as unknown as Record<string, unknown>;
+      return actual.buildCliMcpGrantContext(params);
+    },
+  };
+});
 // mock-isolation: the real module leases memory-search state for the session.
 vi.mock("../cli-runner/mcp-memory-audience.js", () => ({
   resolveCliMcpMemoryAudience: async () => ({ memoryAudience: undefined, release: () => {} }),
@@ -203,6 +206,7 @@ async function open(
       modelId: "m",
       sandboxSessionKey: "agent:main:telegram:direct:1001",
       senderId: null,
+      senderIsOwner: true,
       ...attemptOverrides,
     } as unknown as Parameters<typeof openHarnessToolLoopback>[0]["attempt"],
     config,
@@ -249,7 +253,67 @@ describe("openHarnessToolLoopback", () => {
   });
   afterEach(() => admission.close());
 
-  it("serves each turn on its own bearer and retires it at close", async () => {
+  it("keeps one credential for a chat's turns and refuses it between them", async () => {
+    const turn = (runId: string, connId: string) => ({
+      runId,
+      messageChannel: "slack",
+      chatId: "D1",
+      channelContext: { chat: { id: "D1" } },
+      senderId: "U1",
+      currentMessageId: `message-${runId}`,
+      currentThreadTs: `thread-${runId}`,
+      messageThreadId: `thread-${runId}`,
+      gatewayUiCommandTarget: { connId, profileId: "ada" },
+    });
+    const first = await open({}, turn("run-1", "laptop"));
+    expect(resolveGrant(first.loopback)?.context.runId).toBe("run-1");
+    await first.loopback.close();
+    expect(resolveGrant(first.loopback)).toBeUndefined();
+
+    const next = await open({}, turn("run-2", "phone"));
+    expect(next.loopback.headers).toEqual(first.loopback.headers);
+    expect(resolveGrant(next.loopback)?.context.runId).toBe("run-2");
+    await first.loopback.close();
+    expect(resolveGrant(next.loopback)).toBeDefined();
+    await next.loopback.close();
+    expect(resolveGrant(next.loopback)).toBeUndefined();
+  });
+
+  it.each([
+    ["sender", { senderId: "bob" }],
+    ["owner flag", { senderIsOwner: false }],
+    ["conversation", { sessionId: "after-new" }],
+    ["browser profile", { gatewayUiCommandTarget: { connId: "laptop", profileId: "bob" } }],
+    ["tools", {}],
+  ])("gives a turn with another %s another credential", async (changed, attempt) => {
+    const base = { gatewayUiCommandTarget: { connId: "laptop", profileId: "ada" } };
+    const first = await open({}, base);
+    await first.loopback.close();
+    if (changed === "tools") {
+      state.extraTools = [
+        { name: "tts", description: "speak", parameters: { type: "object", properties: {} } },
+      ] as unknown as AnyAgentTool[];
+    }
+    const next = await open({}, { ...base, ...attempt });
+    expect(grantOf(next.loopback).token).not.toBe(grantOf(first.loopback).token);
+    expect(resolveGrant(first.loopback)).toBeUndefined();
+    await next.loopback.close();
+  });
+
+  it("never shares a credential with a turn that is still open", async () => {
+    const first = await open();
+    const overlapping = await open();
+    expect(grantOf(overlapping.loopback).token).not.toBe(grantOf(first.loopback).token);
+    await first.loopback.close();
+    expect(resolveGrant(first.loopback)).toBeUndefined();
+    expect(resolveGrant(overlapping.loopback)).toBeDefined();
+    await overlapping.loopback.close();
+    const next = await open();
+    expect(next.loopback.headers).toEqual(first.loopback.headers);
+    await next.loopback.close();
+  });
+
+  it("serves each turn its own tools and retires them at close", async () => {
     const first = await open({ excludedTools: ["sessions_yield"] });
     const bearer = grantOf(first.loopback).token;
     expect(bearer).toMatch(/^[0-9a-f]{64}$/u);
@@ -337,7 +401,6 @@ describe("openHarnessToolLoopback", () => {
     await first.loopback.close();
     const next = await open();
     expect(held?.isCurrent()).toBe(false);
-    expect(resolveGrant(first.loopback)).toBeUndefined();
     expect(resolveGrant(next.loopback)?.isCurrent()).toBe(true);
   });
 

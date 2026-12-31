@@ -365,6 +365,11 @@ it("re-attaches a native session with each turn's Gateway tool server", async ()
       expect(await readContext(runtime, first)).toMatchObject({
         mcpServers: [userServer, gatewayServer("turn-1")],
       });
+      const holds = async (...turns: string[]) =>
+        await runtime.holdsMcpServers({ handle: first, mcpServers: turns.map(gatewayServer) });
+      expect(await holds("turn-1")).toBe(true);
+      expect(await holds("turn-2")).toBe(false);
+      expect(await holds()).toBe(false);
       await runtime.close({
         handle: first,
         reason: "native-tools-reattach",
@@ -374,6 +379,10 @@ it("re-attaches a native session with each turn's Gateway tool server", async ()
       expect(await readContext(runtime, second)).toMatchObject({
         loadedMcpServers: [userServer, gatewayServer("turn-2")],
       });
+      await runtime.close({ handle: second, reason: "test", discardPersistentState: false });
+      const unlisted = await runtime.ensureSession(nativeInput());
+      await readContext(runtime, unlisted);
+      expect(await runtime.holdsMcpServers({ handle: unlisted, mcpServers: [] })).toBe(false);
     },
     {
       args: ["--http-mcp"],
