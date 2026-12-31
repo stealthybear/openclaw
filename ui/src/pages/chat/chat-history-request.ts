@@ -370,26 +370,26 @@ export async function requestOlderChatHistoryPage(
   selector: OlderHistorySelector,
   isCurrent: () => boolean,
   signal?: AbortSignal,
-  compactFill = false,
+  compactFillLimit = 0,
 ): Promise<ChatHistoryResult> {
   const result = attachHistoryActivity(
     await retryChatHistoryRead({
       method: "chat.history",
       controller: new AbortController(),
       signal,
-      timeoutMs: compactFill ? COMPACT_FILL_TIMEOUT_MS : undefined,
+      timeoutMs: compactFillLimit ? COMPACT_FILL_TIMEOUT_MS : undefined,
       isCurrent,
       request: (readSignal) =>
         client.request<ChatHistoryResult>(
           "chat.history",
           {
             sessionKey,
-            toolResultMaxChars: compactFill
+            toolResultMaxChars: compactFillLimit
               ? CHAT_HISTORY_COMPACT_TOOL_RESULT_MAX_CHARS
               : CHAT_HISTORY_TOOL_RESULT_MAX_CHARS,
             ...(requestAgentId ? { agentId: requestAgentId } : {}),
-            limit: "messageId" in selector ? 1 : compactFill ? 16 : CHAT_HISTORY_OLDER_PAGE_LIMIT,
-            maxBytes: compactFill
+            limit: "messageId" in selector ? 1 : compactFillLimit || CHAT_HISTORY_OLDER_PAGE_LIMIT,
+            maxBytes: compactFillLimit
               ? CHAT_HISTORY_REQUEST_MAX_BYTES
               : CHAT_HISTORY_OLDER_PAGE_MAX_BYTES,
             ...selector,
@@ -449,7 +449,7 @@ export function captureOlderHistoryWindow(
 export async function readOlderHistoryWindow(
   window: ReturnType<typeof captureOlderHistoryWindow>,
   signal?: AbortSignal,
-  compactFill = false,
+  compactFillLimit = 0,
 ) {
   const { client, selector } = window;
   if (!client || !selector) {
@@ -463,7 +463,7 @@ export async function readOlderHistoryWindow(
     selector,
     isCurrent,
     signal,
-    compactFill,
+    compactFillLimit,
   );
   return isCurrent() ? { isCurrent, result } : undefined;
 }

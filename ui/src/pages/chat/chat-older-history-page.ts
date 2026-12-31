@@ -86,12 +86,12 @@ export async function prependNativeHistoryPage(
   first: OlderHistoryPage | undefined,
   {
     readerIntent,
-    compactFill,
+    compactFillLimit,
     isCurrent,
     clearStaged,
   }: {
     readerIntent: boolean;
-    compactFill: boolean;
+    compactFillLimit: number;
     isCurrent: () => boolean;
     clearStaged: () => void;
   },
@@ -131,7 +131,7 @@ export async function prependNativeHistoryPage(
     staged.page = null;
     const page =
       (index === 0 ? first : undefined) ??
-      (ready?.isCurrent() ? ready : await readOlderHistoryWindow(window, signal, compactFill));
+      (ready?.isCurrent() ? ready : await readOlderHistoryWindow(window, signal, compactFillLimit));
     if (!isCurrent()) {
       return false;
     }

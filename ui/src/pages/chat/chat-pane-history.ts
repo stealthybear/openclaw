@@ -49,7 +49,7 @@ import { ChatPaneSnapshotHydration } from "./chat-pane-snapshot-hydration.ts";
 import type { QuietRunProbe } from "./chat-quiet-run.runtime.ts";
 import { TranscriptHistoryInput } from "./chat-scroll-input.ts";
 import { refreshPageChat } from "./chat-state-refresh.ts";
-import { resolveChatAgentId } from "./chat-state-route.ts";
+import { resolveChatAgentId, selectedChatSessionRow } from "./chat-state-route.ts";
 import { getTranscriptState } from "./components/chat-thread-interactions.ts";
 import {
   captureChatSessionScrollPosition,
@@ -61,6 +61,7 @@ import { saveChatSessionScrollPosition } from "./scroll.ts";
 import { resetToolStream } from "./tool-stream-state.ts";
 
 const COMPACT_FILL_RELEASE_MS = 2_000;
+const COMPACT_FILL_LIMITS = [16, 80, 80, 80] as const;
 
 type OlderRead = {
   controller: AbortController;
@@ -73,7 +74,7 @@ type OlderRead = {
 export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
   private quietRun?: QuietRunProbe;
   #activeOlder?: OlderRead;
-  #historyViewportFillAttempted = false;
+  #historyViewportFills = 0;
   #olderReadByReader = false;
   readonly #historyInput = new TranscriptHistoryInput();
   private stagedOlder: StagedOlderHistory = {
@@ -111,7 +112,7 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
       if (interrupted) {
         this.#interruptOlder();
       }
-      this.#historyViewportFillAttempted = false;
+      this.#historyViewportFills = 0;
       this.history.loadingOlder = false;
     }
   }
@@ -232,7 +233,7 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
 
   protected resetOlderMessagesViewport(): void {
     this.#retireOlderMessagesReads();
-    this.#historyViewportFillAttempted = false;
+    this.#historyViewportFills = 0;
     this.#olderReadByReader = false;
     this.resetReplyNavigation();
     this.historyReaderIntent = false;
@@ -272,7 +273,9 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
       }
     }
     const readerIntent = this.historyReaderIntent;
-    if (!beforeInitialReveal && !readerIntent && this.#historyViewportFillAttempted) {
+    const fills = this.#historyViewportFills;
+    const fillOnly = !beforeInitialReveal && !readerIntent;
+    if (fillOnly && (this.#activeOlder || fills >= COMPACT_FILL_LIMITS.length)) {
       return;
     }
     const opening = chatHistoryRequests(state);
@@ -280,9 +283,13 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
       !readerIntent &&
       opening.compactOpeningSessionKey === state.sessionKey &&
       transcript.hasMessageRows;
+    const repeats = compact && selectedChatSessionRow(state)?.createdSurface !== "side-chat";
+    if (fillOnly && fills > 0 && !repeats) {
+      return;
+    }
     const background = compact && (opening.compactOpeningMs ?? 0) >= COMPACT_FILL_RELEASE_MS;
-    if (beforeInitialReveal && (!compact || this.#historyViewportFillAttempted)) {
-      return compact && !background && history.loadingOlder;
+    if (beforeInitialReveal && (!compact || fills > 0)) {
+      return compact && !background && fills === 1 && history.loadingOlder;
     }
     const root = transcript.scrollElement;
     if (
@@ -313,15 +320,24 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
       this.#olderReadByReader = true;
     } else {
       if (root.clientHeight <= 0 || root.scrollHeight > root.clientHeight) {
+        if (fills > 0 && root.scrollHeight > root.clientHeight) {
+          this.#historyViewportFills = COMPACT_FILL_LIMITS.length;
+        }
         return;
       }
-      this.#historyViewportFillAttempted = true;
+      if (fills > 0 && transcript.startDistance > 0) {
+        scheduleLayout(this, () => {
+          this.evaluateHistoryEdge();
+        });
+        return;
+      }
+      this.#historyViewportFills += 1;
     }
     this.historyReaderIntent = false;
     if (readerIntent) {
       this.showEarlier();
     } else if (compact) {
-      void this.loadOlderMessages(false, true, background);
+      void this.loadOlderMessages(false, COMPACT_FILL_LIMITS[fills], background);
     } else {
       void this.loadOlderMessages(false);
     }
@@ -450,7 +466,7 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
 
   protected async loadOlderMessages(
     readerIntent = true,
-    compactFill = false,
+    compactFillLimit = 0,
     background = false,
   ): Promise<boolean> {
     const active = this.#activeOlder;
@@ -505,7 +521,7 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
         history.loadingOlder = !staged.page?.isCurrent();
         let first;
         if (history.loadingOlder && !staged.load) {
-          if (compactFill) {
+          if (compactFillLimit) {
             release = setTimeout(() => {
               if (!isCurrent()) {
                 return;
@@ -519,7 +535,7 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
               }
             }, COMPACT_FILL_RELEASE_MS);
           }
-          first = await readOlderHistoryWindow(window, signal, compactFill);
+          first = await readOlderHistoryWindow(window, signal, compactFillLimit);
           if (!first) {
             return false;
           }
@@ -527,7 +543,7 @@ export abstract class ChatPaneHistory extends ChatPaneSnapshotHydration {
         const { prependNativeHistoryPage } = await loadOlderHistoryPage();
         prepended = await prependNativeHistoryPage(this, state, staged, read, window, first, {
           readerIntent,
-          compactFill,
+          compactFillLimit,
           isCurrent,
           clearStaged: () => this.#clearStagedOlder(),
         });

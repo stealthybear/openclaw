@@ -440,3 +440,67 @@ it.each([
     }
   },
 );
+
+async function openCold() {
+  const fixture = setup();
+  const { pane, state, request } = fixture;
+  let seq = 100;
+  request.mockImplementation(async () => ({ ...page(--seq, seq), sessionId: "current" }));
+  state.currentSessionId = null;
+  state.chatMessages = [];
+  await loadChatHistory(state, { startup: true, deferBranches: true });
+  vi.spyOn(pane.transcript, "hasMessageRows", "get").mockReturnValue(true);
+  return fixture;
+}
+
+it.each([
+  { fullAfter: 2, createdSurface: undefined, limits: [8, 16, 80] },
+  { fullAfter: Infinity, createdSurface: undefined, limits: [8, 16, 80, 80, 80] },
+  { fullAfter: Infinity, createdSurface: "side-chat", limits: [8, 16] },
+])(
+  "keeps filling a cold opening of folded steps until it is full or capped ($fullAfter, $createdSurface)",
+  async ({ fullAfter, createdSurface, limits }) => {
+    const { pane, state, request, setHeight } = await openCold();
+    if (createdSurface) {
+      state.sessionsResult = {
+        sessions: [{ key: state.sessionKey, createdSurface }],
+      } as unknown as typeof state.sessionsResult;
+    }
+    for (let fill = 1; fill <= 6; fill += 1) {
+      pane.evaluateHistoryEdge();
+      const sent = request.mock.calls.length;
+      if (fill > 1) {
+        expect(pane.evaluateHistoryEdge(true)).toBe(false);
+      }
+      pane.history.loadingOlder = false;
+      pane.evaluateHistoryEdge();
+      expect(request).toHaveBeenCalledTimes(sent);
+      await vi.waitFor(() => expect(state.chatMessages).toHaveLength(sent));
+      setHeight(fill >= fullAfter ? 501 : 400);
+    }
+    expect(request.mock.calls.map(([, params]) => params)).toMatchObject(
+      limits.map((limit, index) => ({
+        limit,
+        ...(index ? { cursor: `older-${100 - index}` } : {}),
+      })),
+    );
+  },
+);
+
+it("measures again after loaded rows are placed instead of loading another page", async () => {
+  const { pane, request, setHeight } = await openCold();
+  const startDistance = vi.spyOn(pane.transcript, "startDistance", "get").mockReturnValue(0);
+  pane.evaluateHistoryEdge();
+  await vi.waitFor(() => expect(pane.history.loadingOlder).toBe(false));
+  expect(request).toHaveBeenCalledTimes(2);
+  startDistance.mockReturnValue(300);
+  pane.evaluateHistoryEdge();
+  await new Promise(requestAnimationFrame);
+  expect(request).toHaveBeenCalledTimes(2);
+  startDistance.mockReturnValue(0);
+  await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(3));
+  await vi.waitFor(() => expect(pane.history.loadingOlder).toBe(false));
+  setHeight(501);
+  pane.evaluateHistoryEdge();
+  expect(request).toHaveBeenCalledTimes(3);
+});
