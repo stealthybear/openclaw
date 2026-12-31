@@ -1,6 +1,6 @@
 import path from "node:path";
 import { captureOpenClawStateWorkerContext } from "../../state/openclaw-state-worker-context.js";
-import { reportCommittedInlineAuthFailure } from "./constants.js";
+import { authProfilesLog, reportCommittedInlineAuthFailure } from "./constants.js";
 import { observeCanonicalAuthProfileCredentials } from "./credential-observation.js";
 import type { InlineAuthFailureReceipt } from "./inline-usage-kernel.js";
 import {
@@ -38,6 +38,8 @@ import type {
   AuthProfileStore,
   PreparedAuthProfileStoreOwner,
 } from "./types.js";
+
+class AuthSnapshotConflictError extends Error {}
 
 export async function publishInlineAuthFailure(
   owner: PreparedAuthProfileStoreOwner,
@@ -110,7 +112,9 @@ export async function publishInlineAuthFailure(
         nativeCurrent?.() === false ||
         getRuntimeAuthProfileStoreMutationRevisionAtDatabasePath(databasePath) !== revision
       ) {
-        throw new Error("Auth snapshot changed during committed-state preparation");
+        throw new AuthSnapshotConflictError(
+          "Auth snapshot changed during committed-state preparation",
+        );
       }
     };
     assert();
@@ -124,7 +128,9 @@ export async function publishInlineAuthFailure(
       assertCurrent: assert,
     };
   };
-  for (const entry of entries) {
+  const queue = entries.map((entry) => ({ entry, retries: 3 }));
+  for (const item of queue) {
+    const { entry } = item;
     const targetOwner = { ...owner, databasePath: entry.databasePath };
     try {
       assertOwner();
@@ -178,6 +184,15 @@ export async function publishInlineAuthFailure(
         { candidates, renewal: { oauthRenewal: receipt.publication.oauthRenewal } },
       );
     } catch (error) {
+      if (error instanceof AuthSnapshotConflictError && item.retries-- > 0) {
+        try {
+          authProfilesLog.debug("auth snapshot changed while refreshing; reading it again", {
+            databasePath: entry.databasePath,
+          });
+        } catch {}
+        queue.push(item);
+        continue;
+      }
       try {
         const latest = getOwnedRuntimeAuthProfileStoreSnapshotAtDatabasePath(entry.databasePath);
         if (latest && runtimeAuthProfileSnapshotSharesOwner(latest.owner, targetOwner)) {
