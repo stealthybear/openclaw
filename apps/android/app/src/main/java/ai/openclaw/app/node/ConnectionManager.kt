@@ -158,6 +158,7 @@ class ConnectionManager internal constructor(
           add("session-scoped-stream-deltas")
           add("health-summary")
           add("question-form-message")
+          add("session-event-field-refs")
           add(PERSONAL_SESSION_PINS_CAPABILITY)
           add(CHAT_HISTORY_KNOWN_MESSAGES_CAPABILITY)
         },
