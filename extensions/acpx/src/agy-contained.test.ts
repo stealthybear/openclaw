@@ -5,7 +5,11 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { useAutoCleanupTempDirTracker } from "openclaw/plugin-sdk/test-env";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { prepareAgyContainedLaunch, withAgyThrowawayGeminiDir } from "./agy-contained.js";
+import {
+  AGY_SAVED_OUTPUT_SINCE_ENV,
+  prepareAgyContainedLaunch,
+  withAgyThrowawayGeminiDir,
+} from "./agy-contained.js";
 
 const agyVersion = vi.hoisted(() => ({ fixed: undefined as string | undefined }));
 
@@ -67,13 +71,29 @@ describe.runIf(process.platform === "win32")("Antigravity containment hook on Wi
         "utf8",
       ),
     );
-    const output = execSync(hooks["openclaw-contained"].PreToolUse[0].hooks[0].command, {
-      encoding: "utf8",
-      input: JSON.stringify({
-        toolCall: { name: "call_mcp_tool", args: { ServerName: "openclaw" } },
-      }),
+    const decide = (event: object) =>
+      JSON.parse(
+        execSync(hooks["openclaw-contained"].PreToolUse[0].hooks[0].command, {
+          encoding: "utf8",
+          env: { ...process.env, [AGY_SAVED_OUTPUT_SINCE_ENV]: "1" },
+          input: JSON.stringify(event),
+        }),
+      );
+    expect(
+      decide({ toolCall: { name: "call_mcp_tool", args: { ServerName: "openclaw" } } }),
+    ).toEqual({ decision: "auto_approve" });
+    const own = path.join(stateDir, "brain", "chat-a");
+    const saved = path.join(own, ".system_generated", "steps", "4", "output.txt");
+    await fs.mkdir(path.dirname(saved), { recursive: true });
+    await fs.writeFile(saved, "saved");
+    const read = (Path: string) => ({
+      artifactDirectoryPath: own,
+      conversationId: "chat-a",
+      toolCall: { name: "read_file", args: { Path } },
     });
-    expect(JSON.parse(output)).toEqual({ decision: "auto_approve" });
+    expect(decide(read(saved))).toEqual({ decision: "auto_approve" });
+    expect(decide(read(saved.replaceAll("\\", "/")))).toEqual({ decision: "auto_approve" });
+    expect(decide(read(path.join(own, "notes.txt"))).decision).toBe("deny");
   });
 });
 
@@ -287,11 +307,13 @@ describe.skipIf(process.platform === "win32")("contained deny hook", () => {
     expect(JSON.parse((await child).stdout).decision).toBe("deny");
   });
 
-  async function decide(stdin: string) {
+  async function decide(stdin: string, turnStart = "") {
     const stateDir = path.join(root, "state");
     await prepareAgyContainedLaunch({ stateDir, command: [cli, "acp"] });
     const script = path.join(stateDir, "acpx", "agy-contained", "deny.mjs");
-    const child = promisify(execFile)(process.execPath, [script]);
+    const child = promisify(execFile)(process.execPath, [script], {
+      env: { ...process.env, [AGY_SAVED_OUTPUT_SINCE_ENV]: turnStart },
+    });
     child.child.stdin?.end(stdin);
     return JSON.parse((await child).stdout);
   }
@@ -326,5 +348,73 @@ describe.skipIf(process.platform === "win32")("contained deny hook", () => {
     ],
   ])("allows OpenClaw's own MCP tools: %j", async (toolCall, decision) => {
     await expect(decide(JSON.stringify({ toolCall }))).resolves.toEqual({ decision });
+  });
+
+  describe("a large tool result Antigravity saved to a file", () => {
+    let token: string;
+    const output = (chat: string, step = "4") =>
+      `${root}/brain/${chat}/.system_generated/steps/${step}/output.txt`;
+    const input = () => path.join(path.dirname(output("chat-a")), "input.txt");
+    const logs = () => path.join(root, "brain/chat-a/.system_generated/logs/output.txt");
+    const read = (Path: unknown, event: object = {}) =>
+      JSON.stringify({
+        artifactDirectoryPath: path.join(root, "brain", "chat-a"),
+        conversationId: "chat-a",
+        toolCall: { name: "read_file", args: { Path, StartLine: 1, EndLine: 20 } },
+        ...event,
+      });
+
+    beforeEach(async () => {
+      token = path.join(root, "antigravity-oauth-token");
+      const own = output("chat-a");
+      const others = [input(), logs(), token];
+      for (const file of [own, output("chat-b"), ...others]) {
+        await fs.mkdir(path.dirname(file), { recursive: true });
+        await fs.writeFile(file, "saved");
+      }
+    });
+
+    it("opens for the chat that received it, in the same turn", async () => {
+      const stdin = read(output("chat-a"));
+      const { mtimeMs } = await fs.stat(output("chat-a"));
+      await expect(decide(stdin, `${mtimeMs}`)).resolves.toEqual({ decision: "auto_approve" });
+      for (const turnStart of [`${mtimeMs + 1}`, "", "soon"]) {
+        await expect(decide(stdin, turnStart)).resolves.toMatchObject({ decision: "deny" });
+      }
+    });
+
+    it.each<[string, () => string]>([
+      ["another chat's result", () => read(output("chat-b"))],
+      ["a path out and back", () => read(output("chat-b/../chat-a"))],
+      ["a path to another chat", () => read(output("chat-a/../chat-b"))],
+      ["another file of the step", () => read(input())],
+      ["the chat's logs", () => read(logs())],
+      ["the sign-in token", () => read(token)],
+      ["a missing file", () => read(output("chat-a", "5"))],
+      ["a relative path", () => read(path.relative(root, output("chat-a")))],
+      ["a list of paths", () => read([output("chat-a")])],
+      ["no path", () => read(undefined)],
+      ["no chat folder", () => read(output("chat-a"), { artifactDirectoryPath: undefined })],
+      ["no chat id", () => read(output("chat-a"), { conversationId: undefined })],
+      ["a chat id of another folder", () => read(output("chat-a"), { conversationId: "chat-b" })],
+      ["another built-in tool", () => read(output("chat-a")).replace("read_file", "edit_file")],
+    ])("refuses %s", async (_label, stdin) => {
+      await expect(decide(stdin(), "1")).resolves.toMatchObject({ decision: "deny" });
+    });
+
+    const step = "/.system_generated/steps/4";
+    it.each<[string, string, (from: string, to: string) => Promise<unknown>]>([
+      ["symlinked file", `${step}/output.txt`, fs.symlink],
+      ["symlinked step", step, fs.symlink],
+      ["symlinked chat folder", "", fs.symlink],
+      ["hard-linked file", `${step}/output.txt`, fs.link],
+      ["folder", `${step}/output.txt`, (_from, to) => fs.mkdir(to)],
+    ])("refuses a %s", async (_label, part, make) => {
+      await fs.rm(`${root}/brain/chat-a${part}`, { recursive: true });
+      await make(`${root}/brain/chat-b${part}`, `${root}/brain/chat-a${part}`);
+      await expect(decide(read(output("chat-a")), "1")).resolves.toMatchObject({
+        decision: "deny",
+      });
+    });
   });
 });

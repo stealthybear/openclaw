@@ -108,6 +108,7 @@ type BridgeSession = {
   agentId?: string;
   native?: boolean;
   contained?: boolean;
+  launchEnv?: Readonly<Record<string, string>>;
   mcpServers?: readonly AcpxMcpServer[];
 };
 type OpenClawRuntimeEnsureInput = Parameters<CompleteAcpRuntime["ensureSession"]>[0] & {
@@ -478,14 +479,20 @@ export class AcpxRuntime implements CompleteAcpRuntime {
           ],
           launchProcess: (command, args, spawnOptions) => {
             const refreshId = this.refreshLaunchScope.getStore();
+            const launchEnv = this.sessionScope.getStore()?.launchEnv;
             const launch = options.launchProcess ?? spawn;
             return launch(
               command,
               args,
-              refreshId && isDeepStrictEqual(spawnOptions.stdio, ["pipe", "pipe", "pipe"])
+              (refreshId || launchEnv) &&
+                isDeepStrictEqual(spawnOptions.stdio, ["pipe", "pipe", "pipe"])
                 ? {
                     ...spawnOptions,
-                    env: { ...spawnOptions.env, [ACPX_REFRESH_LAUNCH_ID_ENV]: refreshId },
+                    env: {
+                      ...spawnOptions.env,
+                      ...launchEnv,
+                      ...(refreshId && { [ACPX_REFRESH_LAUNCH_ID_ENV]: refreshId }),
+                    },
                   }
                 : spawnOptions,
             );

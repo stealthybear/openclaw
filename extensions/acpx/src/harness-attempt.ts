@@ -74,6 +74,7 @@ import { truncateUtf8Prefix, truncateUtf8Suffix } from "openclaw/plugin-sdk/text
 import { racePromiseWithAbortSignal } from "openclaw/plugin-sdk/time-runtime";
 import { ACPX_STALE_HANDLE, AcpRuntimeError, type AcpRuntimeTurnInput } from "../runtime-api.js";
 import {
+  AGY_SAVED_OUTPUT_SINCE_ENV,
   assertAgyDefaultMode,
   buildAgyContainedToolGuidance,
   isNativeAgyLaunch,
@@ -1079,7 +1080,12 @@ export async function runAcpHarnessAttempt(params: {
         agentId,
         sessionKey,
         native: true,
-        ...(contained ? { contained: true } : {}),
+        ...(contained && {
+          contained: true,
+          launchEnv: {
+            [AGY_SAVED_OUTPUT_SINCE_ENV]: loopback?.toolNames.length ? String(startedAtMs) : "",
+          },
+        }),
         ...(mcpServers && { mcpServers }),
       },
       cwd: contained?.cwd ?? input.cwd ?? input.workspaceDir,

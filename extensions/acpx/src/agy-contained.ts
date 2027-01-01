@@ -22,7 +22,28 @@ const AGY_CONTAINED_SETTINGS = `${JSON.stringify({
   permissions: { allow: [], ask: [], deny: [] },
 })}\n`;
 
-const AGY_DENY_SCRIPT = `let input = "";
+export const AGY_SAVED_OUTPUT_SINCE_ENV = "ACPX_AGY_SAVED_OUTPUT_SINCE";
+
+const AGY_DENY_SCRIPT = `import fs from "node:fs";
+import path from "node:path";
+
+function isOwnSavedOutput({ artifactDirectoryPath: own, conversationId, toolCall }) {
+  const file = toolCall.args.Path;
+  const step = path.basename(path.dirname(file));
+  const brain = path.dirname(own);
+  const saved = path.join(conversationId, ".system_generated", "steps", step, "output.txt");
+  return (
+    path.basename(own) === conversationId &&
+    /^[0-9]+$/.test(step) &&
+    file.replaceAll("/", path.sep) === path.join(brain, saved) &&
+    fs.realpathSync(file) === path.join(fs.realpathSync(brain), saved) &&
+    fs.statSync(file).isFile() &&
+    fs.statSync(file).nlink === 1 &&
+    fs.statSync(file).mtimeMs >= (Number(process.env.${AGY_SAVED_OUTPUT_SINCE_ENV}) || Infinity)
+  );
+}
+
+let input = "";
 process.stdin.setEncoding("utf8");
 process.stdin.on("data", (chunk) => {
   input += chunk;
@@ -30,16 +51,19 @@ process.stdin.on("data", (chunk) => {
 process.stdin.on("end", () => {
   let name;
   let server;
+  let savedOutput = false;
   try {
-    const call = JSON.parse(input)?.toolCall;
+    const event = JSON.parse(input);
+    const call = event?.toolCall;
     name = typeof call?.name === "string" && call.name ? call.name : undefined;
     server = call?.args?.ServerName;
+    savedOutput = name === "read_file" && isOwnSavedOutput(event);
   } catch {}
   process.stdout.write(
     JSON.stringify(
       name?.startsWith("mcp_openclaw_")
         ? { decision: "allow" }
-        : name === "call_mcp_tool" && server === "openclaw"
+        : savedOutput || (name === "call_mcp_tool" && server === "openclaw")
           ? { decision: "auto_approve" }
           : {
               decision: "deny",
@@ -51,9 +75,10 @@ process.stdin.on("end", () => {
 `;
 
 export function buildAgyContainedToolGuidance(hasOpenClawTools: boolean): string {
-  return hasOpenClawTools
-    ? "Antigravity built-in tools are disabled in this turn. Use only tools from the `openclaw` MCP server."
-    : "Antigravity built-in tools are disabled in this turn and no other tools are available. Answer without calling tools.";
+  if (!hasOpenClawTools) {
+    return "Antigravity built-in tools are disabled in this turn and no other tools are available. Answer without calling tools.";
+  }
+  return "Antigravity built-in tools are disabled in this turn. Use only tools from the `openclaw` MCP server. One exception: when Antigravity saved a large tool result of this turn to a file, open that file with the built-in `read_file` tool.";
 }
 
 function buildAgyContainedHooks(denyScriptPath: string): string {

@@ -138,6 +138,15 @@ it("passes child-only environment through the ACPX process factory", async () =>
     async ({ runtime }) => {
       const handle = await runtime.ensureSession(fixtureSession(sessionKey));
       expect(await prompt(runtime, handle, "inspect")).toMatchObject({ workerThreads: "7" });
+      const own = await runtime.ensureSession({
+        ...fixtureSession("agent:main:acp:own-env"),
+        bridgeSession: {
+          sessionKey: "agent:main:own-env",
+          native: true,
+          launchEnv: { TOKIO_WORKER_THREADS: "9" },
+        },
+      });
+      expect(await prompt(runtime, own, "inspect")).toMatchObject({ workerThreads: "9" });
     },
     async ({ root }) => ({
       agentProcessEnv: { TOKIO_WORKER_THREADS: "7" },
