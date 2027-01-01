@@ -78,7 +78,7 @@ export function isAgentHarnessProvider(
   metadataSnapshot?: PluginMetadataSnapshot,
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
-  if (findNormalizedProviderValue(cfg?.models?.providers, provider)) {
+  if (findNormalizedProviderValue(cfg?.models?.providers, provider)?.baseUrl) {
     return false;
   }
   const snapshot = resolveSetupCliBackendSnapshot(cfg, metadataSnapshot);

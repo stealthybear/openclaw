@@ -368,7 +368,7 @@ async function resolveRuntimeOnlyModelHarness(
   model: { provider: string; model: string },
 ): Promise<string | undefined> {
   const { provider, model: modelId } = model;
-  if (findNormalizedProviderValue(config.models?.providers, provider)) {
+  if (findNormalizedProviderValue(config.models?.providers, provider)?.baseUrl) {
     return undefined;
   }
   const [{ resolveProviderRefOwnership }, { resolveAgentHarnessSelectionDecision }] =

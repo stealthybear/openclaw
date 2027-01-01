@@ -122,12 +122,16 @@ it("refuses a model only a plugin agent runtime serves, and keeps provider model
   await expect(fork({ provider: "acp-antigravity", model: "gemini-4-neon" })).rejects.toThrow(
     "acp-antigravity/gemini-4-neon runs only in the Antigravity agent runtime",
   );
+  const withEndpoint = (baseUrl: string): OpenClawConfig => ({
+    models: { providers: { "acp-antigravity": { baseUrl, models: [] } } },
+  });
+  await expect(
+    fork({ provider: "acp-antigravity", model: "gemini-4-neon" }, withEndpoint("")),
+  ).rejects.toThrow("acp-antigravity/gemini-4-neon runs only in the Antigravity agent runtime");
   await expect(
     fork(
       { provider: "acp-antigravity", model: "gemini-4-neon" },
-      {
-        models: { providers: { "acp-antigravity": { baseUrl: "http://127.0.0.1:1", models: [] } } },
-      },
+      withEndpoint("http://127.0.0.1:1"),
     ),
   ).resolves.toEqual({ workspaceDir: state.workspaceDir, tools });
   await expect(fork(model)).resolves.toEqual({ workspaceDir: state.workspaceDir, tools });
@@ -396,6 +400,15 @@ it("forks a chat whose model runs only in a plugin agent runtime on the agent's 
     });
 
     await expect(
+      fork("model-settings-fork-run", {
+        ...withDefault("openai/gpt-test"),
+        models: { providers: { "acp-antigravity": { baseUrl: "", models: [] } } },
+      }),
+    ).resolves.toMatchObject({
+      value: { ok: true, text: "answer", fallback: "runtime-only-chat-model" },
+    });
+    expect(spy.mock.calls[1]?.[0]).toMatchObject({ provider: "openai", model: "gpt-test" });
+    await expect(
       fork("both-runtime-only-fork-run", withDefault("acp-other/model-x")),
     ).rejects.toThrow(
       "acp-antigravity/gemini-4-neon runs only in the Antigravity agent runtime and the agent's default model acp-other/model-x runs only in the Other agent runtime",
@@ -425,7 +438,7 @@ it("forks a chat whose model runs only in a plugin agent runtime on the agent's 
     await expect(
       fork("no-opt-in-fork-run", withDefault("openai/gpt-test"), undefined, undefined, false),
     ).rejects.toThrow("acp-antigravity/gemini-4-neon runs only in the Antigravity agent runtime");
-    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledTimes(2);
   });
 });
 

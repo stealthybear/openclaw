@@ -358,10 +358,14 @@ module.exports = { id: "harness-fixture", register() {} };`,
         if (enabled) {
           config.plugins!.entries!["harness-fixture"] = { enabled: true };
         }
-        const check = (model: string) =>
+        const check = (
+          model: string,
+          providers?: NonNullable<OpenClawConfig["models"]>["providers"],
+        ) =>
           checkTouchedTextModelRefs({
             config: {
               ...structuredClone(config),
+              ...(providers ? { models: { providers } } : {}),
               agents: { ...config.agents, defaults: { ...config.agents!.defaults, model } },
             },
             touchedPaths: [["agents", "defaults", "model"]],
@@ -372,6 +376,25 @@ module.exports = { id: "harness-fixture", register() {} };`,
           async () => {
             clearPluginMetadataLifecycleCaches();
             expect((await check("acp-fixture/any-model")).errors).toHaveLength(enabled ? 0 : 1);
+            const modelSettings = {
+              "acp-fixture": {
+                baseUrl: "",
+                models: [
+                  {
+                    id: "listed-model",
+                    name: "Listed model",
+                    reasoning: false,
+                    input: ["text" as const],
+                    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+                    contextWindow: 200_000,
+                    maxTokens: 8_192,
+                  },
+                ],
+              },
+            };
+            expect((await check("acp-fixture/any-model", modelSettings)).errors).toHaveLength(
+              enabled ? 0 : 1,
+            );
             const models = () =>
               requireKnownModelProvider(config, { provider: "acp-fixture", model: "any-model" });
             if (enabled) {
