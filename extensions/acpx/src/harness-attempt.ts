@@ -199,6 +199,7 @@ const AGY_INDIVIDUAL_QUOTA =
   /^Individual quota reached\.(?: Please upgrade your subscription to increase your limits\.)?(?: Resets in ((?=\d)(?:(\d{1,4})d)?(?:(\d{1,4})h)?(?:(\d{1,4})m)?(?:(\d{1,4})s)?)\.)?$/;
 const AGY_RETRY_BACKOFF_MS = 2_000;
 const AGY_RETRY_PROMPT = "continue";
+const AGY_MIN_LIMIT_FOR_LARGE_MESSAGES = 100_000;
 
 const PART_SEPARATOR = "\n\n";
 const CONTEXT_HEADER = "Conversation context before this turn:\n";
@@ -1065,6 +1066,17 @@ export async function runAcpHarnessAttempt(params: {
     if (refreshLaunchId) {
       params.assertRefreshLaunchCurrent?.();
     }
+    const launchEnv =
+      params.agent === "antigravity" &&
+      input.authoredContextTokenCap !== undefined &&
+      input.contextTokenBudget &&
+      input.config?.agents?.defaults?.compaction?.enabled !== false
+        ? {
+            AGY_CLI_AUTO_COMPACT_OVERRIDE: String(
+              Math.max(AGY_MIN_LIMIT_FOR_LARGE_MESSAGES, Math.floor(input.contextTokenBudget)),
+            ),
+          }
+        : undefined;
     const target = () => ({
       onPreflightRelease(release: () => Promise<void>) {
         releasePreflight = release;
@@ -1081,6 +1093,7 @@ export async function runAcpHarnessAttempt(params: {
         native: true,
         ...(contained ? { contained: true } : {}),
         ...(mcpServers && { mcpServers }),
+        ...(launchEnv && { launchEnv }),
       },
       cwd: contained?.cwd ?? input.cwd ?? input.workspaceDir,
       ...(systemPromptAppend && {

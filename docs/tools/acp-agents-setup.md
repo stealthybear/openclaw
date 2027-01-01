@@ -85,6 +85,7 @@ If the row shows **Sign-in required**, use **Sign in to Google Antigravity**. It
 
 Then choose an `acp-antigravity/<model-id>` entry. Conversations continue after a Gateway restart.
 
+- **Context limit:** if you set [`contextTokens`](/gateway/config-tools/custom-providers) for an Antigravity model, `agy` 1.5.32 or later also compacts during a long turn once the chat passes that limit, or 100,000 tokens if your limit is lower. An older `agy` and the standalone runtime don't. With `agents.defaults.compaction.enabled: false`, Antigravity compacts at its own threshold.
 - **Permissions** also cover Antigravity's browser, scheduling, subagent, and image tools.
 - **Fixed-choice questions** that Antigravity asks through ACP permission requests are canceled, with a note that the answer needs an interactive Antigravity client.
 - **Backend failures:** after a temporary failure (HTTP 429, a 5xx status, or a 404 partway through a turn), OpenClaw waits briefly and sends `continue` once. If that fails, or the failure is not temporary, the turn fails with the provider error, and a configured fallback model can answer.

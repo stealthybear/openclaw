@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { AcpRuntimeEvent, AcpRuntimeTurnResult } from "acpx/runtime";
@@ -471,6 +472,69 @@ it.each([false, true])(
   },
   25000,
 );
+
+it("starts Antigravity with the configured context limit in force for each message", async () => {
+  const LIMIT_ENV = "AGY_CLI_AUTO_COMPACT_OVERRIDE";
+  vi.stubEnv(LIMIT_ENV, undefined);
+  const launches: Array<string | undefined> = [];
+  await withProcessRuntime(
+    "acpx-agy-context-limit",
+    async ({ runtime, directory }) => {
+      streamMock.consume.mockImplementation(actualStream.consumeAcpTurnStream);
+      const entries: { type: "message"; id: string; message: AgentMessage }[] = [];
+      sessionMock.openModelContext.mockImplementation(async () => ({
+        getBranch: () => entries.slice(),
+        buildSessionContext: () => ({ messages: entries.map((entry) => entry.message) }),
+      }));
+      const turn = async (overrides: Record<string, unknown>, agent = "antigravity") => {
+        launches.length = 0;
+        const n = entries.length;
+        const message: AgentMessage = { role: "user", content: `turn ${n}`, timestamp: n };
+        const input = makeInput({
+          modelId: "selected",
+          prompt: message.content,
+          runId: `run-${n}`,
+          timeoutMs: 20_000,
+          userTurnTranscriptRecorder: Object.assign(makeRecorder(), {
+            getAdmissionReceipt: () => ({ entryId: `user-${n}` }),
+          }),
+          ...overrides,
+        });
+        const command = [process.execPath, ownerAgentScript, directory, "--http-mcp"];
+        const result = await runAttempt(
+          withTools(input),
+          runtime,
+          [...command, "--model-controls"],
+          agent,
+        );
+        expect(result.terminal).toEqual({ kind: "ok" });
+        assert(result.currentAttemptAssistant);
+        entries.push(
+          { type: "message", id: `user-${n}`, message },
+          { type: "message", id: `assistant-${n}`, message: result.currentAttemptAssistant },
+        );
+        return [...new Set(launches)];
+      };
+      const limit = (tokens: number) => ({
+        authoredContextTokenCap: 180_000,
+        contextTokenBudget: tokens,
+      });
+      expect(await turn({ contextTokenBudget: 200_000 })).toEqual([undefined]);
+      expect(await turn(limit(160_000))).toEqual(["160000"]);
+      expect(await turn(limit(120_000))).toEqual(["120000"]);
+      expect(await turn(limit(40_000))).toEqual(["100000"]);
+      const config = { agents: { defaults: { compaction: { enabled: false } } } };
+      expect(await turn({ ...limit(120_000), config })).toEqual([undefined]);
+      expect(await turn(limit(120_000), "fixture")).toEqual([undefined]);
+    },
+    {
+      launchProcess: (command, args, options) => {
+        launches.push(options.env?.[LIMIT_ENV]);
+        return spawn(command, args, options);
+      },
+    },
+  );
+}, 25_000);
 
 it("releases the probe before reattachment and the attached admission on abort", async () => {
   const live = new Set<string>();
