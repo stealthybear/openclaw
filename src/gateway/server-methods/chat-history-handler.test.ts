@@ -553,15 +553,23 @@ it("names known rows on a page with a delta cursor only for clients that opted i
     await appendText(scope, "Question", 1);
     const context = await createHistoryReadContext();
     const client = adminClient("phone");
-    const read = async (knownState: Record<string, unknown>) =>
-      expectSuccess(
+    const read = async (knownState: Record<string, unknown>) => {
+      const params = { sessionKey: scope.sessionKey, knownState };
+      const payload = expectSuccess(
         await requestHistory(
           "chat.history",
-          { sessionKey: scope.sessionKey, knownState },
+          params,
           context,
           client,
+          undefined,
+          false,
+          undefined,
+          true,
         ),
       );
+      const frame = serializeGatewayFrame({ type: "res", payload }).toString();
+      return expectDefined(asOptionalRecord(JSON.parse(frame).payload), "history frame");
+    };
     const unasked = await read({ messages: [] });
     expect(unasked.deltaCursor).toEqual(expect.any(String));
     expect(asOptionalRecord(unasked.stateRevision)?.messages).toBeUndefined();
