@@ -14,7 +14,7 @@ authoring dates (2026), not package publication dates.
 
 - Clients advertising `session-search-match-lines` may receive optional `matchLines` on scoped `sessions.search` hits: zero-based locations in the indexed message text. For the same clients, saved commentary segments in `chat.history` and `chat.startup` can carry the corresponding half-open `startLine`/`endLine` range on `openclawStreamFallback`. Clients that do not opt in retain the previous search and history response shapes. The message remains a valid navigation target without line locations.
 
-- Gateways advertising `chat-history-known-messages` honor `knownState.messages` in `chat.history` on pages with a `deltaCursor` too, and return `stateRevision.messages` for the messages of a delta. Additive; protocol stays v4.
+- When both sides advertise `chat-history-known-messages`, `chat.history` honors `knownState.messages` on pages with a `deltaCursor` too. Clients that do not opt in retain the previous response shapes. Additive; protocol stays v4.
 
 - `agents.create` accepts an optional `locale` for its saved introduction and onboarding conversation. Additive; protocol stays v4.
 

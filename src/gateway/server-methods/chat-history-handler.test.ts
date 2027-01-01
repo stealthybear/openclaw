@@ -547,28 +547,30 @@ it("reports only a saved silent reply at the active leaf to opted-in readers", (
     expect((await read()).sessionInfo).not.toHaveProperty("silentReplyRunId");
   }));
 
-it("names known rows on a page with a delta cursor only when asked", () =>
+it("names known rows on a page with a delta cursor only for clients that opted in", () =>
   withHistoryState(async () => {
     const scope = await seedSession("reopened", { status: "done" });
     await appendText(scope, "Question", 1);
     const context = await createHistoryReadContext();
     const client = adminClient("phone");
-    const read = async (knownState: Record<string, unknown>, cursor?: string) =>
+    const read = async (knownState: Record<string, unknown>) =>
       expectSuccess(
         await requestHistory(
           "chat.history",
-          { sessionKey: scope.sessionKey, knownState, ...(cursor ? { cursor } : {}) },
+          { sessionKey: scope.sessionKey, knownState },
           context,
           client,
         ),
       );
-    const unasked = await read({});
+    const unasked = await read({ messages: [] });
     expect(unasked.deltaCursor).toEqual(expect.any(String));
     expect(asOptionalRecord(unasked.stateRevision)?.messages).toBeUndefined();
 
+    client.connect.caps = ["chat-history-known-messages"];
     const first = await read({ messages: [] });
     expect(first.messages).toEqual(unasked.messages);
     const messages = asOptionalRecord(first.stateRevision)?.messages;
+    assert(Array.isArray(messages));
     expect(messages).toEqual([expect.any(String)]);
 
     await appendText(scope, "Answer", 2, "assistant");
@@ -577,11 +579,10 @@ it("names known rows on a page with a delta cursor only when asked", () =>
       messages: [0, { role: "assistant" }],
     });
 
-    const added = await read({ messages: [] }, String(first.deltaCursor));
-    expect(added).toMatchObject({ kind: "delta", messages: [{ message: { role: "assistant" } }] });
-    const addedValues = asOptionalRecord(added.stateRevision)?.messages;
-    assert(Array.isArray(messages) && Array.isArray(addedValues));
-    expect((await read({ messages: [...messages, ...addedValues] })).messages).toEqual([0, 1]);
+    client.connect.caps = [];
+    const plain = await read({ messages });
+    expect(plain.messages).toMatchObject([{ role: "user" }, { role: "assistant" }]);
+    expect(asOptionalRecord(plain.stateRevision)?.messages).toBeUndefined();
   }));
 
 it.each([false, true])(

@@ -1,5 +1,6 @@
 package ai.openclaw.app.chat
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -27,6 +28,7 @@ class ChatControllerReceivedHistoryTest {
     val messages = mutableMapOf(chat to listOf("a", "b"), other to listOf("x"))
     val sentInFull = mutableListOf<List<String>>()
     var wrongPosition = false
+    var hold: CompletableDeferred<Unit>? = null
 
     fun history(raw: String): String {
       val request = chatControllerTestJson.parseToJsonElement(raw).jsonObject
@@ -48,7 +50,11 @@ class ChatControllerReceivedHistoryTest {
   private fun TestScope.open(gateway: Gateway): ChatController {
     val controller =
       backgroundScope.createChatController(gatewayAdvertisesCapability = { it == "chat-history-known-messages" && gateway.namesKnownMessages }) { method, raw ->
-        if (method == "chat.history") gateway.history(requireNotNull(raw)) else emptyChatGatewayResponse(method)
+        if (method == "chat.history") {
+          gateway.history(requireNotNull(raw)).also { gateway.hold?.await() }
+        } else {
+          emptyChatGatewayResponse(method)
+        }
       }
     after { controller.load(chat) }
     return controller
@@ -91,29 +97,66 @@ class ChatControllerReceivedHistoryTest {
         assertEquals(name, listOf("a", "b2", "c"), controller.shown())
       }
       gateway.sentInFull.clear()
-      controller.clearGatewayCache("gateway") {}
+      controller.clearGatewayCache("gateway-test") {}
       after { controller.newMessage() }
       assertEquals("after signing out", listOf("a", "b2", "c"), gateway.sentInFull.first())
     }
 
   @Test
-  fun messagesAddedToAnOpenChatAreNotSentAgain() =
+  fun deletedChatIsForgottenEvenWhenAPageIsStillOnItsWay() =
+    runTest {
+      for (late in listOf(false, true)) {
+        val gateway = Gateway()
+        val controller = open(gateway)
+        val arrives = CompletableDeferred<Unit>()
+        if (late) {
+          gateway.hold = arrives
+          gateway.sentInFull.clear()
+          after { controller.newMessage() }
+          assertEquals("a page is on its way", 1, gateway.sentInFull.size)
+        }
+        after { controller.handleGatewayEvent("sessions.changed", """{"reason":"delete","sessionKey":"$chat","agentId":"main"}""") }
+        gateway.hold = null
+        after { arrives.complete(Unit) }
+        gateway.sentInFull.clear()
+        after { controller.load(chat) }
+        assertEquals("page on its way: $late", listOf("a", "b"), gateway.sentInFull.first())
+      }
+    }
+
+  @Test
+  fun onlyTheLastPageIsKept() =
+    runTest {
+      val gateway = Gateway()
+      val controller = open(gateway)
+      for (page in listOf(listOf("c"), listOf("a", "c"))) {
+        gateway.messages[chat] = page
+        gateway.sentInFull.clear()
+        after { controller.newMessage() }
+      }
+      assertEquals(listOf(listOf("a")), gateway.sentInFull)
+      assertEquals(listOf("a", "c"), controller.shown())
+    }
+
+  @Test
+  fun messagesAddedToAnOpenChatAreSentOnceMore() =
     runTest {
       val asked = mutableListOf<String>()
       val controller =
         backgroundScope.createChatController(gatewayAdvertisesCapability = { it == "chat-history-known-messages" }) { method, raw ->
           if (method != "chat.history") return@createChatController emptyChatGatewayResponse(method)
           val request = chatControllerTestJson.parseToJsonElement(requireNotNull(raw)).jsonObject
-          val known = request.getValue("knownState").jsonObject.getValue("messages") as JsonArray
+          val b = """{"role":"assistant","content":"b","__openclaw":{"id":"b"}}"""
           if ("cursor" in request) {
-            """{"kind":"delta","messages":[{"sessionKey":"$chat","agentId":"main","message":{"role":"assistant","content":"b","__openclaw":{"id":"b"}}}],"deltaCursor":"d2","sessionInfo":{"sessionId":"physical","activeLeafEntryId":"b"},"stateRevision":{"messages":["vb"]}}"""
-          } else if (request.getValue("sessionKey").jsonPrimitive.content == other) {
-            """{"sessionId":"other","messages":[]}"""
-          } else if (known.isEmpty()) {
-            """{"sessionId":"physical","messages":[{"role":"assistant","content":"a","__openclaw":{"id":"a"}}],"deltaCursor":"d1","stateRevision":{"messages":["va"]}}"""
-          } else {
-            asked += known.toString()
-            """{"sessionId":"physical","messages":[${known.indices.joinToString()}],"deltaCursor":"d1","stateRevision":{"messages":$known}}"""
+            return@createChatController """{"kind":"delta","messages":[{"sessionKey":"$chat","agentId":"main","message":$b}],"deltaCursor":"d2","sessionInfo":{"sessionId":"physical","activeLeafEntryId":"b"}}"""
+          }
+          if (request.getValue("sessionKey").jsonPrimitive.content == other) return@createChatController """{"sessionId":"other","messages":[]}"""
+          val known = request.getValue("knownState").jsonObject.getValue("messages") as JsonArray
+          asked += known.toString()
+          when (known.size) {
+            0 -> """{"sessionId":"physical","messages":[{"role":"assistant","content":"a","__openclaw":{"id":"a"}}],"deltaCursor":"d1","stateRevision":{"messages":["va"]}}"""
+            1 -> """{"sessionId":"physical","messages":[0,$b],"deltaCursor":"d2","stateRevision":{"messages":["va","vb"]}}"""
+            else -> """{"sessionId":"physical","messages":[0,1],"deltaCursor":"d2","stateRevision":{"messages":["va","vb"]}}"""
           }
         }
       after { controller.load(chat) }
@@ -121,10 +164,12 @@ class ChatControllerReceivedHistoryTest {
       assertEquals(listOf("a", "b"), controller.shown())
 
       asked.clear()
-      after { controller.load(other) }
-      after { controller.load(chat) }
-      assertEquals("""["va","vb"]""", asked.first())
-      assertEquals(listOf("a", "b"), controller.shown())
+      repeat(2) {
+        after { controller.load(other) }
+        after { controller.load(chat) }
+        assertEquals(listOf("a", "b"), controller.shown())
+      }
+      assertEquals(listOf("""["va"]""", """["va","vb"]"""), asked.distinct())
     }
 
   @Test

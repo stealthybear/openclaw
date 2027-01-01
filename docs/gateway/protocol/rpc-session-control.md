@@ -409,7 +409,7 @@ thinking steps can exceed `limit`. Send one as `cursor` instead of `offset` or `
 - With `knownState`, a latest page (no `cursor`, `messageId` or nonzero `offset`) of at most 1,000
   rows adds per-message check values in `stateRevision.messages`. Send them back as
   `knownState.messages`; a number is an index into that list. Without it, pages arrive in full.
-  `deltaCursor` pages and deltas need the list, even empty, and `chat-history-known-messages`.
+  Pages with a `deltaCursor` need `chat-history-known-messages` on both sides.
 - An oversized message arrives as a `truncated: true` reference with its `__openclaw.id`. Read it
   with `chat.message.get` (`sessionKey`, `agentId?`, `messageId`, the page's `sessionId`).
   `maxChars` allows 8,000,000 characters per text field within the WebSocket payload limit.

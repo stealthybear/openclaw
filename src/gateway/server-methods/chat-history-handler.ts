@@ -312,17 +312,15 @@ export async function handleChatHistoryRequest({
         cursor === undefined &&
         !offset &&
         !messageId &&
-        (knownState.messages || !("deltaCursor" in projected))
+        (!("deltaCursor" in projected) ||
+          hasGatewayClientCap(
+            client?.connect.caps,
+            GATEWAY_CLIENT_CAPS.CHAT_HISTORY_KNOWN_MESSAGES,
+          ))
           ? referenceKnownHistoryRows(projected.messages, knownState.messages)
           : undefined;
-      const addedRows =
-        knownState.messages && projected.kind === "delta" && Array.isArray(projected.messages)
-          ? referenceKnownHistoryRows(
-              projected.messages.map((row) => asOptionalRecord(row)?.message),
-            )
-          : undefined;
       const stateRevision = {
-        messages: (rowReferences ?? addedRows)?.digests,
+        messages: rowReferences?.digests,
         commands:
           startupMetadata && !deferCommands ? startupProjection?.commandsRevision : undefined,
         pendingInputs: sha256StableValue(projected.pendingInputs).digest,

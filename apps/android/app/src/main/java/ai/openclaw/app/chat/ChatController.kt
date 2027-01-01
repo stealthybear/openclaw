@@ -43,7 +43,7 @@ import ai.openclaw.app.providerQualifiedRef
 import ai.openclaw.app.resolveAgentIdFromMainSessionKey
 import ai.openclaw.app.selectedChatModelSendBlockingReason
 import android.util.Log
-import android.util.LruCache
+import androidx.core.util.lruCache
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -86,6 +86,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 // Bounds one-shot search list fetches like the primary session list.
 internal const val SESSION_LIST_FETCH_LIMIT = 200
@@ -97,7 +98,7 @@ internal const val CHAT_HISTORY_TRUNCATION_SUFFIX = "\n...(truncated)..."
 private const val CHAT_HISTORY_DEFAULT_ENTRIES = 200
 private const val CHAT_HISTORY_MAX_ENTRIES = 1000
 private const val CHAT_INPUT_RECEIPT_MAX_RUN_IDS = 50
-private const val CHAT_HISTORY_KNOWN_MESSAGES_CAPABILITY = "chat-history-known-messages"
+internal const val CHAT_HISTORY_KNOWN_MESSAGES_CAPABILITY = "chat-history-known-messages"
 private const val CHAT_INPUT_RUN_ID_MAX_CHARS = 256
 private const val MAX_VISIBLE_SIDE_ANSWERS = 32
 private const val SESSION_SCOPED_CHAT_METADATA_CAPABILITY = "session-scoped-chat-metadata"
@@ -962,7 +963,7 @@ class ChatController internal constructor(
 
   private var historyHello: GatewayHelloSummary? = null
   private var historyWindow: HistoryWindow? = null
-  private val receivedHistory = LruCache<Any, Pair<JsonArray, JsonArray>>(8)
+  private val receivedPages = lruCache<List<Any?>, _>(8, create = { AtomicReference(Pair(JsonArray(emptyList()), JsonArray(emptyList()))) })
   private val historyPagingMutable = MutableStateFlow(ChatHistoryPaging())
   internal val historyPaging: StateFlow<ChatHistoryPaging> = historyPagingMutable.asStateFlow()
 
@@ -1405,7 +1406,7 @@ class ChatController internal constructor(
     clearStores: suspend (String) -> Unit,
   ) {
     val gateway = gatewayId.trim().takeIf { it.isNotEmpty() } ?: return
-    receivedHistory.evictAll()
+    receivedPages.evictAll()
     synchronized(gatewayScopeApplyLock) {
       lastSelectedChatSessionByOwner.keys.removeAll { it.gatewayStableId == gateway }
       if (selectedManualTitle?.owner?.gatewayStableId == gateway) selectedManualTitle = null
@@ -8792,32 +8793,27 @@ class ChatController internal constructor(
     request: suspend (String) -> String = { requestGatewayBound(gatewayId, "chat.history", it) },
   ): JsonObject {
     val latest = "cursor" !in params && "messageId" !in params
-    if (gatewayAdvertisesCapability(CHAT_HISTORY_KNOWN_MESSAGES_CAPABILITY) != true) {
+    if (!latest || gatewayAdvertisesCapability(CHAT_HISTORY_KNOWN_MESSAGES_CAPABILITY) != true) {
       return parsePage(requestWithReceipts(params, inputRunIds, request))
     }
-    val chat = listOf(gatewayId, params["sessionKey"], params["agentId"])
-    val none = Pair(JsonArray(emptyList()), JsonArray(emptyList()))
-    val (known, held) = receivedHistory[chat]?.takeIf { latest } ?: none
+    val slot = receivedPages[params.receivedPageKey(gatewayId)]
+    val (known, held) = slot.get()
     val knownState = JsonObject(mapOf("messages" to known))
     val page = parsePage(requestWithReceipts(JsonObject(params + ("knownState" to knownState)), inputRunIds, request))
     val checkValues = page["stateRevision"].asObjectOrNull()?.get("messages").asArrayOrNull() ?: return page
-    if (!latest) {
-      val added = page["messages"].asArrayOrNull().orEmpty().map { it.asObjectOrNull()?.get("message") ?: JsonNull }
-      val (values, rows) = receivedHistory[chat] ?: none
-      receivedHistory.put(chat, Pair(JsonArray((values + checkValues).takeLast(CHAT_HISTORY_MAX_ENTRIES)), JsonArray((rows + added).takeLast(CHAT_HISTORY_MAX_ENTRIES))))
-      return page
-    }
     val messages =
       page["messages"].asArrayOrNull().orEmpty().map { row ->
         if (row !is JsonPrimitive) return@map row
         held.getOrNull(row.intOrNull ?: -1) ?: run {
-          receivedHistory.remove(chat)
+          slot.set(Pair(JsonArray(emptyList()), JsonArray(emptyList())))
           return parsePage(requestWithReceipts(params, inputRunIds, request))
         }
       }
-    receivedHistory.put(chat, Pair(checkValues, JsonArray(messages)))
+    slot.set(Pair(checkValues, JsonArray(messages)))
     return JsonObject(page + ("messages" to JsonArray(messages)))
   }
+
+  private fun JsonObject.receivedPageKey(gatewayId: String?) = listOf(gatewayId, this["sessionKey"], this["agentId"])
 
   private suspend fun requestWithReceipts(
     params: JsonObject,
@@ -9622,6 +9618,7 @@ class ChatController internal constructor(
     ownerAgentId: String,
     cacheScope: ChatCacheScope?,
   ) {
+    receivedPages.remove(sessionRequestParams(sessionKey, ownerAgentId).receivedPageKey(cacheScope?.gatewayId))
     synchronized(gatewayScopeApplyLock) {
       val owner = ChatAgentSessionSelectionOwner(cacheScope?.gatewayId, ownerAgentId)
       if (lastSelectedChatSessionByOwner[owner]?.key == sessionKey) lastSelectedChatSessionByOwner.remove(owner)

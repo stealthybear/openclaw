@@ -179,6 +179,7 @@ class ConnectionManagerTest {
         "health-summary",
         "question-form-message",
         "personal-session-pins",
+        "chat-history-known-messages",
       ),
       options.caps,
     )
@@ -199,6 +200,7 @@ class ConnectionManagerTest {
         "health-summary",
         "question-form-message",
         "personal-session-pins",
+        "chat-history-known-messages",
       ),
       options.caps,
     )
