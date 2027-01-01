@@ -8950,8 +8950,9 @@ class ChatController internal constructor(
     val knownState = JsonObject(mapOf("messages" to known))
     val page = parsePage(requestWithReceipts(JsonObject(params + ("knownState" to knownState)), inputRunIds, request))
     val checkValues = page["stateRevision"].asObjectOrNull()?.get("messages").asArrayOrNull() ?: return page
+    val rows = page["messages"].asArrayOrNull() ?: return page
     val messages =
-      page["messages"].asArrayOrNull().orEmpty().map { row ->
+      rows.map { row ->
         if (row !is JsonPrimitive) return@map row
         held.getOrNull(row.intOrNull ?: -1) ?: run {
           slot.set(Pair(JsonArray(emptyList()), JsonArray(emptyList())))
