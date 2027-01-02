@@ -1,0 +1,6 @@
+package pkg-openclaw-2026.12.23-a3c4912d1b19, recording tesc-base-211941
+18 tool events, 164759 bytes raw, 54563 compressed one by one; 23 session list updates in the turn
+bytes on the line at each step: {"switch_first": 2154598, "open_W": 2245643, "short": 2383317, "short2": 2574758, "long": 2675788, "tools": 2912601, "idle": 3250044, "end": 3251869}
+watching a Telegram-driven chat: 18 tool events, 172605 bytes, 18 with the session row, 18 with the chat's own sessionId, 1 run
+paired node: 18 tool events, 180131 bytes, 18 with the session row, 18 with the chat's own sessionId, 1 run
+RESULT: FAIL - 54 of 54 tool events carry the session row

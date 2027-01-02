@@ -1,0 +1,6 @@
+package pkg-openclaw-2026.12.23-a3c4912d1b19
+node subscribed: subscribed; model <redacted-model>
+starter: 5 streamed output updates (agent), 0 with the session row, 0 with the chat's own sessionId, 1 run, last output <redacted-output>
+viewer: 5 streamed output updates (session.tool), 0 with the session row, 0 with the chat's own sessionId, 1 run, last output <redacted-output>
+node: 5 streamed output updates (agent), 1 with the session row, 1 with the chat's own sessionId, 1 run, last output <redacted-output>
+RESULT: FAIL - 1 streamed output updates carry the session row
